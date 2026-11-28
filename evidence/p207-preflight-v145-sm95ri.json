@@ -1,0 +1,138 @@
+{
+  "peca": "scripts/p207-preflight-v145.mjs",
+  "sufixo": "sm95ri",
+  "em": "2026-11-28T21:18:43.208Z",
+  "pergunta": "o que exactamente vai mudar no ar se o proximo comando for o deploy da v145, e como se volta atras",
+  "origem_dos_numeros": {
+    "registo_do_ar": "evidence/p206-activos-do-ar-por-http-sm95rb-VERMELHO.json",
+    "registo_do_bundle": "evidence/p205-gera-bundle-v145-sm95rg.json",
+    "esperado_v144c": "worker-deploy-v144c-uniesco/esperado-v144c.json",
+    "diario_de_publicacao": "audit-publicacao-v144.json"
+  },
+  "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+  "ar_agora": {
+    "md5": "573de00016fe2d9b87e671bb84d21559",
+    "bytes": 3557197,
+    "versao": "v144c"
+  },
+  "bundle": {
+    "worker_md5": "8c3799dba1edaacffa351e9e932b3787",
+    "worker_bytes": 3622418,
+    "html_md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "html_bytes": 3557248,
+    "cache_label": "bfr-conecta-v145",
+    "manifesto_md5": "61cba0fcc84eecd4053c3ad75b011fd4"
+  },
+  "o_que_muda_no_ar": [
+    "uma linha de meta, 51 B crus, que no HTML embutido em JSON custam 56 B",
+    "a etiqueta do cache do service worker: bfr-conecta-v144 para bfr-conecta-v145"
+  ],
+  "o_que_NAO_muda": [
+    "manifest.json servido",
+    "os icones",
+    "os pdf e js de sempre",
+    "o wrangler.toml",
+    "os headers de seguranca",
+    "a CSP",
+    "o worker fora dos tres embeds"
+  ],
+  "reversao": "wrangler deploy a partir de worker-deploy-v144c-uniesco (worker 278a9c1e64e7ecc15421a2d96c1e2dd0, 3622362 B) devolve o ar ao que este pre-voo mediu",
+  "varredura_de_credencial_no_delta": [],
+  "o_que_prova": [
+    "o ar nao mudou desde a corrida do p206",
+    "o bundle em disco e o bundle que o gerador certificou",
+    "a reversao existe como directorio integro",
+    "o pin do wrangler esta escrito no diario com a razao dele",
+    "o delta nao contem nada da classe de credencial, e a varredura tem o seu positivo"
+  ],
+  "o_que_NAO_prova": [
+    "que o deploy va correr — nenhuma chamada de escrita e feita por esta peca",
+    "que um navegador instalado reflicta a nova etiqueta antes de o service worker ser buscado de novo"
+  ],
+  "portoes": {
+    "p1_o_ar_ainda_e_a_shell_que_o_p206_mediu": {
+      "passou": true,
+      "detalhe": {
+        "lido": {
+          "status": 200,
+          "md5": "573de00016fe2d9b87e671bb84d21559",
+          "bytes": 3557197
+        },
+        "p206": {
+          "md5": "573de00016fe2d9b87e671bb84d21559",
+          "bytes": 3557197
+        },
+        "esperado_v144c": "573de00016fe2d9b87e671bb84d21559"
+      }
+    },
+    "p2_o_bundle_a_publicar_bate_com_o_esperado_que_o_gerador_escreveu": {
+      "passou": true,
+      "detalhe": {
+        "disco": {
+          "worker": "8c3799dba1edaacffa351e9e932b3787",
+          "bytes": 3622418
+        },
+        "esperado": {
+          "worker": "8c3799dba1edaacffa351e9e932b3787",
+          "bytes": 3622418
+        }
+      }
+    },
+    "p3_a_reversao_esta_pronta_a_disco": {
+      "passou": true,
+      "detalhe": {
+        "md5": "278a9c1e64e7ecc15421a2d96c1e2dd0",
+        "esperado": "278a9c1e64e7ecc15421a2d96c1e2dd0",
+        "bytes": 3622362,
+        "nota": "wrangler deploy a partir de worker-deploy-v144c-uniesco devolve o ar ao que esta servido agora"
+      }
+    },
+    "p4_a_mudanca_no_ar_e_a_linha_do_og_site_name_e_a_etiqueta_do_cache": {
+      "passou": true,
+      "detalhe": {
+        "delta_html_cru": 51,
+        "delta_worker_codificado": 56,
+        "etiqueta_nova": "bfr-conecta-v145",
+        "etiqueta_no_ar": "bfr-conecta-v144",
+        "ocorrencias_de_og_no_ar": 0
+      }
+    },
+    "p5_a_conta_e_o_nome_do_worker_sao_os_do_diario_e_a_peca_nao_os_imprime": {
+      "passou": true,
+      "detalhe": {
+        "worker": "bfr-conecta",
+        "conta_md5": "db36d277cfa1 (hash, nunca o endereco)",
+        "url_do_diario": "https://bfr-conecta.turmaroboticabfr.workers.dev"
+      }
+    },
+    "p6_o_pin_do_wrangler_e_lido_do_diario_e_nao_lembrado": {
+      "passou": true,
+      "detalhe": {
+        "linha_do_diario": 3751,
+        "ocorrencias_do_pin_nessa_linha": 1,
+        "ocorrencias_do_codigo_de_erro": 1
+      }
+    },
+    "p7_o_delta_que_sobe_para_o_ar_nao_carrega_credencial_e_a_varredura_tem_positivo": {
+      "passou": true,
+      "detalhe": {
+        "no_delta": [],
+        "no_fixture_positivo": [
+          "chave_de_projecto_ou_config_externa"
+        ]
+      }
+    },
+    "p8_o_registo_do_pre_voo_nao_guarda_o_texto_servido": {
+      "passou": true,
+      "detalhe": {
+        "chaves_de_corpo": [],
+        "bytes_do_registo_antes_deste_portao": 3565
+      }
+    }
+  },
+  "total": {
+    "ok": 8,
+    "falha": 0
+  },
+  "veredito": "P207_PREFLIGHT_OK 8/0"
+}

@@ -59,7 +59,12 @@ for (const banda of ordem) {
 }
 console.log('\nCELULAS COM FALHA:');
 if (!celulas.size) console.log(' (nenhuma falha apontada a uma celula papel/banda)');
-for (const [chave, l] of [...celulas].sort()) console.log(` - ${chave}: ${[...new Set(l.map((x) => x.nome))].join('; ')}`);
+let comFalha = 0, soLimpas = 0;
+for (const [chave, v] of [...celulas].sort()) {
+  const nomes = [...new Set(v.falhas.map((x) => x.nome))];
+  if (nomes.length) { comFalha += 1; console.log(` - ${chave}: ${nomes.join('; ')}`); } else soLimpas += 1;
+}
+console.log(`celulas_papel_banda=${celulas.size} com_falha=${comFalha} so_limpas=${soLimpas}`);
 console.log('\nPOR FICHEIRO:');
 for (const f of fich) console.log(` ${f.replace(/^ah2-varredura-17-11-/, '').replace(/\.json$/, '')}: ${JSON.stringify(vereditos[f])}`);
 console.log(`\nAH2_CENSO_BANDAS · completas=[${ordem.filter((b) => porBanda.get(b).papeis.size === PAPEIS.length).join(',')}] · faltam=[${ordem.filter((b) => porBanda.get(b).papeis.size !== PAPEIS.length).join(',')}]`);

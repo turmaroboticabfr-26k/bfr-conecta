@@ -1,0 +1,192 @@
+{
+  "veredito": "P205_BUNDLE_V145_OK 14/0",
+  "em": "2026-11-28T21:15:29.370Z",
+  "sufixo": "sm95rg",
+  "gerador": "scripts/p205-gera-bundle-v145.mjs",
+  "publicado": false,
+  "base": "worker-deploy-v144c-uniesco (esperado-v144c.json)",
+  "candidata": "bfr-candidata-v145-manifesto-uniesco/index.html (P203_MANIFESTO_OK 8/0)",
+  "registo_do_ar_lido": "evidence/p206-activos-do-ar-por-http-sm95rb-VERMELHO.json",
+  "estado_do_directorio_antes_da_corrida": {
+    "existia": false,
+    "estava_completo": false,
+    "nota": "existia sem esperado e o parcial duma corrida que rebentou; estava_completo teria abortado antes de qualquer portao, e e isso que a segunda corrida desta peca prova"
+  },
+  "o_que_muda_no_ar": "so o embed HTML (a linha og:site_name) e a etiqueta do cache do service worker; o manifesto, os icones, os pdf, os js e o wrangler.toml ficam byte a byte com a base",
+  "o_que_NAO_faz": "nenhum deploy, nenhuma publicacao, nenhuma escrita no banco, nenhum reescrita do manifest.json servido",
+  "reguas": {
+    "workerMd5": "8c3799dba1edaacffa351e9e932b3787",
+    "workerBytes": 3622418,
+    "swMd5": "daa6fc44f09d6bb9027d013c192081be",
+    "swBytes": 5210,
+    "cacheLabel": "bfr-conecta-v145",
+    "htmlMd5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "htmlBytes": 3557248,
+    "baseWorkerMd5": "278a9c1e64e7ecc15421a2d96c1e2dd0",
+    "baseHtmlMd5": "573de00016fe2d9b87e671bb84d21559",
+    "baseSwMd5": "60d317d62cebbf327bf2e7576bd61931",
+    "baseCacheLabel": "bfr-conecta-v144",
+    "headersMd5": "6f1f82a390b0e6111e3b8aff7d6415b2",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "manifestoBytes": 626,
+    "deltaWorkerBytes_codificado": 56,
+    "deltaHtmlBytes_cru": 51,
+    "ar_no_momento": {
+      "registo": "evidence/p206-activos-do-ar-por-http-sm95rb-VERMELHO.json",
+      "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+      "versao": "v144c",
+      "shell_md5": "573de00016fe2d9b87e671bb84d21559",
+      "shell_bytes": 3557197,
+      "og_site_name_no_ar": null,
+      "activos_a_200": "3/3",
+      "veredito_do_registo": "P206_AR_VERMELHO 8/1",
+      "vermelhos_do_registo": [
+        "R9_a_shell_servida_declara_og_site_name"
+      ]
+    },
+    "origemReguas": [
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v144c-uniesco/esperado-v144c.json",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/bfr-candidata-v145-manifesto-uniesco/portoes-v145-candidata.json",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p206-activos-do-ar-por-http-sm95rb-VERMELHO.json",
+      "bfr-candidata-v145-manifesto-uniesco/index.html"
+    ]
+  },
+  "portoes": {
+    "b1_a_base_e_o_worker_que_o_esperado_v144c_certificou": {
+      "passou": true,
+      "detalhe": {
+        "lido": {
+          "md5": "278a9c1e64e7ecc15421a2d96c1e2dd0",
+          "bytes": 3622362
+        },
+        "esperado": {
+          "md5": "278a9c1e64e7ecc15421a2d96c1e2dd0",
+          "bytes": 3622362
+        }
+      }
+    },
+    "b2_o_embed_html_da_base_e_a_shell_que_o_ar_devolve_hoje": {
+      "passou": true,
+      "detalhe": {
+        "embed": {
+          "md5": "573de00016fe2d9b87e671bb84d21559",
+          "bytes": 3557197
+        },
+        "ar_do_p206": {
+          "md5": "573de00016fe2d9b87e671bb84d21559",
+          "bytes": 3557197
+        },
+        "esperado": {
+          "md5": "573de00016fe2d9b87e671bb84d21559",
+          "bytes": 3557197
+        }
+      }
+    },
+    "b3_a_candidata_v145_bate_com_a_certidao_do_p203": {
+      "passou": true,
+      "detalhe": {
+        "lido": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        },
+        "certidao": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248,
+          "delta_bytes": 51
+        },
+        "veredito": "P203_MANIFESTO_OK 8/0"
+      }
+    },
+    "b4_a_etiqueta_do_sw_da_base_e_v144_uma_vez_e_nao_contem_v145": {
+      "passou": true,
+      "detalhe": {
+        "v144": 1,
+        "v145": 0,
+        "etiqueta_do_esperado": "bfr-conecta-v144"
+      }
+    },
+    "b5_o_sw_novo_differe_da_base_so_na_etiqueta_e_a_regua_tem_dente": {
+      "passou": true,
+      "detalhe": {
+        "bytes_sw_base": 5210,
+        "bytes_sw_novo": 5210,
+        "ocorrencias_v145": 1,
+        "ocorrencias_v144": 0
+      }
+    },
+    "b6_o_sw_novo_compila": {
+      "passou": true,
+      "detalhe": {
+        "bytes": 5210,
+        "compila": true
+      }
+    },
+    "b7_os_embeds_reextraidos_batem_com_a_candidata_e_com_o_sw_novo": {
+      "passou": true,
+      "detalhe": {
+        "html": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+        "sw_igual": true,
+        "csp_igual": true
+      }
+    },
+    "b8_fora_dos_tres_embeds_o_worker_e_byte_a_byte_e_a_regua_tem_dente": {
+      "passou": true,
+      "detalhe": {
+        "antes": "80394e9f940451d85d2273214bcc9e10",
+        "depois": "80394e9f940451d85d2273214bcc9e10"
+      }
+    },
+    "b9_o_worker_novo_compila": {
+      "passou": true,
+      "detalhe": {
+        "status": 0,
+        "erro": null
+      }
+    },
+    "b10_todos_os_assets_do_dir_novo_sao_copia_byte_a_byte_da_base_incluindo_o_manifesto": {
+      "passou": true,
+      "detalhe": {
+        "na_base": 16,
+        "iguais": 16,
+        "manifesto_bytes": 626,
+        "manifesto_igual_ao_esperado_v144c": true
+      }
+    },
+    "b11_o_wrangler_toml_e_o_headers_sao_identicos_a_base": {
+      "passou": true,
+      "detalhe": {
+        "wrangler_md5": "f82b42bdf2952fa7c261fd1343ef60b0",
+        "headers_md5": "6f1f82a390b0e6111e3b8aff7d6415b2"
+      }
+    },
+    "b12_o_worker_escrito_bate_com_o_desta_corrida_e_cada_delta_tem_a_sua_regua": {
+      "passou": true,
+      "detalhe": {
+        "delta_cru": 51,
+        "delta_codificado": 56,
+        "escapa_a_mais": 5,
+        "escapados_no_texto_inserido": 5,
+        "bytes_inseridos": 51,
+        "delta_certificado_p203": 51,
+        "gravado_em_worker": 56
+      }
+    },
+    "b13_a_copia_ignorada_daria_vermelho_e_a_do_dir_novo_nao": {
+      "passou": true,
+      "detalhe": {
+        "dente": "ambas as comparacoes com um byte a mais dao falso"
+      }
+    },
+    "b14_o_esperado_re_lido_bate_com_as_reguas": {
+      "passou": true,
+      "detalhe": {
+        "campos": 18,
+        "divergentes": []
+      }
+    }
+  },
+  "total": {
+    "ok": 14,
+    "falha": 0
+  }
+}

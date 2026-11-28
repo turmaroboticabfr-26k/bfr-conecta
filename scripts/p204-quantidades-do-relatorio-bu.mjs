@@ -33,6 +33,10 @@ const REGISTOS = [
   { caminho: 'evidence/p186-inventario-do-ar-e-do-residuo--sm94aa.json', formato: 'lista_de_ok', portoes: ['portoes'] },
   { caminho: 'evidence/p166-censo-em-leitura-dos-testes-e-cenarios-em-disco-sm94aa.json', formato: 'par', portoes: ['portoes', 'total'], falhas: ['portoes', 'falhas'] },
   { caminho: 'evidence/p203-manifesto-e-icones-v145-sm94aa.json', formato: 'par', portoes: ['portoes', 'total'], falhas: ['portoes', 'falhas'] },
+  { caminho: 'evidence/p205-gera-bundle-v145-sm95rg.json', formato: 'par', portoes: ['total', 'ok'], falhas: ['total', 'falha'] },
+  { caminho: 'evidence/p206-activos-do-ar-por-http-sm95rn.json', formato: 'par', portoes: ['total', 'ok'], falhas: ['total', 'falha'] },
+  { caminho: 'evidence/p207-preflight-v145-sm95ri.json', formato: 'par', portoes: ['total', 'ok'], falhas: ['total', 'falha'] },
+  { caminho: 'evidence/p208-pos-deploy-v145-sm95rk.json', formato: 'par', portoes: ['total', 'ok'], falhas: ['total', 'falha'] },
 ];
 
 const md5 = (b) => createHash('md5').update(Buffer.isBuffer(b) ? b : Buffer.from(String(b))).digest('hex');
@@ -161,6 +165,9 @@ if (!linhaTamanhos) throw new Error('ABORTA: a captura do p171 nao imprime a lin
 const tamanhos = JSON.parse(linhaTamanhos.replace('tamanho_de_cada_grupo_de_ok=', ''));
 const v145 = JSON.parse(texto(REPO + '/evidence/p203-manifesto-e-icones-v145-sm94aa.json'));
 const bandasV145 = readdirSync(evidenceDir).filter((f) => /v145/.test(f) && /(390|1280|dom|screenshot)/.test(f));
+// Os registos verdes entram na soma dos portoes; os vermelhos desta ronda ficam listados a parte, porque uma
+// conta de portoes sem falhas nao e a mesma coisa que dizer que a ronda nao teve nenhum vermelho preservado.
+const vermelhosDaRonda = readdirSync(evidenceDir).filter((f) => f.indexOf(SUF) >= 0 && /VERMELHO/.test(f)).sort();
 const contagemDeClasse = caminhoEm(p133, ['contagem_por_classe', 'ABERTA']);
 if (typeof contagemDeClasse !== 'number') throw new Error('ABORTA: o registo do p133 nao tem contagem_por_classe.ABERTA em numero');
 const abertasLidas = Array.isArray(p133.abertas) ? p133.abertas : null;
@@ -190,6 +197,7 @@ const quantidades = {
     explicacao: 'a primeira conta e a das linhas que exigiam correcao; a segunda e a das linhas cuja correcao tem registo nesta ronda. Nada e somado as duas vezes.',
   },
   S9_4_funcionalidades_implementadas_nesta_etapa: { novas: 1, nomes: ['manifesto e icones da marca ligados a uma linha de metadado'], ficheiros_de_produto_na_candidata: readdirSync(SAIDA_V145).filter((f) => f !== 'portoes-v145-candidata.json').sort() },
+  vermelhos_preservados_da_ronda: { conta: vermelhosDaRonda.length, lista: vermelhosDaRonda, nota: 'a soma de portoes acima e feita sobre os registos verdes declarados em REGISTOS; estes vermelhos continuam em disco e nao sao harmonizados' },
   S9_5_testes_executados_nesta_ronda: { registos_com_sufixo: daRonda.length, registos_lidos_para_soma: porRegisto.length, lista: daRonda },
   S9_6_aprovados_e_reprovados: { portoes_somados: totalPortoes, falhas_somadas: totalFalhas, por_registo: porRegisto.map((r) => r.caminho.split('/').pop() + '=' + r.portoes + '/' + r.falhas) },
   S9_7_problemas_que_permanecem: { abertas_no_censo: contagemDeClasse, sem_exigida_de_ok: semExigida, por_familia_de_ok: tamanhos },

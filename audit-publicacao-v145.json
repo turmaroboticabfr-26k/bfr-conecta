@@ -1,0 +1,74 @@
+{
+  "version": "v145",
+  "data": "2026-11-28T21:22:15.592Z",
+  "ok_literal": "Publicar a v145",
+  "nota_do_ok": "a unica porta escolhida no questionario de 28/11; nenhum push, nenhuma escrita no banco, nenhum DDL/mint/rotação",
+  "escopo_do_ok": "só a publicação (deploy) da v145",
+  "tarefa": "SM.95: publicar a candidata que devolve à shell a linha og:site_name que ela não tinha",
+  "porque_esta_versao": "o p206 mediu no ar que os activos já servem 200 e que o manifesto já declara name/short_name; o que faltava no ar era só o og:site_name e a etiqueta do cache, que força o cliente instalado a revalidar",
+  "origem_dos_numeros": "registos p205/p206/p207/p208 em evidence/ + stdout do wrangler + esperado-v145.json em disco; nada copiado da conversa",
+  "deploy": {
+    "worker": "bfr-conecta",
+    "conta": "turmaroboticabfr@gmail.com",
+    "version_id": "3a1aec88-3cbc-440d-a460-1fed213a1f09",
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "assets_novos": [],
+    "reversao": "wrangler deploy a partir de worker-deploy-v144c-uniesco devolve o ar à v144c (278a9c1e64e7ecc15421a2d96c1e2dd0)"
+  },
+  "bundle": {
+    "workerMd5": "8c3799dba1edaacffa351e9e932b3787",
+    "workerBytes": 3622418,
+    "htmlMd5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "htmlBytes": 3557248,
+    "swMd5": "daa6fc44f09d6bb9027d013c192081be",
+    "cacheLabel": "bfr-conecta-v145",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "deltaHtmlCru": 51,
+    "deltaWorkerCodificado": 56
+  },
+  "conferencia_no_ar": {
+    "shell_md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "shell_bytes": 3557248,
+    "versao": "3a1aec88-3cbc-440d-a460-1fed213a1f09",
+    "nome_antigo_visivel": 0,
+    "nome_antigo_em_scripts": 0,
+    "nome_antigo_em_downloads": 0,
+    "nome_antigo_no_sw": 0,
+    "UNIESCO": 9,
+    "og_site_name": "UNIESCO",
+    "manifest": {
+      "http": 200,
+      "bytes": 626,
+      "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+      "igual_ao_servido_na_v144c": true
+    },
+    "icones": {
+      "uniesco-icon-192.png": "200/21725",
+      "uniesco-icon-180.png": "200/19789",
+      "uniesco-icon-512.png": "200/95834"
+    },
+    "sw_etiqueta": "bfr-conecta-v145"
+  },
+  "portoes": {
+    "C1_a_shell_servida_e_a_candidata_certificada_pelo_p205": true,
+    "C2_a_linha_nova_e_uma_e_o_valor_e_a_marca_nova": true,
+    "C3_o_manifesto_servido_nao_mudou_um_byte_se_quer": true,
+    "C4_os_tres_icones_sao_os_mesmos_objectos_de_antes": true,
+    "C5_o_residuo_da_marca_antiga_continua_a_zero_nas_quatro_reguas": true,
+    "C6_a_marca_nova_nao_regressa_com_a_linha_meta": true,
+    "C7_a_etiqueta_do_cache_no_sw_servido_e_a_nova_uma_sozinha": true,
+    "C8_a_version_id_e_lida_do_stdout_do_wrangler_e_ainda_nao_e_a_anterior": true,
+    "C9_o_pre_voo_e_a_corrida_do_p206_sao_verdes_e_do_mesmo_url": true
+  },
+  "o_que_este_deploy_muda_para_um_usuario_real": [
+    "uma meta tag de identidade social no documento servido",
+    "a cache do service worker muda de nome, por isso a shell nova e buscada de novo"
+  ],
+  "o_que_este_diario_nao_autoriza": [
+    "nenhum push",
+    "nenhum DDL/DML/grants",
+    "nenhuma rotação ou mint de credenciais",
+    "nenhuma nova publicação"
+  ],
+  "estado_do_remoto_medido_agora": "os comites locais seguem por enviar; este ficheiro nao toca no git"
+}
