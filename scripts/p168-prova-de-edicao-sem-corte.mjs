@@ -205,12 +205,17 @@ function analisa(headTexto, discoTexto, soMedir, opcao) {
   const setD = new Set(D);
   if (classe === 'acrescimo_no_fim') {
     if (espera === null || espera === undefined) throw new Error('ABORTA: a classe de acrescimo exige a expectativa declarada, senao o verde nao tem o que medir');
-    const novas = D.slice(H.length);
-    linhas.push('classe_da_edicao=acrescimo_no_fim linhas_novas=' + novas.length + ' linhas_novas_sem_conteudo=' + (novas.length - novas.filter((l) => l.trim().length > 0).length) + ' primeira_linha_nova_com_conteudo=' + JSON.stringify(primeiraComConteudo(novas).slice(0, 40)));
-    chk('portao_A1_todas_as_linhas_de_head_sao_o_comeco_exacto_do_disco', D.slice(0, H.length).join('\n') === H.join('\n'), { head: H.length, disco: D.length });
+    // O acrescimo le-se no miolo que a maquina de prefixo e sufixo comuns ja separou, e nao em `D.slice(H.length)`:
+    // quando os dois textos acabam em salto de linha, o ultimo elemento de `H` e a string vazia e fica a meio de
+    // `D`, pelo que o corte pelo comprimento de `H` comia uma linha acrescentada e o primeiro portao so podia dar
+    // verde num ficheiro sem salto final. Foi o que aconteceu a este diario no comite que versionou a ultima linha:
+    // a prova verde anterior tinha `head` sem salto, a de hoje passou a ter os dois lados com salto.
+    const novas = meioD.filter((l) => l.trim().length > 0);
+    linhas.push('classe_da_edicao=acrescimo_no_fim linhas_novas=' + novas.length + ' miolo_disco_linhas=' + meioD.length + ' linhas_novas_sem_conteudo=' + (meioD.length - novas.length) + ' primeira_linha_nova_com_conteudo=' + JSON.stringify(primeiraComConteudo(novas).slice(0, 40)));
+    chk('portao_A1_todas_as_linhas_de_head_sao_o_comeco_exacto_do_disco', meioH.length === 0, { head: H.length, disco: D.length, miolo_head: meioH.length });
     chk('portao_A2_o_acrescimo_contem_a_expectativa_declarada', novas.some((l) => l.indexOf(espera) >= 0), { espera: espera, em_linhas: novas.filter((l) => l.indexOf(espera) >= 0).length });
     chk('portao_A3_a_primeira_linha_nova_com_conteudo_traz_a_expectativa', primeiraComConteudo(novas).indexOf(espera) >= 0, { primeira_com_conteudo: primeiraComConteudo(novas).slice(0, 60), espera: espera });
-    return { linhas, portoes, indiceDaLinha: H.length, acrescentadas: novas.length, classe: classe };
+    return { linhas, portoes, indiceDaLinha: H.length - s, acrescentadas: novas.length, classe: classe };
   }
   // A terceira classe e a forma como este diario e mesmo editado num fecho de ronda: uma linha reescrita a meio do
   // ficheiro (uma celula corrigida, um glifo fora do alfabeto trocado) e o bloco novo acrescentado no FIM. Nenhuma
@@ -223,13 +228,16 @@ function analisa(headTexto, discoTexto, soMedir, opcao) {
   if (classe === 'acrescimo_no_fim_com_uma_linha_tocada') {
     if (espera === null || espera === undefined) throw new Error('ABORTA: a classe de acrescimo com linha tocada exige a expectativa declarada, senao o verde nao tem o que medir');
     const dif = [];
-    for (let i = 0; i < H.length; i++) if (H[i] !== D[i]) dif.push(i);
+    // A mesma conta do salto final, agora no indice da linha tocada: o ultimo elemento de `H` e a string vazia e
+    // nunca e uma linha, por isso contar-lhe o comprimento dava duas linhas diferentes numa edicao mista legitima.
+    const headJulgado = semSaltoFinal(H);
+    for (let i = 0; i < headJulgado.length; i++) if (headJulgado[i] !== D[i]) dif.push(i);
     const c = dif.length === 1 ? dif[0] : -1;
     const par = parDeCaudas(c < 0 ? '' : H[c], c < 0 ? '' : D[c]);
     const caudaTocada = par.caudaOld;
     const emHeadTocada = H.filter((l) => l.includes(caudaTocada)).length;
     const emDiscoTocada = D.filter((l) => l.includes(caudaTocada)).length;
-    const novas = D.slice(H.length);
+    const novas = semSaltoFinal(D).slice(semSaltoFinal(H).length);
     linhas.push('classe_da_edicao=' + classe + ' indices_de_head_diferentes_do_disco=' + JSON.stringify(dif) + ' linha_tocada_no_indice=' + c);
     linhas.push('coluna_de_divergencia_na_linha_tocada=' + par.comum + ' bytes_da_cauda_substituida=' + Buffer.byteLength(caudaTocada, 'utf8') + ' bytes_da_cauda_nova=' + Buffer.byteLength(par.caudaNew, 'utf8'));
     linhas.push('frase_substituida_em_head_linhas=' + emHeadTocada + ' frase_substituida_em_disco_linhas=' + emDiscoTocada);
@@ -285,6 +293,20 @@ function lePar() {
   return { head, disco };
 }
 
+// Um texto com salto final divide-se num ultimo elemento vazio, e esse elemento nao e uma linha: contar-lhe o
+// comprimento e depois cortar o outro lado por esse numero come uma linha acrescentada. Todas as rotas que
+// procuram o acrescimo passam por aqui.
+const semSaltoFinal = (arr) => (arr.length > 0 && arr[arr.length - 1] === '' ? arr.slice(0, -1) : arr);
+
+// O contrato do argv[2] vive acima dos fixtures porque a classe dele julga-o: declarado depois, o bloco
+// `--fixtures` apanharia a constante em zona morta e o teste do motivo morria num ReferenceError.
+const contratoDoDestino = (destino, alvo) => {
+  if (!destino) return 'vazio: passe o caminho da captura como argv[2], antes do alvo opcional';
+  if (destino.startsWith('--')) return 'e o token duma flag (' + destino + ') e nao um caminho: este script escreve no argv[2], por isso criaria um ficheiro com esse nome no topo do repositorio';
+  if (destino === alvo) return 'e o proprio alvo (' + alvo + '): a captura tem de ser outro caminho, senao a prova escreveria por cima do diario';
+  return null;
+};
+
 if (process.argv.includes('--fixtures')) {
   const base = [];
   for (let i = 0; i < 40; i++) base.push('linha de corpo ' + i + ' ' + 'x'.repeat(200 + i));
@@ -329,6 +351,11 @@ if (process.argv.includes('--fixtures')) {
     ['A6_classe_sem_expectativa_declara_da_aborta_antes_de_medir', headTxt(null), headTxt(null) + '\nSM.57. cabecalho do bloco', true, 'ABORTA: a classe de acrescimo exige', { classe: 'acrescimo_no_fim', espera: null }],
     ['A7_positivo_com_linhas_em_branco_antes_do_cabecalho', headTxt(null), headTxt(null) + '\n\n\nSM.57. cabecalho do bloco\nitem um do bloco', false, '-', AC],
     ['A8_linha_com_conteudo_antes_do_cabecalho_declarado', headTxt(null), headTxt(null) + '\nparagrafo solto\nSM.57. cabecalho do bloco', true, 'portao_A3', AC],
+    // Os dois casos com salto de linha final em ambos os textos, a forma dum diario ja comitado com a ultima linha
+    // versionada: sem eles a classe inteira so tinha positivo num ficheiro sem salto final, e o corte pelo
+    // comprimento de `H` engolia uma das linhas acrescentadas.
+    ['A9_positivo_acrescimo_com_salto_final_dos_dois_lados', headTxt(null) + '\n', headTxt(null) + '\nSM.57. cabecalho do bloco\nitem um do bloco\n', false, '-', AC],
+    ['A10_acrescimo_zero_com_salto_final_dos_dois_lados_aborta', headTxt(null) + '\n', headTxt(null) + '\n', true, 'portao_A2', AC],
     // O caso espelho do A3, na outra classe: sem edicao nenhuma o veredicto honesto e o nome do estado, nao seis
     // portas vermelhas. Sem este fixture o aborta so existiria na prosa do cabecalho.
     ['B1_sem_edicao_pendente_o_disco_igual_a_cabeca_na_classe_de_substituicao', headTxt(null), headTxt(null), true, 'ABORTA_SEM_EDICAO_PENDENTE'],
@@ -344,6 +371,11 @@ if (process.argv.includes('--fixtures')) {
     ['C9_primeira_linha_nova_solta_antes_do_cabecalho', headTxt(null), tocada + '\nparagrafo solto\nSM.57. cabecalho do bloco', true, 'portao_C8', CC],
     ['C10_classe_sem_expectativa_declara_da_aborta', headTxt(null), tocada + FIM, true, 'ABORTA: a classe de acrescimo com linha tocada exige', { classe: 'acrescimo_no_fim_com_uma_linha_tocada', espera: null }],
     ['C11_sem_edicao_pendente_o_disco_igual_a_cabeca_na_classe_mista', headTxt(null), headTxt(null), true, 'ABORTA_SEM_EDICAO_PENDENTE', CC],
+    // As duas caras da classe mista com salto final nos dois textos, que e a forma dum diario cuja ultima linha ja
+    // esta comitada: sem o corte por `semSaltoFinal` o indice da linha tocada saia duplicado e a primeira linha
+    // nova do acrescimo era engolida.
+    ['C12_positivo_misto_com_salto_final_dos_dois_lados', headTxt(null) + '\n', tocada + FIM + '\n', false, '-', CC],
+    ['C13_duas_linhas_de_head_tocadas_com_salto_final', headTxt(null) + '\n', tocada.replace(base[12], base[12] + ' TOQUE A MAIS') + FIM + '\n', true, 'portao_C1', CC],
     // A quarta classe nos dois sentidos: o positivo e cada uma das seis portas vermelhas com o seu caso proprio, e o
     // caso que e Verde na classe mista mas vermelho aqui (acrescimo depois do head) e o que prova que as duas nao sao
     // a mesma régua.
@@ -403,6 +435,15 @@ if (process.argv.includes('--fixtures')) {
   if (dE2.fora.length === 0) throw new Error('ABORTA: sem declaracao as MESMAS filas deram o mesmo veredicto — entao nao era a declaracao que mudava o julgamento, era a regua que tinha deixado de medir');
   if (dE3.fora.length !== 1) throw new Error('ABORTA: uma cifra dupla numa linha de medida desapareceu por haver declaracao de tabela no artefacto — a declaracao serviria para esconder, deu ' + JSON.stringify(dE3.fora));
   if (dE4.fora.length !== 0 || dE4.declaracoes_sem_fila.length !== 2) throw new Error('ABORTA: uma declaracao sem fila nao foi censada como censo (sem_ocorrencia=' + JSON.stringify(dE4.declaracoes_sem_fila) + ', fora=' + dE4.fora.length + ')');
+  const CASOS_DESTINO = [
+    ['G1_argv2_vazio_recusado', [undefined, 'alvo/fixo.md', true]],
+    ['G2_argv2_flag_recusada', ['--acrescimo', 'alvo/fixo.md', true]],
+    ['G3_argv2_igual_ao_alvo_recusado', ['alvo/fixo.md', 'alvo/fixo.md', true]],
+    ['G4_caminho_de_captura_aceite', ['C:/fora/deste/repo/captura-sm99z2m.txt', 'alvo/fixo.md', false]],
+  ];
+  const destinoRuins = CASOS_DESTINO.filter(([nome, args]) => (contratoDoDestino(args[0], args[1]) !== null) !== args[2]);
+  console.log('CONTRATO_DO_DESTINO casos=' + CASOS_DESTINO.length + ' recusados=' + CASOS_DESTINO.filter(([, a]) => contratoDoDestino(a[0], a[1]) !== null).length + ' inesperados=' + destinoRuins.map(([n]) => n).join(','));
+  if (destinoRuins.length > 0) throw new Error('ABORTA: o contrato do argv[2] nao deu o veredicto esperado em ' + destinoRuins.map(([n]) => n).join(','));
   for (const [nome, h, d, esperaAborto, alvo, opcao] of casos) {
     let abortou = false;
     let msg = '';
@@ -584,8 +625,11 @@ if (process.argv.includes('--medir')) {
   process.exit(0);
 }
 
+// O destino e julgado pela `contratoDoDestino` declarada acima e so depois de aceite e que se olha para o disco:
+// o `existsSync` sozinho nao recusava o token duma flag na primeira invocacao, porque o ficheiro ainda nao existia.
 const destino = process.argv[2];
-if (!destino || destino === ALVO) throw new Error('ABORTA: passe o caminho da captura como argv[2], antes do alvo opcional');
+const motivoDestino = contratoDoDestino(destino, ALVO);
+if (motivoDestino) throw new Error('ABORTA: ' + motivoDestino);
 if (existsSync(destino)) throw new Error('ABORTA: a captura ja existe, use sufixo novo -- ' + destino + ' tem ' + statSync(destino).size + ' bytes');
 const { head, disco } = lePar();
 const r = analisa(head, disco, false);
