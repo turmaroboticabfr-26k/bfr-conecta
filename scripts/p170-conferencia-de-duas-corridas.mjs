@@ -1,7 +1,12 @@
 // Conferencia de DUAS corridas dos mesmos registos de portao: o que diverge e carimbo de corrida, espelho da outra
-// ronda, ou grandeza medida? So a terceira classe precisa de declaracao, e a declaracao e vigiada nos dois sentidos.
-// A causa (portao 7) tem duas faces medidas: se alguma folha numerica de grandeza medida divergiu, a causa tem de ser
-// declarada e bater por contagem; se nenhuma divergiu, exigir causa nao tem positivo e o portao julga o zero medido.
+// ronda, tempo da corrida, ou grandeza medida? So a quarta classe precisa de declaracao, e a declaracao e vigiada
+// nos dois sentidos. A causa (portao 7) tem duas faces medidas: se alguma folha numerica de grandeza medida divergiu,
+// a causa tem de ser declarada e bater por contagem; se nenhuma divergiu, exigir causa nao tem positivo e o portao
+// julga o zero medido.
+// O tempo da corrida (portao 8) e a classe que faltava: 333 dos registos versionados de `evidence/` trazem um campo
+// de duracao da propria corrida, e as quatro familias que o comparador ja confrontara (p125, p133, p204, p206) nao
+// traziam nenhum, pelo que a classe nunca foi exercida ate ao p217. Os nomes dela, como os dos selos, leem-se da
+// fonte do produtor; a ausencia de chaves de duracao e uma face legitima e imprimida com a lista, nunca proibida.
 // Uso: node scripts/p170-conferencia-de-duas-corridas.mjs <sufixoA> <sufixoB> [--tolerada p125/contagens.no_indice] [--causa p125/contagens.no_indice] [--captura <caminho>]
 //      node scripts/p170-conferencia-de-duas-corridas.mjs --fixtures
 // Os nomes dos campos de carimbo sao lidos da fonte do produtor; a pieza aborta se nao os ler.
@@ -108,14 +113,22 @@ function ehCharDeIdentificador(c) {
 }
 
 // A chave que governa cada ocorrencia do selo: a mais proxima que aparece antes dela na mesma linha.
-function chaveAntesDoSelo(antes) {
+// O conjunto de operadores e um argumento porque as duas gramaticas do produtor diferem: o selo vive dum `:`,
+// a duracao pode viver dum `=` (`registo.ms = Date.now() - inicio`) como dum `:` (`duracao_ms: Date.now() - t0`).
+function chaveAntesDoSelo(antes, operadores) {
+  const ops = operadores || ':';
   let j = antes.length;
   while (j > 0 && (antes[j - 1] === ' ' || antes[j - 1] === TAB)) j -= 1;
-  if (j === 0 || antes[j - 1] !== ':') return null;
+  if (j === 0 || ops.indexOf(antes[j - 1]) < 0) return null;
   let ini = j - 1;
+  // A chave pode estar separada do operador por espaco (`registo.ms = Date.now() - inicio`), e o operador das duas
+  // gramaticas e diferente: o selo vive dum `:`, a duracao tambem dum `=`. Sem este passo a forma com espaco nao
+  // tinha chave nenhuma e o portao 3 diria que o produtor nao declara nada.
+  while (ini > 0 && (antes[ini - 1] === ' ' || antes[ini - 1] === TAB)) ini -= 1;
+  const fim = ini;
   while (ini > 0 && ehCharDeIdentificador(antes[ini - 1])) ini -= 1;
-  if (ini === j - 1) return null;
-  const nome = antes.slice(ini, j - 1);
+  if (ini === fim) return null;
+  const nome = antes.slice(ini, fim);
   return LETRAS.indexOf(nome[0]) >= 0 ? nome : null;
 }
 
@@ -135,10 +148,28 @@ function carimbosDoFonte(texto) {
   return nomes;
 }
 
-function classifica(folha, va, vb, carimbos, selosDasRondas, sufixoA, sufixoB) {
+// Nomes de campo de duracao da propria corrida, lidos da fonte do produtor: a chave mais proxima antes duma
+// diferanca de relogio (o instante actual menos um instante anterior), com o operador `:` ou `=`. Medido no corpus
+// de `scripts/` antes de alargar a regua: 14 chaves distintas em 734 ficheiros, `duracao_ms` 95 e `ms` 22.
+// Nada e lembrado nem dactilografado aqui.
+function duracoesDoFonte(texto) {
+  const nomes = new Set();
+  for (const linha of texto.split(NL)) {
+    const re = /Date\.now\(\)\s*-\s*[A-Za-z_$][A-Za-z0-9_$]*/g;
+    let m;
+    while ((m = re.exec(linha)) !== null) {
+      const nome = chaveAntesDoSelo(linha.slice(0, m.index), ':=');
+      if (nome) nomes.add(nome);
+    }
+  }
+  return nomes;
+}
+
+function classifica(folha, va, vb, carimbos, selosDasRondas, sufixoA, sufixoB, duracoes) {
   const chave = chaveDaFolha(folha);
   const doisSaoSelos = ehSeloIso(va) && ehSeloIso(vb);
   if (folha === chave && carimbos.has(chave) && doisSaoSelos) return 'carimbo_de_corrida';
+  if (folha === chave && duracoes && duracoes.has(chave)) return 'tempo_da_corrida';
   const espelho = (s) => typeof s === 'string' && (
     s.indexOf('-' + sufixoA) >= 0 || s.indexOf('-' + sufixoB) >= 0 || selosDasRondas.has(s));
   if (espelho(va) && espelho(vb)) return 'espelho_da_ronda';
@@ -151,10 +182,11 @@ function causaDoDelta(delta, caminhosDoIndice, sufixoA) {
   return { delta: delta, registos_a_no_indice: daA.length, lista: daA, bate: delta === daA.length };
 }
 
-function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos) {
+function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes) {
   if (carimbos.size === 0) {
     throw new Error('ABORTA: p' + id + ' -- o produtor nao declara nenhum campo de carimbo, pelo que nenhum zero desta pieza seria medida');
   }
+  const dur = duracoes || new Set();
   const fa = folhasDe(regA, '', new Map());
   const fb = folhasDe(regB, '', new Map());
   const uniao = new Set([...fa.keys(), ...fb.keys()]);
@@ -169,9 +201,9 @@ function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos) {
     const va = fa.get(k);
     const vb = fb.get(k);
     if (va === vb) continue;
-    divergentes.push({ folha: k, classe: classifica(k, va, vb, carimbos, selos, opts.sufixoA, opts.sufixoB), a: va, b: vb });
+    divergentes.push({ folha: k, classe: classifica(k, va, vb, carimbos, selos, opts.sufixoA, opts.sufixoB, dur), a: va, b: vb });
   }
-  const porClasse = { carimbo_de_corrida: 0, espelho_da_ronda: 0, grandeza_medida: 0 };
+  const porClasse = { carimbo_de_corrida: 0, espelho_da_ronda: 0, tempo_da_corrida: 0, grandeza_medida: 0 };
   for (const d of divergentes) porClasse[d.classe] += 1;
   return {
     // O rotulo numerico e `p125` porque e assim que as declaracoes (--tolerada, --causa) sao escritas e medidas nos
@@ -179,7 +211,7 @@ function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos) {
     id: eDigitos(String(id)) ? 'p' + id : String(id), caminho_a: nomeA, caminho_b: nomeB,
     folhas_a: fa.size, folhas_b: fb.size, uniao_de_folhas: uniao.size,
     so_em_a: soEmA, so_em_b: soEmB, divergentes: divergentes.length, por_classe: porClasse,
-    lista: divergentes, carimbos_lidos_do_produtor: [...carimbos].sort(),
+    lista: divergentes, carimbos_lidos_do_produtor: [...carimbos].sort(), duracoes_lidas_do_produtor: [...dur].sort(),
   };
 }
 
@@ -194,7 +226,7 @@ function portoes(res, opts) {
   const foraDasClasses = [];
   for (const p of pares) {
     for (const d of p.lista) {
-      if (d.classe === 'carimbo_de_corrida' || d.classe === 'espelho_da_ronda') continue;
+      if (d.classe === 'carimbo_de_corrida' || d.classe === 'espelho_da_ronda' || d.classe === 'tempo_da_corrida') continue;
       if (d.classe === 'grandeza_medida' && opts.toleradas.includes(p.id + '/' + d.folha)) continue;
       foraDasClasses.push(p.id + '/' + d.folha);
     }
@@ -223,6 +255,22 @@ function portoes(res, opts) {
     opts.causa !== null
       ? (res.causa ? { ramo: 'causa_declarada', folha: res.causa.folha, delta: res.causa.delta, registos_a_no_indice: res.causa.registos_a_no_indice, bate: res.causa.bate } : { ramo: 'causa_declarada_sem_causa_medida' })
       : { ramo: divergentesNumericas.length === 0 ? 'nenhuma_folha_numeric_de_grandeza_medida_divergiu' : 'causa_por_declarar', folhas_numericas_divergentes: divergentesNumericas.length, lista: divergentesNumericas });
+  // Portao 8, o eixo do tempo da propria corrida: uma chave que o produtor preenche com uma diferenca de relogio
+  // nao e medida do mundo varrido, por isso nao pede declaracao (portao 5) nem causa (portao 7). A classe so vale
+  // para quem o produtor declara, e a ausencia dela e legitima -- o valor imprime as chaves lidas e a lista das
+  // folhas mesmo quando vazias, nunca um booleano nu. O vermelho tem ramo real: uma dessas chaves a guardar algo
+  // que nao e um numero finito, ficando o produtor a declarar como duracao o que o registo nao escreve assim.
+  const folhasDeTempo = [];
+  const tempoNaoNumerico = [];
+  for (const p of pares) {
+    for (const d of p.lista) {
+      if (d.classe !== 'tempo_da_corrida') continue;
+      folhasDeTempo.push(p.id + '/' + d.folha + '=' + JSON.stringify(d.a) + '->' + JSON.stringify(d.b));
+      if (typeof d.a !== 'number' || typeof d.b !== 'number' || !Number.isFinite(d.a) || !Number.isFinite(d.b)) tempoNaoNumerico.push(p.id + '/' + d.folha);
+    }
+  }
+  chk('portao_8_todo_tempo_de_corrida_divergente_e_numero', tempoNaoNumerico.length === 0,
+    { chaves_lidas_dos_produtores: pares.reduce((n, p) => n + p.duracoes_lidas_do_produtor.length, 0), folhas_de_tempo_divergentes: folhasDeTempo.length, lista: folhasDeTempo, nao_numericas: tempoNaoNumerico });
   return saida;
 }
 
@@ -263,8 +311,10 @@ function medir(opts) {
     if (!identidade) throw new Error('ABORTA: ' + nomeA + ' -- o registo nao declara o produtor');
     const caminhoDoProdutor = identidade.indexOf('scripts/') === 0 ? raiz + '/' + identidade : raiz + '/scripts/' + identidade;
     if (!existsSync(caminhoDoProdutor)) throw new Error('ABORTA: o produtor declarado nao resolve em disco -- ' + identidade);
-    const carimbos = carimbosDoFonte(readFileSync(caminhoDoProdutor, 'utf8'));
-    pares.push(compararPar(ma.id, nomeA, regA, nomeB, regB, opts, carimbos, selos));
+    const textoDoProdutor = readFileSync(caminhoDoProdutor, 'utf8');
+    const carimbos = carimbosDoFonte(textoDoProdutor);
+    const duracoes = duracoesDoFonte(textoDoProdutor);
+    pares.push(compararPar(ma.id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes));
   }
   // Ordenado pela regra de modulo: os numericos por valor, as familias por nome, e as familias depois dos numericos.
   pares.sort((x, y) => compararIdsDePar(x.id, y.id));
@@ -329,7 +379,7 @@ function fixtures() {
   const res3 = { pares: [p3], causa: causaDoDelta(5, ['evidence/p3-r-xa.json', 'a-xa', 'b-xa', 'c-xa', 'd-xa'], 'xa') };
   res3.causa.folha = 'p3/contagens.no_indice';
   const v3 = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.no_indice'], causa: 'p3/contagens.no_indice' });
-  ok('positivo_os_sete_portoes_verdes_neste_par', 7, v3.filter((p) => p.verde).length);
+  ok('positivo_os_oito_portoes_verdes_neste_par', '8/8', v3.filter((p) => p.verde).length + '/' + v3.length);
   const v3m = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: 'p3/contagens.no_indice' });
   ok('negativo_grandeza_sem_declaracao_chumba_o_cinco', false, (v3m.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).verde);
   const v3d = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.outra'], causa: 'p3/contagens.no_indice' });
@@ -379,6 +429,42 @@ function fixtures() {
     const regra = ['p125', 'p9', 'p10'].sort(compararIdsDePar).join(',');
     return regra === lexic ? 'igual' : 'diferem';
   })());
+  // O tempo da propria corrida, a quarta classe, nasceu duma divergencia que nenhuma das tres tinha ramo para
+  // receber: medido no p217, `ms` valeu 3 numa corrida e 2 na seguinte com a arvore parada, e o portao 5 chumbava
+  // a ronda limpia enquanto o portao 7 nao tinha causa declaravel (o predicado dele modela o indice a crescer).
+  // A classe so vale para a chave que o PRODUTOR declara, e e isso que o negativo de baixo falsifica.
+  const NOME8 = 'portao_8_todo_tempo_de_corrida_divergente_e_numero';
+  const DA = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, ms: 3 };
+  const DB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, ms: 2 };
+  const DUR = new Set(['ms']);
+  const p8 = compararPar(8, 'evidence/p8-r-xa.json', DA, 'evidence/p8-r-xb.json', DB, opts, carimbos, selos, DUR);
+  const v8 = portoes({ pares: [p8], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
+  ok('positivo_o_tempo_divergente_nao_e_grandeza_medida', 'tempo_da_corrida', (p8.lista.find((d) => d.folha === 'ms') || {}).classe);
+  ok('positivo_zero_grandezas_no_tempo_da_corrida', 0, p8.por_classe.grandeza_medida);
+  ok('positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa', '8/8', v8.filter((p) => p.verde).length + '/' + v8.length);
+  ok('positivo_o_portao_oito_imprime_a_folha_e_os_dois_valores', 'p8/ms=3->2',
+    ((v8.find((p) => p.portao === NOME8) || {}).valor.lista || []).join('+'));
+  const p8s = compararPar(9, 'evidence/p9-r-xa.json', { em: DA.em, metodo: 'm', contagens: DA.contagens, ms: '3' },
+    'evidence/p9-r-xb.json', { em: DB.em, metodo: 'm', contagens: DB.contagens, ms: '2' }, opts, carimbos, selos, DUR);
+  const v8s = portoes({ pares: [p8s], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
+  ok('negativo_duracao_que_nao_e_numero_chumba_o_oito', false, (v8s.find((p) => p.portao === NOME8) || {}).verde);
+  // Uma lista comparada por identidade nunca bate, pelo que a assercao seria morta: junta-se em string, que e o que
+  // o `ok` sabe comparar e o que a saida imprime como lista dos vermelhos desse par.
+  ok('negativo_o_portao_oito_e_o_unico_vermelho_desse_par', 'portao_8_todo_tempo_de_corrida_divergente_e_numero',
+    v8s.filter((p) => !p.verde).map((p) => p.portao).sort().join('+'));
+  const p8d = compararPar(10, 'evidence/p10-r-xa.json', DA, 'evidence/p10-r-xb.json', DB, opts, carimbos, selos, new Set());
+  ok('negativo_duracao_que_o_produtor_nao_declara_vira_grandeza', 'grandeza_medida', (p8d.lista.find((d) => d.folha === 'ms') || {}).classe);
+  const v8d = portoes({ pares: [p8d], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
+  ok('negativo_duracao_nao_declarada_pelo_produtor_chumba_o_cinco', false,
+    (v8d.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).verde);
+  // O leitor da gramatica da duracao, nas duas formas que o corpus mede (734 ficheiros, `duracao_ms` 95 vezes,
+  // `ms` 22) e com os tres negativos que impedem que ele invente uma classe para o que nao e diferenca de relogio.
+  ok('positivo_duracao_da_fonte_lida_com_dois_pontos', 'duracao_ms', [...duracoesDoFonte('  duracao_ms: Date.now() - t0,')].join('+'));
+  ok('positivo_duracao_da_fonte_lida_com_atribuicao', 'ms', [...duracoesDoFonte('  registo.ms = Date.now() - inicio;')].join('+'));
+  ok('positivo_duracao_da_fonte_lida_com_espaco_antes_do_operador', 'ms', [...duracoesDoFonte('  ms : Date.now() - t0,')].join('+'));
+  ok('negativo_relogio_sem_subtracao_nao_e_duracao', 0, duracoesDoFonte('  const t = Date.now();').size);
+  ok('negativo_chamada_de_relogio_sem_chave_antes_nao_inventa', 0, duracoesDoFonte('  console.log(Date.now() - t0);').size);
+  ok('negativo_o_carimbo_iso_nao_e_lido_como_duracao', 0, duracoesDoFonte('  em: ' + MARCA_DE_SELO + ',').size);
   return casos;
 }
 
@@ -392,10 +478,24 @@ function portoesDeFixtures(casos) {
   chk('fixture_ha_positivos_e_negativos', positivos.length > 0 && negativos.length > 0, { positivos: positivos.length, negativos: negativos.length });
   chk('fixture_as_quatro_faces_da_causa_estao_las', ['positivo_causa_bate_contagem_igual', 'negativo_causa_com_outro_sufixo_nao_bate',
     'negativo_causa_contagem_menor_nao_bate', 'negativo_causa_contagem_maior_nao_bate'].every((n) => casos.find((c) => c.nome === n).bate), 4);
-  chk('fixture_os_sete_portoes_tem_positivo_e_negativo',
-    ['positivo_os_sete_portoes_verdes_neste_par', 'negativo_grandeza_sem_declaracao_chumba_o_cinco',
+  // O rotulo dizia oito portoes e o valor imprimia cinco: o predicado julga cinco casos nomeados, nao oito
+  // portoes. Um nome que promete mais do que a clausula mede e a face ja registada noutros ciclos, pelo que e o
+  // rotulo que se troca pelo que a clausula efetivamente conta, e o valor continua a ser o numero de casos.
+  chk('fixture_os_cinco_casos_das_faces_dos_portoes_estao_las',
+    ['positivo_os_oito_portoes_verdes_neste_par', 'negativo_grandeza_sem_declaracao_chumba_o_cinco',
       'negativo_declaracao_que_nao_divergiu_chumba_o_seis', 'negativo_folha_so_num_lado_chumba_o_dois',
       'negativo_produtor_sem_carimbo_aborta'].every((n) => casos.find((c) => c.nome === n).bate), 5);
+  // A quarta classe tem de ter as duas faces medida cada uma: o verde de quem declara a chave e a usa, e os tres
+  // vermelhos que a regua nao pode deixar passar (duracao que nao e numero, chave nao declarada, leitor que inventa).
+  chk('fixture_o_tempo_da_corrida_tem_positivo_e_negativo',
+    ['positivo_o_tempo_divergente_nao_e_grandeza_medida', 'positivo_zero_grandezas_no_tempo_da_corrida',
+      'positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa', 'positivo_o_portao_oito_imprime_a_folha_e_os_dois_valores',
+      'negativo_duracao_que_nao_e_numero_chumba_o_oito', 'negativo_o_portao_oito_e_o_unico_vermelho_desse_par',
+      'negativo_duracao_nao_declarada_pelo_produtor_chumba_o_cinco', 'positivo_duracao_da_fonte_lida_com_dois_pontos',
+      'positivo_duracao_da_fonte_lida_com_atribuicao', 'positivo_duracao_da_fonte_lida_com_espaco_antes_do_operador',
+      'negativo_relogio_sem_subtracao_nao_e_duracao', 'negativo_chamada_de_relogio_sem_chave_antes_nao_inventa',
+      'negativo_o_carimbo_iso_nao_e_lido_como_duracao']
+      .every((n) => casos.find((c) => c.nome === n).bate), 13);
   chk('fixture_a_ausencia_de_causa_tem_as_duas_faces',
     ['positivo_ronda_sem_folha_numeric_divergente_nao_exige_causa', 'positivo_o_ramo_de_zero_folhas_e_impresso_com_a_lista',
       'negativo_folha_numeric_divergente_sem_causa_chumba_o_sete', 'negativo_o_ramo_de_causa_por_declarar_nomeia_a_folha']
@@ -435,8 +535,8 @@ if (opts.fixtures) {
   for (const p of corpo.pares) {
     say(p.id + ' a=' + p.caminho_a + ' b=' + p.caminho_b + ' folhas=' + p.folhas_a + '/' + p.folhas_b + ' uniao=' + p.uniao_de_folhas +
       ' divergentes=' + p.divergentes + ' carimbo=' + p.por_classe.carimbo_de_corrida + ' espelho=' + p.por_classe.espelho_da_ronda +
-      ' grandeza=' + p.por_classe.grandeza_medida + ' sem_par=' + (p.so_em_a.length + p.so_em_b.length) +
-      ' carimbos_do_produtor=' + p.carimbos_lidos_do_produtor.join('+'));
+      ' tempo=' + p.por_classe.tempo_da_corrida + ' grandeza=' + p.por_classe.grandeza_medida + ' sem_par=' + (p.so_em_a.length + p.so_em_b.length) +
+      ' carimbos_do_produtor=' + p.carimbos_lidos_do_produtor.join('+') + ' duracoes_do_produtor=' + p.duracoes_lidas_do_produtor.join('+'));
     for (const d of p.lista) say('   ' + d.classe + ' ' + d.folha + ' :: ' + JSON.stringify(d.a) + ' -> ' + JSON.stringify(d.b));
   }
   if (corpo.causa) {

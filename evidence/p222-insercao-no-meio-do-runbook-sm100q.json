@@ -1,0 +1,60 @@
+{
+ "tipo": "alvo",
+ "alvo": "docs/bu-20-11/10-runbook-municipal.md",
+ "rotulo": "docs/bu-20-11/10-runbook-municipal.md",
+ "head_bytes": 161368,
+ "head_md5": "98df84025fbd17bfaba16ef166339d13",
+ "head_linhas": 1722,
+ "disco_bytes": 163381,
+ "disco_md5": "1ef10015f05d506ccb8bf0ddadf84d5d",
+ "disco_linhas": 1742,
+ "portoes": [
+  {
+   "nome": "p1_hunks_existem_e_sao_todos_insercoes_puras",
+   "ok": true,
+   "obtido": {
+    "hunks": 1,
+    "insercoes_puras": 1,
+    "cabecalhos": [
+     "-1577,0 +1578,20"
+    ]
+   }
+  },
+  {
+   "nome": "p2_o_que_envolve_cada_hunk_byte_identico",
+   "ok": true,
+   "obtido": [
+    {
+     "cabecalho": "-1577,0 +1578,20",
+     "antes_igual": true,
+     "depois_igual": true,
+     "linhas_no_bloco": 20
+    }
+   ]
+  },
+  {
+   "nome": "p3_o_excedente_de_linhas_bate_com_a_soma_dos_blocos",
+   "ok": true,
+   "obtido": {
+    "excedente": 20,
+    "somaBlocos": 20
+   }
+  },
+  {
+   "nome": "p4_toda_linha_de_head_aparece_no_disco_na_ordem",
+   "ok": true,
+   "obtido": {
+    "emparelhadas": 1723,
+    "head_linhas": 1723
+   }
+  }
+ ],
+ "portoes_verdes": 4,
+ "portoes_total": 4,
+ "veredicto": "OK",
+ "vermelhos": [],
+ "programa": "scripts/p222-prova-de-insercao-no-meio.mjs",
+ "em": "2026-11-29T23:18:10.281Z",
+ "emissor_bytes": 9325,
+ "emissor_md5": "e106dea6"
+}

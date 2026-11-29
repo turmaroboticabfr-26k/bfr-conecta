@@ -1575,6 +1575,26 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
    o nome volta a contar como esquecimento e o `pacote-municipal-confere-pecas.mjs` dá vermelho por nome — a
    exclusão dele lê-se da fonte do guard, não de uma segunda lista que eu manteria à mão.
 
+10. **Os nove portadores da família do crachá (v146), com a classe provada por peça versionada.** A varredura
+    do `29/11` (`evidence/p125-portadores-fora-do-indice-21-11--sm100h.json`: 781 candidatos, 657 lidos, 183
+    casamentos em 16 ficheiros) deixou nove nomes sem declaração: `evidence/p220-cracha-no-browser-capa1.json`,
+    `evidence/p220-cracha-no-browser-cracha10.json`, `evidence/p220-cracha-no-browser-cracha9.json`,
+    `evidence/p220-curso-cracha2.json` e as quatro corridas vermelhas preservadas `cracha3`, `cracha5`, `cracha6`
+    e `cracha7`, mais `scripts/p218-deriva-v146-cracha.mjs`. A classe não vem de eu reler a linha: vem de
+    `scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs`, que lê o padrão e a etiqueta da classe do
+    próprio portão, lê o array de nomes do instrumento de browser e aborta se não ler algum dos dois.
+    Nos registos, os 108 casamentos resolvem por hash nos dez nomes desse array — **os oito registos do crachá
+    gravam nomes de meta-tag e estão assinados no portão do índice**, porque o campo que o padrão casa é o que
+    *nomeia* a meta-tag (`og:title`, `theme-color`, …) e nunca um segredo de conta. No gerador, o casamento único
+    tem outra cara: **o casamento do gerador é trecho de programa da linha do aborto**, pois a aspa que fecha a
+    frase da mensagem e a que abre o literal seguinte deixam a expressão de concatenação entre elas, e os 23
+    caracteres medidos são código. Cada cláusula tem o seu fixture nos dois sentidos, composto em tempo de
+    execução, e o registo `evidence/p221-classificacao-dos-casamentos-da-classe-chave-sm100g.json` imprime 11
+    portões verdes sem nunca imprimir um valor. As excepções correspondentes vivem em `EXCECOES` de
+    `scripts/portao-indice.mjs` (40 linhas acrescentadas, zero apagadas) e é por isso que estes nove nomes podem
+    entrar no índice: cai a frase desta lista, ou muda um comprimento medido, e o guard volta a dar vermelho por
+    nome.
+
 
 ## 6 · Índice das peças nomeadas
 

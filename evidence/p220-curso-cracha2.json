@@ -1,0 +1,1025 @@
+{
+  "programa": "scripts/p220-prova-no-browser-do-cracha.mjs",
+  "em": "2026-11-29T20:32:33.033Z",
+  "sufixo": "cracha2",
+  "pergunta": "o cracha desenhado pelo produto mostra a marca uma vez, tem fundo uniforme sem cortes, foto proporcional, nada sobreposto e o QR continua legivel em leitura real?",
+  "instrumento": {
+    "ficheiro": "scripts/p219-instrumento.js",
+    "bytes": 25815,
+    "md5": "d0cd700f39ee47e06da4a5d5977ce00e"
+  },
+  "descodificador": {
+    "ficheiro": "scripts/vendor/jsqr-1.4.0.js",
+    "bytes": 256885,
+    "md5": "c5749c2591188b6c833dbe21cfd56b04"
+  },
+  "leitores_de_rotas": {
+    "aborta_na_rota_falta": true,
+    "le_a_rota_valida": 7
+  },
+  "activos_extras": {
+    "bfr-app-logo.png": {
+      "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/public/bfr-app-logo.png",
+      "bytes": 252879,
+      "md5": "1a05424a578aa5340e700274252c3577"
+    },
+    "bfr-responsive-presentation.js": {
+      "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/public/bfr-responsive-presentation.js",
+      "bytes": 52532,
+      "md5": "b83b4c2666fc909d50a358b86b99de05"
+    }
+  },
+  "geometria_esperada_lida_do_produtor": {
+    "foto_topo": 24.2,
+    "foto_fundo": 44.9,
+    "foto_altura": 20.7,
+    "foto_largura": 28,
+    "logo_fundo": 22.6,
+    "nome_topo": 46.44,
+    "qr_topo": 61.2,
+    "qr_fundo": 78.2,
+    "cartao_topo": 11,
+    "cartao_fundo": 80,
+    "eixo_declado": [
+      27,
+      27,
+      27
+    ],
+    "como_foi_lida": "foto_largura = (foto_fundo - foto_topo) x proporcao_foto.depois, ambas do registo do p218"
+  },
+  "rampa_lida_do_produtor": [
+    {
+      "pos": 0,
+      "cor": "#002b70"
+    },
+    {
+      "pos": 0.42,
+      "cor": "#00399b"
+    },
+    {
+      "pos": 0.78,
+      "cor": "#0f57b8"
+    },
+    {
+      "pos": 1,
+      "cor": "#1558bd"
+    }
+  ],
+  "limiares": {
+    "tol_mm": 0.5,
+    "centro_mm": 0.6,
+    "aspect_tol": 0.15,
+    "folga_min_mm": 1,
+    "salto_max_por_linha": 3,
+    "corrida_max_px": 150,
+    "contraste_min": 4.5,
+    "cor_stop_tol": 8,
+    "ratio_marca_min": 1.6,
+    "ratio_marca_max": 2.4,
+    "margem_chapa_mm": 8,
+    "qr_mm_tol": 0.35,
+    "qr_descida_mm": 0.45,
+    "justificacoes": {
+      "tol_mm": "a chapa e 638x1016 px, 1 mm = 11,8 px; meio milimetro cobre o arredondamento da janela de amostragem",
+      "centro_mm": "0,6 mm = 7 px de folga para o centro, abaixo do qual dois cartões distintos colidiriam",
+      "salto_max_por_linha": "uma rampa suave nao passa de 1 nivel por linha; 3 deixa o arredondamento do gradiente e chumba um corte",
+      "corrida_max_px": "a rampa declarada muda em pelo menos um canal a cada linha; 150 px = 12,7 mm de cor identica seria uma banda visivel",
+      "ratio_marca_min": "a base pintava duas palavras a 3,1 mm; a candidata uma a 3,5 mm — a aritmetica do texto da ~1,94, a banda cobre o serif",
+      "aspect_tol": "cobre o arredondamento das arestas da celula sem esconder um esticamento, que daria 1,8 nesta moldura",
+      "contraste_min": "4,5 e o minimo WCAG AA para texto, medido do branco sobre a rampa",
+      "margem_chapa_mm": "o nome nao pode sair da chapa: 54 mm medidos no canvas menos 4 mm de seguranca de cada lado",
+      "qr_mm_tol": "a caixa do QR e medida por corte de limiar, nao por declaracao; 1 px a 300 dpi vale 0,085 mm e 4 px cobrem a antialiasing da prancha sem perdoar um rectangulo trocado",
+      "qr_descida_mm": "o produtor declara 0,2 mm de descida com a prancha (regra 13 das 18); 0,45 e o dobro disso, para que a medida discrimine uma descida de uma linha inteira",
+      "cor_stop_tol": "8 niveis por canal e o que resta do arredondamento do gradiente em 638 px de altura; abaixo disso dois stops vizinhos seriam a mesma cor",
+      "ratio_marca_max": "acima de 2,4 a palavra unica teria de ter crescido para fora da casca; a régua mede o texto pintado, nao o declarado",
+      "folga_min_mm": "1 mm = 11,8 px de fundo entre tintas; abaixo disso duas linhas de texto comecam a partilhar serif"
+    }
+  },
+  "fixtures": [
+    {
+      "nome": "f1-400x300-8x6.png",
+      "largura": 400,
+      "altura": 300,
+      "cols": 8,
+      "linhas": 6,
+      "papel": "quadrada em paisagem",
+      "celula_px": {
+        "largura": 50,
+        "altura": 50
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha2/f1-400x300-8x6.png",
+      "bytes": 360000,
+      "md5": "4317c468d32a77cee79ff30f314a9bee",
+      "dimensao_no_ficheiro": {
+        "largura": 539610656,
+        "altura": 701374505
+      },
+      "celula_quadra": false
+    },
+    {
+      "nome": "f2-300x400-6x8.png",
+      "largura": 300,
+      "altura": 400,
+      "cols": 6,
+      "linhas": 8,
+      "papel": "retrato — e esta que distingue esticar de recortar",
+      "celula_px": {
+        "largura": 50,
+        "altura": 50
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha2/f2-300x400-6x8.png",
+      "bytes": 360000,
+      "md5": "ddfca8b7fd55a797951eb4c864eb084a",
+      "dimensao_no_ficheiro": {
+        "largura": 539610656,
+        "altura": 701374505
+      },
+      "celula_quadra": false
+    },
+    {
+      "nome": "f3-360x360-8x8.png",
+      "largura": 360,
+      "altura": 360,
+      "cols": 8,
+      "linhas": 8,
+      "papel": "quadrada",
+      "celula_px": {
+        "largura": 45,
+        "altura": 45
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha2/f3-360x360-8x8.png",
+      "bytes": 388800,
+      "md5": "99023bab62230a8348833bfa1f33bbfd",
+      "dimensao_no_ficheiro": {
+        "largura": 539610656,
+        "altura": 701374505
+      },
+      "celula_quadra": false
+    },
+    {
+      "nome": "f4-120x90-8x6.png",
+      "largura": 120,
+      "altura": 90,
+      "cols": 8,
+      "linhas": 6,
+      "papel": "pequena a crescer",
+      "celula_px": {
+        "largura": 15,
+        "altura": 15
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha2/f4-120x90-8x6.png",
+      "bytes": 32400,
+      "md5": "b18b7dec7d5fda364a8b06568be755b5",
+      "dimensao_no_ficheiro": {
+        "largura": 539610656,
+        "altura": 701374505
+      },
+      "celula_quadra": false
+    },
+    {
+      "nome": "f5-400x300-4x6.png",
+      "largura": 400,
+      "altura": 300,
+      "cols": 4,
+      "linhas": 6,
+      "papel": "CONTROLO — celula 2:1; uma regua cega daria 1,0 para todas",
+      "celula_px": {
+        "largura": 100,
+        "altura": 50
+      },
+      "aspecto_declarado": 2,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha2/f5-400x300-4x6.png",
+      "bytes": 360000,
+      "md5": "aa43dd4765824f8a006e81d13020574e",
+      "dimensao_no_ficheiro": {
+        "largura": 539610656,
+        "altura": 701374505
+      },
+      "celula_quadra": false
+    }
+  ],
+  "tokens": {
+    "sinteticos": true,
+    "procedurais": "tokenDe(i) — hex deriva do indice, nenhum segredo em disco",
+    "forma": "8-4-4-4-12 (coluna badge_token, lida do DDL p73-pen42-ddl-candidata.sql)",
+    "quantidade": 7
+  },
+  "casos": [
+    {
+      "caso": "c1_nome_curto",
+      "ficheiro": "c1-nome-curto.png",
+      "fixture": "f1-400x300-8x6.png",
+      "espera_foto": true,
+      "nome": "Ana Reis",
+      "turma_declara": "5 / A",
+      "token": "a5c0e011-b014-4f0c-8a17-d3e01f0a1b2c"
+    },
+    {
+      "caso": "c2_nome_longo_duas_linhas",
+      "ficheiro": "c2-nome-longo.png",
+      "fixture": "f2-300x400-6x8.png",
+      "espera_foto": true,
+      "nome": "Maria Clara Barbosa Ferreira Neto",
+      "turma_declara": "9 / B",
+      "token": "a5c0e021-b024-4f0c-8a17-d3e02f0a1b2c"
+    },
+    {
+      "caso": "c3_nome_com_acentos",
+      "ficheiro": "c3-nome-acentos.png",
+      "fixture": "f3-360x360-8x8.png",
+      "espera_foto": true,
+      "nome": "Constança Guimarães",
+      "turma_declara": "7 / C",
+      "token": "a5c0e031-b034-4f0c-8a17-d3e03f0a1b2c"
+    },
+    {
+      "caso": "c4_sem_foto",
+      "ficheiro": "c4-sem-foto.png",
+      "fixture": null,
+      "espera_foto": false,
+      "nome": "Pedro Souza",
+      "turma_declara": "6 / A",
+      "token": "a5c0e041-b044-4f0c-8a17-d3e04f0a1b2c"
+    },
+    {
+      "caso": "c5_sem_turma",
+      "ficheiro": "c5-sem-turma.png",
+      "fixture": "f1-400x300-8x6.png",
+      "espera_foto": true,
+      "nome": "Luana Pinto",
+      "turma_declara": "sem classes na linha",
+      "token": "a5c0e051-b054-4f0c-8a17-d3e05f0a1b2c"
+    },
+    {
+      "caso": "c6_palavra_unica_gigante",
+      "ficheiro": "c6-palavra-gigante.png",
+      "fixture": "f4-120x90-8x6.png",
+      "espera_foto": true,
+      "nome": "Anticonstitucionalissimamente",
+      "turma_declara": "8 / D",
+      "token": "a5c0e061-b064-4f0c-8a17-d3e06f0a1b2c"
+    },
+    {
+      "caso": "c7_controlo_da_regua",
+      "ficheiro": "c7-controlo-regua.png",
+      "fixture": "f5-400x300-4x6.png",
+      "espera_foto": true,
+      "nome": "Ivo Costa",
+      "turma_declara": "4 / B",
+      "token": "a5c0e071-b074-4f0c-8a17-d3e07f0a1b2c"
+    }
+  ],
+  "corridas": {
+    "v145": {
+      "origem": "http://127.0.0.1:9411/r/v145/produto",
+      "registo_de_proveniencia": "worker-deploy-v145-uniesco/esperado-v145.json",
+      "html": {
+        "bytes": 3557248,
+        "md5_lido": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+        "md5_esperado": "f3a9dc7fcdc1e805b0fb29c39db8b098"
+      },
+      "nucleo": {
+        "caracteres": 784647,
+        "sha256_no_node": "cd105b483f9cd8fdb8358745f86ea05083b7c0868689bd0c6eb4dc662fa82752"
+      },
+      "instrumento_disponivel": "object",
+      "pronto": {
+        "tipos": {
+          "badgeExportCanvas": "function",
+          "prepareBadgeExportCard": "function",
+          "badgePdfBlob": "function",
+          "downloadBadgePdf": "function",
+          "printBadgeDocument": "function",
+          "getBadgeExportQrDataUrl": "function",
+          "badgeMm": "function",
+          "badgeNameLines": "function",
+          "getSchoolLogoDataUrl": "function",
+          "getStudentPhotoDataUrl": "function",
+          "getStudentPhotoUrl": "function",
+          "paintBadgeQr": "function",
+          "badgeImage": "function",
+          "badgeRoundRect": "function",
+          "normalizeStudentPhoto": "function",
+          "badgeClassLabel": "function",
+          "studentPhotoPath": "function",
+          "escapeHtml": "function"
+        },
+        "faltam": [],
+        "inject": {
+          "reusado": false,
+          "bytes": 784647
+        },
+        "core_bytes": 784647,
+        "core_sha256": "cd105b483f9cd8fdb8358745f86ea05083b7c0868689bd0c6eb4dc662fa82752",
+        "duplicado_no_texto_do_core": true,
+        "marcas_no_texto_do_core": 42,
+        "velhas_no_texto_do_core": 0,
+        "fontes": {
+          "face": "600 44px \"Playfair Display\"",
+          "antes": false,
+          "depois": true,
+          "faces_pedidas": 1,
+          "prontos": "loading"
+        }
+      },
+      "metadata": {
+        "titulo": "UNIESCO | Escola Benício Ferreira Reis",
+        "metas": [
+          {
+            "chave": "theme-color",
+            "valor": "#00399b"
+          },
+          {
+            "chave": "apple-mobile-web-app-title",
+            "valor": "UNIESCO"
+          },
+          {
+            "chave": "application-name",
+            "valor": "UNIESCO"
+          },
+          {
+            "chave": "description",
+            "valor": "Portal escolar UNIESCO da Escola Benício Ferreira Reis para acompanhar aprendizagem, comunicação e rotina escolar."
+          },
+          {
+            "chave": "og:title",
+            "valor": "UNIESCO | Escola Benício Ferreira Reis"
+          },
+          {
+            "chave": "og:description",
+            "valor": "Portal escolar para acompanhar aprendizagem, comunicação e rotina escolar."
+          },
+          {
+            "chave": "og:site_name",
+            "valor": "UNIESCO"
+          }
+        ],
+        "imagens": [
+          "uniesco-icon-192.png",
+          "bfr-app-logo.png",
+          "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231769d2%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2243%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2227%22%20font-weight%3D%22700%22%20fill%3D%22%231769d2%22%3ELIA%3C%2Ftext%3E%3C%2Fsvg%3E"
+        ],
+        "manifest": "http://127.0.0.1:9411/r/v145/manifest.json"
+      },
+      "casos": [
+        {
+          "nome": "c1_nome_curto",
+          "ficheiro": "c1-nome-curto.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c1-nome-curto.png 404"
+        },
+        {
+          "nome": "c2_nome_longo_duas_linhas",
+          "ficheiro": "c2-nome-longo.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c2-nome-longo.png 404"
+        },
+        {
+          "nome": "c3_nome_com_acentos",
+          "ficheiro": "c3-nome-acentos.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c3-nome-acentos.png 404"
+        },
+        {
+          "nome": "c4_sem_foto",
+          "ficheiro": "c4-sem-foto.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c4-sem-foto.png 404"
+        },
+        {
+          "nome": "c5_sem_turma",
+          "ficheiro": "c5-sem-turma.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c5-sem-turma.png 404"
+        },
+        {
+          "nome": "c6_palavra_unica_gigante",
+          "ficheiro": "c6-palavra-gigante.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c6-palavra-gigante.png 404"
+        },
+        {
+          "nome": "c7_controlo_da_regua",
+          "ficheiro": "c7-controlo-regua.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c7-controlo-regua.png 404"
+        }
+      ],
+      "folha": [
+        {
+          "indice": 0,
+          "caso": "c1_nome_curto",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 0 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 1,
+          "caso": "c2_nome_longo_duas_linhas",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 1 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 2,
+          "caso": "c3_nome_com_acentos",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 2 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 3,
+          "caso": "c4_sem_foto",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 3 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 4,
+          "caso": "c5_sem_turma",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 4 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 5,
+          "caso": "c6_palavra_unica_gigante",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 5 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 6,
+          "caso": "c7_controlo_da_regua",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 6 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        }
+      ],
+      "ecra": {
+        "largura": 1200,
+        "altura": 1500,
+        "scroll_horizontal": 1200
+      },
+      "pedidos_locais": [
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/produto",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/manifest.json",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/bfr-app-logo.png",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/uniesco-icon-192.png",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/sw-v4.js",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/bfr-responsive-presentation.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/bfr-teacher-arrivals.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/bfr-teacher-audit.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/instrumento/jsqr.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-ana.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v145/bfr-app-logo.png",
+          "status": 200
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c1-nome-curto.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-maria.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c2-nome-longo.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-constanca.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c3-nome-acentos.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c4-sem-foto.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-luana.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c5-sem-turma.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-anticon.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c6-palavra-gigante.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-ivo.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c7-controlo-regua.png",
+          "status": 404
+        }
+      ],
+      "caminhos_404": [
+        "/sw-v4.js",
+        "/r/desconhecido/fixtures/aluno-ana.png",
+        "/r/desconhecido/guardar/png/c1-nome-curto.png",
+        "/r/desconhecido/fixtures/aluno-maria.png",
+        "/r/desconhecido/guardar/png/c2-nome-longo.png",
+        "/r/desconhecido/fixtures/aluno-constanca.png",
+        "/r/desconhecido/guardar/png/c3-nome-acentos.png",
+        "/r/desconhecido/guardar/png/c4-sem-foto.png",
+        "/r/desconhecido/fixtures/aluno-luana.png",
+        "/r/desconhecido/guardar/png/c5-sem-turma.png",
+        "/r/desconhecido/fixtures/aluno-anticon.png",
+        "/r/desconhecido/guardar/png/c6-palavra-gigante.png",
+        "/r/desconhecido/fixtures/aluno-ivo.png",
+        "/r/desconhecido/guardar/png/c7-controlo-regua.png"
+      ],
+      "fora_do_plano": [
+        "GET /sw-v4.js",
+        "GET /r/desconhecido/fixtures/aluno-ana.png",
+        "POST /r/desconhecido/guardar/png/c1-nome-curto.png",
+        "GET /r/desconhecido/fixtures/aluno-maria.png",
+        "POST /r/desconhecido/guardar/png/c2-nome-longo.png",
+        "GET /r/desconhecido/fixtures/aluno-constanca.png",
+        "POST /r/desconhecido/guardar/png/c3-nome-acentos.png",
+        "POST /r/desconhecido/guardar/png/c4-sem-foto.png",
+        "GET /r/desconhecido/fixtures/aluno-luana.png",
+        "POST /r/desconhecido/guardar/png/c5-sem-turma.png",
+        "GET /r/desconhecido/fixtures/aluno-anticon.png",
+        "POST /r/desconhecido/guardar/png/c6-palavra-gigante.png",
+        "GET /r/desconhecido/fixtures/aluno-ivo.png",
+        "POST /r/desconhecido/guardar/png/c7-controlo-regua.png"
+      ],
+      "guardados": [],
+      "rede": {
+        "respostas": 47,
+        "externos_200": 34,
+        "falhas": []
+      },
+      "excecoes": [],
+      "erros_consola": [],
+      "log_erros": [
+        {
+          "texto": "A bad HTTP response code (404) was received when fetching the script.",
+          "url": ""
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-ana.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c1-nome-curto.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-maria.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c2-nome-longo.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-constanca.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c3-nome-acentos.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c4-sem-foto.png"
+        }
+      ]
+    },
+    "v146": {
+      "origem": "http://127.0.0.1:9411/r/v146/produto",
+      "registo_de_proveniencia": "bfr-candidata-v146-cracha-uniesco/portoes-v146-candidata.json",
+      "html": {
+        "bytes": 3557417,
+        "md5_lido": "13629fa89b22d73c359e8b0b492475b0",
+        "md5_esperado": "13629fa89b22d73c359e8b0b492475b0"
+      },
+      "nucleo": {
+        "caracteres": 784799,
+        "sha256_no_node": "69a9cc27a51e9db17c5bdbca9fcbb93cb786ab58f8c2b2dd7715ea18a57b9be5"
+      },
+      "instrumento_disponivel": "object",
+      "pronto": {
+        "tipos": {
+          "badgeExportCanvas": "function",
+          "prepareBadgeExportCard": "function",
+          "badgePdfBlob": "function",
+          "downloadBadgePdf": "function",
+          "printBadgeDocument": "function",
+          "getBadgeExportQrDataUrl": "function",
+          "badgeMm": "function",
+          "badgeNameLines": "function",
+          "getSchoolLogoDataUrl": "function",
+          "getStudentPhotoDataUrl": "function",
+          "getStudentPhotoUrl": "function",
+          "paintBadgeQr": "function",
+          "badgeImage": "function",
+          "badgeRoundRect": "function",
+          "normalizeStudentPhoto": "function",
+          "badgeClassLabel": "function",
+          "studentPhotoPath": "function",
+          "escapeHtml": "function"
+        },
+        "faltam": [],
+        "inject": {
+          "reusado": false,
+          "bytes": 784799
+        },
+        "core_bytes": 784799,
+        "core_sha256": "69a9cc27a51e9db17c5bdbca9fcbb93cb786ab58f8c2b2dd7715ea18a57b9be5",
+        "duplicado_no_texto_do_core": false,
+        "marcas_no_texto_do_core": 37,
+        "velhas_no_texto_do_core": 0,
+        "fontes": {
+          "face": "600 44px \"Playfair Display\"",
+          "antes": false,
+          "depois": true,
+          "faces_pedidas": 1,
+          "prontos": "loading"
+        }
+      },
+      "metadata": {
+        "titulo": "UNIESCO | Escola Benício Ferreira Reis",
+        "metas": [
+          {
+            "chave": "theme-color",
+            "valor": "#00399b"
+          },
+          {
+            "chave": "apple-mobile-web-app-title",
+            "valor": "UNIESCO"
+          },
+          {
+            "chave": "application-name",
+            "valor": "UNIESCO"
+          },
+          {
+            "chave": "description",
+            "valor": "Portal escolar UNIESCO da Escola Benício Ferreira Reis para acompanhar aprendizagem, comunicação e rotina escolar."
+          },
+          {
+            "chave": "og:title",
+            "valor": "UNIESCO | Escola Benício Ferreira Reis"
+          },
+          {
+            "chave": "og:description",
+            "valor": "Portal escolar para acompanhar aprendizagem, comunicação e rotina escolar."
+          },
+          {
+            "chave": "og:site_name",
+            "valor": "UNIESCO"
+          }
+        ],
+        "imagens": [
+          "uniesco-icon-192.png",
+          "bfr-app-logo.png",
+          "lia-avatar.png"
+        ],
+        "manifest": "http://127.0.0.1:9411/r/v146/manifest.json"
+      },
+      "casos": [
+        {
+          "nome": "c1_nome_curto",
+          "ficheiro": "c1-nome-curto.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c1-nome-curto.png 404"
+        },
+        {
+          "nome": "c2_nome_longo_duas_linhas",
+          "ficheiro": "c2-nome-longo.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c2-nome-longo.png 404"
+        },
+        {
+          "nome": "c3_nome_com_acentos",
+          "ficheiro": "c3-nome-acentos.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c3-nome-acentos.png 404"
+        },
+        {
+          "nome": "c4_sem_foto",
+          "ficheiro": "c4-sem-foto.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c4-sem-foto.png 404"
+        },
+        {
+          "nome": "c5_sem_turma",
+          "ficheiro": "c5-sem-turma.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c5-sem-turma.png 404"
+        },
+        {
+          "nome": "c6_palavra_unica_gigante",
+          "ficheiro": "c6-palavra-gigante.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c6-palavra-gigante.png 404"
+        },
+        {
+          "nome": "c7_controlo_da_regua",
+          "ficheiro": "c7-controlo-regua.png",
+          "erro": "guardar falhou: /r/desconhecido/guardar/png/c7-controlo-regua.png 404"
+        }
+      ],
+      "folha": [
+        {
+          "indice": 0,
+          "caso": "c1_nome_curto",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 0 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 1,
+          "caso": "c2_nome_longo_duas_linhas",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 1 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 2,
+          "caso": "c3_nome_com_acentos",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 2 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 3,
+          "caso": "c4_sem_foto",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 3 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 4,
+          "caso": "c5_sem_turma",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 4 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 5,
+          "caso": "c6_palavra_unica_gigante",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 5 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        },
+        {
+          "indice": 6,
+          "caso": "c7_controlo_da_regua",
+          "erro": "eval: Error: ABORTA: nenhum cartao no indice 6 — a corrida ainda nao os criou\n    at api.mostraCartao (<anonymous>:408:22)\n    at <anonymous>:1:15"
+        }
+      ],
+      "ecra": {
+        "largura": 1200,
+        "altura": 1500,
+        "scroll_horizontal": 1200
+      },
+      "pedidos_locais": [
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/produto",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/bfr-app-logo.png",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/sw-v4.js",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/manifest.json",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/bfr-responsive-presentation.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/bfr-teacher-arrivals.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/bfr-teacher-audit.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/lia-avatar.png",
+          "status": 200
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/cdn-cgi/rum",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/uniesco-icon-192.png",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/uniesco-icon-180.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/instrumento/jsqr.js",
+          "status": 200
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-ana.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/v146/bfr-app-logo.png",
+          "status": 200
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c1-nome-curto.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-maria.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c2-nome-longo.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-constanca.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c3-nome-acentos.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c4-sem-foto.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-luana.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c5-sem-turma.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-anticon.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c6-palavra-gigante.png",
+          "status": 404
+        },
+        {
+          "metodo": "GET",
+          "caminho": "/r/desconhecido/fixtures/aluno-ivo.png",
+          "status": 404
+        },
+        {
+          "metodo": "POST",
+          "caminho": "/r/desconhecido/guardar/png/c7-controlo-regua.png",
+          "status": 404
+        }
+      ],
+      "caminhos_404": [
+        "/sw-v4.js",
+        "/cdn-cgi/rum",
+        "/uniesco-icon-180.png",
+        "/r/desconhecido/fixtures/aluno-ana.png",
+        "/r/desconhecido/guardar/png/c1-nome-curto.png",
+        "/r/desconhecido/fixtures/aluno-maria.png",
+        "/r/desconhecido/guardar/png/c2-nome-longo.png",
+        "/r/desconhecido/fixtures/aluno-constanca.png",
+        "/r/desconhecido/guardar/png/c3-nome-acentos.png",
+        "/r/desconhecido/guardar/png/c4-sem-foto.png",
+        "/r/desconhecido/fixtures/aluno-luana.png",
+        "/r/desconhecido/guardar/png/c5-sem-turma.png",
+        "/r/desconhecido/fixtures/aluno-anticon.png",
+        "/r/desconhecido/guardar/png/c6-palavra-gigante.png",
+        "/r/desconhecido/fixtures/aluno-ivo.png",
+        "/r/desconhecido/guardar/png/c7-controlo-regua.png"
+      ],
+      "fora_do_plano": [
+        "GET /sw-v4.js",
+        "POST /cdn-cgi/rum",
+        "GET /uniesco-icon-180.png",
+        "GET /r/desconhecido/fixtures/aluno-ana.png",
+        "POST /r/desconhecido/guardar/png/c1-nome-curto.png",
+        "GET /r/desconhecido/fixtures/aluno-maria.png",
+        "POST /r/desconhecido/guardar/png/c2-nome-longo.png",
+        "GET /r/desconhecido/fixtures/aluno-constanca.png",
+        "POST /r/desconhecido/guardar/png/c3-nome-acentos.png",
+        "POST /r/desconhecido/guardar/png/c4-sem-foto.png",
+        "GET /r/desconhecido/fixtures/aluno-luana.png",
+        "POST /r/desconhecido/guardar/png/c5-sem-turma.png",
+        "GET /r/desconhecido/fixtures/aluno-anticon.png",
+        "POST /r/desconhecido/guardar/png/c6-palavra-gigante.png",
+        "GET /r/desconhecido/fixtures/aluno-ivo.png",
+        "POST /r/desconhecido/guardar/png/c7-controlo-regua.png"
+      ],
+      "guardados": [],
+      "rede": {
+        "respostas": 49,
+        "externos_200": 34,
+        "falhas": []
+      },
+      "excecoes": [],
+      "erros_consola": [],
+      "log_erros": [
+        {
+          "texto": "A bad HTTP response code (404) was received when fetching the script.",
+          "url": ""
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/cdn-cgi/rum"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/uniesco-icon-180.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-ana.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c1-nome-curto.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-maria.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/guardar/png/c2-nome-longo.png"
+        },
+        {
+          "texto": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "/r/desconhecido/fixtures/aluno-constanca.png"
+        }
+      ]
+    }
+  },
+  "portoes": {
+    "total": 0,
+    "falhas": 0
+  }
+}

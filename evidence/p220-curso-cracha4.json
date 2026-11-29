@@ -1,0 +1,293 @@
+{
+  "programa": "scripts/p220-prova-no-browser-do-cracha.mjs",
+  "em": "2026-11-29T20:43:33.608Z",
+  "sufixo": "cracha4",
+  "pergunta": "o cracha desenhado pelo produto mostra a marca uma vez, tem fundo uniforme sem cortes, foto proporcional, nada sobreposto e o QR continua legivel em leitura real?",
+  "instrumento": {
+    "ficheiro": "scripts/p219-instrumento.js",
+    "bytes": 26310,
+    "md5": "a966d5fda4be30047ca0ad26c01a355c"
+  },
+  "descodificador": {
+    "ficheiro": "scripts/vendor/jsqr-1.4.0.js",
+    "bytes": 256885,
+    "md5": "c5749c2591188b6c833dbe21cfd56b04"
+  },
+  "leitores_de_rotas": {
+    "aborta_na_rota_falta": true,
+    "le_a_rota_valida": 7
+  },
+  "service_worker": {
+    "origem": "worker.mjs (embutido)",
+    "ficheiro": "worker-deploy-v145-uniesco/worker.mjs",
+    "bytes": 5210,
+    "md5": "daa6fc44f09d6bb9027d013c192081be",
+    "aborta_sem_declaracao": true,
+    "copia_do_repo": {
+      "bytes": 3585,
+      "md5": "042670477d613d3044b4e4298a891db4",
+      "identica_a_servida": false
+    }
+  },
+  "activos_extras": {
+    "bfr-app-logo.png": {
+      "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/public/bfr-app-logo.png",
+      "bytes": 252879,
+      "md5": "1a05424a578aa5340e700274252c3577"
+    },
+    "bfr-responsive-presentation.js": {
+      "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/public/bfr-responsive-presentation.js",
+      "bytes": 52532,
+      "md5": "b83b4c2666fc909d50a358b86b99de05"
+    }
+  },
+  "geometria_esperada_lida_do_produtor": {
+    "foto_topo": 24.2,
+    "foto_fundo": 44.9,
+    "foto_altura": 20.7,
+    "foto_largura": 28,
+    "logo_fundo": 22.6,
+    "nome_topo": 46.44,
+    "qr_topo": 61.2,
+    "qr_fundo": 78.2,
+    "cartao_topo": 11,
+    "cartao_fundo": 80,
+    "eixo_declado": [
+      27,
+      27,
+      27
+    ],
+    "como_foi_lida": "foto_largura = (foto_fundo - foto_topo) x proporcao_foto.depois, ambas do registo do p218"
+  },
+  "rampa_lida_do_produtor": [
+    {
+      "pos": 0,
+      "cor": "#002b70"
+    },
+    {
+      "pos": 0.42,
+      "cor": "#00399b"
+    },
+    {
+      "pos": 0.78,
+      "cor": "#0f57b8"
+    },
+    {
+      "pos": 1,
+      "cor": "#1558bd"
+    }
+  ],
+  "limiares": {
+    "tol_mm": 0.5,
+    "centro_mm": 0.6,
+    "aspect_tol": 0.15,
+    "folga_min_mm": 1,
+    "salto_max_por_linha": 3,
+    "corrida_max_px": 150,
+    "contraste_min": 4.5,
+    "cor_stop_tol": 8,
+    "ratio_marca_min": 1.6,
+    "ratio_marca_max": 2.4,
+    "margem_chapa_mm": 8,
+    "qr_mm_tol": 0.35,
+    "qr_descida_mm": 0.45,
+    "justificacoes": {
+      "tol_mm": "a chapa e 638x1016 px, 1 mm = 11,8 px; meio milimetro cobre o arredondamento da janela de amostragem",
+      "centro_mm": "0,6 mm = 7 px de folga para o centro, abaixo do qual dois cartões distintos colidiriam",
+      "salto_max_por_linha": "uma rampa suave nao passa de 1 nivel por linha; 3 deixa o arredondamento do gradiente e chumba um corte",
+      "corrida_max_px": "a rampa declarada muda em pelo menos um canal a cada linha; 150 px = 12,7 mm de cor identica seria uma banda visivel",
+      "ratio_marca_min": "a base pintava duas palavras a 3,1 mm; a candidata uma a 3,5 mm — a aritmetica do texto da ~1,94, a banda cobre o serif",
+      "aspect_tol": "cobre o arredondamento das arestas da celula sem esconder um esticamento, que daria 1,8 nesta moldura",
+      "contraste_min": "4,5 e o minimo WCAG AA para texto, medido do branco sobre a rampa",
+      "margem_chapa_mm": "o nome nao pode sair da chapa: 54 mm medidos no canvas menos 4 mm de seguranca de cada lado",
+      "qr_mm_tol": "a caixa do QR e medida por corte de limiar, nao por declaracao; 1 px a 300 dpi vale 0,085 mm e 4 px cobrem a antialiasing da prancha sem perdoar um rectangulo trocado",
+      "qr_descida_mm": "o produtor declara 0,2 mm de descida com a prancha (regra 13 das 18); 0,45 e o dobro disso, para que a medida discrimine uma descida de uma linha inteira",
+      "cor_stop_tol": "8 niveis por canal e o que resta do arredondamento do gradiente em 638 px de altura; abaixo disso dois stops vizinhos seriam a mesma cor",
+      "ratio_marca_max": "acima de 2,4 a palavra unica teria de ter crescido para fora da casca; a régua mede o texto pintado, nao o declarado",
+      "folga_min_mm": "1 mm = 11,8 px de fundo entre tintas; abaixo disso duas linhas de texto comecam a partilhar serif"
+    }
+  },
+  "fixtures": [
+    {
+      "nome": "f1-400x300-8x6.png",
+      "largura": 400,
+      "altura": 300,
+      "cols": 8,
+      "linhas": 6,
+      "papel": "quadrada em paisagem",
+      "celula_px": {
+        "largura": 50,
+        "altura": 50
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha4/f1-400x300-8x6.png",
+      "bytes": 2881,
+      "md5": "993af895d28a1530e69b805f00ae8566",
+      "dimensao_no_ficheiro": {
+        "largura": 400,
+        "altura": 300
+      },
+      "celula_quadra": true
+    },
+    {
+      "nome": "f2-300x400-6x8.png",
+      "largura": 300,
+      "altura": 400,
+      "cols": 6,
+      "linhas": 8,
+      "papel": "retrato — e esta que distingue esticar de recortar",
+      "celula_px": {
+        "largura": 50,
+        "altura": 50
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha4/f2-300x400-6x8.png",
+      "bytes": 2740,
+      "md5": "8ed9aebcc945936a79f4181a552a7449",
+      "dimensao_no_ficheiro": {
+        "largura": 300,
+        "altura": 400
+      },
+      "celula_quadra": true
+    },
+    {
+      "nome": "f3-360x360-8x8.png",
+      "largura": 360,
+      "altura": 360,
+      "cols": 8,
+      "linhas": 8,
+      "papel": "quadrada",
+      "celula_px": {
+        "largura": 45,
+        "altura": 45
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha4/f3-360x360-8x8.png",
+      "bytes": 2906,
+      "md5": "51972796bed803dd2c0e06f3cb87b065",
+      "dimensao_no_ficheiro": {
+        "largura": 360,
+        "altura": 360
+      },
+      "celula_quadra": true
+    },
+    {
+      "nome": "f4-120x90-8x6.png",
+      "largura": 120,
+      "altura": 90,
+      "cols": 8,
+      "linhas": 6,
+      "papel": "pequena a crescer",
+      "celula_px": {
+        "largura": 15,
+        "altura": 15
+      },
+      "aspecto_declarado": 1,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha4/f4-120x90-8x6.png",
+      "bytes": 328,
+      "md5": "9366c6ffc053b67807a8c541f0c2ce8d",
+      "dimensao_no_ficheiro": {
+        "largura": 120,
+        "altura": 90
+      },
+      "celula_quadra": true
+    },
+    {
+      "nome": "f5-400x300-4x6.png",
+      "largura": 400,
+      "altura": 300,
+      "cols": 4,
+      "linhas": 6,
+      "papel": "CONTROLO — celula 2:1; uma regua cega daria 1,0 para todas",
+      "celula_px": {
+        "largura": 100,
+        "altura": 50
+      },
+      "aspecto_declarado": 2,
+      "escrito_em": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p220-fixtures-cracha4/f5-400x300-4x6.png",
+      "bytes": 3482,
+      "md5": "a345a32aaea7f8c38965dece708888f9",
+      "dimensao_no_ficheiro": {
+        "largura": 400,
+        "altura": 300
+      },
+      "celula_quadra": false
+    }
+  ],
+  "tokens": {
+    "sinteticos": true,
+    "procedurais": "tokenDe(i) — hex deriva do indice, nenhum segredo em disco",
+    "forma": "8-4-4-4-12 (coluna badge_token, lida do DDL p73-pen42-ddl-candidata.sql)",
+    "quantidade": 7
+  },
+  "casos": [
+    {
+      "caso": "c1_nome_curto",
+      "ficheiro": "c1-nome-curto.png",
+      "fixture": "f1-400x300-8x6.png",
+      "espera_foto": true,
+      "nome": "Ana Reis",
+      "turma_declara": "5 / A",
+      "token": "a5c0e011-b014-4f0c-8a17-d3e01f0a1b2c"
+    },
+    {
+      "caso": "c2_nome_longo_duas_linhas",
+      "ficheiro": "c2-nome-longo.png",
+      "fixture": "f2-300x400-6x8.png",
+      "espera_foto": true,
+      "nome": "Maria Clara Barbosa Ferreira Neto",
+      "turma_declara": "9 / B",
+      "token": "a5c0e021-b024-4f0c-8a17-d3e02f0a1b2c"
+    },
+    {
+      "caso": "c3_nome_com_acentos",
+      "ficheiro": "c3-nome-acentos.png",
+      "fixture": "f3-360x360-8x8.png",
+      "espera_foto": true,
+      "nome": "Constança Guimarães",
+      "turma_declara": "7 / C",
+      "token": "a5c0e031-b034-4f0c-8a17-d3e03f0a1b2c"
+    },
+    {
+      "caso": "c4_sem_foto",
+      "ficheiro": "c4-sem-foto.png",
+      "fixture": null,
+      "espera_foto": false,
+      "nome": "Pedro Souza",
+      "turma_declara": "6 / A",
+      "token": "a5c0e041-b044-4f0c-8a17-d3e04f0a1b2c"
+    },
+    {
+      "caso": "c5_sem_turma",
+      "ficheiro": "c5-sem-turma.png",
+      "fixture": "f1-400x300-8x6.png",
+      "espera_foto": true,
+      "nome": "Luana Pinto",
+      "turma_declara": "sem classes na linha",
+      "token": "a5c0e051-b054-4f0c-8a17-d3e05f0a1b2c"
+    },
+    {
+      "caso": "c6_palavra_unica_gigante",
+      "ficheiro": "c6-palavra-gigante.png",
+      "fixture": "f4-120x90-8x6.png",
+      "espera_foto": true,
+      "nome": "Anticonstitucionalissimamente",
+      "turma_declara": "8 / D",
+      "token": "a5c0e061-b064-4f0c-8a17-d3e06f0a1b2c"
+    },
+    {
+      "caso": "c7_controlo_da_regua",
+      "ficheiro": "c7-controlo-regua.png",
+      "fixture": "f5-400x300-4x6.png",
+      "espera_foto": true,
+      "nome": "Ivo Costa",
+      "turma_declara": "4 / B",
+      "token": "a5c0e071-b074-4f0c-8a17-d3e07f0a1b2c"
+    }
+  ],
+  "corridas": {},
+  "portoes": {
+    "total": 0,
+    "falhas": 0
+  }
+}

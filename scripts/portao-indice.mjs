@@ -142,6 +142,46 @@ const EXCECOES = [
     arquivo: 'evidence/p73-extracao-de-corpos-unicos-20-11f.json', classe: 'senha', n: 2, comprimentos: '24,22',
     motivo: 'mesma classe do caso acima: o resumo da extraccao lista os 2 caminhos unicos uma vez cada (o artefacto de cima lista 2×2 porque percorre dois preflight). Sub-conjunto por hash do conjunto ja assinado — provado na mesma peca sm24.',
   },
+  // A familia do cracha (v146) classificada por peca versionada e nao por leitura minha: o array de nomes le-se do
+  // produtor, o padrao le-se daqui, e a corrida aborta se nao ler algum dos dois. O registo da medida e
+  // evidence/p221-classificacao-dos-casamentos-da-classe-chave-sm100g.json (11 portoes, 109 casamentos, 0 fora da
+  // lista). Nenhum valor se imprime aqui nem la: a prova e por hash e por comprimento.
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-capa1.json', classe: 'senha', n: 18, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'os 18 valores sao os NOMES das meta-tag da pagina, escritos pelo array lido em scripts/p220-prova-no-browser-do-cracha.mjs:421 no campo que nomeia cada entrada de metas[]. Seis nomes distintos, cada um tres vezes, e os seis resolvem por hash na lista do produtor (medida p221, clausula dos registos).',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha10.json', classe: 'senha', n: 18, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe e mesmo agregado da corrida da capa, na corrida final do cracha: seis nomes do array do produtor, cada um tres vezes, iguais por hash aos da entrada acima (medida p221).',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha9.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe, nesta corrida os seis nomes aparecem duas vezes cada (o agregado de hashes distintos do registo p221 e 6 com n=2), porque a pagina lida tem menos meta-tag impressa.',
+  },
+  {
+    arquivo: 'evidence/p220-curso-cracha2.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe e mesmo agregado da entrada acima, no registo da pagina do curso: os mesmos 6 hashes, cada um duas vezes (medida p221).',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha3-VERMELHO.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe, na corrida vermelha preservada: o registo declara veredito P220_CRACHA_VERMELHO 52/17 e a sua falhas_lista comeca em g11_s2_a_base_pintava_o dobro da_largura_de_marca. Re-gera-la apagaria o vermelho que ela prova, por isso fica assinada e nao se renomeia.',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha5-VERMELHO.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe, na segunda corrida vermelha preservada: o registo declara 54 portoes com 13 falhas e a sua falhas_lista abre no mesmo g11 da seccao 2, pelo que o agregado de hashes e identico ao da entrada anterior. Re-gera-la apagaria o vermelho.',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha6-VERMELHO.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe, na terceira corrida vermelha preservada: o registo declara 55 portoes com 10 falhas, a primeira das quais ja nao e a da seccao 2 mas g13 (a rampa sem cortes) lida na falhas_lista. Re-gera-la apagaria o vermelho.',
+  },
+  {
+    arquivo: 'evidence/p220-cracha-no-browser-cracha7-VERMELHO.json', classe: 'senha', n: 12, comprimentos: '11,16,11,8,14,12,11,16,11,8,14,12',
+    motivo: 'mesma classe, na quarta corrida vermelha preservada: o registo declara 56 portoes com 6 falhas e a lista lida abre tambem em g11, pelo que o conjunto de hashes e igual ao das tres entradas acima. Re-gera-la apagaria o vermelho.',
+  },
+  {
+    arquivo: 'scripts/p218-deriva-v146-cracha.mjs', classe: 'senha', n: 1, comprimentos: '23',
+    motivo: 'o casado e trecho de programa da linha 377: a aspa que fecha a frase do aborto e a que abre o literal seguinte deixam a expressao de concatenacao entre elas, pelo que os 23 caracteres medidos sao codigo e nao dado. Marca da classe por caracteres fora do alfabeto dum nome (medida p221, clausula dos fontes, com fixture nos dois sentidos).',
+  },
 ];
 
 const lista = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);

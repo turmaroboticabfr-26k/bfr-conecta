@@ -50,6 +50,19 @@ const DECLARADOS = [
   { arquivo: 'evidence/sm7-municipal-education_supervisor-1366-sup1366k.json', a_prosa_diz: 'a série r substituiu as corridas j e k do 1366' },
   { arquivo: 'evidence/ANTERIOR-p73-corpos-de-artefactos-20-11d-corpus-so-html.json', a_prosa_diz: 'o dump ANTERIOR ficou fora porque o sucessor do dia está no índice' },
   { arquivo: 'evidence/sm7-municipal-education_supervisor-390-sm8bar390.run.log', a_prosa_diz: 'o stdout de célula fica fora quando o registo json da mesma célula está no índice' },
+  // Os nove da familia do cracha (v146): a classe de cada casamento provou-se em
+  // scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs, que le o padrao e a etiqueta do portao e o
+  // array de nomes do produtor. As duas frases vivem no item 10 do runbook; cair uma frase devolve o nome a
+  // contar como esquecimento.
+  { arquivo: 'evidence/p220-cracha-no-browser-capa1.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha10.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha9.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-curso-cracha2.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha3-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha5-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha6-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'evidence/p220-cracha-no-browser-cracha7-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
+  { arquivo: 'scripts/p218-deriva-v146-cracha.mjs', a_prosa_diz: 'o casamento do gerador é trecho de programa da linha do aborto' },
 ];
 
 const git = (args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8' });
@@ -145,11 +158,29 @@ gate('a_varredura_e_a_uniao_das_duas_fontes_do_add_amplo',
   [varridos.length, varridos.every((c) => naoVersionados.includes(c) || modificados.includes(c)),
     [...new Set(varridos)].length === varridos.length, naoVersionados.length + modificados.length - interseccao.length === varridos.length],
   [new Set([...naoVersionados, ...modificados]).size, true, true, true]);
-// Dentes do portão principal, sem tocar no mundo: tirar uma declaração da lista tem de produzir um não-declarado.
+// Os dentes do portão principal, sem tocar no mundo. A forma antiga era um agregado de três caras e a primeira
+// cara pedia `0` a uma classe que o `git add` da própria ronda esvazia: uma declaração cujo ficheiro entrou no
+// índice assinado nas exceções do emissor DEIXA de ser varrida, e isso é o fim previsto, não o apodrecimento.
+// Medido na corrida `sm100r`: `9` declarações fora do sweep, todas elas as que nesta ronda entraram no índice.
+// Ficaram duas réguas, uma por classe, cada uma com o seu positivo, mais uma prova de que a primeira ainda morde.
+const declaradosForaDoIndice = DECLARADOS.filter((d) => !noIndice.has(d.arquivo));
+const declaradosNoSweep = DECLARADOS.filter((d) => portadores.some((p) => p.arquivo === d.arquivo));
+gate('cada_declaracao_fora_do_indice_continua_a_ser_varrida',
+  declaradosForaDoIndice.filter((d) => !portadores.some((p) => p.arquivo === d.arquivo)).map((d) => d.arquivo), []);
+// Os dentes deixaram de depender da posição na lista: a cara antiga usava `slice(1)` e só mordia se o primeiro
+// item da lista cobrisse um varrido, e depois desta ronda o primeiro item já não cobria. Agora cada declaração
+// que cobre um varrido tem de ser a única razão de algum varrido estar coberto, ou a lista de não-dentes enche.
 gate('o_portao_tem_dentes_se_a_declaracao_for_apagada',
-  [DECLARADOS.filter((d) => !portadores.some((p) => p.arquivo === d.arquivo)).length,
-    portadores.filter((p) => !DECLARADOS.slice(1).some((d) => d.arquivo === p.arquivo)).length > 0,
-    DECLARADOS.length >= 1], [0, true, true]);
+  declaradosNoSweep.filter((d) => portadores.filter((p) => DECLARADOS.some((x) => x !== d && x.arquivo === p.arquivo)).length
+    === portadores.length).map((d) => d.arquivo), []);
+gate('as_duas_classes_de_declaracao_tem_membros', [declaradosForaDoIndice.length > 0, declaradosNoSweep.length > 0], [true, true]);
+// E a prova de que a régua nova ainda morde, sem tocar no mundo: um nome declarado que continua fora do índice e
+// não está no sweep tem de aparecer na lista. Sem esta cara, o verde de `0` poderia ser o verde duma régua cega.
+const nomeInventadoFora = 'nome-declarado-que-o-sweep-nao-ve.md';
+const mordeAReguaNova = declaradosForaDoIndice.length > 0
+  && declaradosForaDoIndice.concat([{ arquivo: nomeInventadoFora }]).filter((d) => !noIndice.has(d.arquivo)
+    && !portadores.some((p) => p.arquivo === d.arquivo)).length === 1;
+gate('a_regua_nova_morde_num_nome_fora_do_sweep', [mordeAReguaNova, noIndice.has(nomeInventadoFora), existsSync(join(REPO, nomeInventadoFora))], [true, false, false]);
 
 const listaSemUltimo = varridos.slice(0, -1);
 const listaInvertida = varridos.slice().reverse();
