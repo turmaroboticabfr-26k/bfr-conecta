@@ -160,6 +160,12 @@ function fixtures() {
   push('saldo_posicional_fecho_sem_abertura_e_localizado', () => { const r = L('a ) b'); return r.saldos.par.fora.length === 1 && r.saldos.par.fora[0].coluna === 3; });
   push('colchete_e_chaveta_tem_os_dois_sentidos', () => { const r = L('[a](b.md) e {sobra'); return r.saldos.colchete.fora.length === 0 && r.saldos.chaveta.fora.length === 1; });
   push('classe_legitima_colchete_dentro_do_span_e_medicao_mas_nao_membro', () => { const r = L('disse `a [ b` e {c'); return r.saldos.colchete.fora.length === 0 && r.saldos.colchete.dentro === 1 && r.saldos.chaveta.fora.length === 1; });
+  push('o_quadro_da_coluna_e_a_linha_do_ficheiro_e_nao_a_texto_sem_spans', () => {
+    const t = 'disse `a [ b` sobra ]';
+    const r = L(t);
+    const col = r.saldos.colchete.fora.length === 1 ? r.saldos.colchete.fora[0].coluna : -1;
+    return col === t.indexOf(']') + 1 && col !== t.replace(/`[^`]*`/g, '').indexOf(']') + 1 && r.saldos.colchete.dentro === 1;
+  });
   push('retirar_os_spans_antes_de_contar_nao_e_contar_o_ficheiro_inteiro', () => { const t = 'x `( `( y'; const comRetirada = medeLinha(t).saldos.par.fora.length; const semRetirada = saldo(t, '(', ')').length; return comRetirada === 1 && semRetirada === 2; });
   push('aborta_indice_que_nao_existe_em_disco', () => { let abortou = false; try { medeFicheiro('C:/nao/ha/MEMORY.md'); } catch (e) { abortou = /nao resolve em disco/.test(e.message); } return abortou; });
   push('aborta_texto_sem_linha_com_escrita_e_o_verde_seriao_verde_de_nada', () => { let abortou = false; try { medeTexto('', 'x'); } catch (e) { abortou = /nao tem uma linha/.test(e.message); } return abortou; });
