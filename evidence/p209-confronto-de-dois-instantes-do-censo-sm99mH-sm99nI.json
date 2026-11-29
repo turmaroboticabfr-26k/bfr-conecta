@@ -1,0 +1,93 @@
+{
+  "peca": "scripts/p209-confronto-de-dois-instantes-do-censo.mjs",
+  "sufixo": "sm99mH-sm99nI",
+  "em": "2026-11-29T03:57:44.749Z",
+  "emissor_bytes": 14772,
+  "emissor_md5": "317b4d0ad108224518d9b9d04dd3f2e0",
+  "pergunta": "o que mudou entre dois instantes do censo de nao-versionados, por nomes e por directoria — e nao pela diferanca de dois numeros",
+  "origem_das_reguas": {
+    "productor": "scripts/p125-portadores-fora-do-indice.mjs",
+    "bloco_lido": "conjunto_varrido",
+    "prefixo_do_registo": "evidence/p125-portadores-fora-do-indice-21-11",
+    "variavel_do_sufixo": "P125_SUF"
+  },
+  "fixtures": {
+    "casos": 12,
+    "maus": 0
+  },
+  "medida": {
+    "sufixo_a": "sm99mH",
+    "sufixo_b": "sm99nI",
+    "registo_a": "evidence/p125-portadores-fora-do-indice-21-11-sm99mH.json",
+    "registo_b": "evidence/p125-portadores-fora-do-indice-21-11-sm99nI.json",
+    "n_a": 617,
+    "n_b": 620,
+    "hash_a": "845f0a96b9804edf0841a28c4ee10b70",
+    "hash_b": "0ba5ed7b10707d8b5af236545eeebdd2",
+    "conjuntos_iguais": false,
+    "so_no_a": [],
+    "so_no_b": [
+      "evidence/p125-portadores-fora-do-indice-21-11-sm99mH.json",
+      "evidence/p196-familias-de-escrita-do-corpus-sm99mI.json",
+      "evidence/p209-confronto-de-dois-instantes-do-censo-sm99mk-sm99mH.json"
+    ],
+    "interseccao_da_diferenca": [],
+    "delta_da_contagem": 3,
+    "diferenca_de_memoria": 3,
+    "memoria_explica_a_contagem": true,
+    "por_directoria": [
+      {
+        "directoria": "(raiz)",
+        "n_a": 60,
+        "n_b": 60,
+        "delta": 0,
+        "nomes_so_no_a": 0,
+        "nomes_so_no_b": 0,
+        "bate": true
+      },
+      {
+        "directoria": "bfr-candidata-v138-DESCARTADA-parser-de-colunas-cortado",
+        "n_a": 1,
+        "n_b": 1,
+        "delta": 0,
+        "nomes_so_no_a": 0,
+        "nomes_so_no_b": 0,
+        "bate": true
+      },
+      {
+        "directoria": "docs",
+        "n_a": 1,
+        "n_b": 1,
+        "delta": 0,
+        "nomes_so_no_a": 0,
+        "nomes_so_no_b": 0,
+        "bate": true
+      },
+      {
+        "directoria": "evidence",
+        "n_a": 555,
+        "n_b": 558,
+        "delta": 3,
+        "nomes_so_no_a": 0,
+        "nomes_so_no_b": 3,
+        "bate": true
+      }
+    ],
+    "todas_as_directorias_batem": true,
+    "por_directoria_delta": {
+      "(raiz)": 0,
+      "bfr-candidata-v138-DESCARTADA-parser-de-colunas-cortado": 0,
+      "docs": 0,
+      "evidence": 3
+    }
+  },
+  "o_que_NAO_prova": "Confronta dois registos, nao dois instantes do mundo: o que cada lista diz e o que o git respondeu no instante em que o produtor correu. Se um dos registos for de antes de o conjunto se persistir, a peca aborta em vez de inventar a diferenca — e essa e a face do residuo do §SM.98, que continua fechada como limitacao nomeada e nao como numero.",
+  "portoes": [
+    "o_digest_persistido_reproduz_se_a_partir_da_lista_gravada",
+    "a_contagem_declarada_bate_com_a_lista_de_caminhos",
+    "a_diferenca_de_memoria_explica_a_diferenca_de_contagem",
+    "cada_directoria_e_localizada_pelos_seus_nomes"
+  ],
+  "veredito": "P209_CONFRONTO_DO_CENSO_OK 4/0 · 617 -> 620 · so_no_a=0 so_no_b=3 · directorias=4 · iguais=false",
+  "falhas": []
+}
