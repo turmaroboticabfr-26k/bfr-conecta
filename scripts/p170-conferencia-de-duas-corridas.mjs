@@ -17,7 +17,7 @@ const LETRAS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_';
 const MARCA_DE_SELO = 'new Date().toISOString()';
 
 function argvPara() {
-  const out = { toleradas: [], causa: null, raiz: null, sufixoA: null, sufixoB: null, captura: null, fixtures: false };
+  const out = { toleradas: [], causa: null, raiz: null, sufixoA: null, sufixoB: null, captura: null, familias: [], fixtures: false };
   const a = process.argv.slice(2);
   for (let i = 0; i < a.length; i++) {
     const t = a[i];
@@ -25,6 +25,7 @@ function argvPara() {
     else if (t === '--tolerada') out.toleradas.push(a[++i]);
     else if (t === '--causa') out.causa = a[++i];
     else if (t === '--raiz') out.raiz = a[++i];
+    else if (t === '--familia') out.familias.push(a[++i]);
     else if (t === '--captura') out.captura = a[++i];
     else if (t.indexOf('-') !== 0 && !out.sufixoA) out.sufixoA = t;
     else if (t.indexOf('-') !== 0 && !out.sufixoB) out.sufixoB = t;
@@ -38,15 +39,36 @@ function eDigitos(s) {
 }
 
 // p125-portadores-fora-do-indice-21-11-sm56d.json -> { id: '125', sufixo: 'sm56d' }
-function interpretarNome(n) {
+// A outra forma, `pacote-municipal-pecas-20-11-sm99z9jlb.json`, nao tem id numerico: so entra numa ronda quando o
+// primeiro segmento e declarado com --familia. Medido a 29/11 no corpus: 1 087 de 2 214 nomes JSON sao da forma
+// numerica e 1 127 ficaram de fora, em 107 primeiros segmentos distintos — alargar a gramatica a todos daria a
+// cada ronda centenas de ficheiros sem par na outra, pelo que o alargamento e por familia nomeada, nunca por classe.
+function interpretarNome(n, familias) {
+  const fam = familias instanceof Set ? familias : new Set(familias || []);
   if (!n.endsWith('.json')) return null;
   const semExtensao = n.slice(0, n.length - 5);
   const partes = semExtensao.split('-');
-  if (partes[0].length < 2 || partes[0][0] !== 'p') return null;
-  if (!eDigitos(partes[0].slice(1))) return null;
+  const primeiro = partes[0];
+  const ehNumero = primeiro.length >= 2 && primeiro[0] === 'p' && eDigitos(primeiro.slice(1));
+  if (!ehNumero && !fam.has(primeiro)) return null;
   const sufixo = partes[partes.length - 1];
   if (sufixosImpossiveis(sufixo)) return null;
-  return { id: partes[0].slice(1), sufixo: sufixo, nome: n };
+  if (!ehNumero && sufixo === primeiro) return null;
+  return { id: ehNumero ? primeiro.slice(1) : primeiro, sufixo: sufixo, nome: n };
+}
+// A ordem dos pares e parte da prova: o registo escrito e comparado byte a byte entre corridas, e uma ordem que nao
+// se reproduz faria duas corridas da mesma ronda parecerem divergentes. Um id de familia nao e numero (Number() daria
+// NaN), por isso a forma reconhece-se pelo prefixo `p` mais digitos e cada forma tem a sua regra.
+function ehIdDeParNumerico(id) {
+  const s = String(id);
+  return s.length > 1 && s[0] === 'p' && eDigitos(s.slice(1));
+}
+function compararIdsDePar(a, b) {
+  const na = ehIdDeParNumerico(a);
+  const nb = ehIdDeParNumerico(b);
+  if (na !== nb) return na ? -1 : 1;
+  if (na) return Number(String(a).slice(1)) - Number(String(b).slice(1));
+  return String(a).localeCompare(String(b));
 }
 function sufixosImpossiveis(s) {
   if (s.length === 0) return true;
@@ -152,7 +174,9 @@ function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos) {
   const porClasse = { carimbo_de_corrida: 0, espelho_da_ronda: 0, grandeza_medida: 0 };
   for (const d of divergentes) porClasse[d.classe] += 1;
   return {
-    id: 'p' + id, caminho_a: nomeA, caminho_b: nomeB,
+    // O rotulo numerico e `p125` porque e assim que as declaracoes (--tolerada, --causa) sao escritas e medidas nos
+    // fixtures; uma familia nao tem `p` para juntar, senao a folha chamaria-se `ppacote/...` e ninguem a saberia declarar.
+    id: eDigitos(String(id)) ? 'p' + id : String(id), caminho_a: nomeA, caminho_b: nomeB,
     folhas_a: fa.size, folhas_b: fb.size, uniao_de_folhas: uniao.size,
     so_em_a: soEmA, so_em_b: soEmB, divergentes: divergentes.length, por_classe: porClasse,
     lista: divergentes, carimbos_lidos_do_produtor: [...carimbos].sort(),
@@ -209,10 +233,11 @@ function listarIndice(raiz) {
 function medir(opts) {
   const raiz = opts.raiz || execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
   const nomes = readdirSync(raiz + '/evidence');
+  const fam = new Set(opts.familias || []);
   const a = [];
   const b = [];
   for (const n of nomes) {
-    const m = interpretarNome(n);
+    const m = interpretarNome(n, fam);
     if (!m) continue;
     if (m.sufixo === opts.sufixoA) a.push(m);
     else if (m.sufixo === opts.sufixoB) b.push(m);
@@ -229,7 +254,7 @@ function medir(opts) {
   const pares = [];
   for (const ma of a) {
     const mb = b.find((x) => x.id === ma.id);
-    if (!mb) throw new Error('ABORTA: a ronda ' + opts.sufixoB + ' nao tem registo da peca p' + ma.id);
+    if (!mb) throw new Error('ABORTA: a ronda ' + opts.sufixoB + ' nao tem registo do par de ' + ma.nome);
     const nomeA = 'evidence/' + ma.nome;
     const nomeB = 'evidence/' + mb.nome;
     const regA = carregados.get(nomeA);
@@ -241,8 +266,12 @@ function medir(opts) {
     const carimbos = carimbosDoFonte(readFileSync(caminhoDoProdutor, 'utf8'));
     pares.push(compararPar(ma.id, nomeA, regA, nomeB, regB, opts, carimbos, selos));
   }
-  pares.sort((x, y) => Number(x.id) - Number(y.id));
-  const res = { modo: 'medida', sufixo_a: opts.sufixoA, sufixo_b: opts.sufixoB, selos_iso_contados: selos.size, pares: pares, declaradas: opts.toleradas, causa: null, raiz: raiz };
+  // Ordenado pela regra de modulo: os numericos por valor, as familias por nome, e as familias depois dos numericos.
+  pares.sort((x, y) => compararIdsDePar(x.id, y.id));
+  // As duas formas contam-se no id BRUTO (o do nome), nao no rotulo do par: `125` e numerico, `pacote` e familia.
+  const ehBrutoNumero = (m) => eDigitos(String(m.id));
+  const res = { modo: 'medida', sufixo_a: opts.sufixoA, sufixo_b: opts.sufixoB, selos_iso_contados: selos.size, pares: pares, declaradas: opts.toleradas, causa: null, raiz: raiz,
+    familias_declaradas: [...fam].sort(), nomes_da_forma_numerica: a.filter(ehBrutoNumero).length, nomes_da_forma_de_familia: a.filter((m) => !ehBrutoNumero(m)).length };
   if (opts.causa) {
     const barra = opts.causa.indexOf('/');
     if (barra < 0) throw new Error('ABORTA: a causa declara-se como p<id>/<caminho-da-folha> -- ' + opts.causa);
@@ -335,6 +364,21 @@ function fixtures() {
   ok('negativo_fonte_sem_carimbo_da_conjunto_vazio', 0, carimbosDoFonte('  peca: x,').size);
   ok('positivo_nome_de_registo_interpretado', '125|sm56d', (() => { const m = interpretarNome('p125-portadores-fora-do-indice-21-11-sm56d.json'); return m.id + '|' + m.sufixo; })());
   ok('negativo_txt_nao_e_registo', null, interpretarNome('p168-prova-da-edicao-sem-corte-sm56d.txt'));
+  // As quatro faces da forma de familia: entra quando e declarada, fica fora quando nao e, e a declaracao nao
+  // afrouxa as duas guardas que ja existiam (sufixo impossivel e nome sem sufixo de corrida).
+  ok('positivo_nome_de_familia_declarada_e_pareado', 'pacote|sm56d', (() => { const m = interpretarNome('pacote-municipal-pecas-20-11-sm56d.json', new Set(['pacote'])); return m.id + '|' + m.sufixo; })());
+  ok('negativo_familia_nao_declarada_deixa_o_nome_fora_da_ronda', null, interpretarNome('pacote-municipal-pecas-20-11-sm56d.json'));
+  ok('negativo_familia_declarada_com_sufixo_impossivel_nao_entra', null, interpretarNome('pacote-municipal-pecas-20-11-20.json', new Set(['pacote'])));
+  ok('negativo_nome_so_com_a_familia_nao_pareia_consigo', null, interpretarNome('pacote.json', new Set(['pacote'])));
+  // A ordem dos pares e escrita no registo, por isso tambem precisa de positivo e negativo medidos: a regla
+  // lexicografica (a que alguem poria por omissao) parte a ordem dos numericos, e so a compara por valor a conserva.
+  ok('positivo_ordem_dos_ids_numericos_e_por_valor', 'p9,p10,p125', ['p125', 'p9', 'p10'].sort(compararIdsDePar).join(','));
+  ok('positivo_ordem_das_familias_e_por_nome_depois_dos_numericos', 'p9,p10,pacote', ['pacote', 'p10', 'p9'].sort(compararIdsDePar).join(','));
+  ok('negativo_a_regra_lexicografica_nao_e_a_dos_numericos', 'diferem', (() => {
+    const lexic = ['p125', 'p9', 'p10'].sort((x, y) => String(x).localeCompare(String(y))).join(',');
+    const regra = ['p125', 'p9', 'p10'].sort(compararIdsDePar).join(',');
+    return regra === lexic ? 'igual' : 'diferem';
+  })());
   return casos;
 }
 
@@ -359,7 +403,14 @@ function portoesDeFixtures(casos) {
   chk('fixture_a_leitura_da_fonte_e_o_nome_do_registo_disparam',
     ['positivo_leitura_de_carimbo_da_fonte', 'positivo_duas_chaves_na_mesma_linha_fica_a_do_selo',
       'negativo_linha_sem_chave_antes_do_selo_nao_inventa', 'negativo_fonte_sem_carimbo_da_conjunto_vazio',
-      'positivo_nome_de_registo_interpretado', 'negativo_txt_nao_e_registo'].every((n) => casos.find((c) => c.nome === n).bate), 6);
+      'positivo_nome_de_registo_interpretado', 'negativo_txt_nao_e_registo',
+      'positivo_nome_de_familia_declarada_e_pareado', 'negativo_familia_nao_declarada_deixa_o_nome_fora_da_ronda',
+      'negativo_familia_declarada_com_sufixo_impossivel_nao_entra', 'negativo_nome_so_com_a_familia_nao_pareia_consigo']
+      .every((n) => casos.find((c) => c.nome === n).bate), 10);
+  chk('fixture_a_ordem_dos_pares_tem_positivo_e_negativo',
+    ['positivo_ordem_dos_ids_numericos_e_por_valor', 'positivo_ordem_das_familias_e_por_nome_depois_dos_numericos',
+      'negativo_a_regra_lexicografica_nao_e_a_dos_numericos']
+      .every((n) => casos.find((c) => c.nome === n).bate), 3);
   return saida;
 }
 

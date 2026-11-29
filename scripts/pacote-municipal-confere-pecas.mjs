@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { sql } from './c2-lib.mjs';
 
 const REPO = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta';
@@ -26,6 +27,9 @@ const OUT = join(REPO, `evidence/pacote-municipal-pecas-20-11${SUF}.json`);
 if (existsSync(OUT)) throw new Error('ABORTA: ' + OUT + ' existe — correr com P73_SUF=novo, não por cima');
 
 const md5 = (b) => createHash('md5').update(b).digest('hex');
+// Carimbo do emissor: sem ele nenhuma corrida deste portão é comparável com outra — «é o mesmo instrumento»
+// tem de ser medido no fonte, não afirmado. Lê-se o próprio ficheiro, por isso muda só quando o fonte muda.
+const EU = readFileSync(fileURLToPath(import.meta.url), 'utf8');
 const mede = (rel) => { const b = readFileSync(join(REPO, rel)); return { caminho: rel, bytes: b.length, md5: md5(b) }; };
 
 // A classe inclui letras acentuadas (`\p{L}`): com `[A-Za-z0-9._-]` um nome com acento partia-se-se e o portão
@@ -193,6 +197,7 @@ const vivo = (await sql(`select
      where p.proname in (${inList(NOMES_FUNCOES_NOVAS)})) as funcoes_das_candidatas,
   (select count(*)::int from public.schools where municipality_id is not null) as escolas_com_municipio,
   (select count(*)::int from public.bfr_municipalities) as municipios,
+  (select count(*)::int from public.bfr_municipal_access_grants) as concessoes_na_mesa,
   (select count(*)::int from public.bfr_municipal_access_grants where revoked_at is null) as concessoes_ativas,
   (select count(*)::int from pg_policy p join pg_class c on c.oid=p.polrelid join pg_namespace n on n.oid=c.relnamespace and n.nspname='public'
      where p.polname in (${inList(POLICIES_ALVO)})) as policies_alvo,
@@ -356,12 +361,31 @@ const REGISTO_DADOS = (() => {
   if (aplicados.length !== 1) throw new Error('REGISTO_DE_DADOS_AMBIGUO ' + JSON.stringify(fichas.map((f) => [f.caminho, f.modo])));
   const r = aplicados[0];
   if (!r.depois || !Array.isArray(r.depois.escolas) || !Array.isArray(r.depois.municipios) || !Array.isArray(r.depois.grants)) throw new Error('REGISTO_DE_DADOS_SEM_DEPOIS ' + r.caminho);
+  // 29/11: o `depois` de 21/11 deixou de ser o fim da história. A FASE 15 (28/11, frase literal do dono) apagou
+  // linhas desta mesa, e o registo dela nomeia as chaves primárias. O esperado passa a ser uma cadeia: as chaves
+  // que o registo de aplicação escreveu, menos as que um registo de remoção posterior apagou. Somar remoções não
+  // contadas era o mesmo defeito de sinal contrário — daí as chaves, não um número redondo.
+  const remocoes = readdirSync(join(REPO, 'evidence'))
+    .filter((n) => /^p202-fase15-remocao-.*\.json$/.test(n) && !n.includes('VERMELHO'))
+    .map((n) => { const j = JSON.parse(readFileSync(join(REPO, 'evidence', n), 'utf8')); return { caminho: 'evidence/' + n, em: j.em, modo: j.modo, escreveu: j.escreveu_no_banco, ordem: j.ordem, deletes: j.deletes }; })
+    .filter((f) => f.modo === 'aplicacao' && f.escreveu === true && String(f.em) > String(r.em));
+  for (const f of remocoes) {
+    if (!f.ordem || !f.ordem.tabela || !Array.isArray(f.ordem.chaves)) throw new Error('REMOCAO_SEM_ORDEM ' + f.caminho);
+    const declaradas = (f.deletes || {})[f.ordem.tabela];
+    if (declaradas !== undefined && declaradas !== f.ordem.chaves.length) throw new Error('REMOCAO_CONTRADITORIA ' + f.caminho + ' ' + declaradas + ' vs ' + f.ordem.chaves.length);
+  }
+  const vivas = new Set(r.depois.grants.map((g) => g.id));
+  for (const f of remocoes) if (f.ordem.tabela === 'bfr_municipal_access_grants') for (const c of f.ordem.chaves) vivas.delete(c);
   return { caminho: r.caminho, em: r.em, veredito: r.veredito, programa: r.programa, familia: familia.length,
-    esperado: [r.depois.escolas.filter((e) => e.municipality_id).length, r.depois.municipios.length, r.depois.grants.length] };
+    remocoes_lidas: remocoes.map((f) => ({ caminho: f.caminho, em: f.em, tabela: f.ordem.tabela, chaves: f.ordem.chaves.length })),
+    esperado: [r.depois.escolas.filter((e) => e.municipality_id).length, r.depois.municipios.length, vivas.size, vivas.size] };
 })();
-const reguaEstadoDados = (medido, esperado) => [medido.escolas_com_municipio === esperado[0], medido.municipios === esperado[1], medido.concessoes_ativas === esperado[2]];
+const reguaEstadoDados = (medido, esperado) => [medido.escolas_com_municipio === esperado[0], medido.municipios === esperado[1], medido.concessoes_na_mesa === esperado[2], medido.concessoes_ativas === esperado[3]];
+// O preflight de 20/11 não contava linhas na mesa, só concessões vivas, por isso ele se compara com os três
+// eixos que mediu. Dar-lhe um quarto eixo que ele nunca mediu faria a cláusula 2 verdadeira por undefined.
+const reguaTresEixos = (medido, esperado) => [medido.escolas_com_municipio === esperado[0], medido.municipios === esperado[1], medido.concessoes_ativas === esperado[2]];
 const estadoPreflight = [pref38.escolas_com_municipio, pref38.municipios, pref38.concessoes_ativas];
-gate('o_estado_vivo_bate_com_o_registo_de_aplicacao_de_dados', reguaEstadoDados(vivo, REGISTO_DADOS.esperado), [true, true, true]);
+gate('o_estado_vivo_bate_com_a_cadeia_de_registos_de_dados', reguaEstadoDados(vivo, REGISTO_DADOS.esperado), [true, true, true, true]);
 gate('o_registo_de_aplicacao_de_dados_esta_no_git_com_o_programa_que_o_escreveu_e_a_reversao_sem_corrida',
   [fichasDoGit.has(REGISTO_DADOS.caminho), existsSync(join(REPO, REGISTO_DADOS.programa)),
     String(REGISTO_DADOS.veredito).startsWith('P92_DADOS_MUNICIPAIS_APLICADO_E_CONFERIDO'),
@@ -370,9 +394,18 @@ gate('o_registo_de_aplicacao_de_dados_esta_no_git_com_o_programa_que_o_escreveu_
   [true, true, true, 0, true]);
 gate('a_regua_do_estado_de_dados_tem_dentes_e_o_preflight_deixa_de_ser_o_esperado', [
   reguaEstadoDados(vivo, REGISTO_DADOS.esperado.map((x) => x + 1)).every((x) => x === false),
-  reguaEstadoDados(vivo, estadoPreflight).includes(false),
-  REGISTO_DADOS.esperado.join() !== estadoPreflight.join(),
+  reguaTresEixos(vivo, estadoPreflight).includes(false),
+  REGISTO_DADOS.esperado.slice(0, 3).join() !== estadoPreflight.join(),
   reguaEstadoDados(vivo, REGISTO_DADOS.esperado).every((x) => x === true)], [true, true, true, true]);
+// O eixo novo tem de poder dar vermelho sozinho: um mundo em que as linhas da mesa voltaram mas continuam
+// revogadas passa na régua antiga (só contava vivas) e chumba na nova. O sintético deriva do esperado, para
+// não haver um quarto dígito dactilografado que apodrece com a cadeia.
+const sinteticosDeDados = (linhas, ativas) => ({ escolas_com_municipio: REGISTO_DADOS.esperado[0], municipios: REGISTO_DADOS.esperado[1], concessoes_na_mesa: linhas, concessoes_ativas: ativas });
+const FIX_LINHAS_A_MAIS = reguaEstadoDados(sinteticosDeDados(REGISTO_DADOS.esperado[2] + 5, REGISTO_DADOS.esperado[3]), REGISTO_DADOS.esperado);
+gate('o_eixo_das_linhas_na_mesa_discrimina_o_eixo_das_revogacoes', [
+  FIX_LINHAS_A_MAIS.filter((x) => x === false).length === 1 && FIX_LINHAS_A_MAIS[2] === false,
+  reguaEstadoDados(sinteticosDeDados(REGISTO_DADOS.esperado[2], REGISTO_DADOS.esperado[3]), REGISTO_DADOS.esperado).every((x) => x === true),
+  sinteticosDeDados(REGISTO_DADOS.esperado[2] + 5, REGISTO_DADOS.esperado[3]).concessoes_ativas === REGISTO_DADOS.esperado[3]], [true, true, true]);
 // A primeira versão desta linha prometia `0` policies com escopo, e o `0` era o mundo **antes** da acção: no
 // instante em que a PEN-41 foi autorizada e escrita (22/11, `evidence/p73-municipal-aplicacao-PEN-41-20261122T062605Z.json`)
 // o portão passou a não ter positivo nenhum. Não se amaciou o dígito — derivou-se o esperado do registo de aplicação
@@ -425,6 +458,7 @@ gate('toda_peca_sem_registo_tem_motivo_no_corpus_e_apagar_a_frase_e_vermelho',
 
 const out = {
   programa: 'scripts/pacote-municipal-confere-pecas.mjs', em: new Date().toISOString(),
+  emissor_bytes: Buffer.byteLength(EU), emissor_md5: md5(EU),
   corpus: { fonte: RUNBOOK_USADO, fonte_medida: CORPUS.join(',') === CORPUS_ARQS.join(',') ? CORPUS.map(mede) : [{ caminho: RUNBOOK_USADO, nota: 'corpus de falsificacao, fora do repo' }],
     regex_familias: RE_CORPUS.source, total_citados: citados.length, por_familia: porFamilia, por_ficheiro: cadaFicheiro,
     extrairam_do_fixture: (FIX_DISPARO.match(RE_CORPUS) || []).slice(), excepcao_declara: EXCEPCAO_DECLARADA,
@@ -449,8 +483,8 @@ const out = {
     nota: 'a classe «sem registo» imprime-se mesmo com o conjunto de nomes vazio, e cada peca dela tem de levar o motivo declarado: a PEN-41 nao cria funcao alguma (o vermelho dela vem de as_policies_alvo_tem_escopo_conforme_o_registo_versionado_da_pen41), e a PEN-43 so faz REVOKE sobre nomes que a PEN-39 ja criou — estar no banco nao e registo de aplicacao da PEN-43'
   },
   ancora_lida_do_preflight_38: pref38, ancora_lida_do_preflight_41: { policies_das_quatro: pref41.policies_das_quatro.length, veredito: pref41.veredito },
-  registo_de_aplicacao_de_dados: Object.assign({}, REGISTO_DADOS, { estado_vivo: [vivo.escolas_com_municipio, vivo.municipios, vivo.concessoes_ativas],
-    estado_do_preflight_38: estadoPreflight, notas: 'o esperado le-se do `depois` do registo; o preflight de 20/11 continua porta de entrada (zero etiquetas antes de aplicar)' }),
+  registo_de_aplicacao_de_dados: Object.assign({}, REGISTO_DADOS, { estado_vivo: [vivo.escolas_com_municipio, vivo.municipios, vivo.concessoes_na_mesa, vivo.concessoes_ativas],
+    estado_do_preflight_38: estadoPreflight, notas: 'o esperado le-se da cadeia: as chaves que o registo de aplicacao escreveu menos as que um registo de remocao posterior apagou; as duas linhas de concessao saem do mesmo conjunto de chaves porque nao existe, no instante desta corrida, familia de registo de revogacao (um revoked_at escrito sem registo novo ha-de dar vermelho aqui); o preflight de 20/11 continua porta de entrada (zero etiquetas antes de aplicar)' }),
   v137: { publicado: v137.publicado, ok_literal: v137.ok_literal, veredito: v137.veredito },
   inputs_de_fecho: INPUTS_FECHO.map(mede),
   portoes, falhas,
@@ -462,7 +496,7 @@ console.log(`CORPUS ${out.corpus.total_citados} citados · ${presentes.length} p
 console.log(`DECLARADOS_NAO_EXISTENTES ${JSON.stringify({ saidas_nao_corridas: SAIDAS_AINDA_NAO_CORRIDAS, fora_do_git: out.fora_do_git })}`);
 console.log(`FORA_DO_INDICE ${esquecidosNoIndice.length} esquecidos de ${out.fora_do_indice.fichas_lidas_do_indice} fichas · ignorados_por_designio ${citadosIgnoradosPorDesignio.length} · por_decisao_assinada ${fichasDeDecisao.filter((d) => d.existe_em_disco && !d.esta_no_indice && !d.ignorado_pelo_git && d.frase_da_decisao_no_corpus).length} de ${fichasDeDecisao.length}${esquecidosNoIndice.length ? ' · ' + JSON.stringify(esquecidosNoIndice) : ''}`);
 console.log(`VIVO ${JSON.stringify(vivo)}`);
-console.log(`DADOS registo=${REGISTO_DADOS.caminho} esperado_do_depois=${JSON.stringify(REGISTO_DADOS.esperado)} vivo=${JSON.stringify([vivo.escolas_com_municipio, vivo.municipios, vivo.concessoes_ativas])} preflight_38=${JSON.stringify(estadoPreflight)} familia=${REGISTO_DADOS.familia}`);
+console.log(`DADOS registo=${REGISTO_DADOS.caminho} esperado_da_cadeia=${JSON.stringify(REGISTO_DADOS.esperado)} vivo=${JSON.stringify([vivo.escolas_com_municipio, vivo.municipios, vivo.concessoes_na_mesa, vivo.concessoes_ativas])} preflight_38=${JSON.stringify(estadoPreflight)} familia=${REGISTO_DADOS.familia} remocoes=${REGISTO_DADOS.remocoes_lidas.length}`);
 console.log(`APLICACAO com_registo=${JSON.stringify(PECAS_COM_REGISTO)} sem_registo=${JSON.stringify(PECAS_SEM_REGISTO)} nomes_no_banco=${JSON.stringify(vivosNovos)} esperados=${JSON.stringify(realRegua.esperados)}`);
 console.log(`INDICE ${JSON.stringify(PECAS_COM_REGISTO.flatMap((p) => ['candidata', 'reversao'].map((k) => { const l = REGISTOS_APLICACAO[p][k]; const b = lerBlobDoIndice(l.caminho); return { peca: p + ':' + k, caminho: l.caminho, no_indice: b.length, no_registro: l.bytes, igual: b.length === l.bytes && md5(b) === l.md5 }; })))}`);
 console.log(`V137 publicado=${v137.publicado} · ${v137.veredito}`);
