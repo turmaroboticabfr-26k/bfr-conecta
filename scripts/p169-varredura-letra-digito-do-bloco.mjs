@@ -133,6 +133,38 @@ if (ocsFixAdj.length < 2) throw new Error('ABORTA: o fixture de localizacao nao 
 if (posNovasFix !== ocsFixAdj.length) throw new Error('ABORTA: a localizacao por ocorrencia nao deu uma posicao por ocorrencia, deu ' + posNovasFix + ' de ' + ocsFixAdj.length);
 if (ctxNovasFix !== ocsFixAdj.length) throw new Error('ABORTA: as posicoes distintas nao chegaram ao contexto impresso, deu ' + ctxNovasFix + ' de ' + ocsFixAdj.length + ' -- o agregado estaria certo e o onde mentiria');
 if (posVelhasFix !== 1) throw new Error('ABORTA: o fixture nao reproduz o defecto consertado, a regra do indexOf deveria dar UMA posicao e deu ' + posVelhasFix);
+// A paridade dos delimitadores e propriedade do texto, nao da peca: um paragrafo com numero impar de crases
+// desloca o emparelhamento de tudo o que vem depois, e la onde ele desvia, a limpa deixa de retirar spans e passa a
+// retirar a prosa que o emparelhamento escolheu. As duas leituras abaixo dao o mesmo texto varrido de duas maneiras,
+// com o emparelhamento medido, para que um CANDIDATOS=0 se leia sempre com a leitura nomeada ao lado dele.
+function emparelhamento(t) {
+  const marcas = [];
+  for (let i = 0; i < t.length; i++) if (t[i] === CRASE) marcas.push(i);
+  const RE_BRANCO = new RegExp(QUEBRA + '[ ' + String.fromCharCode(9) + ']*' + QUEBRA);
+  let pares = 0, cruzandoBranco = 0, charsCruzandoBranco = 0;
+  for (let k = 0; k + 1 < marcas.length; k += 2) {
+    const meio = t.slice(marcas[k], marcas[k + 1] + 1);
+    pares += 1;
+    if (RE_BRANCO.test(meio)) { cruzandoBranco += 1; charsCruzandoBranco += meio.length; }
+  }
+  return { backticks: marcas.length, pares: pares, delimitador_sem_par: marcas.length % 2,
+    pares_cruzando_linha_em_branco: cruzandoBranco, chars_em_pares_que_cruzam_branco: charsCruzandoBranco };
+}
+function limpaPorParagrafo(t) {
+  const saida = [];
+  let buf = [];
+  for (const L of t.split(QUEBRA)) {
+    if (L.trim() === '') { if (buf.length) { saida.push(buf.join(QUEBRA).replace(/`[^`]*`/g, ' ')); buf = []; } saida.push(''); }
+    else buf.push(L);
+  }
+  if (buf.length) saida.push(buf.join(QUEBRA).replace(/`[^`]*`/g, ' '));
+  return saida.join(QUEBRA);
+}
+const FIX_PARIDADE = 'um `a1' + QUEBRA + QUEBRA + 'b` c2 d';
+const adjWholeFix = (limpa(FIX_PARIDADE).match(REg) || []).length;
+const adjParFix = (limpaPorParagrafo(FIX_PARIDADE).match(REg) || []).length;
+say('CONTROLO_LEITURA_SPANS whole=' + adjWholeFix + ' paragrafo=' + adjParFix + ' emparelhamento=' + JSON.stringify(emparelhamento(FIX_PARIDADE)));
+if (adjWholeFix !== 1 || adjParFix !== 2) throw new Error('ABORTA: o fixture das duas leituras nao discriminou, deu whole=' + adjWholeFix + ' paragrafo=' + adjParFix + ' e a expectativa era 1 e 2');
 const FIX_Q_INLINE = 'primeira linha ' + CRASE + 'um_span_de_codigo_28' + CRASE + ' e 28papeis no fim';
 const FIX_Q_QUEBRA = ['linha_um', 'com ' + CRASE + 'abc', 'def' + CRASE + ' aqui', 'linha_quatro'].join(QUEBRA);
 const qInline = quadroDaLinha(FIX_Q_INLINE, limpa(FIX_Q_INLINE));
@@ -202,6 +234,10 @@ say('bloco_inicio_char=' + inicio + ' marca_seguinte_mais_proxima=' + (marcaSegu
 say('ficheiro_chars=' + bruto.length + ' ficheiro_bytes=' + Buffer.byteLength(bruto, 'utf8') + ' bloco_bytes=' + Buffer.byteLength(bloco, 'utf8') + ' bloco_linhas=' + bloco.split('\n').length);
 say('chars_cru=' + bloco.length + ' chars_varridos=' + varrido.length + ' chars_a_menos_pela_limpa=' + (bloco.length - varrido.length) + ' backticks_no_bloco=' + (bloco.split(CRASE).length - 1));
 say('CANDIDATOS=' + achados.length);
+const leitSpans = emparelhamento(bloco);
+const varridoPar = limpaPorParagrafo(bloco);
+const adjParBloco = (varridoPar.match(REg) || []).length;
+say('LEITURA_SPANS ' + JSON.stringify(leitSpans) + ' | adj_whole=' + achados.length + ' adj_paragrafo=' + adjParBloco + ' delta_paragrafo_menos_whole=' + (adjParBloco - achados.length));
 const hist = {};
 for (const a of achados) hist[a] = (hist[a] || 0) + 1;
 say('HISTOGRAMA ' + JSON.stringify(hist));

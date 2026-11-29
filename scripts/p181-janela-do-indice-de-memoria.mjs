@@ -188,7 +188,7 @@ if (SELFTESTE) {
   const depois = APLICA ? INDICES.map(mede) : antes;
   const escolha = estadoParaOsPortoes(antes, depois, APLICA);
   const resultados = escolha.lido;
-  console.log('PORTOES_LIDOS_DE=' + escolha.fonte + ' leituras=' + (APLICA ? 2 : 1));
+  console.log('PORTOES_LIDOS_DE=' + escolha.fonte + ' passadas_por_indice=' + (APLICA ? 2 : 1) + ' indices_julgados=' + resultados.length);
   if (APLICA) for (const r of depois) console.log('MEDIDA_DEPOIS=' + JSON.stringify(r));
   const partidos = resultados.reduce((s, r) => s + r.apontadores_partidos.length, 0);
   const orfaos = resultados.reduce((s, r) => s + r.orfaos_sem_apontador.length, 0);
