@@ -61,6 +61,23 @@ const modificados = git(['-c', 'core.quotePath=false', 'diff', '--name-only']).s
 const varridos = [...new Set([...naoVersionados, ...modificados])].sort();
 
 const md5 = (b) => createHash('md5').update(b).digest('hex');
+// O conjunto varrido persiste-se a si mesmo e nao apenas a sua contagem. No §SM.98, T6, duas corridas desta peca
+// deram contagens diferentes entre si e diferentes duma conta minha feita a maos, e o residuo nao teve causa:
+// `git ls-files --others` conta linhas do instante em que corre e nao e reconstructavel depois — as duas corridas
+// ficam nos registos `evidence/p125-portadores-fora-do-indice-21-11-sm98*.json` e a divergencia so se resolve por
+// nomes se o conjunto for gravado. Com o conjunto em disco, a diferenca entre dois instantes passa a ser uma
+// lista com nomes em vez de um numero orfao.
+const ordenado = (lista) => lista.slice().sort();
+const estaOrdenado = (lista) => { const o = ordenado(lista); return lista.length === o.length && lista.every((c, i) => c === o[i]); };
+const hashDoConjunto = (lista) => md5(Buffer.from(ordenado(lista).join('\n') + '\n'));
+const directoriaDe = (c) => (c.includes('/') ? c.split('/')[0] : '(raiz)');
+const porDirectoria = (() => {
+  const h = new Map();
+  for (const c of varridos) h.set(directoriaDe(c), (h.get(directoriaDe(c)) || 0) + 1);
+  return [...h.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+})();
+const somaDoHistograma = porDirectoria.reduce((a, [, v]) => a + v, 0);
+
 const casa = (t) => {
   const s = [...t.matchAll(P.senha.RE)].map((m) => m[2].length);
   const j = [...t.matchAll(P.jwt.RE)].map((m) => m[0].length);
@@ -134,6 +151,25 @@ gate('o_portao_tem_dentes_se_a_declaracao_for_apagada',
     portadores.filter((p) => !DECLARADOS.slice(1).some((d) => d.arquivo === p.arquivo)).length > 0,
     DECLARADOS.length >= 1], [0, true, true]);
 
+const listaSemUltimo = varridos.slice(0, -1);
+const listaInvertida = varridos.slice().reverse();
+const listaComUmAMais = varridos.concat(['zz-inexistente-neste-repositorio.mjs']);
+// O hash ordena antes de juntar, por isso e um digest de CONJUNTO e nao de lista: inverter a ordem nao o move,
+// retirar um caminho move-o. As duas caras declaram-se aqui como esperadas, porque a primeira vez que escrevi
+// este portao esperei `false` na inversao e a corrida deu `true` — o vermelho era da minha expectativa, nao da
+// peca, e ficou gravado em `evidence/p125-portadores-fora-do-indice-21-11-sm99v.json`.
+gate('o_hash_e_digest_de_conjunto_e_a_lista_persistida_tem_dentes', [
+  estaOrdenado(varridos),
+  estaOrdenado(listaInvertida),
+  varridos.length === new Set(varridos).size,
+  hashDoConjunto(varridos) === hashDoConjunto(listaInvertida),
+  hashDoConjunto(varridos) === hashDoConjunto(listaSemUltimo),
+  hashDoConjunto(varridos) === hashDoConjunto(listaComUmAMais),
+  somaDoHistograma === varridos.length,
+  somaDoHistograma === listaSemUltimo.length,
+], [true, false, true, true, false, false, true, false]);
+// A consistencia do registo escrito (n contra a lista, hash recomprido contra hash gravado) nao se prova aqui:
+// provaria contra a mesma referencia em memoria. E do lado de leitura, no confrontador de instantes.
 const saida = {
   programa: 'scripts/p125-portadores-fora-do-indice.mjs', em: new Date().toISOString(),
   metodo: 'sweep = git ls-files --others --exclude-standard + git diff --name-only; padroes lidos da fonte do emissor; valores nunca impressos',
@@ -142,6 +178,16 @@ const saida = {
     casamentos: portadores.reduce((a, p) => a + p.classes.reduce((b, c) => b + c.n, 0), 0), declarados: DECLARADOS.length,
     nao_versionados: naoVersionados.length, modificados: modificados.length, no_indice: noIndice.size },
   portadores, declarados: fichasDeclaradas, nao_declarados: semDeclaracao.map((p) => p.arquivo),
+  conjunto_varrido: {
+    metodo: 'caminhos relativos ao topo do git, sem duplicados e ordenados pelo comparador de string do Node; hash = md5 do join com \\n e \\n final. O que se persiste e o conjunto, nao so a sua contagem: assim a diferenca entre dois instantes passa a ser uma lista com nomes.',
+    n: varridos.length,
+    hash: hashDoConjunto(varridos),
+    esta_ordenado: estaOrdenado(varridos),
+    sem_duplicados: new Set(varridos).size === varridos.length,
+    directorias: porDirectoria.length,
+    por_directoria: Object.fromEntries(porDirectoria),
+    caminhos: varridos,
+  },
   o_que_este_verde_nao_autoriza: 'nada: é leitura. Publicar, escrever no banco, rodar DDL e git push continuam a pedir cada um a sua frase literal.',
   portoes, falhas,
 };
@@ -149,7 +195,7 @@ saida.veredito = falhas.length === 0
   ? `P125_PORTADORES_FORA_DO_INDICE_OK ${portoes.length}/0 · ${portadores.length} portadores declarados de ${saida.contagens.varridos} varridos`
   : `P125_PORTADORES_FORA_DO_INDICE_VERMELHO ${falhas.length} de ${portoes.length} portoes`;
 writeFileSync(OUT, JSON.stringify(saida, null, 2) + '\n');
-console.log(`VARREDURA ${saida.contagens.varridos} candidatos (${naoVersionados.length} nao-versionados + ${modificados.length} modificados) · ${saida.contagens.lidos} lidos · ${saida.contagens.casamentos} casamentos em ${portadores.length} ficheiros`);
+console.log(`VARREDURA ${saida.contagens.varridos} candidatos (${naoVersionados.length} nao-versionados + ${modificados.length} modificados) · ${saida.contagens.lidos} lidos · ${saida.contagens.casamentos} casamentos em ${portadores.length} ficheiros · conjunto ${saida.conjunto_varrido.n} caminhos em ${saida.conjunto_varrido.directorias} directorias hash=${saida.conjunto_varrido.hash}`);
 for (const p of portadores) console.log(`  PORTADOR ${p.arquivo} ${JSON.stringify(p.classes)}`);
 for (const f of fichasDeclaradas) console.log(`  DECLARADO ${f.arquivo} disco=${f.existe_em_disco} fora=${f.continua_fora_do_indice} no_sweep=${f.continua_no_sweep} frase=${f.frase_no_corpus} assinado_no_emissor=${f.assinado_no_emissor_se_entrou}`);
 if (semDeclaracao.length) console.log(`  SEM_DECLARACAO ${JSON.stringify(semDeclaracao.map((p) => p.arquivo))}`);

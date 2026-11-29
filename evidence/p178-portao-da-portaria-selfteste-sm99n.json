@@ -1,0 +1,338 @@
+{
+ "peca": "p178-portao-da-portaria-lido-do-ar.mjs",
+ "emissor": {
+  "bytes": 46039,
+  "md5": "118d225069ea2672d0abe3c5191f8adf"
+ },
+ "em": "2026-11-29T02:32:06.008Z",
+ "selfteste": true,
+ "ponte_de_dias": {
+  "mesas_getday_lidas": 2,
+  "mesas_distintas": 1,
+  "nomes_resolvidos": 14,
+  "ponte": {
+   "sunday": 7,
+   "domingo": 7,
+   "monday": 1,
+   "segunda": 1,
+   "tuesday": 2,
+   "terca": 2,
+   "wednesday": 3,
+   "quarta": 3,
+   "thursday": 4,
+   "quinta": 4,
+   "friday": 5,
+   "sexta": 5,
+   "saturday": 6,
+   "sabado": 6
+  },
+  "iso_do_mapa_weekdays": {
+   "Monday": 1,
+   "Tuesday": 2,
+   "Wednesday": 3,
+   "Thursday": 4,
+   "Friday": 5,
+   "Saturday": 6,
+   "Sunday": 7
+  }
+ },
+ "fonte_da_extracao": {
+  "origem": "copia_em_disco_da_candidata_v144c",
+  "caminho": "bfr-candidata-v144c-uniesco/index.html",
+  "pegada": {
+   "bytes": 3557197,
+   "md5": "573de00016fe2d9b87e671bb84d21559"
+  },
+  "prova": {
+   "ocorrencias_de_schoolClock": [
+    5455,
+    25497
+   ],
+   "relogio_escolhido_linha": 25497,
+   "activeSchoolShift_linha": 25498,
+   "corpo_relogio": {
+    "bytes": 370,
+    "md5": "0e104d74d303a46c3d728ec9430ffad0"
+   },
+   "corpo_turnos": {
+    "bytes": 572,
+    "md5": "857fb4b3e7e0f3baa728194bbf85cf05"
+   }
+  }
+ },
+ "casos": [
+  {
+   "id": "f1_nenhuma_linha_confirmada",
+   "espera": "FECHADO_NENHUMA_LINHA_CONFIRMADA",
+   "obtido": "FECHADO_NENHUMA_LINHA_CONFIRMADA",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 0
+  },
+  {
+   "id": "f2_confirmado_fora_da_janela",
+   "espera": "FECHADO_HORA_FORA_DA_JANELA_CONFIRMADA",
+   "obtido": "FECHADO_HORA_FORA_DA_JANELA_CONFIRMADA",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 0
+  },
+  {
+   "id": "f3_vespertino_casa",
+   "espera": "ABERTO",
+   "obtido": "ABERTO",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 1
+  },
+  {
+   "id": "f4_sobpostos",
+   "espera": "FECHADO_TURNOS_SOBPOSTOS",
+   "obtido": "FECHADO_TURNOS_SOBPOSTOS",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 2
+  },
+  {
+   "id": "f5_so_sabado",
+   "espera": "FECHADO_DIA_DA_SEMANA_FORA_DO_TURNO",
+   "obtido": "FECHADO_DIA_DA_SEMANA_FORA_DO_TURNO",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 0
+  },
+  {
+   "id": "f6_calendario_por_confirmar",
+   "espera": "FECHADO_CALENDARIO_NAO_CONFIRMADO",
+   "obtido": "FECHADO_CALENDARIO_NAO_CONFIRMADO",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 1
+  },
+  {
+   "id": "f7_janela_viva_sem_confirmacao",
+   "espera": "FECHADO_CORRESPONDENCIAS_ZERO_SEM_CLASSE_UNICA",
+   "obtido": "FECHADO_CORRESPONDENCIAS_ZERO_SEM_CLASSE_UNICA",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 0
+  },
+  {
+   "id": "f8_dia_sem_linha_no_calendario",
+   "espera": "FECHADO_CALENDARIO_SEM_LINHA_DO_DIA",
+   "obtido": "FECHADO_CALENDARIO_SEM_LINHA_DO_DIA",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 1
+  },
+  {
+   "id": "f9_sabado_confirmado_sem_aula",
+   "espera": "FECHADO_DIA_NAO_LECTIVO_CONFIRMADO",
+   "obtido": "FECHADO_DIA_NAO_LECTIVO_CONFIRMADO",
+   "bate": true,
+   "bate_o_produtor": true,
+   "correspondencias": 1
+  }
+ ],
+ "etiquetas_distintas": 9,
+ "cruzamento": [
+  {
+   "id": "x1_grade_tem_domingo_linha_nao",
+   "espera": "verdadeiro",
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "id": "x2_linha_tem_domingo_grade_nao",
+   "espera": "verdadeiro",
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "id": "x3_turno_sem_linha_no_banco",
+   "espera": "verdadeiro",
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "id": "x4_linha_sem_grade_no_shell",
+   "espera": "verdadeiro",
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "id": "x5_sabado_existe_na_grade_e_nao_na_linha",
+   "espera": "verdadeiro",
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "id": "x6_dia_fora_do_mapa_lido_dos_bytes_aborta",
+   "espera": "aborta",
+   "obtido": "ABORTA: o dia «feriado» da grade nao esta na mesa de dias li",
+   "bate": true
+  },
+  {
+   "id": "x7_duas_linhas_para_o_mesmo_turno_aborta",
+   "espera": "aborta",
+   "obtido": "ABORTA: 2 linhas para o turno «matutino», esperado 0 ou 1",
+   "bate": true
+  }
+ ],
+ "escolha_do_alvo": [
+  {
+   "id": "e1_a_familia_com_o_carimbo_mais_novo_ganha",
+   "espera": "verdadeiro",
+   "obtido": "alvo=p206-activos-do-ar-por-http p160-pos-deploy-v144c-24-11-b:verde p206-activos-do-ar-por-http-sm98e:verde",
+   "bate": true
+  },
+  {
+   "id": "e2_vermelho_mais_novo_nao_desloca_o_verde",
+   "espera": "verdadeiro",
+   "obtido": "alvo=p160-pos-deploy p160-pos-deploy-v144c-24-11-b:verde p206-activos-do-ar-por-http-sm98e:veredito_nao_e_verde",
+   "bate": true
+  },
+  {
+   "id": "e3_verde_com_falhas_recusado_e_nao_escolhido",
+   "espera": "verdadeiro",
+   "obtido": "alvo=null p206-activos-do-ar-por-http-sm98e:verde_com_falhas",
+   "bate": true
+  },
+  {
+   "id": "e4_verde_sem_carimbo_recusado",
+   "espera": "verdadeiro",
+   "obtido": "alvo=null p206-activos-do-ar-por-http-sm98e:sem_carimbo_em",
+   "bate": true
+  },
+  {
+   "id": "e5_verde_sem_url_recusado",
+   "espera": "verdadeiro",
+   "obtido": "alvo=null p160-pos-deploy-v144c-24-11-b:sem_url",
+   "bate": true
+  },
+  {
+   "id": "e6_verde_sem_pegada_do_shell_recusado",
+   "espera": "verdadeiro",
+   "obtido": "alvo=null p206-activos-do-ar-por-http-sm98e:sem_pegada_do_shell",
+   "bate": true
+  },
+  {
+   "id": "e7_mesmo_carimbo_com_pegadas_diferentes_aborta",
+   "espera": "aborta",
+   "obtido": "ABORTA: dois registos verdes com o mesmo carimbo 2026-11-29T00:15:23.137",
+   "bate": true
+  },
+  {
+   "id": "e8_mesmo_carimbo_com_a_mesma_pegada_nao_aborta",
+   "espera": "verdadeiro",
+   "obtido": "alvo=p160-pos-deploy p160-pos-deploy-v144c-24-11-b:verde p206-activos-do-ar-por-http-sm98e:verde",
+   "bate": true
+  },
+  {
+   "id": "e9_nome_fora_das_familias_recusado_pelo_escolhedor",
+   "espera": "verdadeiro",
+   "obtido": "alvo=p206-activos-do-ar-por-http p161-diario-de-publicacao-v144c-24-11:familia_desconhecida p206-activos-do-ar-por-http-sm98e:verde",
+   "bate": true
+  },
+  {
+   "id": "e10_registo_partido_nao_escolhido_mas_nomeado",
+   "espera": "verdadeiro",
+   "obtido": "alvo=p160-pos-deploy p160-pos-deploy-v144c-24-11-b:verde nao_liveis=1",
+   "bate": true
+  },
+  {
+   "id": "e11_todos_partidos_nao_deixam_alvo",
+   "espera": "verdadeiro",
+   "obtido": "alvo=null  nao_liveis=1",
+   "bate": true
+  }
+ ],
+ "instante": [
+  {
+   "id": "i1_sem_declaracao_e_o_relogio_de_agora",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "i2_com_zeta_aceite",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "i3_a_mesma_hora_em_fuso_diferente_resolve_no_mesmo_ms",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "i4_sem_zona_rebenta_porque_o_fuso_nao_e_minha_suposicao",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "i5_data_soltada_em_texto_rebenta",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "i6_instante_do_futuro_rebenta_a_peca_nao_profetiza",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "c1_carimbo_do_postgres_resolve_como_data",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "c2_nulo_da_linha_por_confirmar_e_null_nao_e_erro",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "c3_texto_sem_forma_aborta_em_vez_de_contar_por_relogio_alheio",
+   "espera": "aborta",
+   "obtido": "ABORTA: o carimbo «ontem a tarde» nao tem a forma de",
+   "bate": true
+  },
+  {
+   "id": "c4_as_tres_gramas_de_fuso_do_postgres_dao_a_mesma_hora",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "h1_banco_parado_antes_do_instante_pressuposto_verificado",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "h2_o_banco_mexeu_depois_do_instante_o_replay_aborta",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "h3_nenhuma_linha_com_carimbo_nao_prova_o_pressuposto",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  },
+  {
+   "id": "h4_no_relogio_de_agora_o_pressuposto_nao_e_pedido",
+   "espera": "verdadeiro",
+   "obtido": "verdadeiro",
+   "bate": true
+  }
+ ],
+ "instantaneo": "2026-11-25T18:00:00Z",
+ "veredito": "P178_SELFTESTE_OK"
+}
