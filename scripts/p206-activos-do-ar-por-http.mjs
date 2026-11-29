@@ -18,8 +18,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 
 const REPO = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta';
+const EU = readFileSync(fileURLToPath(import.meta.url), 'utf8');
 const SUF = String(process.env.P206_SUF || '').trim();
 if (!/^[a-z0-9]{2,12}$/.test(SUF)) throw new Error('ABORTA: P206_SUF em falta ou com forma inesperada — o sufixo e assinado por quem corre a peca, nunca por omissao');
 const EV = REPO + '/evidence/p206-activos-do-ar-por-http-' + SUF + '.json';
@@ -35,6 +37,26 @@ const refsLocais = (html) => [...String(html).matchAll(/<link[^>]*rel="(manifest
 const temaDaShell = (html) => { const m = /name="theme-color" content="([^"]+)"/.exec(String(html)); return m ? m[1] : null; };
 const ogDaShell = (html) => { const m = /<meta property="og:site_name" content="([^"]*)"/.exec(String(html)); return m ? { presente: true, valor: m[1] } : { presente: false, valor: null }; };
 const semOg = (html) => String(html).replace(/<meta property="og:site_name"[^>]*>/g, '');
+
+// Um campo cujo valor e `undefined` nao se escreve em JSON: a chave desaparece do registo e a prosa ao lado
+// fica a prometer uma leitura que nunca houve — assim o `hash_shell_esperado` citado neste ciclo veio mudo.
+// O predicado e o do `p204` (mesma forma, mesmos casos) somado-lhe o buraco de lista, que o JSON grava como
+// null e por isso se cala tambem. Cada ponta tem fixture na mesma corrida, porque um varredor sem positivo
+// e um ramo morto.
+function caminhosIndefinidos(o, pre) {
+  const s = [];
+  if (!o || typeof o !== 'object') return s;
+  for (const k of Object.keys(o)) {
+    const v = o[k];
+    if (v === undefined) s.push(pre + k);
+    else if (Array.isArray(v)) v.forEach((x, i) => {
+      if (x === undefined) s.push(pre + k + '[' + i + ']');
+      else if (x && typeof x === 'object') s.push.apply(s, caminhosIndefinidos(x, pre + k + '[' + i + '].'));
+    });
+    else if (typeof v === 'object') s.push.apply(s, caminhosIndefinidos(v, pre + k + '.'));
+  }
+  return s;
+}
 
 // ------- as regras, puras: cada uma devolve {passou, detalhe}
 const REGRAS = {
@@ -204,6 +226,12 @@ const main = async () => {
   }
   srv.close();
   rmSync(pasta, { recursive: true, force: true });
+  // As duas pontas do varredor, no mesmo codigo que julga o registo: o sujo tem de dar os tres caminhos
+  // (chave de objecto, chave dentro de item de lista e item de lista ele proprio) e o limpo zero.
+  const guardaFx = {
+    sujo: caminhosIndefinidos({ a: 1, b: { c: undefined }, d: [{ e: undefined }, 2], f: [undefined] }, ''),
+    limpo: caminhosIndefinidos({ a: 1, b: { c: null }, d: [{ e: 0, f: 'x' }, 2], g: [] }, ''),
+  };
   const pontas = {
     r3: [fx.r3_tudo_200.passou === true, fx.r3_um_404.passou === false],
     r4: [fx.r4_iguais.passou === true, fx.r4_trocados.passou === false],
@@ -212,6 +240,7 @@ const main = async () => {
     r7: [fx.r7_divergencia_detectada.passou === true, fx.r7_divergencia_nao_detectada.passou === false],
     r8: [fx.r8_sem_cor.passou === true, fx.r8_cor_no_registo.passou === false],
     r9: [fx.r9_no_fixture_com_og.passou === true, fx.r9_no_fixture_sem_og.passou === false],
+    guarda_campos_vazios: [guardaFx.sujo.length === 3, guardaFx.limpo.length === 0],
   };
   const fixtureOk = Object.values(pontas).every((v) => v.every((x) => x === true));
   if (!fixtureOk) {
@@ -227,6 +256,7 @@ const main = async () => {
   // ---- 7) o registo: so hashes, bytes e codigos de estado
   const registo = {
     peca: 'scripts/p206-activos-do-ar-por-http.mjs', sufixo: SUF, em: new Date().toISOString(),
+    emissor_bytes: Buffer.byteLength(EU), emissor_md5: md5(EU),
     pergunta: 'o que a shell servida promete contra o que o ar realmente devolve — medido por HTTP, nao por existsSync numa pasta de candidata',
     origem_das_reguas: { diario: DIARIO, url_do_campo: 'deploy.url', hash_do_campo: 'conferencia_no_ar.shell_md5', manifest_do_diario: manifestoDoDiario },
     url: base, versao_no_ar: D.version,
@@ -261,6 +291,9 @@ const main = async () => {
   checa('R8', REGRAS.R8_o_registo_nao_guarda_corpus_de_nenhum_body({ strings_maiores_que_o_teto: maiores.length, texto_do_registo: textoDoRegisto, bytes_do_registo: B(textoDoRegisto), teto: 160 }));
   registo.bytes_do_corpo_antes_do_veredito = B(textoDoRegisto);
   registo.strings_do_registo_maiores_que_160_fora_da_prosa = maiores;
+  const vaziosAntes = caminhosIndefinidos(registo, '');
+  if (vaziosAntes.length) throw new Error('ABORTA: ' + vaziosAntes.length + ' campos undefined nao seriam escritos no registo: ' + JSON.stringify(vaziosAntes) + ' - a prosa ao lado prometeria uma leitura que nao houve');
+  registo.guarda_de_campos_vazios = { verificado: true, caminhos_vazios: vaziosAntes.length, sujo_do_fixture: guardaFx.sujo.length, limpo_do_fixture: guardaFx.limpo.length };
   const vermelhos = Object.entries(portoes).filter(([, v]) => !v.passou).map(([k]) => k);
   if (vermelhos.length) {
     registo.veredito = 'P206_AR_VERMELHO ' + total.ok + '/' + total.falha;
@@ -273,7 +306,7 @@ const main = async () => {
   }
   registo.veredito = 'P206_AR_OK ' + total.ok + '/' + total.falha;
   writeFileSync(EV, JSON.stringify(registo, null, 2) + '\n');
-  console.log(registo.veredito + ' · ar=' + base + ' · shell=' + shell.md5.slice(0, 12) + '/' + shell.bytes + ' B · manifesto=' + man.status + '/' + man.bytes + ' name=' + manJson.name + '/' + manJson.short_name + ' · activos ' + noAr.filter((a) => a.status === 200).length + '/' + noAr.length + ' a 200 · og_site_name=' + og.presente + ' · divergencias_ar_vs_candidata=' + divergencias.length);
+  console.log(registo.veredito + ' · ar=' + base + ' · shell=' + shell.md5.slice(0, 12) + '/' + shell.bytes + ' B · manifesto=' + man.status + '/' + man.bytes + ' name=' + manJson.name + '/' + manJson.short_name + ' · activos ' + noAr.filter((a) => a.status === 200).length + '/' + noAr.length + ' a 200 · og_site_name=' + og.presente + ' · divergencias_ar_vs_candidata=' + divergencias.length + ' · campos_vazios_no_registo=' + registo.guarda_de_campos_vazios.caminhos_vazios + ' fixture_sujo=' + guardaFx.sujo.length + ' fixture_limpo=' + guardaFx.limpo.length);
   process.exit(0);
 };
 main().catch((e) => { console.error('ABORTA: ' + e.message); process.exit(1); });
