@@ -1,0 +1,65 @@
+{
+  "o_que_prova": "os quatro ramos da guarda de marca do p212: ausencia, repeticao, verde, recusa de replicacao",
+  "o_que_NAO_prova": "a higiene do bloco (essa e do p173) nem a unicidade da ancora no verbete verdadeiro",
+  "em": "2026-11-29T10:17:56.850Z",
+  "raiz": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta",
+  "dir": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/p213-fixture-sm99z9j30",
+  "contagens_fixture": {
+    "ausente_no_bloco": 0,
+    "unica_no_bloco": 1,
+    "repetida_no_bloco": 6,
+    "unica_no_verbete_base": 0
+  },
+  "emissor": {
+    "anexo_bytes": 5842,
+    "anexo_md5": "afbdd177",
+    "peca_bytes": 6958,
+    "peca_md5": "86f8b6e4",
+    "bloco_bytes": 3427,
+    "verbete_base_bytes": 139271
+  },
+  "casos": [
+    {
+      "caso": "a_marca_fora_do_bloco",
+      "exit": 1,
+      "aborta": "",
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "bate": false,
+      "esperava": "aborto em [a marca nao aparece no bloco] com disco inalterado"
+    },
+    {
+      "caso": "d_marca_repetida_no_bloco",
+      "exit": 1,
+      "aborta": "",
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "bate": false,
+      "esperava": "aborto em [vezes no bloco, esperava 1] com disco inalterado"
+    },
+    {
+      "caso": "b_verde_na_base_sem_marca",
+      "exit": 1,
+      "aborta": "",
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "esperava": "exit 0 com ocorrencia unica, acrescentou uma, prefixo e sufixo intactos, disco alterado",
+      "bate": false
+    },
+    {
+      "caso": "c_replicacao_recusada",
+      "exit": 1,
+      "aborta": "",
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "bate": false,
+      "esperava": "aborto em [a marca desta volta ja existe no verbete] com disco inalterado"
+    }
+  ],
+  "ok": 0,
+  "vermes": 4
+}

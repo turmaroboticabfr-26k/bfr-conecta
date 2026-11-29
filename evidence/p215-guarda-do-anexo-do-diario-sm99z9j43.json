@@ -1,0 +1,85 @@
+{
+  "o_que_prova": "os quatro ramos da guarda do anexo de adendo ao diario doem o que a peca declara, e o ramo verde reproduz o anexo real byte a byte",
+  "o_que_NAO_prova": "nao julga o texto do adendo, so a maquina que o anexa; os verdes valem no instante em que foram tirados",
+  "emissor": {
+    "peca_bytes": 6014,
+    "peca_md5": "5bf2abf4",
+    "fixture_bytes": 6929,
+    "fixture_md5": "955233a4",
+    "bloco_bytes": 3916,
+    "bloco_md5": "be461518",
+    "base_bytes": 2001135,
+    "base_md5": "8852aec6",
+    "posdiario_bytes": 2005052,
+    "posdiario_md5": "9c93b3ee"
+  },
+  "contagem_das_agulhas_no_bloco": {
+    "ausente": 0,
+    "repetida": 7,
+    "marca": 1
+  },
+  "casos": [
+    {
+      "id": "a_agulha_fora_do_bloco",
+      "agulha": "zz_agulha_que_nao_existe_neste_bloco_zz",
+      "agulha_no_bloco": 0,
+      "exit": 1,
+      "aborta_nomeado": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 132,
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "bytes_diario": 2001135,
+      "md5_diario_depois": "8852aec6",
+      "primeira_linha_de_veredicto": "",
+      "bate": true
+    },
+    {
+      "id": "b_agulha_repetida_no_bloco",
+      "agulha": "bloco",
+      "agulha_no_bloco": 7,
+      "exit": 1,
+      "aborta_nomeado": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 63,
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "bytes_diario": 2001135,
+      "md5_diario_depois": "8852aec6",
+      "primeira_linha_de_veredicto": "",
+      "bate": true
+    },
+    {
+      "id": "c_diario_que_ja_tem_a_marca_recusa",
+      "agulha": "marca_ocorrencias_depois=0",
+      "agulha_no_bloco": 1,
+      "exit": 1,
+      "aborta_nomeado": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 82,
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "bytes_diario": 2005052,
+      "md5_diario_depois": "9c93b3ee",
+      "primeira_linha_de_veredicto": "",
+      "bate": true
+    },
+    {
+      "id": "d_verde_na_base_sem_marca",
+      "agulha": "marca_ocorrencias_depois=0",
+      "agulha_no_bloco": 1,
+      "exit": 0,
+      "aborta_nomeado": null,
+      "stderr_bytes": 0,
+      "stdout_bytes": 807,
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": false,
+      "bytes_diario": 2005052,
+      "md5_diario_depois": "9c93b3ee",
+      "primeira_linha_de_veredicto": "diario=C:\\Users\\pcmac\\Documents\\Qoder\\2026-11-15\\2e9c4296\\p215-fixture-volta18-sm99z9j42\\d_verde_na_base_sem_marca\\diario.md",
+      "bate": true
+    }
+  ],
+  "vermes": 0,
+  "bate": "4/0"
+}

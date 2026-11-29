@@ -1,0 +1,81 @@
+{
+  "o_que_prova": "os quatro ramos da guarda de marca do p212: ausencia, repeticao, verde, recusa de replicacao",
+  "o_que_NAO_prova": "a higiene do bloco (essa e do p173) nem a unicidade da ancora no verbete verdadeiro",
+  "em": "2026-11-29T10:19:30.811Z",
+  "raiz": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta",
+  "dir": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/p213-fixture-sm99z9j32",
+  "contagens_fixture": {
+    "ausente_no_bloco": 0,
+    "unica_no_bloco": 1,
+    "repetida_no_bloco": 6,
+    "unica_no_verbete_base": 0
+  },
+  "emissor": {
+    "anexo_bytes": 6074,
+    "anexo_md5": "ed502229",
+    "peca_bytes": 7601,
+    "peca_md5": "31a03c06",
+    "bloco_bytes": 3427,
+    "verbete_base_bytes": 139271
+  },
+  "casos": [
+    {
+      "caso": "a_marca_fora_do_bloco",
+      "exit": 1,
+      "aborta": "ABORTA: a marca nao aparece no bloco, logo a guarda de nao-duplicacao nao morderia nada: [Volta dezoito, o comite das duas re]",
+      "stderr_bytes": 0,
+      "stderr_primeira_linha": "",
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "esperava": "aborto em [a marca nao aparece no bloco] com disco inalterado",
+      "bate": true
+    },
+    {
+      "caso": "d_marca_repetida_no_bloco",
+      "exit": 1,
+      "aborta": "ABORTA: a marca aparece 6 vezes no bloco, esperava 1: [comite]",
+      "stderr_bytes": 0,
+      "stderr_primeira_linha": "",
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "md5_antes": "0586efb9",
+      "md5_depois": "0586efb9",
+      "esperava": "aborto em [vezes no bloco, esperava 1] com disco inalterado",
+      "bate": true
+    },
+    {
+      "caso": "b_verde_na_base_sem_marca",
+      "exit": 0,
+      "aborta": "",
+      "stderr_bytes": 0,
+      "stderr_primeira_linha": "",
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": false,
+      "md5_antes": "0586efb9",
+      "md5_depois": "fc3f0a78",
+      "marca_ocorrencias_no_bloco": "1",
+      "marca_acrescentou_uma": "true",
+      "prefixa_inalterada": "true",
+      "sufixa_inalterada": "true",
+      "esperava": "exit 0 com ocorrencia unica, acrescentou uma, prefixo e sufixo intactos, disco alterado",
+      "bate": true
+    },
+    {
+      "caso": "c_replicacao_recusada",
+      "exit": 1,
+      "aborta": "ABORTA: a marca desta volta ja existe no verbete",
+      "stderr_bytes": 0,
+      "stderr_primeira_linha": "",
+      "saida_do_filho_vazia": false,
+      "disco_inalterado": true,
+      "md5_antes": "fc3f0a78",
+      "md5_depois": "fc3f0a78",
+      "esperava": "aborto em [a marca desta volta ja existe no verbete] com disco inalterado",
+      "bate": true
+    }
+  ],
+  "ok": 4,
+  "vermes": 0
+}
