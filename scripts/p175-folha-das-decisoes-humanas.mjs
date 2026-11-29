@@ -139,6 +139,18 @@ const DECISOES = [
         tocam: ['nada_fora_dos_meus_ficheiros'],
         custo: 'o corpo medido no ar ja lê o nome oficial, por isso esta saida nao muda byte de produto: fechar é declarar a escolha no ledger e re-conferir com a sonda do ar' },
     ] },
+  { id: 'PEN-04', pergunta: 'Os carregadores do Home do aluno passam a ter mensagem visível e anúncio acessível, ou a linha fica aberta com a causa medida?',
+    opcoes: [
+      { rotulo: 'publica a candidata do erro visível nos carregadores do aluno', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'e a frase de OK literal que a propria celula nomeia: antes dela ha escrita no fonte do pacote (o caminho de erro que o meu-espaco ja tem) e prova de browser com cadeia viva, e nada chega a quem usa sem publicar' },
+      { rotulo: 'escrever primeiro a candidata local, sem publicar', ancora: { tipo: 'minha_leitura' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'mexer no fonte do pacote e correr os portões offline: fica em disco, nao vai ao ar, por isso a linha continua ABERTA ate que a publicacao seja escolhida' },
+      { rotulo: 'manter a linha aberta com a causa medida', ancora: { tipo: 'minha_leitura' },
+        tocam: [NENHUMA_SUPERFICIE],
+        custo: 'o que esta provado de browser fica nos meus ficheiros: nenhuma escolha de interface e nenhum byte de produto, de banco ou de ar escrito nesta ronda' },
+    ] },
   { id: 'PEN-06', pergunta: 'O overlay executivo fica com escape por rota ou acabam os painéis legados?',
     opcoes: [
       { rotulo: 'manter o overlay com escape por rota', ancora: { tipo: 'tabela_12_1', entrada: 'RM-2.2' },
@@ -147,6 +159,18 @@ const DECISOES = [
       { rotulo: 'expor/remover os painéis legados', ancora: { tipo: 'tabela_12_1', entrada: 'RM-2.2' },
         tocam: ['bundle_do_app_publicar'],
         custo: 'tira regras e classes do pacote; abre superficie nova ao papel de direcao, por isso pede censo de portas depois de publicar' },
+    ] },
+  { id: 'PEN-07', pergunta: 'Onde vive a fila do modo offline da portaria e o que ela reconcilia ao voltar a ter rede?',
+    opcoes: [
+      { rotulo: 'decide o desenho do modo offline da portaria', ancora: { tipo: 'celula' },
+        tocam: [NENHUMA_SUPERFICIE],
+        custo: 'e a primeira das duas frases de OK literal da celula: escolhe onde a fila vive e o que ela reconcilia, e ate a escolha cair nada e escrito fora dos meus ficheiros' },
+      { rotulo: 'implementar é escrita no produto, e esta linha não se fecha por leitura', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'depois do desenho vem a escrita no fonte do pacote (fila, IndexedDB e reinicio do sync) e a publicacao da candidata; o banco nao entra enquanto a fila nao existir' },
+      { rotulo: 'declarar o offline adiado', ancora: { tipo: 'minha_leitura' },
+        tocam: [NENHUMA_SUPERFICIE],
+        custo: 'a linha continua NAO_IMPLEMENTADA por escolha e nao por falta de medicao: o painel passa a contar o offline como decisao adiada, com a grandeza dos ouvintes re-medida a cada ronda' },
     ] },
   { id: 'PEN-08', pergunta: 'Que dias contam como letivos (o sábado entra?) e onde está o corpo da função que falta?',
     opcoes: [
@@ -186,6 +210,21 @@ const DECISOES = [
       { rotulo: 'nada nela se pode provar por leitura', ancora: { tipo: 'celula' },
         tocam: ['nada_fora_dos_meus_ficheiros'],
         custo: 'manter ABERTA com a causa escrita; a leitura nao alcanga este eixo, e aliviar a frase seria mover a régua' },
+    ] },
+  { id: 'PEN-13', pergunta: 'O produto passa a ter aprovação administrativa de contas e, se sim, em que ordem vão os quatro degraus?',
+    opcoes: [
+      { rotulo: 'a decisão do dono se o produto passa a ter aprovação administrativa de contas', ancora: { tipo: 'celula' },
+        tocam: [NENHUMA_SUPERFICIE],
+        custo: 'sem esta escolha nenhum dos degraus seguintes e executavel: a celula ja mede que a transicao nao e iniciada por nenhume interface hoje, e o papel pending vem do DEFAULT da coluna' },
+      { rotulo: 'candidata e publicação', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'e o degrau da interface: escrita no fonte do pacote, prova de browser por papel e publicacao para que um aprovador a alcance; so tem sentido depois da funcao e do aprovador existirem' },
+      { rotulo: 'não existe aprovação administrativa', ancora: { tipo: 'celula' },
+        tocam: ['banco_ddl_ou_dml', 'auth_mint_ou_rotacao'],
+        custo: 'o caminho completo exige dois OKs antes do pacote: DDL com assinatura lida dos bytes, preflight e reversao para a transicao, e mint para a conta de aprovador' },
+      { rotulo: 'cada degrau com OK propio, na ordem do desenho', ancora: { tipo: 'minha_leitura' },
+        tocam: [NENHUMA_SUPERFICIE],
+        custo: 'nenhum dos quatro foi pedido nem dado: fica declarado o ordem esperada e zero escrita enquanto a decisao nao vier' },
     ] },
   { id: 'PEN-16', pergunta: 'O que é um relatório comparativo de rede, para quem vai e com que frequência?',
     opcoes: [
@@ -370,9 +409,17 @@ function leGrupoDeCaptura(caminho) {
   return { caminho, rotulo, ids: g[rotulo], familias: families, fora_do_grupo: families.filter((k) => k !== rotulo) };
 }
 
+// A gramatica do sufixo de ronda foi medida no disco antes de ser constante (varridos 6 828 nomes nas duas
+// directorias de prova): 1 032 cabiam na forma velha `sm<digitos><uma letra>` e 1 045 so na alargada — ou seja, a
+// velha era minoria e deixava de ler os nomes das rondas correntes, o que deu `registro:null, captura:null` no
+// portao em sm99z9je2. Exige-se digito logo apos `sm` porque a forma larga `sm[0-9a-z]+` apanhava `smoke`.
+const FONTE_SUFIXO = 'sm\\d+[0-9a-z]*';
+const RE_SUFIXO = new RegExp('-(' + FONTE_SUFIXO + ')\\.[a-z]+$');
+const RE_TROCA_SUFIXO = new RegExp('(' + FONTE_SUFIXO + ')(\\.[a-z]+)$');
+
 function sufixoDe(caminho) {
   if (!caminho) return null;
-  const m = String(caminho).split('/').pop().match(/-(sm\d+[a-z]?)\.[a-z]+$/);
+  const m = String(caminho).split('/').pop().match(RE_SUFIXO);
   return m ? m[1] : null;
 }
 
@@ -536,24 +583,32 @@ if (FIXTURES) {
     const q = monta(alvo.registro, alvo.grupo, CEL, alvo.tab, alvo.folha, alvo.caminhos).portoes.filter((x) => !x.passa).map((x) => x.nome);
     casos.push({ nome, quebras: q });
   };
+  // As linhas alvo sao nomeadas por id, nunca por indice: a folha e uma lista que cresce, e um fixture agarrado
+  // ao `folha[3]` passa a partir outra linha no dia em que alguem insere uma decisao nova — o caso continuaria
+  // verde sem julgar o que diz julgar.
+  const linha = (b, id) => {
+    const d = b.folha.find((x) => x.id === id);
+    if (!d) throw new Error('ABORTA FIXTURE: a linha ' + id + ' nao esta na folha, o caso deixou de ser constructivel');
+    return d;
+  };
   roda('saida_da_folha_fora_do_grupo', (b) => {
     b.folha.push({ id: 'PEN-99', pergunta: 'pergunta fabricada para o fixture', opcoes: [
       { rotulo: 'rotulo um', ancora: { tipo: 'minha_leitura' }, tocam: [NENHUMA_SUPERFICIE], custo: 'y' },
       { rotulo: 'rotulo dois', ancora: { tipo: 'minha_leitura' }, tocam: [NENHUMA_SUPERFICIE], custo: 'w' }] });
   });
   roda('linha_do_grupo_sem_folha', (b) => { b.folha = b.folha.slice(1); });
-  roda('id_repetido_na_folha', (b) => { b.folha.push(clone(b.folha[0])); });
-  roda('saida_inventada_fora_da_fonte', (b) => { b.folha[0].opcoes[0].rotulo = 'nome inventado por mim sem par no ledger'; });
-  roda('superficie_fora_do_vocabulario', (b) => { b.folha[1].opcoes[0].tocam = ['fogo']; });
+  roda('id_repetido_na_folha', (b) => { b.folha.push(clone(linha(b, 'PEN-03'))); });
+  roda('saida_inventada_fora_da_fonte', (b) => { linha(b, 'PEN-03').opcoes[0].rotulo = 'nome inventado por mim sem par no ledger'; });
+  roda('superficie_fora_do_vocabulario', (b) => { linha(b, 'PEN-13').opcoes[0].tocam = ['fogo']; });
   roda('superficie_repetida_na_declaraao', (b) => {
-    const s = b.folha[1].opcoes[0].tocam;
-    if (!s.length) throw new Error('ABORTA FIXTURE: a linha 2 saida 1 nao declara superficie, o caso de repeticao nao e constructivel');
-    b.folha[1].opcoes[0].tocam = [s[0], s[0]];
+    const s = linha(b, 'PEN-04').opcoes[0].tocam;
+    if (!s.length) throw new Error('ABORTA FIXTURE: a linha PEN-04 saida 1 nao declara superficie, o caso de repeticao nao e constructivel');
+    linha(b, 'PEN-04').opcoes[0].tocam = [s[0], s[0]];
   });
   roda('superficie_nenhuma_misturada_com_uma_real', (b) => {
-    const s = b.folha[1].opcoes[1].tocam;
-    if (!s.length || s[0] === NENHUMA_SUPERFICIE) throw new Error('ABORTA FIXTURE: a linha 2 saida 2 nao declara superficie real, o caso de mistura nao e constructivel');
-    b.folha[1].opcoes[1].tocam = [NENHUMA_SUPERFICIE].concat(s);
+    const s = linha(b, 'PEN-13').opcoes[1].tocam;
+    if (!s.length || s[0] === NENHUMA_SUPERFICIE) throw new Error('ABORTA FIXTURE: a linha PEN-13 saida 2 nao declara superficie real, o caso de mistura nao e constructivel');
+    linha(b, 'PEN-13').opcoes[1].tocam = [NENHUMA_SUPERFICIE].concat(s);
   });
   // As duas meias do texto varrido (rotulo e custo) precisam de caso proprio: uma regua alargada so e alargada
   // para a metade que um fixture faz disparar.
@@ -580,9 +635,9 @@ if (FIXTURES) {
     if (!tiravel.length) throw new Error('ABORTA FIXTURE: nenhuma familia derivada (' + JSON.stringify(deriv) + ') esta entre as lidas ' + JSON.stringify(lidas) + ' — o caso nao e constructivel');
     b.grupo = Object.assign({}, b.grupo, { familias: lidas.filter((f) => f !== tiravel[0]) });
   });
-  roda('saida_unica_na_linha', (b) => { b.folha[3].opcoes = [clone(b.folha[3].opcoes[0])]; });
-  roda('pergunta_curta_demais', (b) => { b.folha[4].pergunta = 'oi?'; });
-  roda('linha_so_com_minha_leitura', (b) => { b.folha[5].opcoes.forEach((o, i) => { o.ancora = { tipo: 'minha_leitura' }; o.rotulo = 'rotulo ' + i; }); });
+  roda('saida_unica_na_linha', (b) => { const d = linha(b, 'PEN-07'); d.opcoes = [clone(d.opcoes[0])]; });
+  roda('pergunta_curta_demais', (b) => { linha(b, 'PEN-08').pergunta = 'oi?'; });
+  roda('linha_so_com_minha_leitura', (b) => { linha(b, 'PEN-09').opcoes.forEach((o, i) => { o.ancora = { tipo: 'minha_leitura' }; o.rotulo = 'rotulo ' + i; }); });
   roda('linhas_da_folha_constam_fechadas_no_registo', (b) => {
     const r = clone(registro); const mov = r.abertas.filter((a) => a.id === 'PEN-03' || a.id === 'PEN-06');
     r.abertas = r.abertas.filter((a) => a.id !== 'PEN-03' && a.id !== 'PEN-06');
@@ -591,7 +646,7 @@ if (FIXTURES) {
   });
   roda('grupo_lido_com_ids_de_outro_grupo', (b) => { const g = clone(grupo); g.ids = ['PEN-01', 'PEN-02']; b.grupo = g; });
   roda('tabela_de_insumos_ignorada', (b) => { b.tab = []; });
-  roda('rondas_diferentes_em_registro_e_captura', (b) => { b.caminhos = { registro: b.caminhos.registro, captura: b.caminhos.captura.replace(/-sm\d+[a-z]?\./, '-sm99z.') }; });
+  roda('rondas_diferentes_em_registro_e_captura', (b) => { b.caminhos = { registro: b.caminhos.registro, captura: b.caminhos.captura.replace(RE_TROCA_SUFIXO, 'sm00r0$2') }; });
   roda('nada_mudado_nao_dispara', null);
   const negativos = casos.filter((c) => c.nome === 'nada_mudado_nao_dispara');
   const deviam = casos.filter((c) => c.nome !== 'nada_mudado_nao_dispara');
