@@ -54,8 +54,18 @@ const REGRAS = {
     passou: d.com_um_byte_a_mais_igual === false && d.repeticao_da_mesma_rota_igual === true,
     detalhe: d,
   }),
+  // As chaves lidas tem de ser as que o chamador escreve. Desde a divisao por marcador (sm109za) o produtor
+  // passou a escrever bundles_lidos_brutos e bundles_publicaveis, e esta regra ficou a ler bundles_lidos:
+  // `undefined > 0` e falso em qualquer corrida, pelo que sm109za, sm113a e sm114e deram vermelho com as
+  // condicoes todas satisfeitas (maximo 148 contra 148 publicado, lista de acima-do-publicado vazia).
+  // Uma clausula por eixo, e so as que tem corrida legitima em que mudam: as que a linha 164 ja garante nao
+  // entram, porque um portao sem positivo nao mede nada.
   R5_os_bundles_em_disco_sao_contados_por_numero_e_o_maximo_nao_excede_o_publicado: (d) => ({
-    passou: d.bundles_lidos > 0 && Number.isInteger(d.maximo_bundle) && d.bundles_acima_do_publicado instanceof Array && d.maximo_bundle <= d.version_publicada,
+    passou: Number.isInteger(d.bundles_lidos_brutos) && d.bundles_lidos_brutos > 0
+      && Number.isInteger(d.bundles_publicaveis)
+      && d.bundles_recusados_por_nome instanceof Array && d.bundles_acima_do_publicado instanceof Array
+      && Number.isInteger(d.maximo_bundle) && Number.isInteger(d.version_publicada)
+      && d.maximo_bundle <= d.version_publicada,
     detalhe: d,
   }),
   R6_a_lista_de_linhas_que_pedem_publicacao_rederive_do_censo_e_confrontada_com_o_p171: (d) => ({
@@ -81,6 +91,15 @@ const REGRAS = {
   R10_a_classe_de_recusa_divide_por_marcador_e_nao_por_numero_do_nome: (d) => ({
     passou: /^VERMELHO-/.test(String(d.marcador_no_recusado)) && /^ANTERIOR-/.test(String(d.marcador_no_substituido))
       && d.marcador_no_nome_limpo === null && d.marcador_so_com_numero === null && d.publicaveis_em_disco > 0,
+    detalhe: d,
+  }),
+  // O defeito da R5 e de vocabulario entre predicado e produtor, nao do mundo: um renomear de campo deixa o
+  // portao vermelho para sempre e nenhum dos outros portoes o ve. A regra passa a existir para a classe, com
+  // o fixture que dispara impresso na mesma corrida — sem caso positivo seria mais uma assercao decorativa.
+  R11_nenhuma_regra_le_um_campo_que_o_seu_detalhe_nao_escreve: (d) => ({
+    passou: d.regras_com_campo_fora_do_detalhe instanceof Array && d.regras_com_campo_fora_do_detalhe.length === 0
+      && d.regras_sem_detalhe instanceof Array && d.regras_sem_detalhe.length === 0
+      && d.fixture_partido_dispara === true && d.fixture_inteiro_nao_dispara === true,
     detalhe: d,
   }),
 };
@@ -232,6 +251,36 @@ checa('R9', REGRAS.R9_a_guarda_de_campos_undefined_tem_a_regra_nos_dois_sentidos
   sujo_dispara: caminhosIndefinidos(sujo, '').length === 1, limpo_nao_dispara: caminhosIndefinidos(limpo, '').length === 0, caminhos_no_registo: 0,
 }));
 
+// Detector de campo fora do detalhe: re-invoca cada regra sobre o detalhe que ela propria devolveu, com um
+// proxy que regista os nomes pedidos que o objecto nao tem. Nao julga o ar — julga se o vocabulario do predicado
+// bate com o do produtor, que e a familia do defeito da R5. Os dois fixtures dao o positivo e o negativo na
+// mesma corrida: sem o caso que dispara, a regra seria mais um verde que nunca poderia falhar.
+const camposForaDoDetalhe = (regra, detalhe) => {
+  const lidos = [];
+  regra(new Proxy(detalhe, { get: (t, k) => { if (typeof k === 'string' && !(k in t)) lidos.push(k); return t[k]; } }));
+  return [...new Set(lidos)];
+};
+const FIX_PREDICADO = (d) => ({ passou: d.campo_fora_do_detalhe === undefined, detalhe: d });
+const fixPartido = camposForaDoDetalhe(FIX_PREDICADO, {});
+const fixInteiro = camposForaDoDetalhe(FIX_PREDICADO, { campo_fora_do_detalhe: undefined });
+const regrasComCampoFora = Object.entries(REGRAS)
+  .filter(([nome]) => portoes[nome] && portoes[nome].detalhe && typeof portoes[nome].detalhe === 'object')
+  .map(([nome, regra]) => ({ regra: nome, campos: camposForaDoDetalhe(regra, portoes[nome].detalhe) }))
+  .filter((x) => x.campos.length > 0);
+const NOME_R11 = nomes[10];
+// O denominador da varredura: uma regra definida no objecto e nunca chamada ficaria fora da lista de campos
+// fora do detalhe, pelo que as regras sem detalhe impresso nomeiam-se e a regra julga-as vazias.
+const regrasSemDetalhe = nomes.filter((nome) => nome !== NOME_R11 && (!portoes[nome] || !portoes[nome].detalhe || typeof portoes[nome].detalhe !== 'object'));
+const detalheR11 = {
+  regras_varridas: nomes.length, regras_sem_detalhe: regrasSemDetalhe,
+  fixture_partido_dispara: fixPartido.length === 1 && fixPartido[0] === 'campo_fora_do_detalhe',
+  fixture_inteiro_nao_dispara: fixInteiro.length === 0,
+  regras_com_campo_fora_do_detalhe: regrasComCampoFora,
+};
+const camposDaPropriaR11 = camposForaDoDetalhe(REGRAS[NOME_R11], detalheR11);
+if (camposDaPropriaR11.length) regrasComCampoFora.push({ regra: NOME_R11, campos: camposDaPropriaR11 });
+checa('R11', REGRAS[NOME_R11](detalheR11));
+
 const vermelhos = Object.entries(portoes).filter(([, v]) => !v.passou).map(([k]) => k);
 const registo = {
   peca: 'scripts/p211-porta-da-publicacao-contra-o-ar.mjs', sufixo: SUF, em: new Date().toISOString(),
@@ -267,6 +316,7 @@ const registo = {
     'a particao entre as linhas que so pedem publicacao e as que pedem publicacao com mais uma familia e uma soma por lista, nao um agregado',
     'os carimbos dos registos lidos caem com regex que aceita o recuo que os dois emissores escrevem (stringify com null, 2) — assume-los compactos deu aborto na primeira corrida desta peca',
     'o classificador de recusa tem os quatro eixos provados por fixture: os dois marcadores recusam, um nome limpo e um nome que so difere pelo numero nao recusam',
+    'nenhuma regra le um campo que o seu proprio detalhe nao escreve, e o detector que o afirma tem o caso positivo e o negativo impressos na mesma corrida',
   ],
   o_que_NAO_prova: [
     'que o ar mude neste segundo: a identidade do ar o carimbo do registo HTTP escolhido, e esta peca no faz rede',
