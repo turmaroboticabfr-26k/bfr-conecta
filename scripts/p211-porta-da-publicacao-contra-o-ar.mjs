@@ -11,7 +11,9 @@
 //  (a) a shell servida, o hash que o diario de publicacao mais novo conferiu e o index.html da candidata de
 //      numero mais alto tem de ser o MESMO bytes, medidos por tres rotas independentes;
 //  (b) um bundle ou candidata com numero MAIOR do que o ultimo diario publicado e o unico formato de
-//      «publicacao pendurada» que existe — se a lista for vazia, a porta nao tem objecto executavel;
+//      «publicacao pendurada» que existe — se a lista for vazia, a porta nao tem objecto executavel. A lista
+//      le-se só dos bundles PUBLICAVEIS: um directorio cujo nome traz marcador de recusa (VERMELHO- ou
+//      ANTERIOR-) e uma corrida chumbada, nao um built, e sai em campo proprio com os nomes.
 //  (c) as linhas que pedem publicacao lem-se do censo mais novo, e o conjunto re-derivado do censo e
 //      confrontado com a lista do p171: divergir e vermelho com os dois lados nomeados, nunca harmonizado.
 //
@@ -71,6 +73,14 @@ const REGRAS = {
   }),
   R9_a_guarda_de_campos_undefined_tem_a_regra_nos_dois_sentidos: (d) => ({
     passou: d.sujo_dispara === true && d.limpo_nao_dispara === true && d.caminhos_no_registo === 0,
+    detalhe: d,
+  }),
+  // Os dois sentidos do marcador sao fixtures: um nome marcado tem de dar recusa, um nome limpo e um nome que
+  // so difere pelo numero nao podem dar. Exigir recusados nao-vazios seria o portao que proibe a classe
+  // legitima (o dia em que os directorios recusados sairem da raiz a peca rebentaria por nada).
+  R10_a_classe_de_recusa_divide_por_marcador_e_nao_por_numero_do_nome: (d) => ({
+    passou: /^VERMELHO-/.test(String(d.marcador_no_recusado)) && /^ANTERIOR-/.test(String(d.marcador_no_substituido))
+      && d.marcador_no_nome_limpo === null && d.marcador_so_com_numero === null && d.publicaveis_em_disco > 0,
     detalhe: d,
   }),
 };
@@ -137,15 +147,40 @@ rmSync(tmp, { force: true });
 checa('R4', REGRAS.R4_a_regua_do_hash_tem_dente_uma_copia_com_um_byte_a_mais_nao_pode_igualar({ repeticao_da_mesma_rota_igual: igualRepetido, com_um_byte_a_mais_igual: igualComSobra, bytes_da_sobra: 1 }));
 
 const dirsBundle = listaDe((f) => /^worker-deploy-v\d+/.test(f));
-const numsBundle = dirsBundle.map((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/)).filter((n) => Number.isInteger(n));
+// Um directorio cujo nome traz marcador de recusa nao e um built publicavel: e a corrida que um portao
+// chumbou, guardada como evidencia. Na corrida sm109z o meu `worker-deploy-v148-produto-uniesco.VERMELHO-sm109x`
+// entrou na lista e a porta passou a dizer que tinha 3 objectos quando tem 2, e o directorio do numero maximo
+// ficou escolhido pela ordem do ls entre dois nomes com o mesmo numero. A familia define-se pelo marcador lido
+// no nome, nunca por lista lembrada, e cada nome sai impresso com a classe para um erro se localizar por nome.
+const MARCADOR_DE_RECUSA = /(?:^|[-.])((?:VERMELHO|ANTERIOR)-[A-Za-z0-9.-]+)$/;
+const marcadorDeRecusa = (f) => { const m = MARCADOR_DE_RECUSA.exec(f); return m ? m[1] : null; };
+const classeDeBundle = dirsBundle.map((f) => ({ nome: f, marcador: marcadorDeRecusa(f), publicavel: marcadorDeRecusa(f) === null }));
+const bundlesPublicaveis = classeDeBundle.filter((b) => b.publicavel).map((b) => b.nome);
+const bundlesRecusados = classeDeBundle.filter((b) => b.marcador !== null).map((b) => ({ nome: b.nome, marcador: b.marcador }));
+if (!bundlesPublicaveis.length) throw new Error('ABORTA: nenhum bundle sem marcador de recusa em disco — a porta ficaria vazia por classificacao, nao por medida');
+const numsBundle = bundlesPublicaveis.map((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/)).filter((n) => Number.isInteger(n));
 const maxBundle = Math.max.apply(null, numsBundle);
-const acimaPublicadoBundle = dirsBundle.filter((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/) > DIARIO.n);
-const esperadoMax = join(REPO, 'worker-deploy-v' + maxBundle + '-' + (dirsBundle.filter((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/) === maxBundle)[0] || '').replace(/^worker-deploy-v\d+-?/, ''), 'esperado-v' + maxBundle + '.json');
+const dirsMaxBundle = bundlesPublicaveis.filter((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/) === maxBundle);
+if (dirsMaxBundle.length !== 1) throw new Error('ABORTA: ' + dirsMaxBundle.length + ' bundles publicaveis com o numero maximo v' + maxBundle + ' (' + dirsMaxBundle.join(', ') + ') — a comparacao so pode ser contra uma, nunca contra a primeira do ls');
+const acimaPublicadoBundle = bundlesPublicaveis.filter((f) => numeroDoNome(f, /^worker-deploy-v(\d+)/) > DIARIO.n);
+const esperadoMax = join(REPO, dirsMaxBundle[0], 'esperado-v' + maxBundle + '.json');
 let md5EsperadoMax = null;
 if (existsSync(esperadoMax)) { const e = JSON.parse(readFileSync(esperadoMax, 'utf8')); md5EsperadoMax = e.htmlMd5 || null; }
 checa('R5', REGRAS.R5_os_bundles_em_disco_sao_contados_por_numero_e_o_maximo_nao_excede_o_publicado({
-  bundles_lidos: dirsBundle.length, maximo_bundle: maxBundle, version_publicada: DIARIO.n, bundles_acima_do_publicado: acimaPublicadoBundle,
+  bundles_lidos_brutos: dirsBundle.length, bundles_publicaveis: bundlesPublicaveis.length,
+  bundles_recusados_por_nome: bundlesRecusados, maximo_bundle: maxBundle, directoria_maxima: dirsMaxBundle[0],
+  version_publicada: DIARIO.n, bundles_acima_do_publicado: acimaPublicadoBundle,
   esperado_lido: existsSync(esperadoMax) ? esperadoMax.replace(REPO + '/', '') : null, htmlMd5_esperado: md5EsperadoMax,
+}));
+// Os quatro eixos do marcador: VERMELHO e ANTERIOR recusam, um nome limpo e um nome que so difere pelo numero
+// nao recusam. O ultimo eixo e o do sobre-refugo — um classificador que recusasse tudo daria uma porta vazia
+// com boa aparencia. A lista de recusados imprime-se mesmo vazia, porque zero recusados em disco e legitimo.
+checa('R10', REGRAS.R10_a_classe_de_recusa_divide_por_marcador_e_nao_por_numero_do_nome({
+  marcador_no_recusado: marcadorDeRecusa('worker-deploy-v149-produto-uniesco.VERMELHO-sm99z'),
+  marcador_no_substituido: marcadorDeRecusa('worker-deploy-v146-cracha-uniesco-ANTERIOR-b20'),
+  marcador_no_nome_limpo: marcadorDeRecusa('worker-deploy-v149-produto-uniesco'),
+  marcador_so_com_numero: marcadorDeRecusa('worker-deploy-v149'),
+  recusados_em_disco: bundlesRecusados, publicaveis_em_disco: bundlesPublicaveis.length,
 }));
 
 // (c) as linhas que pedem publicacao: re-derivadas do censo mais novo e confrontadas com o p171
@@ -206,7 +241,9 @@ const registo = {
   ar_lido_do_registo: { registo: 'evidence/' + p206[0].f, em: P206.em, versao_no_ar: P206.versao_no_ar, url: P206.url, shell_md5: md5Ar, shell_bytes: bytesAr },
   disco: {
     candidatas_lidas: dirsCand.length, maximo: maxCand, directoria_maxima: DIR_CAND, index_html_md5: md5Cand, index_html_bytes: bytesCand,
-    candidatas_acima_do_publicado: acimaPublicadoCand, bundles_lidos: dirsBundle.length, maximo_bundle: maxBundle,
+    candidatas_acima_do_publicado: acimaPublicadoCand, bundles_lidos_brutos: dirsBundle.length,
+    bundles_publicaveis: bundlesPublicaveis.length, bundles_recusados_por_nome: bundlesRecusados,
+    maximo_bundle: maxBundle, directoria_maxima_bundle: dirsMaxBundle[0],
     bundles_acima_do_publicado: acimaPublicadoBundle, esperado_do_maximo: { caminho: existsSync(esperadoMax) ? esperadoMax.replace(REPO + '/', '') : null, htmlMd5: md5EsperadoMax },
   },
   linhas: {
@@ -217,18 +254,25 @@ const registo = {
     com_mais_um_ok: comMaisUmOk, contam_com_mais_um_ok: comMaisUmOk.length,
     so_no_censo: pedemPublicacao.filter((x) => grupoP171.indexOf(x) < 0), so_no_p171: grupoP171.filter((x) => pedemPublicacao.indexOf(x) < 0),
   },
-  objecto_executavel: { contam: executaveis.length, ids: executaveis, ha_built_por_publicar: haBuiltPorPublicar },
+  objecto_executavel: {
+    contam: executaveis.length, ids: executaveis, ha_built_por_publicar: haBuiltPorPublicar,
+    de_candidatas_acima: acimaPublicadoCand.length, de_bundles_publicaveis_acima: acimaPublicadoBundle.length,
+    recusados_fora_da_conta: bundlesRecusados.length,
+  },
   o_que_prova: [
     'a shell servida, a conferencia do diario de publicacao e o index.html da candidata de numero maximo sao o mesmo bytes, por tres rotas que nao se citam entre si',
-    'nenhuma directora de candidata nem de bundle tem numero acima do ultimo diario de publicacao, que e a unica forma que um deploy pendurado tem em disco',
+    'o numero maximo dos bundles PUBLICAVEIS e confrontado com o ultimo diario, e os directorios recusados por marcador de nome sao listados a parte em vez de entrarem na conta',
+    'o directorio do numero maximo e unico por nome antes de qualquer comparacao, e a escolha nunca e a primeira saida do ls',
     'o conjunto das linhas que exigem OK de publicacao re-derivado do censo mais novo e bate com a lista do artefacto do p171, ou entao os dois lados ficam nomeados',
     'a particao entre as linhas que so pedem publicacao e as que pedem publicacao com mais uma familia e uma soma por lista, nao um agregado',
     'os carimbos dos registos lidos caem com regex que aceita o recuo que os dois emissores escrevem (stringify com null, 2) — assume-los compactos deu aborto na primeira corrida desta peca',
+    'o classificador de recusa tem os quatro eixos provados por fixture: os dois marcadores recusam, um nome limpo e um nome que so difere pelo numero nao recusam',
   ],
   o_que_NAO_prova: [
     'que o ar mude neste segundo: a identidade do ar o carimbo do registo HTTP escolhido, e esta peca no faz rede',
     'que uma candidata nova resolveria alguma das linhas: as linhas precisam primeiro de bytes de produto, e isso no se mede aqui',
     'o que um navegador instalado mostra, nem o conteudo de nenhum body — aqui ficam hash, bytes e cdigos de estado',
+    'por que razao um directorio foi recusado: o marcador so diz que um portao o chumbou ou substituiu, e a causa vive no registo da corrida que o recusou',
   ],
   portoes, total,
 };

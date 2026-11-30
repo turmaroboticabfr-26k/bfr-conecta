@@ -1,0 +1,461 @@
+{
+ "peca": "scripts/p245-portoes-offline-da-v148.mjs",
+ "sufixo": "sm109y",
+ "em": "2026-11-30T18:12:24.572Z",
+ "emissor_bytes": 33322,
+ "emissor_md5": "8b427ca2c01174e6535af79828f114ac",
+ "pergunta": "o produto v148 e os bytes do ar mais as operacoes declaradas - medido por re-aplicacao independente, por segunda engine e pelo pre-voo",
+ "entradas": {
+  "derivacao": "evidence/p244-derivacao-da-v148-sm109h.json",
+  "ar_http": "evidence/p206-activos-do-ar-por-http-sm109n.json",
+  "porta": "evidence/p211-porta-da-publicacao-contra-o-ar-sm109n.json",
+  "sufixo_da_engina": "sm109ye",
+  "base": "bfr-candidata-v147-renome-uniesco/index.html",
+  "produto": "bfr-candidata-v148-produto-uniesco\\index.html",
+  "operacoes": 20
+ },
+ "pegadas_dos_emissores": {
+  "p244": {
+   "peca": "scripts/p244-derivador-da-v148-produto-uniesco.mjs",
+   "md5_lido": "f4e3b99779c04ff61204ebcd1740373b",
+   "md5_no_disco": "f4e3b99779c04ff61204ebcd1740373b",
+   "bytes_lidos": 73423,
+   "bytes_no_disco": 73423
+  },
+  "p206": {
+   "peca": "scripts/p206-activos-do-ar-por-http.mjs",
+   "md5_lido": "b8791fc511fc1ff4905eda2b46896b79",
+   "md5_no_disco": "b8791fc511fc1ff4905eda2b46896b79",
+   "bytes_lidos": 28723,
+   "bytes_no_disco": 28723
+  },
+  "p211": {
+   "peca": "scripts/p211-porta-da-publicacao-contra-o-ar.mjs",
+   "md5_lido": "f229006ad46a4f27a69477be960414d4",
+   "md5_no_disco": "f229006ad46a4f27a69477be960414d4",
+   "bytes_lidos": 19711,
+   "bytes_no_disco": 19711
+  },
+  "p243_ar": {
+   "peca": "scripts/p243-regua-dos-ganchos-e-dos-escritores.mjs",
+   "md5_lido": "a6c14e1430e2e3c8bff04c60cd4f6d8e",
+   "md5_no_disco": "a6c14e1430e2e3c8bff04c60cd4f6d8e",
+   "bytes_lidos": 48162,
+   "bytes_no_disco": 48162
+  }
+ },
+ "medido": {
+  "base": {
+   "bytes": 3604318,
+   "md5": "89b945ce283359b295f4a30d2d23a413",
+   "linhas": 29420
+  },
+  "produto": {
+   "bytes": 3604277,
+   "md5": "901119c038e8aaba6f1220a5ba2bec04",
+   "linhas": 29433
+  }
+ },
+ "eixos_das_duas_enginas": [
+  {
+   "eixo": "ganchos",
+   "modo": "igualdade",
+   "da_peca_de_derivacao": 43,
+   "da_engina": 43,
+   "bate": true,
+   "antes_na_base": 56
+  },
+  {
+   "eixo": "setInterval",
+   "modo": "igualdade",
+   "da_peca_de_derivacao": 41,
+   "da_engina": 41,
+   "bate": true,
+   "antes_na_base": 43
+  },
+  {
+   "eixo": "linhas_de_1200",
+   "modo": "igualdade",
+   "da_peca_de_derivacao": 11,
+   "da_engina": 11,
+   "bate": true,
+   "antes_na_base": 12
+  },
+  {
+   "eixo": "body",
+   "modo": "impresso",
+   "da_peca_de_derivacao": 9,
+   "da_engina": 9,
+   "bate": null,
+   "antes_na_base": 22
+  }
+ ],
+ "portoes": [
+  {
+   "nome": "P1_a_derivacao_esta_verde_e_a_inversao_bate",
+   "modo": "igualdade",
+   "esperado": "P244_VERDE + inversao true",
+   "obtido": "P244_VERDE + true",
+   "ok": true,
+   "detalhe": {
+    "veredito_lido": "P244_VERDE",
+    "inversao": {
+     "bate": true,
+     "em": null,
+     "md5_restaurado": "89b945ce283359b295f4a30d2d23a413",
+     "md5_da_base": "89b945ce283359b295f4a30d2d23a413"
+    }
+   }
+  },
+  {
+   "nome": "P2_a_pegada_dos_quatro_emissores_bate_com_o_disco",
+   "modo": "igualdade",
+   "esperado": "0",
+   "obtido": "0",
+   "ok": true,
+   "detalhe": {
+    "pegadas": {
+     "p244": {
+      "peca": "scripts/p244-derivador-da-v148-produto-uniesco.mjs",
+      "md5_lido": "f4e3b99779c04ff61204ebcd1740373b",
+      "md5_no_disco": "f4e3b99779c04ff61204ebcd1740373b",
+      "bytes_lidos": 73423,
+      "bytes_no_disco": 73423
+     },
+     "p206": {
+      "peca": "scripts/p206-activos-do-ar-por-http.mjs",
+      "md5_lido": "b8791fc511fc1ff4905eda2b46896b79",
+      "md5_no_disco": "b8791fc511fc1ff4905eda2b46896b79",
+      "bytes_lidos": 28723,
+      "bytes_no_disco": 28723
+     },
+     "p211": {
+      "peca": "scripts/p211-porta-da-publicacao-contra-o-ar.mjs",
+      "md5_lido": "f229006ad46a4f27a69477be960414d4",
+      "md5_no_disco": "f229006ad46a4f27a69477be960414d4",
+      "bytes_lidos": 19711,
+      "bytes_no_disco": 19711
+     },
+     "p243_ar": {
+      "peca": "scripts/p243-regua-dos-ganchos-e-dos-escritores.mjs",
+      "md5_lido": "a6c14e1430e2e3c8bff04c60cd4f6d8e",
+      "md5_no_disco": "a6c14e1430e2e3c8bff04c60cd4f6d8e",
+      "bytes_lidos": 48162,
+      "bytes_no_disco": 48162
+     }
+    },
+    "emissores_fora": []
+   }
+  },
+  {
+   "nome": "P3_base_e_produto_no_disco_batem_com_o_registo",
+   "modo": "igualdade",
+   "esperado": "0",
+   "obtido": "0",
+   "ok": true,
+   "detalhe": {
+    "base": {
+     "bytes": 3604318,
+     "md5": "89b945ce283359b295f4a30d2d23a413",
+     "linhas": 29420
+    },
+    "produto": {
+     "bytes": 3604277,
+     "md5": "901119c038e8aaba6f1220a5ba2bec04",
+     "linhas": 29433
+    },
+    "divergencias": []
+   }
+  },
+  {
+   "nome": "P4_operacoes_disjuntas_e_dentro_do_ficheiro",
+   "modo": "igualdade",
+   "esperado": "sobrepostas=0 fora_dos_limites=0",
+   "obtido": "sobrepostas=0 fora_dos_limites=0",
+   "ok": true,
+   "detalhe": {
+    "sobrepostas": [],
+    "fora_dos_limites": [],
+    "ordem_de_aplicacao_fora_da_ordem_do_ficheiro": 3,
+    "operacoes": 20
+   }
+  },
+  {
+   "nome": "P5_antes_bytes_de_cada_operacao_bate_com_a_fatia_da_base",
+   "modo": "igualdade",
+   "esperado": "0",
+   "obtido": "0",
+   "ok": true,
+   "detalhe": {
+    "divergentes": []
+   }
+  },
+  {
+   "nome": "P6_linha_declarada_no_registo_bate_com_a_linha_contada_na_base",
+   "modo": "igualdade",
+   "esperado": "0",
+   "obtido": "0",
+   "ok": true,
+   "detalhe": {
+    "divergentes": [],
+    "sem_linha_declarada": [
+     "helper_dispatcher@2",
+     "menu_ouvinte@26778",
+     "rotulo_poe@19967",
+     "rotulo_tira@19966"
+    ]
+   }
+  },
+  {
+   "nome": "P7_as_linhas_intactas_da_base_aparecem_no_produto_na_mesma_ordem",
+   "modo": "igualdade",
+   "esperado": "0",
+   "obtido": "0",
+   "ok": true,
+   "detalhe": {
+    "linhas_da_base": 29420,
+    "linhas_intactas_esperadas": 29398,
+    "linhas_base_tocadas_por_operacoes": 22,
+    "faltam": [],
+    "corridas_nao_consumidas_no_produto": 17,
+    "regioes_de_operacoes": 20,
+    "linhas_do_produto_fora_das_intactas": 35,
+    "corridas_fora_das_regioes": 0
+   }
+  },
+  {
+   "nome": "P8_a_aritmetica_dos_bytes_do_produto_bate_com_a_soma_das_operacoes",
+   "modo": "igualdade",
+   "esperado": "-41",
+   "obtido": "-41",
+   "ok": true,
+   "detalhe": {
+    "base_bytes": 3604318,
+    "produto_bytes": 3604277,
+    "delta": -41,
+    "soma_das_operacoes": -41
+   }
+  },
+  {
+   "nome": "P9_o_pacote_bate_com_o_registo_e_a_certidao_e_nova_e_a_velha_nao_esta_la",
+   "modo": "igualdade",
+   "esperado": "copiados em falta=0, conjunto do diretorio igual, sem certidao-v147",
+   "obtido": "copiados_fora=0 so_no_disco=0 so_no_registo=0 certidao_velha=0",
+   "ok": true,
+   "detalhe": {
+    "copiados_fora": [],
+    "so_no_disco": [],
+    "so_no_registo": [],
+    "lista_disco": [
+     "certidao-v148.json",
+     "index.html",
+     "sw-v4-renomeado.js",
+     "uniesco-app-logo.png",
+     "uniesco-responsive-presentation.js",
+     "uniesco-teacher-arrivals.js",
+     "uniesco-teacher-audit.js"
+    ],
+    "lista_registo": [
+     "certidao-v148.json",
+     "index.html",
+     "sw-v4-renomeado.js",
+     "uniesco-app-logo.png",
+     "uniesco-responsive-presentation.js",
+     "uniesco-teacher-arrivals.js",
+     "uniesco-teacher-audit.js"
+    ]
+   }
+  },
+  {
+   "nome": "P10_duas_enginas_sobre_os_mesmos_bytes_do_produto_batem_eixo_a_eixo",
+   "modo": "igualdade",
+   "esperado": "eixos de igualdade divergentes=0",
+   "obtido": "eixos_divergentes=0 veredito_engina=P243_MEDIDA_VERMELHO falhas_engina=1",
+   "ok": true,
+   "detalhe": {
+    "eixos": [
+     {
+      "eixo": "ganchos",
+      "modo": "igualdade",
+      "da_peca_de_derivacao": 43,
+      "da_engina": 43,
+      "bate": true,
+      "antes_na_base": 56
+     },
+     {
+      "eixo": "setInterval",
+      "modo": "igualdade",
+      "da_peca_de_derivacao": 41,
+      "da_engina": 41,
+      "bate": true,
+      "antes_na_base": 43
+     },
+     {
+      "eixo": "linhas_de_1200",
+      "modo": "igualdade",
+      "da_peca_de_derivacao": 11,
+      "da_engina": 11,
+      "bate": true,
+      "antes_na_base": 12
+     },
+     {
+      "eixo": "body",
+      "modo": "impresso",
+      "da_peca_de_derivacao": 9,
+      "da_engina": 9,
+      "bate": null,
+      "antes_na_base": 22
+     }
+    ],
+    "eixos_divergentes": [],
+    "veredito_da_engina": "P243_MEDIDA_VERMELHO",
+    "registo_da_engina": "evidence/p243-ganchos-e-escritores-sm109ye.json"
+   }
+  },
+  {
+   "nome": "P11_a_shell_servida_e_a_base_de_que_o_produto_veio_e_nada_foi_publicado_desde_o_pre_voo",
+   "modo": "igualdade",
+   "esperado": "shell do ar = base do p244, total.falha=0 coerente com os portoes lidos, diario mais novo anterior ao pre-voo",
+   "obtido": "ar=89b945ce283359b295f4a30d2d23a413/3604318 base=89b945ce283359b295f4a30d2d23a413/3604318 veredito_p206=P206_AR_OK 9/0 total=9/0 nao_passados=0 portoes_lidos=9 diario=audit-publicacao-v147.json anterior=true",
+   "ok": true,
+   "detalhe": {
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "em_pre_voo": "2026-11-30T17:29:42.539Z",
+    "diario_mais_novo": "audit-publicacao-v147.json",
+    "mtime_do_diario": "2026-11-30T07:14:37.172Z",
+    "veredito_p206": "P206_AR_OK 9/0",
+    "nao_passados": []
+   }
+  },
+  {
+   "nome": "P12_a_porta_da_publicacao_so_tem_o_vermelho_da_candidata_acima_do_ar",
+   "modo": "igualdade",
+   "esperado": "falha=1, vermelho unico R3, diretoria maxima = produto, hash do produto = o da porta",
+   "obtido": "falha=1 vermelhos=1 so_R3=true maxima=bfr-candidata-v148-produto-uniesco hash_bate=true",
+   "ok": true,
+   "detalhe": {
+    "vermelhos": [
+     "R3_o_index_html_da_candidata_maxima_bate_com_a_shell_servida_e_com_a_do_diario"
+    ],
+    "objecto_executavel": {
+     "contam": 26,
+     "ids": [
+      "PEN-01",
+      "PEN-02",
+      "PEN-03",
+      "PEN-04",
+      "PEN-05",
+      "PEN-06",
+      "PEN-07",
+      "PEN-08",
+      "PEN-11",
+      "PEN-13",
+      "PEN-18",
+      "PEN-19",
+      "PEN-20",
+      "PEN-28",
+      "PEN-33",
+      "PEN-35",
+      "PEN-36",
+      "PEN-39",
+      "PEN-42",
+      "PEN-43",
+      "PEN-44",
+      "PEN-45",
+      "PEN-46",
+      "PEN-47",
+      "PEN-48",
+      "PEN-49"
+     ],
+     "ha_built_por_publicar": 1
+    },
+    "ancora_publicada": {
+     "diario": "audit-publicacao-v147.json",
+     "version": "v147",
+     "shell_md5": "89b945ce283359b295f4a30d2d23a413",
+     "shell_bytes": 3604318,
+     "diarios_lidos": 16
+    },
+    "em_porta": "2026-11-30T17:29:18.925Z"
+   }
+  },
+  {
+   "nome": "P13_cada_vermelho_da_engina_sobre_o_produto_se_atribui_a_um_span_declarado_dentro_da_sua_janela",
+   "modo": "igualdade",
+   "esperado": "nao atribuidas=0 (cada linha flagada e unica nos dois lados, nao era flagada no censo do ar, a janela dela difere e uma operacao declarada cai nessa janela)",
+   "obtido": "nao_atribuidas=0 flagadas=1 flagadas_no_ar=0 vermelhos_da_engina=1 sem_linha_nomeada=0",
+   "ok": true,
+   "detalhe": {
+    "janela_varredura_lida_da_engina": 4000,
+    "vermelhos_da_engina": [
+     "ganchos: todo construtor tem alvo lido e observe achado"
+    ],
+    "atribuicoes": [
+     {
+      "linha_no_produto": 1067,
+      "texto": "  const observer=new MutationObserver(schedule);",
+      "ocorrencias_na_base": 1,
+      "ocorrencias_no_produto": 1,
+      "atribuida": true,
+      "linha_na_base": 1051,
+      "flagada_no_censo_do_ar": false,
+      "janela_identica": false,
+      "janela_bytes": [
+       4000,
+       4000
+      ],
+      "operacoes_na_janela": [
+       "dobra_1107"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "nome": "P14_a_segunda_engine_do_p10_e_o_mesmo_script_que_emitiu_o_censo_do_ar",
+   "modo": "igualdade",
+   "esperado": "pegada no disco = pegada do registo do produto = pegada do registo do ar, e os dois registos mediram feixes diferentes",
+   "obtido": "disco=48162/a6c14e1430e2e3c8bff04c60cd4f6d8e registo_produto=48162/a6c14e1430e2e3c8bff04c60cd4f6d8e registo_ar=48162/a6c14e1430e2e3c8bff04c60cd4f6d8e",
+   "ok": true,
+   "detalhe": {
+    "medido_produto": {
+     "caminho": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\bfr-candidata-v148-produto-uniesco\\index.html",
+     "bytes": 3604277,
+     "md5": "901119c038e8aaba6f1220a5ba2bec04",
+     "linhas": 29433
+    },
+    "medido_ar": {
+     "caminho": "bfr-candidata-v147-renome-uniesco/index.html",
+     "bytes": 3604318,
+     "md5": "89b945ce283359b295f4a30d2d23a413",
+     "linhas": 29420
+    },
+    "veredito_ar": "P243_MEDIDA_OK",
+    "veredito_produto": "P243_MEDIDA_VERMELHO"
+   }
+  }
+ ],
+ "total": {
+  "ok": 14,
+  "falha": 0
+ },
+ "veredito": "P245_VERDE",
+ "o_que_prova": [
+  "os 20 spans do registo batem com a base em bytes e em linha contada",
+  "as linhas da base fora dos spans estao todas no produto, na ordem, e as corridas nao consumidas cabem nas regioes",
+  "a aritmetica dos bytes do produto e a soma das operacoes",
+  "o pacote copiado, a certidao nova e a ausencia da velha batem com o registo",
+  "o produtor do censo, re-executado sobre o produto, da os mesmos ganchos, escritores e linhas de 1200 da peca de derivacao",
+  "os dois registos que essa igualdade compara saem do mesmo script, provado pela pegada dele em disco nos dois lados",
+  "cada linha que a engina flaga no produto e unica nos dois feixes, nao era flagada no censo do ar e tem ao menos uma operacao declarada dentro da janela que a engina varre",
+  "a shell servida neste instante e a base do produto e nenhum diario de publicacao e posterior ao pre-voo",
+  "a porta da publicacao tem um so vermelho e ele e o da candidata acima do ar"
+ ],
+ "o_que_NAO_prova": [
+  "que o produto corre em navegador nenhum - nenhuma passagem de browser foi corrida nesta peca",
+  "que o JavaScript dos blocos compila em conjunto - a regua de compilacao e por bloco e vive no p244",
+  "o eixo do body e impresso com duas predicas diferentes e nao julgado por igualdade",
+  "a caminhada por subsequencia pode casar uma linha removida com outra de texto identico - por isso os eixos da engina e a aritmetica dos bytes a complementam",
+  "que nenhuma linha do ledger se fecha sem publicacao"
+ ]
+}

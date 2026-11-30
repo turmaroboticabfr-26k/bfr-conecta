@@ -7,6 +7,12 @@
 // de duracao da propria corrida, e as quatro familias que o comparador ja confrontara (p125, p133, p204, p206) nao
 // traziam nenhum, pelo que a classe nunca foi exercida ate ao p217. Os nomes dela, como os dos selos, leem-se da
 // fonte do produtor; a ausencia de chaves de duracao e uma face legitima e imprimida com a lista, nunca proibida.
+// A atribuicao (portao 9) e o eixo que faltava: uma grandeza que diverge entre duas rondas so pode ser atribuida a
+// regua ou ao mundo se a pegada do emissor estiver declarada nos dois registos do par, e o par que nao a declara e
+// nomeado no vermelho. O delta do p211 entre sm109z e sm109za (3->2) nao se podia atribuir sem reler os dois
+// ficheiros a mao, que e o que este portao passou a medir. A identidade do EMISSOR le-se em `programa` ou `peca`,
+// ou deriva-se do id lido do nome do registo; o caminho tem de resolver em disco, e a pegada de hoje imprime-se ao
+// lado da declarada porque editar a pieza depois duma ronda e legitimo e nao aborta a comparacao.
 // Uso: node scripts/p170-conferencia-de-duas-corridas.mjs <sufixoA> <sufixoB> [--tolerada p125/contagens.no_indice] [--causa p125/contagens.no_indice] [--captura <caminho>]
 //      node scripts/p170-conferencia-de-duas-corridas.mjs --fixtures
 // Os nomes dos campos de carimbo sao lidos da fonte do produtor; a pieza aborta se nao os ler.
@@ -165,11 +171,14 @@ function duracoesDoFonte(texto) {
   return nomes;
 }
 
-function classifica(folha, va, vb, carimbos, selosDasRondas, sufixoA, sufixoB, duracoes) {
+function classifica(folha, va, vb, carimbos, selosDasRondas, sufixoA, sufixoB, duracoes, folhasDePegada) {
   const chave = chaveDaFolha(folha);
   const doisSaoSelos = ehSeloIso(va) && ehSeloIso(vb);
   if (folha === chave && carimbos.has(chave) && doisSaoSelos) return 'carimbo_de_corrida';
   if (folha === chave && duracoes && duracoes.has(chave)) return 'tempo_da_corrida';
+  // A pegada do emissor e metadata da regua, nao medida do mundo varrido: pedir-lhe declaracao (portao 5) ou causa
+  // (portao 7) seria obrigar a prosa a justificar uma edicao de fuente, que e exactamente o que o portao 9 atribui.
+  if (folhasDePegada && folhasDePegada.has(folha)) return 'pegada_do_emissor';
   const espelho = (s) => typeof s === 'string' && (
     s.indexOf('-' + sufixoA) >= 0 || s.indexOf('-' + sufixoB) >= 0 || selosDasRondas.has(s));
   if (espelho(va) && espelho(vb)) return 'espelho_da_ronda';
@@ -184,17 +193,130 @@ function causaDoDelta(delta, caminhosDoIndice, sufixoA) {
 
 // O corpo vermelho e o que fica em disco quando a ronda chumba, pelo que tem de carregar o achado: a causa medida
 // (null quando nada foi declarado, para a chave existir sempre) e a pegada da pieza que produziu o registo.
+// A cara da atribuicao, uma vez escrita: e a mesma funcao que o stdout usa, pelo que o registo e a saida nao podem
+// divergir por retipagem minha. Os md5 vao truncados a oito -- o que identifica e o par (bytes, md5_8), e o registo
+// completo do lado verde ja leva a pegada inteira.
+function pegadasResumidas(mapa) {
+  if (!mapa) return 'sem_pegada';
+  return Object.keys(mapa).sort().map((k) => k + '=' + mapa[k].bytes + ':' + String(mapa[k].md5).slice(0, 8)
+    + '@' + (mapa[k].caminho_lido || 'sem_caminho') + ':bate_com_o_disco=' + (typeof mapa[k].bate_com_o_disco === 'boolean' ? mapa[k].bate_com_o_disco : 'n_dado')).join(' ');
+}
+function emissorResumido(lado) {
+  if (!lado) return 'sem_emissor';
+  return lado.chave + ' ' + lado.caminho + ' no_disco=' + lado.no_disco.bytes + ':' + String(lado.no_disco.md5).slice(0, 8);
+}
+function atribuicaoDoPar(p) {
+  const pl = p.produtor_lido || {};
+  return { id: p.id, emissor_a: emissorResumido(pl.a), emissor_b: emissorResumido(pl.b),
+    mesmo_caminho: pl.mesmo_caminho === undefined ? 'n_dado' : pl.mesmo_caminho,
+    pegadas_a: pegadasResumidas(p.pegadas ? p.pegadas.a : null), pegadas_b: pegadasResumidas(p.pegadas ? p.pegadas.b : null) };
+}
+// O corpo do vermelho era so os portoes vermelhos, e por isso a ronda sm109z/sm109za -- cujo achado era justamente
+// o VERDE do nono portao, a atribuicao do delta do p211 a reescricao da pieza e nao ao mundo -- ficou gravada sem o
+// achado: a atribuicao existia apenas na redireccao de shell, que nao e artefacto comitado. Passa a levar os verdes
+// nomeados com o valor e a atribuicao de cada par, medida pelos mesmos campos que o stdout imprime.
 function corpoVermelho(corpo, em) {
   const vermelhos = corpo.portoes.filter((p) => !p.verde);
+  const verdes = corpo.portoes.filter((p) => p.verde).map((p) => { return { portao: p.portao, verde: true, valor: p.valor }; });
   return { modo: corpo.modo, em: em, veredicto: corpo.veredicto, emissor_bytes: corpo.emissor_bytes, emissor_md5: corpo.emissor_md5,
-    causa: corpo.causa === undefined ? null : corpo.causa, portoes: vermelhos };
+    causa: corpo.causa === undefined ? null : corpo.causa, portoes: vermelhos, portoes_verdes: verdes,
+    atribuicao_dos_pares: (corpo.pares || []).map(atribuicaoDoPar) };
 }
 
-function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes) {
+// Quem EMITIU um registo declara-se, nos registos versionados deste repo, por duas grafias medidas nesta volta:
+// `programa` com um caminho (p125) e `peca` com um caminho (p211). Nem `produtor` nem `emissor` sao o emissor, e
+// confundi-los foi o que abortou a primeira corrida com «o produtor nao declara nenhum campo de carimbo»: o
+// `produtor` do p196 aponta para o p169, cujas regras o p196 le sem que ele o tenha escrito, e o `emissor` do p125
+// aponta para scripts/portao-indice.mjs. Os carimbos vivem na pieza que escreve o registo, nao na que lhe define a
+// regua. Onde nenhuma das duas grafias aparece -- o caso do p196, que so declara a propria pegada -- o caminho
+// deriva-se do id numerico ja lido do NOME do registo e exige correspondencia unica em scripts/: zero ou dois
+// candidatos abortam com a lista impressa, porque escolher um prefixo por conveniencia e o nome lembrado.
+const CHAVES_DE_IDENTIDADE = ['programa', 'peca'];
+function leIdentidadeDoRegisto(reg, nome, id, caminhoPeloNome) {
+  const presentes = CHAVES_DE_IDENTIDADE.filter((c) => typeof reg[c] === 'string' && reg[c].length > 0);
+  if (presentes.length > 0) return { chave_lida: presentes[0], caminho: reg[presentes[0]], pegada: null, grafias_presentes: presentes };
+  if (typeof caminhoPeloNome === 'function') return { chave_lida: 'nome_do_registo', caminho: caminhoPeloNome(id, nome), pegada: null, grafias_presentes: [] };
+  throw new Error('ABORTA: ' + nome + ' -- nenhuma das grafias ' + CHAVES_DE_IDENTIDADE.join('/') + ' aparece e nao foi dada deriva pelo nome; chaves lidas do registo: ' + Object.keys(reg).join(','));
+}
+function caminhoDaPecePeloNome(raiz, id, nome) {
+  if (!eDigitos(String(id))) throw new Error('ABORTA: ' + nome + ' -- o id lido do nome nao e numerico (familia) e o registo nao declara ' + CHAVES_DE_IDENTIDADE.join('/') + ', pelo que nao ha de onde derivar la pieza');
+  const pasta = raiz + '/scripts';
+  const prefixo = 'p' + id + '-';
+  const fich = readdirSync(pasta).filter((f) => f.indexOf(prefixo) === 0 && (f.slice(-4) === '.mjs' || f.slice(-4) === '.cjs')).sort();
+  if (fich.length !== 1) throw new Error('ABORTA: o id ' + id + ' de ' + nome + ' nao resolve numa unica pieza em scripts/ -- candidatos lidos: ' + (fich.length === 0 ? 'nenhum' : fich.join('+')));
+  return pasta + '/' + fich[0];
+}
+// As duas formas com que um registo carrega uma pegada, medidas nos registos desta ronda: um par de chaves
+// `<x>_bytes` / `<x>_md5` (p211) ou um objecto `<x>` com `bytes` e `md5` (p125, p196). O nome de cada achado e
+// impresso, para que a atribuicao de um delta entre duas rondas se leia no registo e nao na memoria. O `caminho_lido`
+// e a outra metade da verdade: uma pegada pode ser a da pieza que escreveu o registo ou a doutro ficheiro que ela le
+// -- medido: `emissor` no p211 e a propia pieza, `emissor` no p125 e scripts/portao-indice.mjs, `produtor` no p196 e
+// o p169 -- e sem o caminho nao se pode dizer de quem e a cifra que se esta a confrontar.
+function lePegadasDoRegisto(reg, caminhoDoEmissor) {
+  const chaves = Object.keys(reg);
+  const saida = {};
+  const ou = (a, b) => (typeof a === 'string' && a.length > 0 ? a : (typeof b === 'string' && b.length > 0 ? b : null));
+  for (const k of chaves) {
+    const base = k.length > 6 && k.slice(-6) === '_bytes' ? k.slice(0, -6) : null;
+    if (base && typeof reg[k] === 'number' && typeof reg[base + '_md5'] === 'string') {
+      saida[base] = { bytes: reg[k], md5: reg[base + '_md5'], grafia: 'par',
+        caminho_lido: ou(reg[base + '_caminho'], ou(reg[base + '_arquivo'], caminhoDoEmissor)) };
+    } else if (reg[k] && typeof reg[k] === 'object' && typeof reg[k].bytes === 'number' && typeof reg[k].md5 === 'string') {
+      saida[k] = { bytes: reg[k].bytes, md5: reg[k].md5, grafia: 'objecto',
+        caminho_lido: ou(reg[k].caminho, ou(reg[k].arquivo, caminhoDoEmissor)) };
+    }
+  }
+  return saida;
+}
+function serializaPegadas(map) {
+  return Object.keys(map).sort().map((k) => k + ':' + map[k].bytes + ':' + map[k].md5).join('+');
+}
+// As folhas exatas que cada grafia de pegada ocupa na folha achatada: o par de chaves e as quatro chaves conhecidas
+// dum objecto. Nao e a arvore inteira do nome, para que uma medida do mundo alojada num objecto que tambem carrega
+// bytes e md5 nao saia da jurisdicao dos portoes 5 e 7 por causa dum vizinho.
+function folhasDaPegada(map) {
+  const set = new Set();
+  for (const k of Object.keys(map)) {
+    if (map[k].grafia === 'par') { set.add(k + '_bytes'); set.add(k + '_md5'); set.add(k + '_caminho'); set.add(k + '_arquivo'); }
+    else { set.add(k + '.bytes'); set.add(k + '.md5'); set.add(k + '.caminho'); set.add(k + '.arquivo'); }
+  }
+  return set;
+}
+// O caminho declarado tem de resolver em disco -- identidade que nao resolve nao e identidade -- mas a pegada
+// declarada e a do dia em que o registo foi escrito, e nao a de hoje: comparar duas rondas depois de a pieza ter
+// sido editada e o caso legitimo que o portao 9 existe para ler. Por isso o confronto com o disco mede-se e
+// imprime-se por lado, nunca aborta (abortar negaria o verde na unica ronda em que a atribuicao faz falta).
+function caminhoAbsoluto(raiz, caminho) {
+  if (/^([A-Za-z]:)?[\\/]/.test(caminho)) return caminho;
+  return raiz + '/' + (caminho.indexOf('/') >= 0 ? caminho : 'scripts/' + caminho);
+}
+function resolveFonte(raiz, caminho, nome) {
+  const absoluto = caminhoAbsoluto(raiz, caminho);
+  if (!existsSync(absoluto)) throw new Error('ABORTA: o caminho declarado nao resolve em disco -- ' + nome + ' ' + caminho);
+  const texto = readFileSync(absoluto, 'utf8');
+  return { texto: texto, absoluto: absoluto, no_disco: { bytes: Buffer.byteLength(texto, 'utf8'), md5: createHash('md5').update(texto).digest('hex') } };
+}
+// Cada pegada declarada e confrontada com o ficheiro que ela mesma nomeia: `emissor` pode ser la pieza (p211) ou um
+// fonte que ela le (p125), e dizer «a declaracao esta velha» sem saber de quem e a cifra seria inventar a causa.
+function confrontaPegadasNoDisco(raiz, mapa, nome) {
+  for (const k of Object.keys(mapa)) {
+    const e = mapa[k];
+    if (!e.caminho_lido) { e.bate_com_o_disco = null; continue; }
+    const f = resolveFonte(raiz, e.caminho_lido, nome + ' pegada ' + k);
+    e.caminho_resolvido = f.absoluto;
+    e.no_disco = f.no_disco;
+    e.bate_com_o_disco = (f.no_disco.bytes === e.bytes && f.no_disco.md5 === e.md5);
+  }
+  return mapa;
+}
+function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes, emitentes) {
   if (carimbos.size === 0) {
-    throw new Error('ABORTA: p' + id + ' -- o produtor nao declara nenhum campo de carimbo, pelo que nenhum zero desta pieza seria medida');
+    throw new Error('ABORTA: p' + id + ' -- la pieza que emite o registo nao declara nenhum campo de carimbo, pelo que nenhum zero desta pieza seria medida');
   }
   const dur = duracoes || new Set();
+  const pegA = lePegadasDoRegisto(regA, emitentes ? emitentes.a : null);
+  const pegB = lePegadasDoRegisto(regB, emitentes ? emitentes.b : null);
+  const folhasPegada = new Set([...folhasDaPegada(pegA), ...folhasDaPegada(pegB)]);
   const fa = folhasDe(regA, '', new Map());
   const fb = folhasDe(regB, '', new Map());
   const uniao = new Set([...fa.keys(), ...fb.keys()]);
@@ -209,10 +331,12 @@ function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duraco
     const va = fa.get(k);
     const vb = fb.get(k);
     if (va === vb) continue;
-    divergentes.push({ folha: k, classe: classifica(k, va, vb, carimbos, selos, opts.sufixoA, opts.sufixoB, dur), a: va, b: vb });
+    divergentes.push({ folha: k, classe: classifica(k, va, vb, carimbos, selos, opts.sufixoA, opts.sufixoB, dur, folhasPegada), a: va, b: vb });
   }
-  const porClasse = { carimbo_de_corrida: 0, espelho_da_ronda: 0, tempo_da_corrida: 0, grandeza_medida: 0 };
+  const porClasse = { carimbo_de_corrida: 0, espelho_da_ronda: 0, tempo_da_corrida: 0, pegada_do_emissor: 0, grandeza_medida: 0 };
   for (const d of divergentes) porClasse[d.classe] += 1;
+  const textoA = serializaPegadas(pegA);
+  const textoB = serializaPegadas(pegB);
   return {
     // O rotulo numerico e `p125` porque e assim que as declaracoes (--tolerada, --causa) sao escritas e medidas nos
     // fixtures; uma familia nao tem `p` para juntar, senao a folha chamaria-se `ppacote/...` e ninguem a saberia declarar.
@@ -220,6 +344,14 @@ function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duraco
     folhas_a: fa.size, folhas_b: fb.size, uniao_de_folhas: uniao.size,
     so_em_a: soEmA, so_em_b: soEmB, divergentes: divergentes.length, por_classe: porClasse,
     lista: divergentes, carimbos_lidos_do_produtor: [...carimbos].sort(), duracoes_lidas_do_produtor: [...dur].sort(),
+    // A pegada do emissor de cada lado, lida do proprio registo (nunca do disco no instante da comparacao): e o
+    // campo que permite dizer se a divergencia de uma grandeza vem do mundo varrido ou da regua que o produziu.
+    pegadas: {
+      a: pegA, b: pegB, texto_a: textoA, texto_b: textoB,
+      folhas_em_exame: [...folhasPegada].sort(),
+      declaradas_dos_lados: Object.keys(pegA).length > 0 && Object.keys(pegB).length > 0,
+      igual: Object.keys(pegA).length > 0 && Object.keys(pegB).length > 0 ? textoA === textoB : null,
+    },
   };
 }
 
@@ -234,7 +366,7 @@ function portoes(res, opts) {
   const foraDasClasses = [];
   for (const p of pares) {
     for (const d of p.lista) {
-      if (d.classe === 'carimbo_de_corrida' || d.classe === 'espelho_da_ronda' || d.classe === 'tempo_da_corrida') continue;
+      if (d.classe === 'carimbo_de_corrida' || d.classe === 'espelho_da_ronda' || d.classe === 'tempo_da_corrida' || d.classe === 'pegada_do_emissor') continue;
       if (d.classe === 'grandeza_medida' && opts.toleradas.includes(p.id + '/' + d.folha)) continue;
       foraDasClasses.push(p.id + '/' + d.folha);
     }
@@ -279,6 +411,28 @@ function portoes(res, opts) {
   }
   chk('portao_8_todo_tempo_de_corrida_divergente_e_numero', tempoNaoNumerico.length === 0,
     { chaves_lidas_dos_produtores: pares.reduce((n, p) => n + p.duracoes_lidas_do_produtor.length, 0), folhas_de_tempo_divergentes: folhasDeTempo.length, lista: folhasDeTempo, nao_numericas: tempoNaoNumerico });
+  // Portao 9, o eixo da atribuicao: uma divergencia -- de grandeza medida ou da propria pegada do emissor -- so pode
+  // ser atribuida (a regua ou o mundo varrido) se a pegada estiver declarada nos dois registos do par. Sem ela o
+  // delta e ilegivel, e foi o caso medido na ronda sm109z/sm109za do p211, em que a pieza que emite mudou de bytes
+  // entre as duas corridas e nada no registo o dizia. O verde nao proibe classe legitima nenhuma: um par sem
+  // divergencia nenhuma nao entra na lista, e a conta de folhas no total imprime-se mesmo quando zero.
+  const semPegadaComDivergencia = [];
+  const comGrandezas = [];
+  for (const p of pares) {
+    const pc = p.por_classe || {};
+    const folhasPegadaDivergentes = p.lista.filter((d) => d.classe === 'pegada_do_emissor').map((d) => d.folha);
+    if (((pc.grandeza_medida || 0) + folhasPegadaDivergentes.length) === 0) continue;
+    const pg = p.pegadas || {};
+    if (pg.declaradas_dos_lados !== true) { semPegadaComDivergencia.push(p.id); continue; }
+    // Um eixo por sufixo da etiqueta: `g` conta as grandezas do mundo varrido e `p` nomeia as folhas da pegada que
+    // divergiram. Uma contagem sozinha nao localizaria, e e o nome das folhas que prova que a isencao do portao 5
+    // foi dada a metadata da regua e nao a uma medida alojada por acaso no mesmo objecto.
+    comGrandezas.push(p.id + '=' + (pg.igual ? 'emissor_igual' : 'emissor_diverge') + ':g' + (pc.grandeza_medida || 0)
+      + ':p' + folhasPegadaDivergentes.length + (folhasPegadaDivergentes.length > 0 ? '(' + folhasPegadaDivergentes.sort().join('+') + ')' : ''));
+  }
+  chk('portao_9_toda_divergencia_de_grandeza_ou_de_pegada_pede_a_pegada_do_emissor_dos_dois_lados', semPegadaComDivergencia.length === 0,
+    { pares_com_grandezas_divergentes: comGrandezas.length, lista: comGrandezas, sem_pegada: semPegadaComDivergencia,
+      folhas_de_grandeza_no_total: grandezas.length });
   return saida;
 }
 
@@ -315,14 +469,24 @@ function medir(opts) {
     const nomeB = 'evidence/' + mb.nome;
     const regA = carregados.get(nomeA);
     const regB = carregados.get(nomeB);
-    const identidade = regA.programa || regA.peca;
-    if (!identidade) throw new Error('ABORTA: ' + nomeA + ' -- o registo nao declara o produtor');
-    const caminhoDoProdutor = identidade.indexOf('scripts/') === 0 ? raiz + '/' + identidade : raiz + '/scripts/' + identidade;
-    if (!existsSync(caminhoDoProdutor)) throw new Error('ABORTA: o produtor declarado nao resolve em disco -- ' + identidade);
-    const textoDoProdutor = readFileSync(caminhoDoProdutor, 'utf8');
-    const carimbos = carimbosDoFonte(textoDoProdutor);
-    const duracoes = duracoesDoFonte(textoDoProdutor);
-    pares.push(compararPar(ma.id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes));
+    const identidade = leIdentidadeDoRegisto(regA, nomeA, ma.id, (i, n) => caminhoDaPecePeloNome(raiz, i, n));
+    const identidadeB = leIdentidadeDoRegisto(regB, nomeB, mb.id, (i, n) => caminhoDaPecePeloNome(raiz, i, n));
+    const prA = resolveFonte(raiz, identidade.caminho, nomeA);
+    const prB = resolveFonte(raiz, identidadeB.caminho, nomeB);
+    const carimbos = carimbosDoFonte(prA.texto);
+    const duracoes = duracoesDoFonte(prA.texto);
+    const par = compararPar(ma.id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes, { a: prA.absoluto, b: prB.absoluto });
+    confrontaPegadasNoDisco(raiz, par.pegadas.a, nomeA);
+    confrontaPegadasNoDisco(raiz, par.pegadas.b, nomeB);
+    // A grafia pela qual cada lado se declarou e o fonte resolvido com a pegada de hoje: a proveniencia le-se no
+    // artefacto, nao no meu comentario. O `false` duma pegada nao e um erro -- e o registo de que o ficheiro foi
+    // editado entre a ronda em que o registo se escreveu e esta comparacao, que e justamente o que o portao 9 le.
+    par.produtor_lido = {
+      a: { chave: identidade.chave_lida, caminho: prA.absoluto, no_disco: prA.no_disco },
+      b: { chave: identidadeB.chave_lida, caminho: prB.absoluto, no_disco: prB.no_disco },
+      mesmo_caminho: prA.absoluto === prB.absoluto,
+    };
+    pares.push(par);
   }
   // Ordenado pela regra de modulo: os numericos por valor, as familias por nome, e as familias depois dos numericos.
   pares.sort((x, y) => compararIdsDePar(x.id, y.id));
@@ -367,8 +531,8 @@ function fixtures() {
   const opts = { sufixoA: 'xa', sufixoB: 'xb', toleradas: [] };
   const carimbos = new Set(['em']);
   const selos = new Set(['2026-01-01T00:00:00.000Z', '2026-01-02T00:00:00.000Z']);
-  const A = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 } };
-  const B = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 } };
+  const A = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor_bytes: 100, emissor_md5: 'aaaa' };
+  const B = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor_bytes: 100, emissor_md5: 'aaaa' };
   const p1 = compararPar(1, 'evidence/p1-r-xa.json', A, 'evidence/p1-r-xb.json', B, opts, carimbos, selos);
   ok('positivo_diverge_apenas_o_selo', 1, p1.divergentes);
   ok('positivo_o_selo_e_classe_carimbo', 'carimbo_de_corrida', p1.lista[0].classe);
@@ -381,13 +545,13 @@ function fixtures() {
   ok('positivo_o_selo_alheio_e_espelho', 'espelho_da_ronda', classe('fontes.em'));
   ok('positivo_a_prosa_que_nomeia_a_ronda_e_espelho', 'espelho_da_ronda', classe('o_que_prova[1]'));
   ok('positivo_zero_grandezas_no_espelho', 0, p2.por_classe.grandeza_medida);
-  const CB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 } };
+  const CB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 }, emissor_bytes: 100, emissor_md5: 'aaaa' };
   const p3 = compararPar(3, 'evidence/p3-r-xa.json', A, 'evidence/p3-r-xb.json', CB, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.no_indice'] }, carimbos, selos);
   ok('positivo_grandeza_declarada_diverge_uma', 1, p3.por_classe.grandeza_medida);
   const res3 = { pares: [p3], causa: causaDoDelta(5, ['evidence/p3-r-xa.json', 'a-xa', 'b-xa', 'c-xa', 'd-xa'], 'xa') };
   res3.causa.folha = 'p3/contagens.no_indice';
   const v3 = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.no_indice'], causa: 'p3/contagens.no_indice' });
-  ok('positivo_os_oito_portoes_verdes_neste_par', '8/8', v3.filter((p) => p.verde).length + '/' + v3.length);
+  ok('positivo_os_nove_portoes_verdes_neste_par', '9/9', v3.filter((p) => p.verde).length + '/' + v3.length);
   const v3m = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: 'p3/contagens.no_indice' });
   ok('negativo_grandeza_sem_declaracao_chumba_o_cinco', false, (v3m.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).verde);
   const v3d = portoes(res3, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.outra'], causa: 'p3/contagens.no_indice' });
@@ -449,7 +613,7 @@ function fixtures() {
   const v8 = portoes({ pares: [p8], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
   ok('positivo_o_tempo_divergente_nao_e_grandeza_medida', 'tempo_da_corrida', (p8.lista.find((d) => d.folha === 'ms') || {}).classe);
   ok('positivo_zero_grandezas_no_tempo_da_corrida', 0, p8.por_classe.grandeza_medida);
-  ok('positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa', '8/8', v8.filter((p) => p.verde).length + '/' + v8.length);
+  ok('positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa', '9/9', v8.filter((p) => p.verde).length + '/' + v8.length);
   ok('positivo_o_portao_oito_imprime_a_folha_e_os_dois_valores', 'p8/ms=3->2',
     ((v8.find((p) => p.portao === NOME8) || {}).valor.lista || []).join('+'));
   const p8s = compararPar(9, 'evidence/p9-r-xa.json', { em: DA.em, metodo: 'm', contagens: DA.contagens, ms: '3' },
@@ -488,6 +652,120 @@ function fixtures() {
   const RVSEM = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 2/8', emissor_bytes: 9, emissor_md5: 'cd',
     portoes: [{ portao: 'portao_1', verde: false, valor: 0 }, { portao: 'portao_2', verde: false, valor: 0 }] }, '2026-01-04T00:00:00.000Z');
   ok('negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece', 'null|2', (RVSEM.causa === null ? 'null' : typeof RVSEM.causa) + '|' + RVSEM.portoes.length);
+  // O nono portao e o eixo da atribuicao, e as quatro faces medem-se aqui: com pegada dos dois lados e igual, com
+  // pegada dos dois lados e divergente, sem pegada dum lado (o vermelho real) e a classe de zero folhas. A ronda que
+  // fez a pieza existir (sm109z contra sm109za, no p211) tinha divergencia de grandeza sem nenhuma dessas faces
+  // registada, pelo que o delta nao se podia atribuir a regua nem ao mundo sem reler os dois ficheiros a mao.
+  const NOME9 = 'portao_9_toda_divergencia_de_grandeza_ou_de_pegada_pede_a_pegada_do_emissor_dos_dois_lados';
+  const OP = { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p11/contagens.no_indice', 'p12/contagens.no_indice', 'p13/contagens.no_indice'], causa: null };
+  const PA = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor: { bytes: 100, md5: 'aa' } };
+  const PB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 }, emissor: { bytes: 100, md5: 'aa' } };
+  const p11 = compararPar(11, 'evidence/p11-r-xa.json', PA, 'evidence/p11-r-xb.json', PB, OP, carimbos, selos);
+  const v9ok = portoes({ pares: [p11], causa: null }, OP);
+  ok('positivo_a_divergencia_com_pegada_igual_e_atribuida_a_regua_nao_ao_mundo', 'p11=emissor_igual:g1:p0',
+    ((v9ok.find((p) => p.portao === NOME9) || {}).valor.lista || []).join('+'));
+  const PBSEM = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 } };
+  const p12 = compararPar(12, 'evidence/p12-r-xa.json', PA, 'evidence/p12-r-xb.json', PBSEM, OP, carimbos, selos);
+  const v9sem = portoes({ pares: [p12], causa: null }, OP);
+  ok('negativo_pegada_faltante_de_um_lado_chumba_o_nove', false, (v9sem.find((p) => p.portao === NOME9) || {}).verde);
+  ok('negativo_o_sem_pegada_nomeia_o_par', 'p12', ((v9sem.find((p) => p.portao === NOME9) || {}).valor.sem_pegada || []).join('+'));
+  const PBDIV = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 }, emissor: { bytes: 140, md5: 'bb' } };
+  const p13 = compararPar(13, 'evidence/p13-r-xa.json', PA, 'evidence/p13-r-xb.json', PBDIV, OP, carimbos, selos);
+  const v9div = portoes({ pares: [p13], causa: null }, OP);
+  ok('positivo_o_emissor_divergente_e_nomeado_na_lista', 'p13=emissor_diverge:g1:p2(emissor.bytes+emissor.md5)',
+    ((v9div.find((p) => p.portao === NOME9) || {}).valor.lista || []).join('+'));
+  // A isencao tem de ter as duas faces medidas: a folha da pegada nao pede declaracao (o contrario obrigaria a prosa
+  // a justificar uma edicao de fuente), e uma medida do mundo que more dentro do mesmo objecto continua a pedir.
+  ok('positivo_a_pegada_divergente_nao_pede_declaracao', 'true|2',
+    (v9div.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).verde + '|' + p13.por_classe.pegada_do_emissor);
+  const PAL = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor: { bytes: 100, md5: 'aa', registas: 4 } };
+  const PBL = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor: { bytes: 100, md5: 'aa', registas: 9 } };
+  const p14 = compararPar(14, 'evidence/p14-r-xa.json', PAL, 'evidence/p14-r-xb.json', PBL, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null }, carimbos, selos);
+  ok('negativo_uma_medida_dentro_do_objecto_da_pegada_nao_fica_isenta', 'grandeza_medida', (p14.lista.find((d) => d.folha === 'emissor.registas') || {}).classe);
+  const v14 = portoes({ pares: [p14], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
+  ok('negativo_a_medida_do_objecto_da_pegada_chumba_o_cinco_e_nomeia_a_folha', 'p14/emissor.registas',
+    ((v14.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).valor || []).join('+'));
+  ok('negativo_o_portao_nove_ve_a_mesma_folha_como_grandeza', 'p14=emissor_igual:g1:p0',
+    ((v14.find((p) => p.portao === NOME9) || {}).valor.lista || []).join('+'));
+  const v9zero = portoes({ pares: [p1], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
+  ok('positivo_a_classe_de_zero_folhas_e_impressa_com_a_contagem', '0|0',
+    (v9zero.find((p) => p.portao === NOME9) || {}).valor.pares_com_grandezas_divergentes + '|' + (v9zero.find((p) => p.portao === NOME9) || {}).valor.folhas_de_grandeza_no_total);
+  // As tres faces que faltavam no corpo do vermelho, medidas contra a ronda sm109z/sm109za: o nono portao estava
+  // VERDE -- era justamente o achado -- e nao entrou no registo porque o corpo so guardava os vermelhos. A pares com
+  // emissor lido e pegadas confrontadas, a pares sem emissor lido (o caso dos fixtures, que nunca vem do disco) e a
+  // lista dos portoes verdes. As expectativas sao literais: se o formatador mudar de forma, o caso chumba.
+  const PARATR = { id: 211, produtor_lido: {
+      a: { chave: 'peca', caminho: 'scripts/p211-x.mjs', no_disco: { bytes: 19711, md5: 'f229006a1111' } },
+      b: { chave: 'peca', caminho: 'scripts/p211-x.mjs', no_disco: { bytes: 23838, md5: 'fce2c8d52222' } },
+      mesmo_caminho: true },
+    pegadas: {
+      a: { emissor: { bytes: 19711, md5: 'f229006a1111', caminho_lido: 'scripts/p211-x.mjs', bate_com_o_disco: false } },
+      b: { emissor: { bytes: 23838, md5: 'fce2c8d52222', caminho_lido: 'scripts/p211-x.mjs', bate_com_o_disco: true } } } };
+  const RVATR = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 3/9', emissor_bytes: 9, emissor_md5: 'cd', causa: null,
+    portoes: [{ portao: 'portao_2', verde: false, valor: 1 }, { portao: NOME9, verde: true, valor: { lista: ['p211=emissor_diverge:g9:p2'] } }],
+    pares: [PARATR] }, '2026-01-05T00:00:00.000Z');
+  const ATR0 = RVATR.atribuicao_dos_pares[0];
+  ok('positivo_a_atribuicao_do_par_vive_no_registo_vermelho',
+    'peca scripts/p211-x.mjs no_disco=19711:f229006a|peca scripts/p211-x.mjs no_disco=23838:fce2c8d5|true'
+      + '|emissor=19711:f229006a@scripts/p211-x.mjs:bate_com_o_disco=false|emissor=23838:fce2c8d5@scripts/p211-x.mjs:bate_com_o_disco=true',
+    ATR0.emissor_a + '|' + ATR0.emissor_b + '|' + ATR0.mesmo_caminho + '|' + ATR0.pegadas_a + '|' + ATR0.pegadas_b);
+  ok('positivo_o_corpo_vermelho_nomeia_os_portoes_verdes', NOME9, RVATR.portoes_verdes.map((p) => p.portao).join('+'));
+  ok('negativo_o_portao_verde_nao_se_mistura_com_os_vermelhos', 'portao_2', RVATR.portoes.map((p) => p.portao).join('+'));
+  const RVSEMATR = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 1/9', emissor_bytes: 9, emissor_md5: 'cd', causa: null,
+    portoes: [{ portao: 'portao_2', verde: false, valor: 1 }], pares: [p13] }, '2026-01-06T00:00:00.000Z');
+  ok('negativo_o_par_sem_emissor_lido_declara_o_que_nao_ha',
+    'sem_emissor|n_dado|emissor=100:aa@sem_caminho:bate_com_o_disco=n_dado',
+    RVSEMATR.atribuicao_dos_pares[0].emissor_a + '|' + RVSEMATR.atribuicao_dos_pares[0].mesmo_caminho
+      + '|' + RVSEMATR.atribuicao_dos_pares[0].pegadas_a);
+  // As duas grafias com que um registo declara quem o emitiu, a terceira via derivada do nome, e os dois abortos que
+  // impedem que um campo de regras seja lido como campo de emissao. O caso do p196 e o que a regua velha nao tinha:
+  // ele declara `produtor` (o p169, de que le as regras) sem `programa` nem `peca`, e identidade la nao esta em
+  // lugar nenhum -- esta no id do nome do registo.
+  ok('positivo_as_duas_grafias_de_identidade_sao_lidas', 'programa+peca',
+    [leIdentidadeDoRegisto({ programa: 'scripts/x.mjs' }, 'a', '1', () => 'scripts/p1-x.mjs').chave_lida,
+      leIdentidadeDoRegisto({ peca: 'scripts/y.mjs' }, 'b', '2', () => 'scripts/p2-x.mjs').chave_lida].join('+'));
+  ok('positivo_a_terceira_via_e_o_id_lido_do_nome_do_registo', 'nome_do_registo+scripts/p196-x.mjs', (() => {
+    const i = leIdentidadeDoRegisto({ emissor: { bytes: 1, md5: 'a' } }, 'evidence/p196-corpus-xx.mjs', '196', () => 'scripts/p196-x.mjs');
+    return i.chave_lida + '+' + i.caminho;
+  })());
+  ok('negativo_um_objecto_de_produtor_nao_e_tomado_como_emissor', 'scripts/p196-x.mjs',
+    leIdentidadeDoRegisto({ produtor: { caminho: 'C:/p169.mjs', bytes: 1, md5: 'a' } }, 'evidence/p196-corpus-xx.mjs', '196', () => 'scripts/p196-x.mjs').caminho);
+  let abId = '';
+  try { leIdentidadeDoRegisto({ em: '2026-01-01T00:00:00.000Z', portoes: {} }, 'evidence/r-xa.json', '9'); } catch (e) { abId = String(e.message); }
+  ok('negativo_registo_sem_grafia_de_produtor_aborta_com_as_chaves', 'aborda', abId.indexOf('ABORTA') === 0 && abId.indexOf('portoes') >= 0 ? 'aborda' : 'nao');
+  let abCam = '';
+  try { leIdentidadeDoRegisto({ peca: { caminho: 'C:/z.mjs' } }, 'evidence/r-xb.json', '9'); } catch (e) { abCam = String(e.message); }
+  ok('negativo_identidade_que_nao_e_texto_nao_e_lida_como_caminho', 'aborda', abCam.indexOf('ABORTA') === 0 && abCam.indexOf('peca') >= 0 ? 'aborda' : 'nao');
+  // A derivacao pelo nome mede-se no disco deste repo, com o id desta propia pieza (positivo) e com um id que nao
+  // existe (aborta) e um que tem varios candidatos (aborta tambem) -- sem os tres, a via nova seria fe por suposicao.
+  const raizFix = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  ok('positivo_a_derivacao_do_nome_resolve_neste_repo', true, caminhoDaPecePeloNome(raizFix, '170', 'evidence/p170-x.json').indexOf('p170-conferencia-de-duas-corridas.mjs') > 0);
+  let abDeriva = '';
+  try { caminhoDaPecePeloNome(raizFix, '999999', 'evidence/p999999-x.json'); } catch (e) { abDeriva = String(e.message); }
+  ok('negativo_id_sem_peza_aborta_com_a_lista', 'aborda', abDeriva.indexOf('nenhum') >= 0 ? 'aborda' : 'nao');
+  let abFamilia = '';
+  try { caminhoDaPecePeloNome(raizFix, 'pacote', 'evidence/pacote-x.json'); } catch (e) { abFamilia = String(e.message); }
+  ok('negativo_familia_sem_id_numerico_aborta_em_vez_de_adivinhar', 'aborda', abFamilia.indexOf('ABORTA') === 0 ? 'aborda' : 'nao');
+  // O leitor da pegada, nas duas grafias medidas e com o negativo que o impede de inventar uma pegada a partir duma
+  // chave solta (`emissor_bytes` sem `emissor_md5` nao e pegada nenhuma). O caminho que cada pegada nomeia e a
+  // metade que diz DE QUEM e a cifra: um registo pode declarar a pegada doutro ficheiro que le, e la a regua do
+  // portao 9 nao pode chamar-lhe «a pieza mudou».
+  ok('positivo_a_pegada_em_par_de_chaves_e_lida', 'emissor:100:aa/par', (() => {
+    const m = lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' });
+    return serializaPegadas(m) + '/' + m.emissor.grafia;
+  })());
+  ok('positivo_a_pegada_em_objecto_e_lida', 'emissor:100:aa/objecto', (() => {
+    const m = lePegadasDoRegisto({ emissor: { arquivo: 'scripts/portao-indice.mjs', bytes: 100, md5: 'aa' } });
+    return serializaPegadas(m) + '/' + m.emissor.grafia;
+  })());
+  ok('negativo_par_incompleto_de_pegada_nao_inventa', '', serializaPegadas(lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 7 })));
+  ok('positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara', 'scripts/portao-indice.mjs',
+    lePegadasDoRegisto({ emissor: { arquivo: 'scripts/portao-indice.mjs', bytes: 100, md5: 'aa' } }, 'C:/repo/scripts/p125-x.mjs').emissor.caminho_lido);
+  ok('positivo_a_pegada_de_par_sem_caminho_recaiu_no_emissor', 'C:/repo/scripts/p211-x.mjs',
+    lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' }, 'C:/repo/scripts/p211-x.mjs').emissor.caminho_lido);
+  ok('negativo_a_pegada_sem_caminho_e_sem_emissor_nao_inventa', 'null+null',
+    lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa', produtor: { caminho: 'C:/p169.mjs', bytes: 5, md5: 'b' } }).emissor.caminho_lido + '+' +
+      (lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' }).produtor || 'null'));
   return casos;
 }
 
@@ -505,7 +783,7 @@ function portoesDeFixtures(casos) {
   // portoes. Um nome que promete mais do que a clausula mede e a face ja registada noutros ciclos, pelo que e o
   // rotulo que se troca pelo que a clausula efetivamente conta, e o valor continua a ser o numero de casos.
   chk('fixture_os_cinco_casos_das_faces_dos_portoes_estao_las',
-    ['positivo_os_oito_portoes_verdes_neste_par', 'negativo_grandeza_sem_declaracao_chumba_o_cinco',
+    ['positivo_os_nove_portoes_verdes_neste_par', 'negativo_grandeza_sem_declaracao_chumba_o_cinco',
       'negativo_declaracao_que_nao_divergiu_chumba_o_seis', 'negativo_folha_so_num_lado_chumba_o_dois',
       'negativo_produtor_sem_carimbo_aborta'].every((n) => casos.find((c) => c.nome === n).bate), 5);
   // A quarta classe tem de ter as duas faces medida cada uma: o verde de quem declara a chave e a usa, e os tres
@@ -526,7 +804,9 @@ function portoesDeFixtures(casos) {
   // A familia do corpo vermelho, com o faltante nomeado em vez dum numero: um chk cujo valor so conta casos nao
   // localiza qual deles caiu, e foi assim que o registo vermelho ficou mudo durante trinta e um ciclos.
   const NOMESDOCORPO = ['positivo_o_corpo_vermelho_carrega_a_causa_medida', 'positivo_o_corpo_vermelho_carrega_a_pegada_do_emissor',
-    'positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos', 'negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece'];
+    'positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos', 'negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece',
+    'positivo_a_atribuicao_do_par_vive_no_registo_vermelho', 'positivo_o_corpo_vermelho_nomeia_os_portoes_verdes',
+    'negativo_o_portao_verde_nao_se_mistura_com_os_vermelhos', 'negativo_o_par_sem_emissor_lido_declara_o_que_nao_ha'];
   const semCorpo = NOMESDOCORPO.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
   chk('fixture_o_corpo_vermelho_persiste_o_achado', semCorpo.length === 0, { casos: NOMESDOCORPO.length, faltam: semCorpo });
   chk('fixture_a_leitura_da_fonte_e_o_nome_do_registo_disparam',
@@ -540,6 +820,28 @@ function portoesDeFixtures(casos) {
     ['positivo_ordem_dos_ids_numericos_e_por_valor', 'positivo_ordem_das_familias_e_por_nome_depois_dos_numericos',
       'negativo_a_regra_lexicografica_nao_e_a_dos_numericos']
       .every((n) => casos.find((c) => c.nome === n).bate), 3);
+  // A familia do nono portao e da leitura da identidade, com o faltante nomeado em vez dum numero: o numero de
+  // casos so se le no valor do chk (a lista nomeada e a fonte dele), nunca num digito dactilografado aqui. As faces
+  // sao as do portao (igual, divergente, sem pegada dum lado, zero folhas) e as do leitor (as duas grafias do
+  // emissor, a via derivada do nome, os quatro abortos que a cercam e as tres grafias de caminho de pegada).
+  const NOMESDONOVE = ['positivo_a_divergencia_com_pegada_igual_e_atribuida_a_regua_nao_ao_mundo',
+    'negativo_pegada_faltante_de_um_lado_chumba_o_nove', 'negativo_o_sem_pegada_nomeia_o_par',
+    'positivo_o_emissor_divergente_e_nomeado_na_lista', 'positivo_a_pegada_divergente_nao_pede_declaracao',
+    'negativo_uma_medida_dentro_do_objecto_da_pegada_nao_fica_isenta',
+    'negativo_a_medida_do_objecto_da_pegada_chumba_o_cinco_e_nomeia_a_folha',
+    'negativo_o_portao_nove_ve_a_mesma_folha_como_grandeza',
+    'positivo_a_classe_de_zero_folhas_e_impressa_com_a_contagem',
+    'positivo_as_duas_grafias_de_identidade_sao_lidas', 'positivo_a_terceira_via_e_o_id_lido_do_nome_do_registo',
+    'negativo_um_objecto_de_produtor_nao_e_tomado_como_emissor',
+    'negativo_registo_sem_grafia_de_produtor_aborta_com_as_chaves',
+    'negativo_identidade_que_nao_e_texto_nao_e_lida_como_caminho', 'positivo_a_derivacao_do_nome_resolve_neste_repo',
+    'negativo_id_sem_peza_aborta_com_a_lista', 'negativo_familia_sem_id_numerico_aborta_em_vez_de_adivinhar',
+    'positivo_a_pegada_em_par_de_chaves_e_lida', 'positivo_a_pegada_em_objecto_e_lida',
+    'negativo_par_incompleto_de_pegada_nao_inventa', 'positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara',
+    'positivo_a_pegada_de_par_sem_caminho_recaiu_no_emissor', 'negativo_a_pegada_sem_caminho_e_sem_emissor_nao_inventa'];
+  const semNove = NOMESDONOVE.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
+  chk('fixture_a_atribuicao_por_emissor_tem_as_faces_e_o_leitor_las', semNove.length === 0,
+    { casos: NOMESDONOVE.length, faltam: semNove });
   return saida;
 }
 
@@ -565,9 +867,15 @@ if (opts.fixtures) {
   for (const p of corpo.pares) {
     say(p.id + ' a=' + p.caminho_a + ' b=' + p.caminho_b + ' folhas=' + p.folhas_a + '/' + p.folhas_b + ' uniao=' + p.uniao_de_folhas +
       ' divergentes=' + p.divergentes + ' carimbo=' + p.por_classe.carimbo_de_corrida + ' espelho=' + p.por_classe.espelho_da_ronda +
-      ' tempo=' + p.por_classe.tempo_da_corrida + ' grandeza=' + p.por_classe.grandeza_medida + ' sem_par=' + (p.so_em_a.length + p.so_em_b.length) +
+      ' tempo=' + p.por_classe.tempo_da_corrida + ' pegada=' + p.por_classe.pegada_do_emissor + ' grandeza=' + p.por_classe.grandeza_medida + ' sem_par=' + (p.so_em_a.length + p.so_em_b.length) +
       ' carimbos_do_produtor=' + p.carimbos_lidos_do_produtor.join('+') + ' duracoes_do_produtor=' + p.duracoes_lidas_do_produtor.join('+'));
     for (const d of p.lista) say('   ' + d.classe + ' ' + d.folha + ' :: ' + JSON.stringify(d.a) + ' -> ' + JSON.stringify(d.b));
+    // A atribuicao le-se aqui, nao na minha memoria: que fonte emitiu cada lado e se a pegada que cada registo
+    // declara ainda e a do ficheiro que ele nomeia. `bate_com_o_disco=false` significa que o fonte mudou depois de
+    // o registo se ter escrito -- o caso legitimo dum par medido antes e depois dum reparo da regua.
+    const at = atribuicaoDoPar(p);
+    say('   EMISSOR ' + at.id + ' a=' + at.emissor_a + ' b=' + at.emissor_b + ' mesmo_caminho=' + at.mesmo_caminho);
+    say('   PEGADAS ' + at.id + ' a[' + at.pegadas_a + '] b[' + at.pegadas_b + ']');
   }
   if (corpo.causa) {
     say('causa folha=' + corpo.causa.folha + ' de=' + corpo.causa.de_a + ' para=' + corpo.causa.para_b + ' delta=' + corpo.causa.delta +
