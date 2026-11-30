@@ -163,11 +163,11 @@ const E = async (expr, ms) => { const r = await send('Runtime.evaluate', { expre
 const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000);
 
 const SNAP = `(() => {
-  const rt = window.BFR_APP_RUNTIME || {}; const M = window.BFR_MUNICIPAL || null;
+  const rt = window.UNIESCO_APP_RUNTIME || {}; const M = window.UNIESCO_MUNICIPAL || null;
   const raiz = document.getElementById('${VIEW_ID}');
   const rect = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { w: Math.round(r.width), h: Math.round(r.height), visivel: r.width > 0 && r.height > 0 && cs.display !== 'none' && !el.classList.contains('hidden'), chars: String(el.innerText || '').length }; };
   const paineis = [...document.querySelectorAll('#appShell .content')].map((el) => ({ id: el.id, ...rect(el) }));
-  const navs = [...document.querySelectorAll('[data-bfr-municipal-nav]')].map((b) => { const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { w: Math.round(r.width), h: Math.round(r.height), oculto_pela_classe: b.classList.contains('hidden'), display: cs.display, munVista: b.dataset.munVista || null }; });
+  const navs = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].map((b) => { const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { w: Math.round(r.width), h: Math.round(r.height), oculto_pela_classe: b.classList.contains('hidden'), display: cs.display, munVista: b.dataset.munVista || null }; });
   const persona = [...document.querySelectorAll('.role-toggle button')].find((b) => b.classList.contains('active'));
   const f = M && M.ultimoFecho ? M.ultimoFecho() : null;
   return {
@@ -185,10 +185,10 @@ const SNAP = `(() => {
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Emulation.setDeviceMetricsOverride', { width: LARG, height: ALT, deviceScaleFactor: 1, mobile: false }, 20000);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF[0]}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const f = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (f) f.click(); return !!f; })()`);
 await espera(1000);
@@ -198,7 +198,7 @@ if (!weak || weak.ja !== false) abort(6, 'weakmap do fecho nao instalado: ' + JS
 const frio = await E(SNAP);
 const rotulos = await E(`[...document.querySelectorAll('.role-toggle button')].map((b, i) => ({ i, rot: String(b.textContent || '').trim().slice(0,22) }))`);
 const vaiCelula = async (i) => { await E(`(() => { const b = document.querySelectorAll('.role-toggle button')[${i}]; if (b) b.click(); return !!b; })()`); await espera(1800); return await E(SNAP); };
-const abrePainel = async () => { const c = await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); b.click(); return { clicado: true, e_o_proprio: !!(el && (el === b || el.closest && el.closest('[data-bfr-municipal-nav]') === b)) }; })()`); await espera(4000); const s = await E(SNAP); return { clique: c, s }; };
+const abrePainel = async () => { const c = await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); b.click(); return { clicado: true, e_o_proprio: !!(el && (el === b || el.closest && el.closest('[data-uniesco-municipal-nav]') === b)) }; })()`); await espera(4000); const s = await E(SNAP); return { clique: c, s }; };
 
 const idxAdmin = rotulos.findIndex((r) => /admin/i.test(r.rot));
 const abAdmin = idxAdmin >= 0 ? await vaiCelula(idxAdmin) : null;

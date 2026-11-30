@@ -65,11 +65,11 @@ const CENARIO = `(() => {
   const nome = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '');
   const visiveis = Array.from(document.querySelectorAll('#appShell .content, #appShell section')).filter(e => !e.classList.contains('hidden') && (e.offsetWidth || e.offsetHeight) && getComputedStyle(e).display !== 'none').map(e => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { el: nome(e).slice(0, 46), w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y), z: c.zIndex, pos: c.position }; });
   const topo_meio = document.elementFromPoint(Math.round(innerWidth / 2), Math.round(innerHeight / 2));
-  const gaveta = document.getElementById('bfrMobileDrawer');
-  const alvo = document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]');
+  const gaveta = document.getElementById('uniescoMobileDrawer');
+  const alvo = document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]');
   const r_alvo = alvo ? alvo.getBoundingClientRect() : null;
   const em_cima_do_mais = r_alvo ? document.elementFromPoint(Math.round(r_alvo.x + r_alvo.width / 2), Math.round(r_alvo.y + r_alvo.height / 2)) : null;
-  return { ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, vista: window.BFR_APP_RUNTIME?.activeView ?? null, visiveis: visiveis.slice(0, 8), topo_meio: nome(topo_meio || document.body), gaveta: { classes: (gaveta?.className || '').slice(0, 40), z: gaveta ? getComputedStyle(gaveta).zIndex : null, vis: gaveta ? getComputedStyle(gaveta).visibility : null, pe: gaveta ? getComputedStyle(gaveta).pointerEvents : null, inert: gaveta ? !!gaveta.inert : null }, em_cima_do_mais: nome(em_cima_do_mais || document.body), escroll_y: Math.round(scrollY), botoes_da_vista: (() => { const v = document.querySelector('#appShell .content:not(.hidden)'); if (!v) return []; return Array.from(v.querySelectorAll('button')).slice(0, 14).map(b => { const r = b.getBoundingClientRect(); return { txt: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 24), aria: b.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y) }; }); })() };
+  return { ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, vista: window.UNIESCO_APP_RUNTIME?.activeView ?? null, visiveis: visiveis.slice(0, 8), topo_meio: nome(topo_meio || document.body), gaveta: { classes: (gaveta?.className || '').slice(0, 40), z: gaveta ? getComputedStyle(gaveta).zIndex : null, vis: gaveta ? getComputedStyle(gaveta).visibility : null, pe: gaveta ? getComputedStyle(gaveta).pointerEvents : null, inert: gaveta ? !!gaveta.inert : null }, em_cima_do_mais: nome(em_cima_do_mais || document.body), escroll_y: Math.round(scrollY), botoes_da_vista: (() => { const v = document.querySelector('#appShell .content:not(.hidden)'); if (!v) return []; return Array.from(v.querySelectorAll('button')).slice(0, 14).map(b => { const r = b.getBoundingClientRect(); return { txt: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 24), aria: b.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y) }; }); })() };
 })()`;
 const RET = (sel) => `(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; const r = b.getBoundingClientRect(); if (!r.width || !r.height) return { invisivel: true }; return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`;
 
@@ -82,7 +82,7 @@ await waitFor("!!document.getElementById('loginScreen')", 60000);
 const sessao = await renova();
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
 await E(`new Promise(r => setTimeout(r, 1500))`);
 out.passos.push({ o: 'boot', e: await E(CENARIO) });
 // fechar o modal de primeiro acesso (senão nada é tocável) — toque no × do próprio modal
@@ -91,13 +91,13 @@ if (rm && !rm.invisivel) { await toca(rm.x, rm.y); await dorme(600); out.passos.
 // entrar na vista a toque, como um utilizador: primeiro na barra (as 4-5 rotas primárias), só se não
 // estiver lá é que se abre a gaveta. No calib5/cov1 o «fotos» entra pela barra e a pergunta é o que
 // acontece à navegação DEPOIS — tem de ser medida a partir do mesmo caminho que o utilizador faz.
-const rb = await E(RET(`#bfrMobileBottomNav [data-bfr-mobile-route="${ROTA}"]`));
+const rb = await E(RET(`#uniescoMobileBottomNav [data-bfr-mobile-route="${ROTA}"]`));
 let entrada = null;
 if (rb && !rb.invisivel) { await toca(rb.x, rb.y); await E(`new Promise(r => setTimeout(r, 2600))`); entrada = { via: 'barra', alvo: rb }; }
 else {
-  const rmais = await E(RET('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'));
+  const rmais = await E(RET('#uniescoMobileBottomNav [data-bfr-mobile-route="more"]'));
   if (rmais && !rmais.invisivel) { await toca(rmais.x, rmais.y); await dorme(600); }
-  const rl = await E(RET(`#bfrMobileDrawer [data-bfr-drawer-route="${ROTA}"]`));
+  const rl = await E(RET(`#uniescoMobileDrawer [data-bfr-drawer-route="${ROTA}"]`));
   if (rl && !rl.invisivel) { await toca(rl.x, rl.y); await E(`new Promise(r => setTimeout(r, 2600))`); entrada = { via: 'gaveta', alvo: rl }; }
 }
 out.passos.push({ o: 'gaveta_aberta', e: await E(CENARIO) });
@@ -105,21 +105,21 @@ out.passos.push({ o: 'entrei_na_rota', alvo: entrada, e: await E(CENARIO) });
 // Quem está por cima de cada controlo da barra, no momento em que a vista está aberta. É isto que separa
 // «a app enterrou a navegação» de «a sonda não soube ler o ponto»: z-index efectivo + elemento no centro.
 out.cobertura_barra = await E(`(() => { const id = (e) => e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/)[0] : '') : null;
-  const alvos = Array.from(document.querySelectorAll('#bfrMobileBottomNav [data-bfr-mobile-route]')).map(b => ['barra:' + b.dataset.bfrMobileRoute, b]).concat(Array.from(document.querySelectorAll('[data-bfr-open-drawer]')).map(b => ['hamburguer', b]));
+  const alvos = Array.from(document.querySelectorAll('#uniescoMobileBottomNav [data-uniesco-mobile-route]')).map(b => ['barra:' + b.dataset.bfrMobileRoute, b]).concat(Array.from(document.querySelectorAll('[data-bfr-open-drawer]')).map(b => ['hamburguer', b]));
   return alvos.map(([n, b]) => { const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const topo = document.elementFromPoint(x, y);
     const dentro = topo === b || b.contains(topo); let e = topo, culpado = null;
     while (e && e !== document.body) { const c = getComputedStyle(e); if (c.position === 'fixed' && parseInt(c.zIndex || '0', 10) >= 1000) { culpado = id(e) + ' pos=fixed z=' + c.zIndex; break; } e = e.parentElement; }
     return { n, ponto: { x, y }, livre: dentro, topo: id(topo), culpado }; }); })()`);
 
 // a gaveta abre POR CIMA da vista? medir sem tocar: rect + elementFromPoint no centro de um link da gaveta
-const sonda_link = await E(`(() => { const d = document.getElementById('bfrMobileDrawer'); const l = d?.querySelector('[data-bfr-drawer-route="inicio"]'); if (!l) return null; const r = l.getBoundingClientRect(); const topo = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { caixa: { w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y) }, topo_no_link: topo ? topo.tagName.toLowerCase() + (topo.className && typeof topo.className === 'string' ? '.' + topo.className.trim().split(/\\s+/)[0] : '') : null, eh_o_link: topo === l || (l && l.contains(topo)) }; })()`);
+const sonda_link = await E(`(() => { const d = document.getElementById('uniescoMobileDrawer'); const l = d?.querySelector('[data-uniesco-drawer-route="inicio"]'); if (!l) return null; const r = l.getBoundingClientRect(); const topo = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { caixa: { w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y) }, topo_no_link: topo ? topo.tagName.toLowerCase() + (topo.className && typeof topo.className === 'string' ? '.' + topo.className.trim().split(/\\s+/)[0] : '') : null, eh_o_link: topo === l || (l && l.contains(topo)) }; })()`);
 out.passos.push({ o: 'link_da_gaveta_sob_a_vista', e: sonda_link });
 // tentar sair pelo que a própria vista oferece: qualquer coisa com voltar/fechar/× no rótulo
 const saida = await E(`(() => { const v = Array.from(document.querySelectorAll('#appShell .content:not(.hidden)')).sort((a,b)=>b.querySelectorAll('*').length-a.querySelectorAll('*').length)[0]; const b = Array.from((v||document).querySelectorAll('button')).find(x => /voltar|fechar|←|×|sair|início|inicio/i.test((x.textContent || '') + ' ' + (x.getAttribute('aria-label') || ''))); if (!b) return null; const r = b.getBoundingClientRect(); return { txt: (b.textContent || '').trim().slice(0, 24), aria: b.getAttribute('aria-label'), x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) }; })()`);
 if (saida) { await toca(saida.x, saida.y); await E(`new Promise(r => setTimeout(r, 2200))`); out.passos.push({ o: 'saida_pela_vista', alvo: saida, e: await E(CENARIO) }); }
 else out.passos.push({ o: 'saida_pela_vista', alvo: null, e: null });
 // e se a saida não existir ou não chegar: a barra de baixo ainda responde?
-const rin = await E(RET('#bfrMobileBottomNav [data-bfr-mobile-route="inicio"]'));
+const rin = await E(RET('#uniescoMobileBottomNav [data-bfr-mobile-route="inicio"]'));
 if (rin && !rin.invisivel) { await toca(rin.x, rin.y); await E(`new Promise(r => setTimeout(r, 2200))`); out.passos.push({ o: 'barra_inicio_depois_da_vista', alvo: rin, e: await E(CENARIO) }); }
 writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 for (const p of out.passos) console.log(p.o + ': ' + JSON.stringify(p.e).slice(0, 460));

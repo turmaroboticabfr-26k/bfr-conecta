@@ -320,14 +320,14 @@ const CENSO = '(() => {' +
   ' const q = (s) => v ? v.querySelector(s) : null;' +
   ' const leg = q(\'[data-gate-manual-form]\');' +
   ' const mod = q(\'[data-gate-central-manual]\');' +
-  ' const st = q(\'.bfr-gate-scan-status\');' +
-  ' const rt = window.BFR_APP_RUNTIME || {};' +
+  ' const st = q(\'.uniesco-gate-scan-status\');' +
+  ' const rt = window.UNIESCO_APP_RUNTIME || {};' +
   ' return {' +
   '  vista_existe: !!v, vista_escondida: !!v && v.classList.contains(\'hidden\'), vista_cls: v ? String(v.className).slice(0, 70) : null,' +
   '  bound_modulo: !!(v && v.dataset.gateCentralBound === \'true\'),' +
-  '  papel_perfil: (window.BFR_CURRENT_PROFILE && window.BFR_CURRENT_PROFILE.role) || null,' +
+  '  papel_perfil: (window.UNIESCO_CURRENT_PROFILE && window.UNIESCO_CURRENT_PROFILE.role) || null,' +
   '  vista_activa: rt.activeView || null,' +
-  '  api_modulo_registrada: !!window.BFR_GATEKEEPER_API,' +
+  '  api_modulo_registrada: !!window.UNIESCO_GATEKEEPER_API,' +
   '  n_legado: v ? v.querySelectorAll(\'[data-gate-manual-form]\').length : 0,' +
   '  n_modulo: v ? v.querySelectorAll(\'[data-gate-central-manual]\').length : 0,' +
   '  legado_pronto: leg ? leg.dataset.ready === \'true\' : null,' +

@@ -245,7 +245,7 @@ const SONDA = '(() => {' +
   ' if (!v) return { vista_existe: false };' +
   CX +
   " const form = v.querySelector('[data-gate-central-manual]');" +
-  " const lista = Array.prototype.slice.call(v.querySelectorAll('.bfr-gate-reader-options'));" +
+  " const lista = Array.prototype.slice.call(v.querySelectorAll('.uniesco-gate-reader-options'));" +
   ' const sum = (f) => { try { return f(); } catch (e) { return { erro: String((e && e.message) || e).slice(0, 70) }; } };' +
   " const nome = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/)[0] : '');" +
   ' const gav = lista.map((d, i) => {' +
@@ -280,8 +280,8 @@ const SONDA = '(() => {' +
   '   pseudo_details_content: (() => { const c = getComputedStyle(d, "::details-content"); return { disp: c.display, cv: c.contentVisibility, h: Math.round(d.scrollHeight) }; })(),' +
   '   ancestor_rolavel: rolavel ? { no: nome(rolavel), sh: rolavel.scrollHeight, ch: rolavel.clientHeight, top: Math.round(rolavel.scrollTop) } : null' +
   '  }; });' +
-  " return { vista_existe: true, vista_escondida: v.classList.contains('hidden'), papel_perfil: (window.BFR_CURRENT_PROFILE && window.BFR_CURRENT_PROFILE.role) || null," +
-  "  vista_activa: (window.BFR_APP_RUNTIME || {}).activeView || null, bound: v.dataset.gateCentralBound === 'true'," +
+  " return { vista_existe: true, vista_escondida: v.classList.contains('hidden'), papel_perfil: (window.UNIESCO_CURRENT_PROFILE && window.UNIESCO_CURRENT_PROFILE.role) || null," +
+  "  vista_activa: (window.UNIESCO_APP_RUNTIME || {}).activeView || null, bound: v.dataset.gateCentralBound === 'true'," +
   '  janela: { iw: window.innerWidth, ih: window.innerHeight, cw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth },' +
   '  rolavel_do_documento: (() => { const se = document.scrollingElement || document.documentElement; return { no: se.tagName.toLowerCase(), top: Math.round(se.scrollTop), sh: se.scrollHeight, ch: se.clientHeight }; })(),' +
   '  n_gavetas: gav.length, gavetas: gav };' +
@@ -295,7 +295,7 @@ const DENTE_ABERTO = '(() => { const mk = (o) => { const d = document.createElem
 // imóvel), e se o alvo por elemento não rolar tenta-se o da janela, que e o caminho do toque num telemovel.
 const ESCALADA = (i) => '(() => {' +
   " const v = document.getElementById('gatekeeperView');" +
-  ' const d = v.querySelectorAll(".bfr-gate-reader-options")[' + i + '];' +
+  ' const d = v.querySelectorAll(".uniesco-gate-reader-options")[' + i + '];' +
   ' if (!d) return { ok: false, motivo: "sem gaveta no indice" };' +
   ' const s = d.querySelector("summary");' +
   " const nome = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/)[0] : '');" +
@@ -324,7 +324,7 @@ const ESCALADA = (i) => '(() => {' +
 // e so a constatacao de que nao cheguei la, nao a causa.
 const SONDA_ROLAGEM = '(() => {' +
   " const v = document.getElementById('gatekeeperView');" +
-  ' const d = v ? v.querySelector(".bfr-gate-reader-options") : null;' +
+  ' const d = v ? v.querySelector(".uniesco-gate-reader-options") : null;' +
   " const nome = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/)[0] : '');" +
   ' const cadeia = [];' +
   ' let o = d ? d.parentElement : document.body;' +
@@ -337,23 +337,23 @@ const SONDA_ROLAGEM = '(() => {' +
 // telemovel, sem re-desenhar a sonda inteira. Da tambem o scroll_y, para a roda poder ser julgada.
 const CENTRO = (i) => '(() => {' +
   " const v = document.getElementById('gatekeeperView');" +
-  ' const d = v ? v.querySelectorAll(".bfr-gate-reader-options")[' + i + '] : null;' +
+  ' const d = v ? v.querySelectorAll(".uniesco-gate-reader-options")[' + i + '] : null;' +
   ' if (!d) return { ok: false, motivo: "sem gaveta no indice" };' +
   ' const s = d.querySelector("summary");' +
   ' if (!s) return { ok: false, motivo: "sem sumario" };' +
   ' const r = s.getBoundingClientRect(); const c = Math.round(r.y + r.height / 2);' +
   ' return { ok: true, centro: c, scroll_y: Math.round(window.scrollY), dentro: c >= 8 && c <= window.innerHeight - 8, x: Math.round(r.x + r.width / 2) };' +
   '})()';
-const PORTEIRO = '(() => { const rt = window.BFR_APP_RUNTIME || {}; const v = document.getElementById("gatekeeperView"); if (v && !v.classList.contains("hidden")) return { necessario: false, activa: rt.activeView || null }; if (typeof rt.navigate !== "function") return { necessario: true, recusado: "sem navigate no fonte" }; const r = rt.navigate("gatekeeper"); return { necessario: true, resultado: String(r), activa: rt.activeView || null }; })()';
+const PORTEIRO = '(() => { const rt = window.UNIESCO_APP_RUNTIME || {}; const v = document.getElementById("gatekeeperView"); if (v && !v.classList.contains("hidden")) return { necessario: false, activa: rt.activeView || null }; if (typeof rt.navigate !== "function") return { necessario: true, recusado: "sem navigate no fonte" }; const r = rt.navigate("gatekeeper"); return { necessario: true, resultado: String(r), activa: rt.activeView || null }; })()';
 const HIT = (x, y) => '(() => { const el = document.elementFromPoint(' + x + ',' + y + '); if (!el) return { no: null }; const r = el.getBoundingClientRect(); const c = getComputedStyle(el); return { no: el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\\s+/)[0] : ""), disp: c.display, ponteiro: c.pointerEvents, pos: c.position, w: Math.round(r.width), h: Math.round(r.height) }; })()';
-const TECLADO_ALVO = (i) => '(() => { const a = document.activeElement; if (a && a.blur) a.blur(); const v = document.getElementById("gatekeeperView"); const d = v.querySelectorAll(".bfr-gate-reader-options")[' + i + ']; const s = d ? d.querySelector("summary") : null; if (!s) return { existe: false }; const r = s.getBoundingClientRect(); return { existe: true, tabIndex: s.tabIndex, no: s.tagName.toLowerCase(), centro_x: Math.round(r.x + r.width / 2), centro_y: Math.round(r.y + r.height / 2) }; })()';
-const TECLADO_FOCO = (i) => '(() => { const a = document.activeElement; if (!a) return null; const v = document.getElementById("gatekeeperView"); const d = v.querySelectorAll(".bfr-gate-reader-options")[' + i + ']; return { no: a.tagName.toLowerCase(), id: a.id || null, classe: (typeof a.className === "string" ? a.className.slice(0, 60) : null), e_o_sumario_alvo: !!(d && a === d.querySelector("summary")), dentro_da_vista: v.contains(a) }; })()';
-const TECLADO_ABERTO = (i) => 'document.getElementById("gatekeeperView").querySelectorAll(".bfr-gate-reader-options")[' + i + '].open === true';
+const TECLADO_ALVO = (i) => '(() => { const a = document.activeElement; if (a && a.blur) a.blur(); const v = document.getElementById("gatekeeperView"); const d = v.querySelectorAll(".uniesco-gate-reader-options")[' + i + ']; const s = d ? d.querySelector("summary") : null; if (!s) return { existe: false }; const r = s.getBoundingClientRect(); return { existe: true, tabIndex: s.tabIndex, no: s.tagName.toLowerCase(), centro_x: Math.round(r.x + r.width / 2), centro_y: Math.round(r.y + r.height / 2) }; })()';
+const TECLADO_FOCO = (i) => '(() => { const a = document.activeElement; if (!a) return null; const v = document.getElementById("gatekeeperView"); const d = v.querySelectorAll(".uniesco-gate-reader-options")[' + i + ']; return { no: a.tagName.toLowerCase(), id: a.id || null, classe: (typeof a.className === "string" ? a.className.slice(0, 60) : null), e_o_sumario_alvo: !!(d && a === d.querySelector("summary")), dentro_da_vista: v.contains(a) }; })()';
+const TECLADO_ABERTO = (i) => 'document.getElementById("gatekeeperView").querySelectorAll(".uniesco-gate-reader-options")[' + i + '].open === true';
 // O orçamento de Tab tem de vir do censo dos tabuláveis, não de um número que eu lembre: «não chegou em 30
 // paragens» só é medida se 30 for maior do que o número de paragens até ao sumário, ou se o sumário não
 // estiver de todo no conjunto tabulável — e as duas causas são produto diferente.
 const CENSO_TABULAVEIS = (i) => '(() => {' +
-  ' const d = document.getElementById("gatekeeperView").querySelectorAll(".bfr-gate-reader-options")[' + i + '];' +
+  ' const d = document.getElementById("gatekeeperView").querySelectorAll(".uniesco-gate-reader-options")[' + i + '];' +
   ' if (!d) return { gaveta_existe: false };' +
   ' const s = d.querySelector("summary");' +
   ' const sel = "a[href], button:not([disabled]), input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex=\'-1\']), summary, [contenteditable=\'true\']";' +
@@ -369,7 +369,7 @@ const MODAL = '(() => { const abertos = Array.prototype.slice.call(document.quer
 const ARRECADAR_CLIKES = '(() => {' +
   " window.__p131_cliques = [];" +
   " const nome = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/)[0] : '');" +
-  " document.addEventListener('click', (e) => { const t = e.target; window.__p131_cliques.push({ no: nome(t), cancelavel: e.cancelable === true, anulado: e.defaultPrevented === true, na_gaveta: !!(t && t.closest && t.closest('.bfr-gate-reader-options')), no_sumario: !!(t && t.tagName === 'SUMMARY' && t.closest && t.closest('.bfr-gate-reader-options')), em: Math.round(performance.now()) }); }, false);" +
+  " document.addEventListener('click', (e) => { const t = e.target; window.__p131_cliques.push({ no: nome(t), cancelavel: e.cancelable === true, anulado: e.defaultPrevented === true, na_gaveta: !!(t && t.closest && t.closest('.uniesco-gate-reader-options')), no_sumario: !!(t && t.tagName === 'SUMMARY' && t.closest && t.closest('.uniesco-gate-reader-options')), em: Math.round(performance.now()) }); }, false);" +
   ' return { instalado: true };' +
   '})()';
 // Amostras do `open` depois do clique, com um observador de mutacoes na vista: se a gaveta abre e se fecha
@@ -377,7 +377,7 @@ const ARRECADAR_CLIKES = '(() => {' +
 // estado. Uma leitura unica aos 400 ms nao distingue as duas coisas, e foi o que as corridas `e` (1280) e
 // `m390c` deixaram em aberto: 0/1 com o click gerado e nao anulado.
 const OBSERVADOR = "(() => { const v = document.getElementById(\"gatekeeperView\"); window.__p131_mut = { n: 0, childList: 0, atributos: 0, alvos: [] }; if (window.__p131_obs) window.__p131_obs.disconnect(); if (!v) return { instalado: false, motivo: \"sem gatekeeperView\" }; const ob = new MutationObserver((ms) => {  for (const m of ms) { window.__p131_mut.n++;   if (m.type === \"childList\") { window.__p131_mut.childList++;    if (window.__p131_mut.alvos.length < 6) { const c = typeof m.target.className === \"string\" && m.target.className.trim() ? \".\" + m.target.className.trim().split(/\\s+/)[0] : \"\"; window.__p131_mut.alvos.push(String(m.target.nodeName).toLowerCase() + c); }   } else window.__p131_mut.atributos++; } }); window.__p131_obs = ob; ob.observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: [\"open\", \"class\", \"hidden\"] }); return { instalado: true, em: v.id };})()";
-const AMOSTRA_ARMA = "(() => { const v = document.getElementById(\"gatekeeperView\"); const l = v.querySelectorAll(\".bfr-gate-reader-options\"); const d = l[__I__]; return { aberto: !!(d && d.open === true), n_gavetas_na_arvore: l.length, mut: (window.__p131_mut || {}).n || 0 };})()";
+const AMOSTRA_ARMA = "(() => { const v = document.getElementById(\"gatekeeperView\"); const l = v.querySelectorAll(\".uniesco-gate-reader-options\"); const d = l[__I__]; return { aberto: !!(d && d.open === true), n_gavetas_na_arvore: l.length, mut: (window.__p131_mut || {}).n || 0 };})()";
 const AMOSTRA = (i) => AMOSTRA_ARMA.replace('__I__', String(i));
 const LER_CLIKES = '(() => { const l = (window.__p131_cliques || []).slice(-3); return { n: (window.__p131_cliques || []).length, ultimos: l }; })()';
 // O recibo global nao serve para julgar o MEU clique: na corrida m390d os dois unicos registos depois do reset
@@ -392,7 +392,7 @@ const DENTE_MARCADA = '(() => {' +
   ' const futuro = l.filter((x) => x.em >= agora + 600000).length;' +
   ' const todos = l.filter((x) => x.em >= 0).length;' +
   " const v = document.getElementById('gatekeeperView');" +
-  " const d = document.createElement('details'); d.className = 'bfr-gate-reader-options'; d.id = 'p131-dente-marcada';" +
+  " const d = document.createElement('details'); d.className = 'uniesco-gate-reader-options'; d.id = 'p131-dente-marcada';" +
   " const s = document.createElement('summary'); s.textContent = 'dente-marcada'; d.appendChild(s); v.appendChild(d);" +
   ' const marca = Math.round(performance.now());' +
   ' s.click();' +
@@ -415,7 +415,7 @@ const DENTE_RECIBO = '(() => {' +
 // aparecer como oclusor, e retirado tem de dar null. Sem o lado negativo, «null» podia ser o leitor mudo.
 const FIX_OCLUSOR = (i, por) => '(() => {' +
   " const v = document.getElementById('gatekeeperView');" +
-  ' const d = v ? v.querySelectorAll(".bfr-gate-reader-options")[' + i + '] : null;' +
+  ' const d = v ? v.querySelectorAll(".uniesco-gate-reader-options")[' + i + '] : null;' +
   ' if (!d) return { sem_gaveta: true };' +
   ' const s = d.querySelector("summary");' +
   ' if (!s) return { sem_sumario: true };' +
@@ -434,7 +434,7 @@ const MONTADO = "document.getElementById('gatekeeperView')?.dataset.gateCentralB
 // o mesmo fixture a animar, no mesmo indice da arvore.
 const FIX_ASSENTAR_ARMA = '(() => {' +
   " const v = document.getElementById('gatekeeperView');" +
-  " const n = v.querySelectorAll('.bfr-gate-reader-options').length;" +
+  " const n = v.querySelectorAll('.uniesco-gate-reader-options').length;" +
   " const st = document.createElement('style'); st.id = 'p131-dente-assentar-st';" +
   " st.textContent = '@keyframes p131-dente-move { from { transform: translateY(0px) } to { transform: translateY(320px) } }';" +
   ' document.head.appendChild(st);' +
@@ -449,7 +449,7 @@ const FIX_ASSENTAR_ARMA = '(() => {' +
   '})()';
 const FIX_ASSENTAR = (anim) => FIX_ASSENTAR_ARMA.replace(/__ANIM__/g, anim ? 'true' : 'false');
 const ANIMA_ASSENTAR = "(() => { const sum = document.getElementById('p131-dente-assentar-sum'); sum.style.animation = 'p131-dente-move 700ms linear infinite alternate'; return { animado: sum.style.animation.length > 0, texto: sum.style.animation }; })()";
-const DESMONTAR_ASSENTAR = "(() => { const d = document.getElementById('p131-dente-assentar'); if (d) d.remove(); const st = document.getElementById('p131-dente-assentar-st'); if (st) st.remove(); const v = document.getElementById('gatekeeperView'); return { retirado: !document.getElementById('p131-dente-assentar'), censo: v.querySelectorAll('.bfr-gate-reader-options').length }; })()";
+const DESMONTAR_ASSENTAR = "(() => { const d = document.getElementById('p131-dente-assentar'); if (d) d.remove(); const st = document.getElementById('p131-dente-assentar-st'); if (st) st.remove(); const v = document.getElementById('gatekeeperView'); return { retirado: !document.getElementById('p131-dente-assentar'), censo: v.querySelectorAll('.uniesco-gate-reader-options').length }; })()";
 // Quatro leituras do CENTRO a 200 ms com delta de dois pixeis, em altura e em scroll_y. O teto e o do produto:
 // rolagem animada assenta em menos de um segundo; o que passa o teto e dito instavel, nao medido as cegas.
 const CENTRO_POR_ID = (id) => '(() => {' +
@@ -537,13 +537,13 @@ if (saida.modal.antes.havido === true && saida.modal.antes.fecho && saida.modal.
 passoAtivo = 'dente_do_recibo_recortado';
 saida.dentes_marcada = await E(DENTE_MARCADA);
 passoAtivo = 'dente_do_assentar';
-saida.censo_de_antes_do_dente = await E('document.querySelectorAll("#gatekeeperView .bfr-gate-reader-options").length');
+saida.censo_de_antes_do_dente = await E('document.querySelectorAll("#gatekeeperView .uniesco-gate-reader-options").length');
 saida.dentes_assentar = { montagem: await E(FIX_ASSENTAR_ARMA.replace(/__ANIM__/g, 'false')) };
 saida.dentes_assentar.parado = await assentar(CENTRO_POR_ID('p131-dente-assentar'), 4000);
 saida.dentes_assentar.animacao = await E(ANIMA_ASSENTAR);
 saida.dentes_assentar.a_animar = await assentar(CENTRO_POR_ID('p131-dente-assentar'), 2500);
 saida.dentes_assentar.desmontagem = await E(DESMONTAR_ASSENTAR);
-saida.censo_depois_do_dente = await E('document.querySelectorAll("#gatekeeperView .bfr-gate-reader-options").length');
+saida.censo_depois_do_dente = await E('document.querySelectorAll("#gatekeeperView .uniesco-gate-reader-options").length');
 
 passoAtivo = 'sonda_inicial';
 const sondaIni = await E(SONDA);

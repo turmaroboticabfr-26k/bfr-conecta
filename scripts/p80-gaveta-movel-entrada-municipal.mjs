@@ -106,35 +106,35 @@ const SNAP = (sect) => `(() => {
   const de = document.documentElement;
   const noEcra = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < de.clientHeight && r.right > 0 && r.left < de.clientWidth; };
   const disp = (el) => getComputedStyle(el).display;
-  const drawer = document.getElementById('bfrMobileDrawer');
-  const links = drawer ? [...drawer.querySelectorAll('[data-bfr-drawer-route]')] : [];
-  const bottom = [...document.querySelectorAll('#bfrMobileBottomNav [data-bfr-mobile-route]')];
+  const drawer = document.getElementById('uniescoMobileDrawer');
+  const links = drawer ? [...drawer.querySelectorAll('[data-uniesco-drawer-route]')] : [];
+  const bottom = [...document.querySelectorAll('#uniescoMobileBottomNav [data-uniesco-mobile-route]')];
   const burger = document.querySelector('[data-bfr-open-drawer]');
-  const vista = document.getElementById('bfrMunicipalView');
-  const rt = window.BFR_APP_RUNTIME || {}; const pf = window.BFR_CURRENT_PROFILE || {};
+  const vista = document.getElementById('uniescoMunicipalView');
+  const rt = window.UNIESCO_APP_RUNTIME || {}; const pf = window.UNIESCO_CURRENT_PROFILE || {};
   return {
     innerWidth: window.innerWidth, innerHeight: window.innerHeight,
     apresentacao: (document.getElementById('appShell') || {}).dataset ? (document.getElementById('appShell').dataset.presentation || null) : null,
     body_classes: String(document.body.className).slice(0, 130),
     papel_sessao: pf.role || null, active_view: rt.activeView || null,
     sidebar_display: document.querySelector('.sidebar') ? disp(document.querySelector('.sidebar')) : null,
-    municipal_navs: [...document.querySelectorAll('[data-bfr-municipal-nav]')].map((b) => ({ classe: String(b.className).slice(0, 50), pai: String((b.parentElement && b.parentElement.className) || '').slice(0, 44), caixa: caixa(b), noEcra: noEcra(b), disp: disp(b) })),
+    municipal_navs: [...document.querySelectorAll('[data-uniesco-municipal-nav]')].map((b) => ({ classe: String(b.className).slice(0, 50), pai: String((b.parentElement && b.parentElement.className) || '').slice(0, 44), caixa: caixa(b), noEcra: noEcra(b), disp: disp(b) })),
     gatilho_bottom: bottom.map((b) => ({ route: b.dataset.bfrMobileRoute, rot: String(b.textContent || '').trim().slice(0, 18), caixa: caixa(b), noEcra: noEcra(b), ariaExpanded: b.getAttribute('aria-expanded') || null })),
     gatilho_burger: burger ? { caixa: caixa(burger), noEcra: noEcra(burger), ariaExpanded: burger.getAttribute('aria-expanded') || null } : null,
     gaveta: drawer ? { existe: true, classes: String(drawer.className).slice(0, 44), is_open: drawer.classList.contains('is-open'), ariaHidden: drawer.getAttribute('aria-hidden') || null, inert: drawer.inert === true, caixa: caixa(drawer), painel_caixa: (() => { const p = drawer.querySelector('.bfr-mobile-drawer-panel'); return p ? caixa(p) : null; })() } : { existe: false },
     gaveta_links: links.map((b) => ({ route: b.dataset.bfrDrawerRoute, rot: String(b.textContent || '').trim().slice(0, 30), caixa: caixa(b), noEcra: noEcra(b), ariaCurrent: b.getAttribute('aria-current') || null })),
     gaveta_link_alvo: (() => { const b = links.find((x) => x.dataset.bfrDrawerRoute === ${JSON.stringify(sect)}); return b ? { caixa: caixa(b), noEcra: noEcra(b), rot: String(b.textContent || '').trim().slice(0, 30) } : null; })(),
     vista: vista ? { existe: true, classes: String(vista.className).slice(0, 44), display: disp(vista), chars: String(vista.innerText || vista.textContent || '').length, abas: vista.querySelectorAll('[data-mun-tab]').length, escolas: vista.querySelectorAll('[data-mun-escola], .mun-school-row').length } : { existe: false },
-    modal_a_frente: (() => { const m = document.querySelector('.modal:not([hidden]), [role=dialog]:not(#bfrMobileDrawer)'); if (!m) return null; const r = m.getBoundingClientRect(); return r.width > 0 ? { classe: String(m.className).slice(0, 40), caixa: caixa(m) } : null; })()
+    modal_a_frente: (() => { const m = document.querySelector('.modal:not([hidden]), [role=dialog]:not(#uniescoMobileDrawer)'); if (!m) return null; const r = m.getBoundingClientRect(); return r.width > 0 ? { classe: String(m.className).slice(0, 40), caixa: caixa(m) } : null; })()
   };
 })()`;
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const n = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (n) n.click(); return !!n; })()`);
 await espera(1000);
@@ -147,7 +147,7 @@ for (const b of BANDAS) {
   // Reset entre bandas: sem isto, a 2.ª e 3.ª bandas começariam com o painel já pintado pela 1.ª e o gate
   // «painel pintou depois do clique» não teria positivo possível por banda. Vai a «Início» pelo gatilho
   // pintado nessa banda e exige `chars === 0` antes de medir.
-  const reinicio = await E(`(() => { const cs = [...document.querySelectorAll('#appShell .sidebar .nav-item[data-section="inicio"], #bfrMobileBottomNav [data-bfr-mobile-route="inicio"], #bfrMobileBottomNav [data-bfr-mobile-route="home"]')].filter((x) => x.getBoundingClientRect().width > 0); if (!cs.length) return { clicado: false }; cs[0].click(); return { clicado: true, rotulo: String(cs[0].textContent || '').trim().slice(0, 18) }; })()`);
+  const reinicio = await E(`(() => { const cs = [...document.querySelectorAll('#appShell .sidebar .nav-item[data-section="inicio"], #uniescoMobileBottomNav [data-uniesco-mobile-route="inicio"], #uniescoMobileBottomNav [data-uniesco-mobile-route="home"]')].filter((x) => x.getBoundingClientRect().width > 0); if (!cs.length) return { clicado: false }; cs[0].click(); return { clicado: true, rotulo: String(cs[0].textContent || '').trim().slice(0, 18) }; })()`);
   await espera(1500);
   rec.reinicio = reinicio;
   rec.antes = await E(SNAP(SECT));
@@ -186,24 +186,24 @@ for (const b of BANDAS) {
     if (link && link.noEcra) {
       const lx = Math.round(link.caixa.x + link.caixa.w / 2);
       const ly = Math.round(link.caixa.y + link.caixa.h / 2);
-      const h = await E(`(() => { const b = document.querySelector('[data-bfr-drawer-route="${SECT}"]'); if (!b) return { no_alvo: 'sem link' }; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const el = document.elementFromPoint(x, y); return { x, y, por_cima: el ? el.tagName + '.' + String(el.className || '').slice(0, 40) : null, e_o_proprio: !!(el && (el === b || b.contains(el))) }; })()`);
+      const h = await E(`(() => { const b = document.querySelector('[data-uniesco-drawer-route="${SECT}"]'); if (!b) return { no_alvo: 'sem link' }; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const el = document.elementFromPoint(x, y); return { x, y, por_cima: el ? el.tagName + '.' + String(el.className || '').slice(0, 40) : null, e_o_proprio: !!(el && (el === b || b.contains(el))) }; })()`);
       rec.passos.push({ hit_teste_link: h });
       const rG = await send('Page.captureScreenshot', { format: 'png' }, 40000);
       if (rG && rG.data) { const p = `${DIR}/p80-gaveta-aberta-${b.larg}x${b.alt}-${SUF}.png`; writeFileSync(p, Buffer.from(rG.data, 'base64')); rec.png_gaveta = { caminho: p, bytes: Buffer.from(rG.data, 'base64').length }; }
-      await E(`(() => { const b = document.querySelector('[data-bfr-drawer-route="${SECT}"]'); if (b) b.scrollIntoView({ block: 'center' }); return 1; })()`);
+      await E(`(() => { const b = document.querySelector('[data-uniesco-drawer-route="${SECT}"]'); if (b) b.scrollIntoView({ block: 'center' }); return 1; })()`);
       await espera(500);
-      const lc = await E(`(() => { const b = document.querySelector('[data-bfr-drawer-route="${SECT}"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), noEcra: r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom < document.documentElement.clientHeight }; })()`);
+      const lc = await E(`(() => { const b = document.querySelector('[data-uniesco-drawer-route="${SECT}"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), noEcra: r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom < document.documentElement.clientHeight }; })()`);
       rec.passos.push({ link_centro_para_rato: lc });
       if (lc && lc.noEcra) {
         await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: lc.x, y: lc.y, button: 'left', clickCount: 1 }, 20000);
         await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: lc.x, y: lc.y, button: 'left', clickCount: 1 }, 20000);
         await espera(1200);
-        const aindaAberta = await E(`(() => { const d = document.getElementById('bfrMobileDrawer'); return d ? d.classList.contains('is-open') : null; })()`);
+        const aindaAberta = await E(`(() => { const d = document.getElementById('uniescoMobileDrawer'); return d ? d.classList.contains('is-open') : null; })()`);
         if (!painelVisivel((await E(SNAP(SECT))).vista)) {
-          rec.passos.push({ fallback_click_sintetico_link: await E(`(() => { const b = document.querySelector('[data-bfr-drawer-route="${SECT}"]'); if (b) b.click(); return !!b; })()`), gaveta_ainda_aberta_antes: aindaAberta });
+          rec.passos.push({ fallback_click_sintetico_link: await E(`(() => { const b = document.querySelector('[data-uniesco-drawer-route="${SECT}"]'); if (b) b.click(); return !!b; })()`), gaveta_ainda_aberta_antes: aindaAberta });
         }
       } else {
-        await E(`(() => { const b = document.querySelector('[data-bfr-drawer-route="${SECT}"]'); if (b) b.click(); return !!b; })()`);
+        await E(`(() => { const b = document.querySelector('[data-uniesco-drawer-route="${SECT}"]'); if (b) b.click(); return !!b; })()`);
       }
       await espera(4000);
       rec.depois_clique = await E(SNAP(SECT));
@@ -235,7 +235,7 @@ for (const rec of bandas) {
 out = {
   programa: 'scripts/p80-gaveta-movel-entrada-municipal.mjs', em: new Date().toISOString(), duracao_ms: Date.now() - t0,
   pergunta: 'apresentacao mobile: a gaveta do shell movele tem a ligacao «Secretaria Municipal» e o clique nela pinta o painel?',
-  metodo: 'chrome headless por banda; a gaveta aberta é a do shell movele (#bfrMobileDrawer, lista vinda de drawerItems()), nao o #mobileMoreMenu legado; cada clique tem hit-teste elementFromPoint antes. Zero DDL, zero deploy, zero escrita de produto.',
+  metodo: 'chrome headless por banda; a gaveta aberta é a do shell movele (#uniescoMobileDrawer, lista vinda de drawerItems()), nao o #mobileMoreMenu legado; cada clique tem hit-teste elementFromPoint antes. Zero DDL, zero deploy, zero escrita de produto.',
   ar: { url: URL_APP, md5_servido: MD5, sect: SECT },
   papel: PAPEL, bandas, excecoes: excecoes.slice(0, 8),
   o_que_este_verde_nao_autoriza: 'Prova so o caminho de acesso na apresentacao movele; nao prova numeros do painel nem autoriza publicar, DDL ou mudar o bundle.',

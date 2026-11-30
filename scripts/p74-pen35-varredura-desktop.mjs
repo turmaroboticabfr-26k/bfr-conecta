@@ -404,7 +404,7 @@ for (const banda of BANDAS) {
   const PRONTO = `document.getElementById('appShell')?.classList.contains('ready') || /Aguarde a aprova|ainda está sendo preparado/.test(document.body?.innerText || '')`;
   if (!nav.ok) erro_boot = 'a própria navegação não respondeu: ' + nav.falha + ' (beirada, não app)';
   else try { ms_ready = await waitFor(PRONTO, 75000); } catch (e) { erro_boot = String(e.message).slice(0, 120); }
-  const papelReal = await evalJS(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+  const papelReal = await evalJS(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
   if (papelReal === null && !erro_boot) erro_boot = 'o browser não respondeu ao Runtime.evaluate em 25 s (main thread ocupado)';
   const estado = (await evalJS(`({ entrou: !!document.getElementById('appShell')?.classList.contains('ready'), aviso_pendencia: /Aguarde a aprova|ainda está sendo preparado/.test(document.body?.innerText || ''), login_visivel: !!(document.getElementById('loginScreen')?.offsetWidth || document.getElementById('loginScreen')?.offsetHeight), nav_visiveis: Array.from(document.querySelectorAll('.sidebar .nav-item[data-section], .mobile-more-option[data-section], button[data-section]')).filter(b => !b.hasAttribute('data-teacher-nav-tab') && (b.offsetWidth || b.offsetHeight)).length })`) || { entrou: null, aviso_pendencia: null, login_visivel: null, nav_visiveis: null });
   const r = { nav, ms_ready, erro_boot, estado, papel_da_sessao: papelReal, botoes_no_dom: await evalJS(`[...new Set(Array.from(document.querySelectorAll('button[data-section]')).filter(b=>!b.hasAttribute('data-teacher-nav-tab')).map(b=>b.dataset.section))].length`), peca: {}, sem_botao: [] };
@@ -414,7 +414,7 @@ for (const banda of BANDAS) {
     const tinhaBotao = await evalJS(`!!document.querySelector('button[data-section="${s}"]')`);
     if (tinhaBotao === null) { (r.medicoes_perdidas = r.medicoes_perdidas || []).push(s + ':browser sem resposta'); console.log(`  ${PAPEL}/${banda.nome}/${s}: BROWSER SEM RESPOSTA — não sei se há botão`); continue; }
     if (!tinhaBotao) { r.sem_botao.push(s); continue; }
-    const viewAntes = await evalJS(`window.BFR_APP_RUNTIME?.activeView ?? null`);
+    const viewAntes = await evalJS(`window.UNIESCO_APP_RUNTIME?.activeView ?? null`);
     await evalJS(`(() => { const m = document.querySelector('[data-mobile-more]'); if (m && m.getAttribute('aria-expanded') !== 'true') m.click(); const b = document.querySelector('button[data-section="${s}"]'); b && b.click(); })()`);
     const m = await evalJS(MEDIR);
     if (!m) { (r.medicoes_perdidas = r.medicoes_perdidas || []).push(s); console.log(`  ${PAPEL}/${banda.nome}/${s}: SEM MEDIÇÃO (evaluate não devolveu — navegação ou context perdido)`); continue; }
@@ -422,9 +422,9 @@ for (const banda of BANDAS) {
     r.peca[s] = m;
     if (m.view_apos && viewAntes && m.view_apos !== viewAntes) {
       (r.trocas_de_persona = r.trocas_de_persona || []).push({ secao: s, de: viewAntes, para: m.view_apos, papel_apos: m.papel_apos });
-      await evalJS(`window.BFR_APP_RUNTIME?.setRole(${JSON.stringify(viewAntes)})`);
+      await evalJS(`window.UNIESCO_APP_RUNTIME?.setRole(${JSON.stringify(viewAntes)})`);
       await evalJS(`new Promise(rz => setTimeout(rz, 800))`);
-      m.view_reposta = await evalJS(`window.BFR_APP_RUNTIME?.activeView ?? null`);
+      m.view_reposta = await evalJS(`window.UNIESCO_APP_RUNTIME?.activeView ?? null`);
       if (m.view_reposta !== viewAntes) (r.restauros_falhados = r.restauros_falhados || []).push({ secao: s, ficou_em: m.view_reposta });
     }
     if (m.seccao_ativa && m.seccao_ativa !== s && m.botao_attivo !== s) (r.sem_navegacao = r.sem_navegacao || []).push({ secao: s, ativa: m.seccao_ativa, painel: m.painel.id });

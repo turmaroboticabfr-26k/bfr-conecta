@@ -70,8 +70,8 @@ await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${J
 await send('Page.navigate', { url: URL_APP });
 saida.ms_ready = await waitFor("document.getElementById('appShell')?.classList.contains('ready')", 70000).catch(() => null);
 saida.md5_shell = MD5;
-if ((await E(`window.BFR_CURRENT_PROFILE?.role ?? null`)) !== PAPEL) { await E(`window.BFR_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(900); }
-saida.papel_lido = await E(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+if ((await E(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`)) !== PAPEL) { await E(`window.UNIESCO_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(900); }
+saida.papel_lido = await E(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
 await E(`window.__sonda = { erros: [], rede: [] };
   window.addEventListener('error', e => window.__sonda.erros.push('error: ' + (e.message || '?') + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno));
   window.addEventListener('unhandledrejection', e => window.__sonda.erros.push('rejeicao: ' + String(e.reason && (e.reason.message || e.reason) || '?').slice(0, 200)));
@@ -118,7 +118,7 @@ saida.toque = { x: alvo.x, y: alvo.y, texto: alvo.texto };
 for (let i = 0; i < AMOSTRAS; i++) {
   await dorme(500);
   const s = await E(`(() => { const e = document.getElementById(${ID}); const vis = (n) => { if (!n) return false; const c = getComputedStyle(n); const r = n.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 50 && r.height > 40; };
-    return { c: e ? (e.innerText || '').trim().length : null, html: e ? e.outerHTML.length : null, oculto: e ? e.classList.contains('hidden') : null, visivel: vis(e), ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, n_filhos: e ? e.children.length : null, c_total_pagina: (document.body.innerText || '').trim().length }; })()`);
+    return { c: e ? (e.innerText || '').trim().length : null, html: e ? e.outerHTML.length : null, oculto: e ? e.classList.contains('hidden') : null, visivel: vis(e), ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, n_filhos: e ? e.children.length : null, c_total_pagina: (document.body.innerText || '').trim().length }; })()`);
   s.t_ms_apos_toque = Date.now() - t_toque;
   saida.serie.push(s);
   if (i > 6 && s.c && s.c > 0) break;

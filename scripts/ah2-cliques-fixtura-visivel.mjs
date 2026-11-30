@@ -162,7 +162,7 @@ await send('Page.navigate', { url: URL_APP });
 await waitFor("!!document.getElementById('loginScreen')", 60000).catch(() => {});
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(js)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'developer'`, 120000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'developer'`, 120000);
 
 // ═══ S3a: fechar o modal de primeiro acesso A TOQUE, como faria um dedo ═══
 // Causa medida da corrida `-fv3`: no ponto do select o `elementFromPoint` devolveu `DIV.modal` (z=1300, por

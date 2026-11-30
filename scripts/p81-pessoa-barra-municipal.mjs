@@ -110,9 +110,9 @@ const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000)
 
 const SNAP = `(() => {
   const de = document.documentElement;
-  const navs = [...document.querySelectorAll('[data-bfr-municipal-nav]')].map((b) => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y), hidden: b.classList.contains('hidden'), pai: String((b.parentElement && b.parentElement.className) || '').slice(0, 40), aptoAttr: b.dataset.munApto || null, ariaCurrent: b.getAttribute('aria-current') || null }; });
-  const rt = window.BFR_APP_RUNTIME || {}; const pf = window.BFR_CURRENT_PROFILE || {}; const M = window.BFR_MUNICIPAL || null;
-  const vista = document.getElementById('bfrMunicipalView');
+  const navs = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].map((b) => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y), hidden: b.classList.contains('hidden'), pai: String((b.parentElement && b.parentElement.className) || '').slice(0, 40), aptoAttr: b.dataset.munApto || null, ariaCurrent: b.getAttribute('aria-current') || null }; });
+  const rt = window.UNIESCO_APP_RUNTIME || {}; const pf = window.UNIESCO_CURRENT_PROFILE || {}; const M = window.UNIESCO_MUNICIPAL || null;
+  const vista = document.getElementById('uniescoMunicipalView');
   const personaAtiva = [...document.querySelectorAll('.role-toggle button')].find((b) => b.classList.contains('active'));
   return {
     apresentacao: (document.getElementById('appShell') || {}).dataset ? (document.getElementById('appShell').dataset.presentation || null) : null,
@@ -124,7 +124,7 @@ const SNAP = `(() => {
     apto: M ? M.aptoParaSessao() : null,
     navs, navs_no_dom: navs.length,
     sidebar_display: document.querySelector('.sidebar') ? getComputedStyle(document.querySelector('.sidebar')).display : null,
-    gaveta_movel: (() => { const d = document.getElementById('bfrMobileDrawer'); return d ? { is_open: d.classList.contains('is-open'), links: d.querySelectorAll('[data-bfr-drawer-route]').length, tem_municipal: [...d.querySelectorAll('[data-bfr-drawer-route]')].some((b) => b.dataset.bfrDrawerRoute === '${SECT}') } : null; })(),
+    gaveta_movel: (() => { const d = document.getElementById('uniescoMobileDrawer'); return d ? { is_open: d.classList.contains('is-open'), links: d.querySelectorAll('[data-uniesco-drawer-route]').length, tem_municipal: [...d.querySelectorAll('[data-uniesco-drawer-route]')].some((b) => b.dataset.bfrDrawerRoute === '${SECT}') } : null; })(),
     vista: vista ? { display: getComputedStyle(vista).display, chars: String(vista.innerText || '').length, abas: vista.querySelectorAll('[data-mun-tab]').length } : null
   };
 })()`;
@@ -132,10 +132,10 @@ const SNAP = `(() => {
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Emulation.setDeviceMetricsOverride', { width: LARG, height: ALT, deviceScaleFactor: 1, mobile: false }, 20000);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const n = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (n) n.click(); return !!n; })()`);
 await espera(1000);
@@ -159,7 +159,7 @@ if (idxSecretaria >= 0) {
   await espera(1800);
   const antes = await E(SNAP);
   const vis = entradaVisivel(antes.navs);
-  const clicou = await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden'); }); if (!b) return { clicado: false }; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); b.click(); return { clicado: true, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), hit: el ? el.tagName + '.' + String(el.className || '').slice(0, 40) : null, e_o_proprio: !!(el && (el === b || b.contains(el))) }; })()`);
+  const clicou = await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden'); }); if (!b) return { clicado: false }; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); b.click(); return { clicado: true, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), hit: el ? el.tagName + '.' + String(el.className || '').slice(0, 40) : null, e_o_proprio: !!(el && (el === b || b.contains(el))) }; })()`);
   await espera(4000);
   const depois = await E(SNAP);
   passoSecretaria = { rotulo_persona: rotulos[idxSecretaria].rot, entrada_visiveis_antes: vis, clique: clicou, antes, depois };

@@ -91,9 +91,9 @@ gate('token ainda vivo (' + expira_em + ' s)', expira_em > 120, true);
 const sessao = { access_token: S.access_token, token_type: 'bearer', expires_in: Math.max(expira_em, 60), expires_at: S.expires_at, refresh_token: S.refresh_token, user: S.user };
 await evalJS(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'secretary'`, 120000);
+out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'secretary'`, 120000);
 console.log('[n] ready em ' + out.stages.ms_ready + ' ms');
-out.stages.papel = await evalJS(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+out.stages.papel = await evalJS(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
 gate('papel real da sessão = secretary', out.stages.papel, 'secretary');
 // A banda era declarada (`largura: 390` no topo do artefacto) sem nunca ter sido medida. Passa a haver
 // portão: se o clientWidth não for 390, as contagens de toque e de fontes são de outra largura.
@@ -195,9 +195,9 @@ const MEDIR = `(async () => {
 })()`;
 const abrirPorAPI = async (secao) => {
   const r = await evalJS(`(() => {
-    if (window.BFR_APP_RUNTIME && typeof window.BFR_APP_RUNTIME.navigate === 'function') {
-      window.BFR_APP_RUNTIME.navigate(${JSON.stringify(secao)});
-      return { api: true, activeSection: window.BFR_APP_RUNTIME.activeSection ?? null };
+    if (window.UNIESCO_APP_RUNTIME && typeof window.UNIESCO_APP_RUNTIME.navigate === 'function') {
+      window.UNIESCO_APP_RUNTIME.navigate(${JSON.stringify(secao)});
+      return { api: true, activeSection: window.UNIESCO_APP_RUNTIME.activeSection ?? null };
     }
     return { api: false };
   })()`);
@@ -253,7 +253,7 @@ out.stages.rm21_censo = await evalJS(`(async () => {
     janela_s: (Date.now() - t0) / 1000,
     mutacoes: Object.values(alvos).reduce((a, b) => a + b, 0),
     por_alvo: alvos, por_tipo: tipos,
-    papel: window.BFR_CURRENT_PROFILE?.role ?? null,
+    papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null,
     seccao_ativa: (document.querySelector('button[data-section].active')?.dataset?.section) ?? null,
   };
 })()`);

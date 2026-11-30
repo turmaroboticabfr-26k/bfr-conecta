@@ -52,7 +52,7 @@ const MED = `(() => {
   const shell = document.getElementById('appShell'); const login = document.getElementById('loginScreen');
   const visiveis = Array.from(document.body.querySelectorAll('*')).filter(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 40 && r.height > 20 && cs.display !== 'none' && cs.visibility !== 'hidden'; });
   const comTexto = visiveis.filter(e => (e.innerText || '').trim().length > 12).slice(0, 12).map(e => ({ tag: e.tagName, id: e.id || null, chars: (e.innerText || '').trim().length, inicio: (e.innerText || '').trim().slice(0, 60).replace(/\\s+/g, ' ') }));
-  return { papel: window.BFR_CURRENT_PROFILE?.role ?? null, appShell_ready: shell ? shell.classList.contains('ready') : null, loginScreen_visivel: login ? !!(login.offsetWidth || login.offsetHeight) : null, n_visiveis: visiveis.length, body_chars: (document.body.innerText || '').trim().length, com_texto: comTexto };
+  return { papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null, appShell_ready: shell ? shell.classList.contains('ready') : null, loginScreen_visivel: login ? !!(login.offsetWidth || login.offsetHeight) : null, n_visiveis: visiveis.length, body_chars: (document.body.innerText || '').trim().length, com_texto: comTexto };
 })()`;
 
 await send('Page.enable');

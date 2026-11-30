@@ -182,6 +182,14 @@ function causaDoDelta(delta, caminhosDoIndice, sufixoA) {
   return { delta: delta, registos_a_no_indice: daA.length, lista: daA, bate: delta === daA.length };
 }
 
+// O corpo vermelho e o que fica em disco quando a ronda chumba, pelo que tem de carregar o achado: a causa medida
+// (null quando nada foi declarado, para a chave existir sempre) e a pegada da pieza que produziu o registo.
+function corpoVermelho(corpo, em) {
+  const vermelhos = corpo.portoes.filter((p) => !p.verde);
+  return { modo: corpo.modo, em: em, veredicto: corpo.veredicto, emissor_bytes: corpo.emissor_bytes, emissor_md5: corpo.emissor_md5,
+    causa: corpo.causa === undefined ? null : corpo.causa, portoes: vermelhos };
+}
+
 function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes) {
   if (carimbos.size === 0) {
     throw new Error('ABORTA: p' + id + ' -- o produtor nao declara nenhum campo de carimbo, pelo que nenhum zero desta pieza seria medida');
@@ -465,6 +473,21 @@ function fixtures() {
   ok('negativo_relogio_sem_subtracao_nao_e_duracao', 0, duracoesDoFonte('  const t = Date.now();').size);
   ok('negativo_chamada_de_relogio_sem_chave_antes_nao_inventa', 0, duracoesDoFonte('  console.log(Date.now() - t0);').size);
   ok('negativo_o_carimbo_iso_nao_e_lido_como_duracao', 0, duracoesDoFonte('  em: ' + MARCA_DE_SELO + ',').size);
+  // O corpo do vermelho e a unica coisa que fica em disco quando a ronda chumba, por isso o achado tem de la
+  // viver: a primeira ronda vermelha do sm107t contra o sm107v imprimiu a causa no stdout e gravou quatro chaves,
+  // logo o registo comitado nao dizia a que pieza pertencia nem qual fora o delta medido. As tres faces positivas
+  // (causa, pegada, so os vermelhos) e a face de nada-haver-a-explicar (a chave existe e vale null) estao medidas.
+  const CORPOCOMCAUSA = { modo: 'medida', veredicto: 'P170_VERMELHO 1/8', emissor_bytes: 39604, emissor_md5: 'ec225e',
+    causa: { folha: 'p241/emissor_bytes', de_a: 32776, para_b: 34230, delta: 1454, registos_a_no_indice: 1, bate: false, lista: ['evidence/p241-a-sm107t.json'] },
+    portoes: [{ portao: 'portao_7', verde: false, valor: 1 }, { portao: 'portao_1', verde: true, valor: 0 }] };
+  const RV = corpoVermelho(CORPOCOMCAUSA, '2026-01-03T00:00:00.000Z');
+  ok('positivo_o_corpo_vermelho_carrega_a_causa_medida', 'p241/emissor_bytes|1454|1|false',
+    RV.causa.folha + '|' + RV.causa.delta + '|' + RV.causa.registos_a_no_indice + '|' + RV.causa.bate);
+  ok('positivo_o_corpo_vermelho_carrega_a_pegada_do_emissor', '39604|ec225e', RV.emissor_bytes + '|' + RV.emissor_md5);
+  ok('positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos', 'portao_7', RV.portoes.map((p) => p.portao).join('+'));
+  const RVSEM = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 2/8', emissor_bytes: 9, emissor_md5: 'cd',
+    portoes: [{ portao: 'portao_1', verde: false, valor: 0 }, { portao: 'portao_2', verde: false, valor: 0 }] }, '2026-01-04T00:00:00.000Z');
+  ok('negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece', 'null|2', (RVSEM.causa === null ? 'null' : typeof RVSEM.causa) + '|' + RVSEM.portoes.length);
   return casos;
 }
 
@@ -500,6 +523,12 @@ function portoesDeFixtures(casos) {
     ['positivo_ronda_sem_folha_numeric_divergente_nao_exige_causa', 'positivo_o_ramo_de_zero_folhas_e_impresso_com_a_lista',
       'negativo_folha_numeric_divergente_sem_causa_chumba_o_sete', 'negativo_o_ramo_de_causa_por_declarar_nomeia_a_folha']
       .every((n) => casos.find((c) => c.nome === n).bate), 4);
+  // A familia do corpo vermelho, com o faltante nomeado em vez dum numero: um chk cujo valor so conta casos nao
+  // localiza qual deles caiu, e foi assim que o registo vermelho ficou mudo durante trinta e um ciclos.
+  const NOMESDOCORPO = ['positivo_o_corpo_vermelho_carrega_a_causa_medida', 'positivo_o_corpo_vermelho_carrega_a_pegada_do_emissor',
+    'positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos', 'negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece'];
+  const semCorpo = NOMESDOCORPO.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
+  chk('fixture_o_corpo_vermelho_persiste_o_achado', semCorpo.length === 0, { casos: NOMESDOCORPO.length, faltam: semCorpo });
   chk('fixture_a_leitura_da_fonte_e_o_nome_do_registo_disparam',
     ['positivo_leitura_de_carimbo_da_fonte', 'positivo_duas_chaves_na_mesma_linha_fica_a_do_selo',
       'negativo_linha_sem_chave_antes_do_selo_nao_inventa', 'negativo_fonte_sem_carimbo_da_conjunto_vazio',
@@ -518,7 +547,8 @@ const opts = argvPara();
 const capt = [];
 const say = (s) => { capt.push(s); console.log(s); };
 const eu = readFileSync(fileURLToPath(import.meta.url), 'utf8');
-say('emissor_bytes=' + Buffer.byteLength(eu, 'utf8') + ' emissor_md5=' + createHash('md5').update(eu).digest('hex'));
+const corpoPatch = { emissor_bytes: Buffer.byteLength(eu, 'utf8'), emissor_md5: createHash('md5').update(eu).digest('hex') };
+say('emissor_bytes=' + corpoPatch.emissor_bytes + ' emissor_md5=' + corpoPatch.emissor_md5);
 let corpo;
 if (opts.fixtures) {
   const casos = fixtures();
@@ -546,22 +576,22 @@ if (opts.fixtures) {
   }
   for (const p of corpo.portoes) say('PORTAO ' + p.portao + ' = ' + (p.verde ? 'VERDE' : 'VERMELHO') + ' ' + JSON.stringify(p.valor));
 }
+corpo.emissor_bytes = corpoPatch.emissor_bytes;
+corpo.emissor_md5 = corpoPatch.emissor_md5;
 say('VEREDICTO ' + corpo.veredicto);
 const vermelhos = corpo.portoes.filter((p) => !p.verde);
 if (vermelhos.length > 0) {
-  const baseDeRed = opts.captura || ('evidence/p170-conferencia-de-duas-corridas-24-11-' + (opts.fixtures ? 'fixtures' : 'medida') + '.json');
-  const destino = baseDeRed + '-VERMELHO.json';
+  if (!opts.captura) throw new Error('ABORTA: toda corrida precisa de --captura, senao o vermelho fica sem nome proprio -- ' + corpo.veredicto);
+  const destino = opts.captura + '-VERMELHO.json';
   if (existsSync(destino)) throw new Error('ABORTA: o registo vermelho desta modalidade ja existe, passe --captura com nome novo -- ' + destino);
-  writeFileSync(destino, JSON.stringify({ modo: corpo.modo, em: new Date().toISOString(), veredicto: corpo.veredicto, portoes: vermelhos }, null, 1), 'utf8');
+  writeFileSync(destino, JSON.stringify(corpoVermelho(corpo, new Date().toISOString()), null, 1), 'utf8');
   throw new Error('ABORTA: ' + corpo.veredicto + ' -- registo vermelho em ' + destino);
 }
-if (!opts.fixtures && !opts.captura) throw new Error('ABORTA: a corrida de medida exige --captura, para nao sobrescrever um registo');
-if (!opts.fixtures && opts.captura) {
-  if (existsSync(opts.captura)) throw new Error('ABORTA: a captura ja existe, use sufixo novo -- ' + opts.captura);
-  corpo.em = new Date().toISOString();
-  const partes = opts.captura.split('/');
-  const dir = partes.slice(0, partes.length - 1).join('/');
-  if (dir && !existsSync(dir)) mkdirSync(dir, { recursive: true });
-  writeFileSync(opts.captura, JSON.stringify(corpo, null, 1), 'utf8');
-  say('registro_guardado=' + opts.captura);
-}
+if (!opts.captura) throw new Error('ABORTA: toda corrida precisa de --captura, senao o veredicto fica so no stdout');
+if (existsSync(opts.captura)) throw new Error('ABORTA: a captura ja existe, use sufixo novo -- ' + opts.captura);
+corpo.em = new Date().toISOString();
+const partes = opts.captura.split('/');
+const dir = partes.slice(0, partes.length - 1).join('/');
+if (dir && !existsSync(dir)) mkdirSync(dir, { recursive: true });
+writeFileSync(opts.captura, JSON.stringify(corpo, null, 1), 'utf8');
+say('registro_guardado=' + opts.captura);

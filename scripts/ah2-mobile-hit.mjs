@@ -64,9 +64,9 @@ const HIT = `(() => {
   const nome = (e) => e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') : null;
   const caixas = (e) => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y) }; };
   const alvo = (e) => { const c = getComputedStyle(e); return { pos: c.position, z: c.zIndex, disp: c.display, tf: c.transform === 'none' ? null : c.transform.slice(0, 24), ov: c.overflow }; };
-  const barra = document.getElementById('bfrMobileBottomNav');
+  const barra = document.getElementById('uniescoMobileBottomNav');
   const controles = [
-    ...(barra ? Array.from(barra.querySelectorAll('button[data-bfr-mobile-route]')).map((b) => ({ nome: 'barra:' + b.dataset.bfrMobileRoute, el: b })) : []),
+    ...(barra ? Array.from(barra.querySelectorAll('button[data-uniesco-mobile-route]')).map((b) => ({ nome: 'barra:' + b.dataset.bfrMobileRoute, el: b })) : []),
     ...Array.from(document.querySelectorAll('[data-bfr-open-drawer]')).map((b) => ({ nome: 'hamburguer', el: b })),
   ];
   const saida = controles.map((c) => {
@@ -110,22 +110,22 @@ for (const w of LARGURAS) {
   await waitFor("!!document.getElementById('loginScreen')", 45000).catch(() => {});
   await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
   await send('Page.navigate', { url: URL_APP });
-  const ms = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch(() => null);
+  const ms = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch(() => null);
   await E(`new Promise(r => setTimeout(r, 1800))`);
   // Com uma ROTA pedida, este programa deixa de ser só geometria do boot: fecha o modal de primeiro acesso
   // e entra na seção pela API do próprio app. É válido aqui porque o que se mede é EMPILHAMENTO (quem está
   // por cima de quem), que não depende de como se chegou lá; o contrato de toque é o ah2-mobile2.
   if (ROTA) {
     await E(`(() => { const m = Array.from(document.querySelectorAll('.modal')).find(x => !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'); m?.querySelector('.modal-close')?.click(); return !!m; })()`);
-    await E(`(() => { window.BFR_APP_RUNTIME?.navigate?.(${JSON.stringify(ROTA)}); return true; })()`);
+    await E(`(() => { window.UNIESCO_APP_RUNTIME?.navigate?.(${JSON.stringify(ROTA)}); return true; })()`);
     await E(`new Promise(r => setTimeout(r, 3000))`);
   }
   const h = await E(HIT);
   h.ms_ready = ms;
   h.rota_pedida = ROTA || null;
-  h.ativa = await E(`window.BFR_APP_RUNTIME?.activeSection ?? null`);
+  h.ativa = await E(`window.UNIESCO_APP_RUNTIME?.activeSection ?? null`);
   h.body_css = await E(`(() => { const c = getComputedStyle(document.body); return { transform: c.transform === 'none' ? null : c.transform.slice(0, 30), filter: c.filter === 'none' ? null : c.filter.slice(0, 30), will: c.willChange, contain: c.contain, position: c.position, isolate: c.isolation }; })()`);
-  h.nav_offsetParent = await E(`(() => { const n = document.getElementById('bfrMobileBottomNav'); let e = n?.offsetParent; const l = []; while (e && l.length < 5) { l.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '')); e = e.offsetParent; } return l; })()`);
+  h.nav_offsetParent = await E(`(() => { const n = document.getElementById('uniescoMobileBottomNav'); let e = n?.offsetParent; const l = []; while (e && l.length < 5) { l.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '')); e = e.offsetParent; } return l; })()`);
   out.larguras[w] = h;
   const cobertos = h.controles.filter((c) => c.ok === false).map((c) => c.nome + '→' + c.topo);
   gate(`${w}px: 0 controlos de navegação tapados por outro elemento`, cobertos, []);

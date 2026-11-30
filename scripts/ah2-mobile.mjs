@@ -114,7 +114,7 @@ const MEDIR = `(async () => {
     // §AI.32: innerWidth dilata-se até ao conteúdo transbordante neste chrome, pelo que a comparação
     // contra ele não tem positivo possível; clientWidth é a régua que vale a banda pedida.
     estouro_h: (document.body?.scrollWidth || 0) > (document.documentElement?.clientWidth || 0) + 1, largura: document.documentElement?.clientWidth || window.innerWidth,
-    seccao_ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, view_apos: window.BFR_APP_RUNTIME?.activeView ?? null };
+    seccao_ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, view_apos: window.UNIESCO_APP_RUNTIME?.activeView ?? null };
 })()`;
 
 const out = { ciclo: 'AH-7-MOBILE', em: new Date().toISOString(), papel: PAPEL, larguras: LARGURAS, altura: ALTURA, url: URL_APP, md5_shell: createHash('md5').update(shellTxt).digest('hex'), toque: 'Input.dispatchTouchEvent + dispatchMouseEvent nas coordenadas do retângulo', declaradas: secoesDe(PAPEL).length, bandas: {} };
@@ -136,10 +136,10 @@ for (const w of LARGURAS) {
   await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
   await send('Page.navigate', { url: URL_APP });
   let erro_boot = null;
-  b.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch((e) => { erro_boot = String(e.message).slice(0, 110); return null; });
+  b.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch((e) => { erro_boot = String(e.message).slice(0, 110); return null; });
   consola.length = 0;
   // 1) o que um dedo vê sem tocar em nada
-  b.nav_antes = await E(`(() => { const l = Array.from(document.querySelectorAll('button[data-section]')).filter(x => !x.hasAttribute('data-teacher-nav-tab') && (x.offsetWidth || x.offsetHeight)); return { visiveis: l.length, rotulos: l.slice(0, 14).map(x => (x.textContent || '').trim().slice(0, 18)), tem_menu_mais: !!document.querySelector('[data-mobile-more]'), menu_mais_visivel: !!(document.querySelector('[data-mobile-more]')?.offsetWidth || document.querySelector('[data-mobile-more]')?.offsetHeight), dock: !!document.querySelector('#bfrHomeDock') }; })()`);
+  b.nav_antes = await E(`(() => { const l = Array.from(document.querySelectorAll('button[data-section]')).filter(x => !x.hasAttribute('data-teacher-nav-tab') && (x.offsetWidth || x.offsetHeight)); return { visiveis: l.length, rotulos: l.slice(0, 14).map(x => (x.textContent || '').trim().slice(0, 18)), tem_menu_mais: !!document.querySelector('[data-mobile-more]'), menu_mais_visivel: !!(document.querySelector('[data-mobile-more]')?.offsetWidth || document.querySelector('[data-mobile-more]')?.offsetHeight), dock: !!document.querySelector('#uniescoHomeDock') }; })()`);
   gate(`${w}px: o boot abriu no shell do papel`, erro_boot, null);
   // 2) abrir o menu «mais» com um toque real e contar outra vez
   if (b.nav_antes?.tem_menu_mais && b.nav_antes?.menu_mais_visivel) {
@@ -162,14 +162,14 @@ for (const w of LARGURAS) {
     if (!r) { mapa[s] = { sem_botao: true }; continue; }
     if (r.invisivel) { mapa[s] = { incalcanavel: true }; continue; }
     if (r.y < 0 || r.y > ALTURA || r.x < 0 || r.x > w) { mapa[s] = { fora_do_ecra: r }; continue; }
-    const antes = await E(`window.BFR_APP_RUNTIME?.activeSection ?? null`);
+    const antes = await E(`window.UNIESCO_APP_RUNTIME?.activeSection ?? null`);
     await toca(r.x, r.y);
     const m = await E(MEDIR);
     m.toque = r; m.antes = antes;
     mapa[s] = m;
     const rec = mapa[s];
     console.log(`  ${w}px/${s}: ${rec.painel.c > 0 ? rec.painel.id + ' ' + rec.painel.c + 'c' : 'VAZIO'} ${rec.ms}ms${rec.assentou ? '' : ' NAO-ASSENTOU'} ctl=${rec.controles} tap<${rec.tap} fonte<${rec.fonte}${rec.estouro_h ? ' ESTOURO-H' : ''} ativa=${rec.seccao_ativa}`);
-    if (rec.view_apos && rec.view_apos !== PAPEL && PAPEL !== 'developer') { await E(`window.BFR_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(700); }
+    if (rec.view_apos && rec.view_apos !== PAPEL && PAPEL !== 'developer') { await E(`window.UNIESCO_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(700); }
   }
   b.seccoes = mapa;
   b.abertas = Object.values(mapa).filter((v) => v.painel).length;

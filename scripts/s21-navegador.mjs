@@ -101,7 +101,7 @@ gate('sessão gravada no localStorage da origem', inj.gravou, true);
 console.log(`[navegador] localStorage gravado: ${inj.bytes} B (conteúdo não impresso)`);
 await send('Page.navigate', { url: URL_APP });
 const prontoExpr = `document.getElementById('appShell')?.classList.contains('ready')`;
-const papelExpr = `window.BFR_CURRENT_PROFILE?.role`;
+const papelExpr = `window.UNIESCO_CURRENT_PROFILE?.role`;
 let msReady = null;
 try {
   msReady = await waitFor(`${prontoExpr} && ${papelExpr} === 'education_supervisor'`, 120000, 500, 'appShell ready + role');
@@ -114,7 +114,7 @@ try {
   abort(1, e.message);
 }
 console.log(`[navegador] appShell ready com role education_supervisor em ${msReady} ms`);
-out.stages.boot = { ms_ate_ready: msReady, perfil: await evalJS(`JSON.stringify(window.BFR_CURRENT_PROFILE||{})`), view_ativa: await evalJS(`(document.querySelector('.view-section[style*="display: block"],.view-section.active')?.id)||null`) };
+out.stages.boot = { ms_ate_ready: msReady, perfil: await evalJS(`JSON.stringify(window.UNIESCO_CURRENT_PROFILE||{})`), view_ativa: await evalJS(`(document.querySelector('.view-section[style*="display: block"],.view-section.active')?.id)||null`) };
 gate('boot autenticado como education_supervisor', out.stages.boot.perfil.includes('education_supervisor'), true);
 
 // onde estamos: a view do supervisor é a secretaryView (mapeamento lido nos bytes da v119)

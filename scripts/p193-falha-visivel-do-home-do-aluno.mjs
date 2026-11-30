@@ -118,8 +118,8 @@ out.ar = { url: URL_APP, bytes: AR.bytes, md5: AR.md5, declarado_por: maisNovo.n
 
 // — agulhas do produto: selector e mensagem lidos dos bytes servidos, com a linha declarante marcada
 const SEL = { //AGULHA-DECLARADA
-  espaco_erro: '.bfr-student-error', espaco_refresh: '[data-student-refresh]',
-  aprender_alerta_host: '[data-results-alert]', aprender_alerta: '.bfr-results-alert', aprender_pill: '.bfr-results-pill',
+  espaco_erro: '.uniesco-student-error', espaco_refresh: '[data-student-refresh]',
+  aprender_alerta_host: '[data-results-alert]', aprender_alerta: '.uniesco-results-alert', aprender_pill: '.uniesco-results-pill',
   regiao_espaco: '#platformSpaceView', regiao_aprender: '#platformLearnView', regiao_home: '#appShell .content:not(.hidden)',
   nav_espaco: '[data-platform-area="meu-espaco"]', nav_aprender: '[data-platform-area="aprender"]', nav_inicio: '[data-platform-area="inicio"]',
 }; //AGULHA-DECLARADA
@@ -278,8 +278,8 @@ const REGIOES = '(function (regioes, mensagens) {' +
   '     elementos: no.querySelectorAll("*").length,' +
   '     texto_bytes: new TextEncoder().encode(t).length, texto_hash: djb2(norm(t)), linhas: (t.match(/\\n/g) || []).length + 1, mensagens_conhecidas: achadas(t) });' +
   ' }' +
-  ' var r = window.BFR_APP_RUNTIME || null;' +
-  ' return { regioes: saida, destino: r ? { activeSection: r.activeSection === undefined ? null : String(r.activeSection), activeView: r.activeView === undefined ? null : String(r.activeView) } : null, perfil: window.BFR_CURRENT_PROFILE ? String(window.BFR_CURRENT_PROFILE.role) : null };' +
+  ' var r = window.UNIESCO_APP_RUNTIME || null;' +
+  ' return { regioes: saida, destino: r ? { activeSection: r.activeSection === undefined ? null : String(r.activeSection), activeView: r.activeView === undefined ? null : String(r.activeView) } : null, perfil: window.UNIESCO_CURRENT_PROFILE ? String(window.UNIESCO_CURRENT_PROFILE.role) : null };' +
   '})(' + JSON.stringify([
     { nome: 'home', sel: SEL.regiao_home },
     { nome: 'espaco', sel: SEL.regiao_espaco },
@@ -369,7 +369,7 @@ await E('localStorage.setItem(' + JSON.stringify(STORAGE_KEY) + ', ' + JSON.stri
 await E(MODO('controle'));
 out.cadeia = { papel: PAPEL, access_bytes: Buffer.byteLength(String(sessao.access_token || ''), 'utf8'), expira_em_s: sessao.expires_in || null, renovada_a_custa_do_refresh: true };
 
-const PRONTOS = "document.getElementById('appShell') && document.getElementById('appShell').classList.contains('ready') && window.BFR_CURRENT_PROFILE && window.BFR_CURRENT_PROFILE.role === " + JSON.stringify(PAPEL);
+const PRONTOS = "document.getElementById('appShell') && document.getElementById('appShell').classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE && window.UNIESCO_CURRENT_PROFILE.role === " + JSON.stringify(PAPEL);
 await send('Page.navigate', { url: URL_APP });
 out.ms_ready_login = await waitFor(PRONTOS, 70000).catch(() => null);
 if (out.ms_ready_login === null) abort(2, 'a shell do papel ' + PAPEL + ' não ficou ready em 70 s');
@@ -415,7 +415,7 @@ async function entrar(area) {
   }
   const ms = Date.now() - t0;
   if (r && r.x) { await clica(r.x, r.y); return { via: 'toque_no_botao_da_area', caixa_do_botao: r.caixa, tentativas, cartoes_fechados_no_toque: fechou, cartao_ao_chegar: fecho_inicial.cartoes, fecho_do_cartao: fecho_inicial.fecho, ms_ate_alcancar: ms }; }
-  const api = await E('(function(){ try { if (window.BFR_APP_RUNTIME && typeof window.BFR_APP_RUNTIME.navigate === "function") return String(window.BFR_APP_RUNTIME.navigate(' + JSON.stringify(area) + ')); if (window.BFRPlatform && typeof window.BFRPlatform.open === "function") return String(window.BFRPlatform.open(' + JSON.stringify(area) + ')); return "sem_api_de_rota"; } catch (e) { return "erro:" + String(e.message).slice(0,60); } })()');
+  const api = await E('(function(){ try { if (window.UNIESCO_APP_RUNTIME && typeof window.UNIESCO_APP_RUNTIME.navigate === "function") return String(window.UNIESCO_APP_RUNTIME.navigate(' + JSON.stringify(area) + ')); if (window.BFRPlatform && typeof window.BFRPlatform.open === "function") return String(window.BFRPlatform.open(' + JSON.stringify(area) + ')); return "sem_api_de_rota"; } catch (e) { return "erro:" + String(e.message).slice(0,60); } })()');
   return { via: 'fallback_api', resultado_da_api: api, tentativas, cartoes_fechados_no_toque: fechou, cartao_ao_chegar: fecho_inicial.cartoes, fecho_do_cartao: fecho_inicial.fecho, ms_ate_alcancar: ms, motivo: motivo_de(r) };
 }
 

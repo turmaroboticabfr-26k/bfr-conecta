@@ -88,7 +88,7 @@ gate('token ainda vivo (' + expira_em + ' s)', expira_em > 120, true);
 const sessao = { access_token: S.access_token, token_type: 'bearer', expires_in: Math.max(expira_em, 60), expires_at: S.expires_at, refresh_token: S.refresh_token, user: S.user };
 await evalJS(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'education_supervisor'`, 120000);
+out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'education_supervisor'`, 120000);
 console.log('[n] ready em ' + out.stages.ms_ready + ' ms');
 
 // ── o chip da conta, sem nenhum toque de setRole ──
@@ -103,7 +103,7 @@ out.stages.chip = await evalJS(`(() => {
     chip: chipSpan ? chipSpan.textContent.trim() : null,
     nome: document.querySelector('[data-account-display-name]')?.textContent.trim() ?? null,
     spans_todos: Array.from((mini?.querySelectorAll('span') || [])).map(s => s.textContent.trim()).filter(Boolean),
-    papel: window.BFR_CURRENT_PROFILE?.role ?? null,
+    papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null,
     views_visiveis: Array.from(document.querySelectorAll('[id$="View"]')).filter(v=>getComputedStyle(v).display!=='none').map(v=>v.id),
   };
 })()`);

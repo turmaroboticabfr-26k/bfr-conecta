@@ -53,7 +53,7 @@ await waitFor(`!!document.getElementById('loginScreen')`, 60000);
 const sessao = { access_token: S.access_token, token_type: 'bearer', expires_in: Math.max(S.expires_at - Math.floor(Date.now() / 1000), 60), expires_at: S.expires_at, refresh_token: S.refresh_token, user: S.user };
 await evalJS(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'education_supervisor'`);
+out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'education_supervisor'`);
 console.log('[recon] ready em ' + out.stages.ms_ready + ' ms');
 
 // 1) os itens de menu e por que cada um está oculto

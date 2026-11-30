@@ -267,7 +267,7 @@ const MEDIR = `(async () => {
   while (estavel < 2 && ms < 6000) { await dormir(600); ms = Date.now() - t0; const a = caracteresDe(); if (a.c === anterior && anterior >= 0) estavel++; else estavel = 0; anterior = a.c; }
   const nao_estabilizou = estavel < 2;
   const alvo = caracteresDe(); const el = alvo.id ? document.getElementById(alvo.id) : null;
-  const REGUA = { seccao_ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, papel_apos: window.BFR_CURRENT_PROFILE?.role ?? null, view_apos: window.BFR_APP_RUNTIME?.activeView ?? null, nao_estabilizou, botao_attivo: (document.querySelector('button[data-section].active, .nav-item.active, [data-section][aria-current="page"]')?.dataset || {}).section ?? null };
+  const REGUA = { seccao_ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, papel_apos: window.UNIESCO_CURRENT_PROFILE?.role ?? null, view_apos: window.UNIESCO_APP_RUNTIME?.activeView ?? null, nao_estabilizou, botao_attivo: (document.querySelector('button[data-section].active, .nav-item.active, [data-section][aria-current="page"]')?.dataset || {}).section ?? null };
   // §AI.32: innerWidth dilata-se até ao conteúdo transbordante neste chrome; clientWidth é a banda.
   const estouro = (document.body?.scrollWidth || 0) > (document.documentElement?.clientWidth || 0) + 1;
   if (!el) return { painel: alvo, ms, controles: 0, nos: 0, tap: 0, fonte: 0, cortados: 0, estouro_h: estouro, ...REGUA };
@@ -318,7 +318,7 @@ for (const papel of PAPEIS) {
     // r1 morreu sem veredito. Uma banda que precisa de mais de 75 s já é uma falha para o utilizador.
     if (!nav.ok) erro_boot = 'a própria navegação não respondeu: ' + nav.falha + ' (beirada, não app)';
     else try { ms_ready = await waitFor(PRONTO, 75000); } catch (e) { erro_boot = String(e.message).slice(0, 120); }
-    const papelReal = await evalJS(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+    const papelReal = await evalJS(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
     // null ≠ «papel errado»: null quer dizer que a página não respondeu. Sem esta linha a banda aparecia
     // como «sessão não reconhecida», que é uma acusação diferente da que os dados sustentam.
     if (papelReal === null && !erro_boot) erro_boot = 'o browser não respondeu ao Runtime.evaluate em 25 s (main thread ocupado)';
@@ -335,7 +335,7 @@ for (const papel of PAPEIS) {
       const tinhaBotao = await evalJS(`!!document.querySelector('button[data-section="${s}"]')`);
       if (tinhaBotao === null) { (r.medicoes_perdidas = r.medicoes_perdidas || []).push(s + ':browser sem resposta'); console.log(`  ${papel}/${banda.nome}/${s}: BROWSER SEM RESPOSTA — não sei se há botão`); continue; }
       if (!tinhaBotao) { r.sem_botao.push(s); continue; }
-      const viewAntes = await evalJS(`window.BFR_APP_RUNTIME?.activeView ?? null`);
+      const viewAntes = await evalJS(`window.UNIESCO_APP_RUNTIME?.activeView ?? null`);
       await evalJS(`(() => { const m = document.querySelector('[data-mobile-more]'); if (m && m.getAttribute('aria-expanded') !== 'true') m.click(); const b = document.querySelector('button[data-section="${s}"]'); b && b.click(); })()`);
       const m = await evalJS(MEDIR);
       if (!m) { (r.medicoes_perdidas = r.medicoes_perdidas || []).push(s); console.log(`  ${papel}/${banda.nome}/${s}: SEM MEDIÇÃO (evaluate não devolveu — navegação ou context perdido)`); continue; }
@@ -346,9 +346,9 @@ for (const papel of PAPEIS) {
       // tudo o que viesse a seguir nessa banda seria medido como outra pessoa — era o falso verde.
       if (m.view_apos && viewAntes && m.view_apos !== viewAntes) {
         (r.trocas_de_persona = r.trocas_de_persona || []).push({ secao: s, de: viewAntes, para: m.view_apos, papel_apos: m.papel_apos });
-        await evalJS(`window.BFR_APP_RUNTIME?.setRole(${JSON.stringify(viewAntes)})`);
+        await evalJS(`window.UNIESCO_APP_RUNTIME?.setRole(${JSON.stringify(viewAntes)})`);
         await evalJS(`new Promise(rz => setTimeout(rz, 800))`);
-        m.view_reposta = await evalJS(`window.BFR_APP_RUNTIME?.activeView ?? null`);
+        m.view_reposta = await evalJS(`window.UNIESCO_APP_RUNTIME?.activeView ?? null`);
         if (m.view_reposta !== viewAntes) (r.restauros_falhados = r.restauros_falhados || []).push({ secao: s, ficou_em: m.view_reposta });
       }
       // régua do app, não a minha: activeSection é o que o próprio navigateToSection declara

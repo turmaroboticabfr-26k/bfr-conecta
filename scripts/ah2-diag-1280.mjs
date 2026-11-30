@@ -71,8 +71,8 @@ const Sondar = `(async () => {
   const corpo = (document.body?.innerText || '').replace(/\\s+/g, ' ');
   return {
     pronto: pronto(), ms_ready: ms,
-    papel: window.BFR_CURRENT_PROFILE?.role ?? null,
-    runtime: typeof window.BFR_APP_RUNTIME,
+    papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null,
+    runtime: typeof window.UNIESCO_APP_RUNTIME,
     shell_existe: !!document.getElementById('appShell'),
     classes_shell: Array.from(document.getElementById('appShell')?.classList || []).join(' '),
     login_visivel: !!(document.getElementById('loginScreen')?.offsetWidth || document.getElementById('loginScreen')?.offsetHeight),

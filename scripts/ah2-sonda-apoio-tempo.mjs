@@ -67,7 +67,7 @@ await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${J
 await send('Page.navigate', { url: URL_APP });
 saida.ms_ready = await waitFor("document.getElementById('appShell')?.classList.contains('ready')", 70000).catch(() => null);
 saida.md5_shell = MD5;
-if ((await E(`window.BFR_CURRENT_PROFILE?.role ?? null`)) !== PAPEL) { await E(`window.BFR_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(900); }
+if ((await E(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`)) !== PAPEL) { await E(`window.UNIESCO_APP_RUNTIME?.setRole(${JSON.stringify(PAPEL)})`); await dorme(900); }
 // Coletores montados ANTES do toque: uma exceção dentro de render() não pode escapar à medição.
 await E(`window.__apoio = { erros: [], rede: [] };
   window.addEventListener('error', e => window.__apoio.erros.push('error: ' + (e.message || '?') + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -92,7 +92,7 @@ const RET = (sel) => `(() => { const b = document.querySelector(${JSON.stringify
 // não estar na barra (que só leva as quickRoutes), pode estar na gaveta sem ela estar montada, ou estar lá
 // com caixa zero. As três listas separam-se aqui.
 const CENSO = `(() => { const d = (sel, attr) => { const n = document.querySelector(sel); return { existe: !!n, classes: n ? n.className : null, rotas: n ? Array.from(n.querySelectorAll('[' + attr + ']')).map(x => x.getAttribute(attr)) : [], apoio: (() => { const b = n && n.querySelector('[' + attr + '="' + 'apoio' + '"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y), display: getComputedStyle(b).display }; })() }; };
-  return { barra: d('#bfrMobileBottomNav', 'data-bfr-mobile-route'), gaveta: d('#bfrMobileDrawer', 'data-bfr-drawer-route'), sidebar: (() => { const b = document.querySelector('#appShell [data-section="apoio"]'); if (!b) return { existe: false }; const r = b.getBoundingClientRect(); return { existe: true, w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y), display: getComputedStyle(b).display, hidden: b.classList.contains('hidden') }; })() }; })()`;
+  return { barra: d('#uniescoMobileBottomNav', 'data-bfr-mobile-route'), gaveta: d('#uniescoMobileDrawer', 'data-bfr-drawer-route'), sidebar: (() => { const b = document.querySelector('#appShell [data-section="apoio"]'); if (!b) return { existe: false }; const r = b.getBoundingClientRect(); return { existe: true, w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y), display: getComputedStyle(b).display, hidden: b.classList.contains('hidden') }; })() }; })()`;
 // O chrome mobile NÃO existe nas bytes servidas e ainda não está montado quando `#appShell.ready` aparece:
 // a primeira versão desta sonda censurava aos 784 ms do ready, não encontrava nem barra nem gaveta, e o
 // veredicto era «não consegui tocar» — que é buraco do instrumento, não resposta ao #33. `createNav()` e o
@@ -107,7 +107,7 @@ const toque_em = async (sel) => {
   await dorme(650);
   return { alvo: r, tocado: true };
 };
-saida.ms_barra = await waitFor("!!document.getElementById('bfrMobileBottomNav')", 30000).catch(() => null);
+saida.ms_barra = await waitFor("!!document.getElementById('uniescoMobileBottomNav')", 30000).catch(() => null);
 // O modal de primeiro acesso COBRE a barra: no instrumento ele é fechado antes do censo
 // (`ah2-mobile2.mjs:262-269`) e aqui esse passo faltava — o «Mais» saía `tapado`, a gaveta não abria e o
 // `apoio` não aparecia na lista. Fecha-se pelo `.modal-close` do próprio modal, a toque, e fica registado.
@@ -123,25 +123,25 @@ if (modal?.id) {
     saida.modal_agora = await E(`(() => { const m = document.getElementById(${JSON.stringify(modal.id)}); return m ? { oculto: m.classList.contains('hidden'), display: getComputedStyle(m).display } : 'removido'; })()`);
   }
 }
-let aberta = await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`);
+let aberta = await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`);
 saida.gaveta = { ja_aberta_antes: aberta };
 if (!aberta) {
-  const tem_mais = await E(`!!document.querySelector('#bfrMobileBottomNav button[data-bfr-mobile-route="more"]')`);
-  const sel = tem_mais ? '#bfrMobileBottomNav button[data-bfr-mobile-route="more"]' : '[data-bfr-open-drawer]';
+  const tem_mais = await E(`!!document.querySelector('#uniescoMobileBottomNav button[data-uniesco-mobile-route="more"]')`);
+  const sel = tem_mais ? '#uniescoMobileBottomNav button[data-bfr-mobile-route="more"]' : '[data-bfr-open-drawer]';
   saida.gaveta.tentativa = { sel, ...(await toque_em(sel)) };
   if (saida.gaveta.tentativa.alvo && saida.gaveta.tentativa.alvo.tapado) {
     // Quem está em cima do «Mais»: a causa tinha de ser medida, não assumida como modal.
     saida.gaveta.em_cima = await E(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const e = document.elementFromPoint(x, y); const pilha = []; let n = e; for (let i = 0; i < 7 && n; i++) { const c = getComputedStyle(n); pilha.push(n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className.trim() ? '.' + n.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') + ' z' + (c.zIndex || 'auto') + ' pe' + c.pointerEvents); n = n.parentElement; } return { x, y, pilha }; })()`);
   }
-  aberta = await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`);
+  aberta = await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`);
 }
 saida.gaveta.aberta = aberta;
-saida.ms_item_apoio_na_gaveta = aberta ? await waitFor(`!!document.querySelector('#bfrMobileDrawer [data-bfr-drawer-route="apoio"]')`, 20000).catch(() => null) : null;
+saida.ms_item_apoio_na_gaveta = aberta ? await waitFor(`!!document.querySelector('#uniescoMobileDrawer [data-uniesco-drawer-route="apoio"]')`, 20000).catch(() => null) : null;
 saida.censo_antes_do_toque = await E(CENSO);
 const tentativas = [];
 const inutil = (r) => !r || r.invisivel || r.fora_do_ecra || r.tapado;
 let alvo = null, por = null;
-for (const [nome, sel] of [['gaveta', '#bfrMobileDrawer [data-bfr-drawer-route="apoio"]'], ['barra', '#bfrMobileBottomNav [data-bfr-mobile-route="apoio"]'], ['sidebar', '#appShell [data-section="apoio"]']]) {
+for (const [nome, sel] of [['gaveta', '#uniescoMobileDrawer [data-bfr-drawer-route="apoio"]'], ['barra', '#uniescoMobileBottomNav [data-bfr-mobile-route="apoio"]'], ['sidebar', '#appShell [data-section="apoio"]']]) {
   alvo = await E(RET(sel)); por = nome;
   tentativas.push({ por: nome, alvo });
   if (!inutil(alvo)) break;
@@ -155,7 +155,7 @@ await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 for (let i = 0; i < 50; i++) {
   await dorme(500);
   const s = await E(`(() => { const e = document.getElementById('supportView'); const vis = (n) => { if (!n) return false; const c = getComputedStyle(n); const r = n.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 50 && r.height > 40; };
-    return { c: e ? (e.innerText || '').trim().length : null, html: e ? e.outerHTML.length : null, oculto: e ? e.classList.contains('hidden') : null, visivel: vis(e), ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, n_filhos: e ? e.children.length : null }; })()`);
+    return { c: e ? (e.innerText || '').trim().length : null, html: e ? e.outerHTML.length : null, oculto: e ? e.classList.contains('hidden') : null, visivel: vis(e), ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, n_filhos: e ? e.children.length : null }; })()`);
   // O relógio é o do processo: a página e o node estão na mesma máquina, e misturar os dois dava uma
   // série com `t` a contar duas vezes.
   s.t_ms_apos_toque = Date.now() - t_toque;

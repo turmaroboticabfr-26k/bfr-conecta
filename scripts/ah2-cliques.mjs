@@ -98,8 +98,8 @@ await send('Page.navigate', { url: URL_APP });
 await waitFor("!!document.getElementById('loginScreen')", 60000);
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'developer'`, 120000);
-out.stages.boot = await E(`({ papel: window.BFR_CURRENT_PROFILE?.role ?? null, nome: window.BFR_CURRENT_PROFILE?.full_name ?? null })`);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'developer'`, 120000);
+out.stages.boot = await E(`({ papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null, nome: window.UNIESCO_CURRENT_PROFILE?.full_name ?? null })`);
 gate('sessão real de developer bootada', out.stages.boot.papel, 'developer');
 
 // abrir «Contas e cargos»: a seção administrativa monta o painel; o atalho existe para developer

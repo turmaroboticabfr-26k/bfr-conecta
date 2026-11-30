@@ -114,10 +114,10 @@ const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000)
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF[0]}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const f = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (f) f.click(); return !!f; })()`);
 await espera(1000);
@@ -125,13 +125,13 @@ await espera(1000);
 // identidade de objecto do fecho: o modulo devolve o objecto guardado; guardar-lhe o id num fraco-mapa permite
 // dizer se ULTIMO_FECHO mudou de OBJECTO nesta celula, que e o que a P105 nao pode fazer.
 const SONDA = () => E(`(() => {
-  if (window.__P108_PROXIED === window.BFR_APP_RUNTIME) return { ok: true, motivo: 'proxy ainda no sitio' };
+  if (window.__P108_PROXIED === window.UNIESCO_APP_RUNTIME) return { ok: true, motivo: 'proxy ainda no sitio' };
   const d = Object.getOwnPropertyDescriptor(window, 'BFR_APP_RUNTIME');
   if (!d || typeof d.value !== 'object' || !d.value) return { ok: false, motivo: 'runtime nao e objecto gravavel' };
   const o = d.value; const nv = o.navigate;
   if (typeof nv !== 'function') return { ok: false, motivo: 'navigate nao e funcao' };
   window.__P108 = window.__P108 || [];
-  window.BFR_APP_RUNTIME = new Proxy(o, {
+  window.UNIESCO_APP_RUNTIME = new Proxy(o, {
     get(t, k) {
       if (k === 'navigate') return function (sec) {
         window.__P108.push({ t_ms: Date.now(), destino: sec, vista_lida: o.activeView, seccao_lida: o.activeSection,
@@ -142,7 +142,7 @@ const SONDA = () => E(`(() => {
     },
     set(t, k, v) { return Reflect.set(t, k, v); }
   });
-  window.__P108_PROXIED = window.BFR_APP_RUNTIME;
+  window.__P108_PROXIED = window.UNIESCO_APP_RUNTIME;
   return { ok: true, motivo: 'proxy instalado' };
 })()`);
 const instalação = await SONDA();
@@ -151,11 +151,11 @@ if (!instalação || instalação.ok !== true) throw new Error('ABORTA: sonda na
 const rotulos = await E(`[...document.querySelectorAll('.role-toggle button')].map((b, i) => ({ i, rot: String(b.textContent || '').trim().slice(0,22) }))`);
 const idx = (re) => rotulos.findIndex((r) => re.test(r.rot));
 const vai = async (re) => { const i = idx(re); if (i < 0) throw new Error('ABORTA: sem pessoa /' + re.source + '/'); await E(`(() => { document.querySelectorAll('.role-toggle button')[${i}].click(); return true; })()`); await espera(2200); };
-const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await E(`(() => { const M = window.BFR_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { aberto: M.painelAberto(), escondido: el ? el.classList.contains('hidden') : null }; })()`); };
+const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await E(`(() => { const M = window.UNIESCO_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { aberto: M.painelAberto(), escondido: el ? el.classList.contains('hidden') : null }; })()`); };
 
 // O amostrador: um só evaluate, 20 ms, com identidade do fecho por WeakMap e o registro das navegacoes.
 const amostraTroca = (iAlvo) => E(`(async () => {
-  const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL;
+  const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL;
   const ids = (window.__P108_IDS = window.__P108_IDS || (typeof WeakMap === 'function' ? new WeakMap() : null));
   let contador = (window.__P108_CONT = window.__P108_CONT || 0);
   const ident = (f) => { if (!f || typeof f !== 'object') return f === null ? 'null' : 'nao-objeto'; if (!ids) return 'sem-weakmap'; if (!ids.has(f)) { ids.set(f, 'F' + (++contador)); window.__P108_CONT = contador; } return ids.get(f); };
@@ -209,7 +209,7 @@ out = {
   programa: 'scripts/p108-actor-do-fecho-na-troca-no-ar.mjs', em: new Date().toISOString(), duracao_ms: 0, url: URL_APP,
   pergunta: 'quem esconde o painel municipal na troca de vista: o fecho do modulo ou o switchView do shell?',
   ar: { md5: MD5, bytes: Buffer.byteLength(shellTxt), view_id: VIEW_ID },
-  sonda: { instalacao: instalação, metodo: 'Proxy sobre window.BFR_APP_RUNTIME para os navigates; WeakMap para a identidade do objecto ultimoFecho; amostragem a 20 ms dentro da pagina' },
+  sonda: { instalacao: instalação, metodo: 'Proxy sobre window.UNIESCO_APP_RUNTIME para os navigates; WeakMap para a identidade do objecto ultimoFecho; amostragem a 20 ms dentro da pagina' },
   por_que_esta_peca_exists: 'a P105 leu ULTIMO_FECHO (global) como se fosse a medida da celula: na celula Professor a P107 nao registou fecho nenhum nem um navigate, e o painel acabou escondido',
   p107_relida: { url_md5_na_p107: P107.ar ? P107.ar.md5 : null, celulas: (P107.celulas || []).length, professora_navegacoes: ((P107.celulas || [])[0] || {}).navigate_log ? ((P107.celulas || [])[0] || {}).navigate_log.length : null },
   celulas: CELULAS, por_actor: porActor,

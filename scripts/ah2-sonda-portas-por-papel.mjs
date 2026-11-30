@@ -546,7 +546,7 @@ function CENSO(rotas) { return `(() => {
       hidden_em_si: item ? item.classList.contains('hidden') : null,
       ancestral_hidden: item ? id_do_ancestral_escondido(item.parentElement) : null,
       texto: item ? (item.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 28) : null,
-      na_gaveta: !!document.querySelector('#bfrMobileDrawer [data-bfr-drawer-route="' + r + '"]'),
+      na_gaveta: !!document.querySelector('#uniescoMobileDrawer [data-uniesco-drawer-route="' + r + '"]'),
       caixa_sidebar: caixa(side), caixa_mais: caixa(mais)
     };
     const sem_texto = out[r].texto === null || out[r].texto === '';
@@ -615,7 +615,7 @@ for (const papel of papeis) {
   await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
   await send('Page.navigate', { url: URL_APP });
   const ms = await waitFor("document.getElementById('appShell')?.classList.contains('ready')", 60000);
-  const role_lido = await E(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+  const role_lido = await E(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
   // O `pp1` não fazia nada nisto e por isso o censo saiu todo vazio: o modal de primeiro acesso tapa a barra
   // (§AI.27/5 mede isso no apoio), e sem fechar modal nem esperar pela barra não há gaveta para censurar.
   const modal = await E(`(() => { const m = Array.from(document.querySelectorAll('.modal')).find(x => !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none' && (x.offsetWidth || x.offsetHeight)); return m ? m.id || null : null; })()`);
@@ -641,17 +641,17 @@ for (const papel of papeis) {
     }
   } else {
     for (let tentativa = 1; tentativa <= 2; tentativa++) {
-      ms_barra = await waitFor("!!document.getElementById('bfrMobileBottomNav')", 30000);
+      ms_barra = await waitFor("!!document.getElementById('uniescoMobileBottomNav')", 30000);
       n_section = await E(`document.querySelectorAll('[data-section]').length`);
-      const tem_mais = await E(`(() => { const b = document.querySelector('#bfrMobileBottomNav button[data-bfr-mobile-route="more"]'); const r = b && b.getBoundingClientRect(); return !!(r && r.width && r.height); })()`);
-      const sel = tem_mais ? '#bfrMobileBottomNav button[data-bfr-mobile-route="more"]' : '[data-bfr-open-drawer]';
+      const tem_mais = await E(`(() => { const b = document.querySelector('#uniescoMobileBottomNav button[data-uniesco-mobile-route="more"]'); const r = b && b.getBoundingClientRect(); return !!(r && r.width && r.height); })()`);
+      const sel = tem_mais ? '#uniescoMobileBottomNav button[data-bfr-mobile-route="more"]' : '[data-bfr-open-drawer]';
       for (const c of [0, 1]) {
-        if (await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`)) break;
+        if (await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`)) break;
         const alvo = await centro(sel); if (!alvo) break;
         await TOQUE(alvo.x, alvo.y); await dorme(700);
       }
-      gaveta_aberta = await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`);
-      itens_gaveta = await E(`document.querySelectorAll('#bfrMobileDrawer [data-bfr-drawer-route]').length`);
+      gaveta_aberta = await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`);
+      itens_gaveta = await E(`document.querySelectorAll('#uniescoMobileDrawer [data-uniesco-drawer-route]').length`);
       afordancia = tem_mais ? 'mais' : 'hamburguer';
       if (ms_barra !== null && itens_gaveta > 0) break;
       if (tentativa === 1) { console.log(`  ${papel}: barra=${ms_barra}ms e ${itens_gaveta} itens na gaveta — recarrego uma vez`); await send('Page.navigate', { url: URL_APP }); await waitFor("document.getElementById('appShell')?.classList.contains('ready')", 60000); const m2 = await E(`(() => { const m = Array.from(document.querySelectorAll('.modal')).find(x => !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none' && (x.offsetWidth || x.offsetHeight)); return m ? m.id || null : null; })()`); if (m2) { const c = await centro('#' + m2 + ' .modal-close'); if (c) { await TOQUE(c.x, c.y); await dorme(600); } } }

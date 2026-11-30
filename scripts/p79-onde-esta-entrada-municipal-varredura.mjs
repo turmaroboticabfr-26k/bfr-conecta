@@ -100,7 +100,7 @@ const SNAP = `(() => {
   const de = document.documentElement;
   const noEcra = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < de.clientHeight && r.right > 0 && r.left < de.clientWidth; };
   const disp = (el) => getComputedStyle(el).display;
-  const navs = [...document.querySelectorAll('[data-bfr-municipal-nav]')].map((b) => ({
+  const navs = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].map((b) => ({
     rotulo: String(b.textContent || '').trim().slice(0, 34), hidden: b.classList.contains('hidden'), munApto: b.dataset.munApto || null,
     classe: String(b.className).slice(0, 54), paiClasse: String((b.parentElement && b.parentElement.className) || '').slice(0, 54),
     caixa: caixa(b), noEcra: noEcra(b), display: disp(b), displayPai: b.parentElement ? disp(b.parentElement) : null,
@@ -109,10 +109,10 @@ const SNAP = `(() => {
   const side = document.querySelector('.sidebar');
   const sideItens = [...document.querySelectorAll('.sidebar .nav-item[data-section]')].map((b) => ({ s: b.dataset.section, caixa: caixa(b), noEcra: noEcra(b) }));
   const gavetaEl = document.getElementById('mobileMoreMenu') || document.querySelector('.mobile-more-grid');
-  const gatilhos = [...document.querySelectorAll('[data-mobile-more]'), ...document.querySelectorAll('#bfrMobileBottomNav button, .mobile-bottom-nav button')].filter((b) => /mais/i.test(String(b.textContent || '')) || b.hasAttribute('data-mobile-more'));
+  const gatilhos = [...document.querySelectorAll('[data-mobile-more]'), ...document.querySelectorAll('#uniescoMobileBottomNav button, .mobile-bottom-nav button')].filter((b) => /mais/i.test(String(b.textContent || '')) || b.hasAttribute('data-mobile-more'));
   const gatilho = gatilhos.find(noEcra) || gatilhos[0] || null;
   const gatilhos_candidatos = gatilhos.map((b) => ({ rot: String(b.textContent || '').trim().slice(0, 20), classe: String(b.className).slice(0, 44), caixa: caixa(b), noEcra: noEcra(b), disp: disp(b) }));
-  const vista = document.getElementById('bfrMunicipalView');
+  const vista = document.getElementById('uniescoMunicipalView');
   return {
     innerWidth: window.innerWidth, innerHeight: window.innerHeight, clientW: de.clientWidth, clientH: de.clientHeight,
     apresentacao: (document.getElementById('appShell') || {}).dataset ? (document.getElementById('appShell').dataset.presentation || null) : null,
@@ -133,10 +133,10 @@ const SNAP = `(() => {
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const n = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (n) n.click(); const x = document.querySelector('.modal [data-close], .modal .modal-close, [role=dialog] button[aria-label]'); if (x) x.click(); return { dispensado: !!n, fechado: !!x }; })()`);
 await espera(1200);
@@ -159,7 +159,7 @@ for (const b of BANDA) {
       const cy = Math.round(rec.antes.gatilho_gaveta.caixa.y + rec.antes.gatilho_gaveta.caixa.h / 2);
       const ponteiro = await E(`(() => { const el = document.elementFromPoint(${cx}, ${cy}); return { no_alvo: ${JSON.stringify('gatilho')}, por_cima: el ? (el.tagName + '.' + String(el.className || '').slice(0, 40)) : null, mesmo: !!(el && (el.closest('[data-mobile-more]') || /mais/i.test(String(el.textContent || '')))) }; })()`);
       rec.passos.push({ hit_teste_gatilho: { x: cx, y: cy, ...ponteiro } });
-      await E(`(() => { const cs = [...document.querySelectorAll('[data-mobile-more]'), ...document.querySelectorAll('#bfrMobileBottomNav button, .mobile-bottom-nav button')].filter((b) => /mais/i.test(String(b.textContent || '')) || b.hasAttribute('data-mobile-more')); const g = cs.find((b) => b.getBoundingClientRect().width > 0) || cs[0]; if (g) g.click(); return { clicado: !!g, rot: g ? String(g.textContent || '').trim().slice(0, 20) : null }; })()`);
+      await E(`(() => { const cs = [...document.querySelectorAll('[data-mobile-more]'), ...document.querySelectorAll('#uniescoMobileBottomNav button, .mobile-bottom-nav button')].filter((b) => /mais/i.test(String(b.textContent || '')) || b.hasAttribute('data-mobile-more')); const g = cs.find((b) => b.getBoundingClientRect().width > 0) || cs[0]; if (g) g.click(); return { clicado: !!g, rot: g ? String(g.textContent || '').trim().slice(0, 20) : null }; })()`);
       await espera(1200);
       rec.depois_abrir = await E(SNAP);
       const rG = await send('Page.captureScreenshot', { format: 'png' }, 40000);
@@ -173,9 +173,9 @@ for (const b of BANDA) {
     if (navGaveta && navGaveta.noEcra) {
       const gx = Math.round(navGaveta.caixa.x + navGaveta.caixa.w / 2);
       const gy = Math.round(navGaveta.caixa.y + navGaveta.caixa.h / 2);
-      const h = await E(`(() => { const el = document.elementFromPoint(${gx}, ${gy}); const b = document.querySelector('.mobile-more-grid [data-bfr-municipal-nav]'); if (!b) return { no_alvo: 'sem botao', por_cima: null }; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const el2 = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { no_alvo: 'gaveta', x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), por_cima: el2 ? (el2.tagName + '.' + String(el2.className || '').slice(0, 40)) : null, e_o_proprio: !!(el2 && (el2 === b || b.contains(el2))) }; })()`);
+      const h = await E(`(() => { const el = document.elementFromPoint(${gx}, ${gy}); const b = document.querySelector('.mobile-more-grid [data-uniesco-municipal-nav]'); if (!b) return { no_alvo: 'sem botao', por_cima: null }; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const el2 = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { no_alvo: 'gaveta', x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), por_cima: el2 ? (el2.tagName + '.' + String(el2.className || '').slice(0, 40)) : null, e_o_proprio: !!(el2 && (el2 === b || b.contains(el2))) }; })()`);
       rec.passos.push({ hit_teste_item_gaveta: h });
-      await E(`(() => { const b = document.querySelector('.mobile-more-grid [data-bfr-municipal-nav]'); if (b) b.click(); return !!b; })()`);
+      await E(`(() => { const b = document.querySelector('.mobile-more-grid [data-uniesco-municipal-nav]'); if (b) b.click(); return !!b; })()`);
       await espera(3500);
       rec.depois_clique = await E(SNAP);
       rec.clique_atingiu = rec.depois_clique ? rec.depois_clique.vista : null;
@@ -184,13 +184,13 @@ for (const b of BANDA) {
     const vis = rec.antes.municipal_navs.filter((n) => n.noEcra)[0];
     const vx = Math.round(vis.caixa.x + vis.caixa.w / 2);
     const vy = Math.round(vis.caixa.y + vis.caixa.h / 2);
-    const h = await E(`(() => { const el = document.elementFromPoint(${vx}, ${vy}); const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (!b) return { no_alvo: 'sem botao' }; const r = b.getBoundingClientRect(); const el2 = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { no_alvo: 'sidebar', x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), por_cima: el2 ? (el2.tagName + '.' + String(el2.className || '').slice(0, 40)) : null, e_o_proprio: !!(el2 && (el2 === b || b.contains(el2))) }; })()`);
+    const h = await E(`(() => { const el = document.elementFromPoint(${vx}, ${vy}); const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (!b) return { no_alvo: 'sem botao' }; const r = b.getBoundingClientRect(); const el2 = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { no_alvo: 'sidebar', x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), por_cima: el2 ? (el2.tagName + '.' + String(el2.className || '').slice(0, 40)) : null, e_o_proprio: !!(el2 && (el2 === b || b.contains(el2))) }; })()`);
     rec.passos.push({ hit_teste_item_sidebar: h });
-    await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (b) b.click(); return !!b; })()`);
+    await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (b) b.click(); return !!b; })()`);
     await espera(3500);
     rec.depois_clique = await E(SNAP);
     rec.clique_atingiu = rec.depois_clique ? rec.depois_clique.vista : null;
-    await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (b) b.scrollIntoView({ block: 'center' }); return 1; })()`);
+    await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => x.getBoundingClientRect().width > 0); if (b) b.scrollIntoView({ block: 'center' }); return 1; })()`);
     await espera(600);
   }
   rec.depois = rec.depois_clique || rec.depois_abrir || rec.antes;

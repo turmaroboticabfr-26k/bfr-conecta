@@ -80,12 +80,12 @@ gate('token ainda vivo (' + expira_em + ' s)', expira_em > 120, true);
 const sessao = { access_token: S.access_token, token_type: 'bearer', expires_in: Math.max(expira_em, 60), expires_at: S.expires_at, refresh_token: S.refresh_token, user: S.user };
 await evalJS(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'education_supervisor'`, 120000);
+out.stages.ms_ready = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'education_supervisor'`, 120000);
 console.log('[b] ready em ' + out.stages.ms_ready + ' ms');
 
 // ── A) estado do papel real, sem nenhum toque
 out.stages.A_papel_real = await evalJS(`(() => ({
-  papel: window.BFR_CURRENT_PROFILE?.role ?? null,
+  papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null,
   views_visiveis: Array.from(document.querySelectorAll('[id$="View"]')).filter(v=>getComputedStyle(v).display!=='none').map(v=>v.id),
   menu_visivel: Array.from(document.querySelectorAll('.nav-item[data-section]')).filter(b=>b.offsetWidth||b.offsetHeight).map(b=>b.dataset.section),
   secretaria_visivel: !!(document.querySelector('[data-section="secretaria"]')?.offsetWidth),

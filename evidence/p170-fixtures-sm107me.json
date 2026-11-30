@@ -1,0 +1,384 @@
+{
+ "modo": "fixtures",
+ "casos": [
+  {
+   "nome": "positivo_diverge_apenas_o_selo",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_selo_e_classe_carimbo",
+   "esperado": "carimbo_de_corrida",
+   "obtido": "carimbo_de_corrida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_uma_grandeza_de_zero",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_caminho_do_par_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_selo_alheio_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_prosa_que_nomeia_a_ronda_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_zero_grandezas_no_espelho",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_grandeza_declarada_diverge_uma",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "positivo_os_oito_portoes_verdes_neste_par",
+   "esperado": "8/8",
+   "obtido": "8/8",
+   "bate": true
+  },
+  {
+   "nome": "negativo_grandeza_sem_declaracao_chumba_o_cinco",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_declaracao_que_nao_divergiu_chumba_o_seis",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_ronda_sem_folha_numeric_divergente_nao_exige_causa",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_ramo_de_zero_folhas_e_impresso_com_a_lista",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_folha_numeric_divergente_sem_causa_chumba_o_sete",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_ramo_de_causa_por_declarar_nomeia_a_folha",
+   "esperado": "p3/contagens.no_indice",
+   "obtido": "p3/contagens.no_indice",
+   "bate": true
+  },
+  {
+   "nome": "negativo_folha_so_num_lado_chumba_o_dois",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "negativo_produtor_sem_carimbo_aborta",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "negativo_valor_nao_iso_nao_e_carimbo",
+   "esperado": "grandeza_medida",
+   "obtido": "grandeza_medida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_causa_bate_contagem_igual",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_com_outro_sufixo_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_contagem_menor_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_contagem_maior_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_leitura_de_carimbo_da_fonte",
+   "esperado": "em",
+   "obtido": "em",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duas_chaves_na_mesma_linha_fica_a_do_selo",
+   "esperado": "em",
+   "obtido": "em",
+   "bate": true
+  },
+  {
+   "nome": "negativo_linha_sem_chave_antes_do_selo_nao_inventa",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_fonte_sem_carimbo_da_conjunto_vazio",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_nome_de_registo_interpretado",
+   "esperado": "125|sm56d",
+   "obtido": "125|sm56d",
+   "bate": true
+  },
+  {
+   "nome": "negativo_txt_nao_e_registo",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "positivo_nome_de_familia_declarada_e_pareado",
+   "esperado": "pacote|sm56d",
+   "obtido": "pacote|sm56d",
+   "bate": true
+  },
+  {
+   "nome": "negativo_familia_nao_declarada_deixa_o_nome_fora_da_ronda",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "negativo_familia_declarada_com_sufixo_impossivel_nao_entra",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "negativo_nome_so_com_a_familia_nao_pareia_consigo",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "positivo_ordem_dos_ids_numericos_e_por_valor",
+   "esperado": "p9,p10,p125",
+   "obtido": "p9,p10,p125",
+   "bate": true
+  },
+  {
+   "nome": "positivo_ordem_das_familias_e_por_nome_depois_dos_numericos",
+   "esperado": "p9,p10,pacote",
+   "obtido": "p9,p10,pacote",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_regra_lexicografica_nao_e_a_dos_numericos",
+   "esperado": "diferem",
+   "obtido": "diferem",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_tempo_divergente_nao_e_grandeza_medida",
+   "esperado": "tempo_da_corrida",
+   "obtido": "tempo_da_corrida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_zero_grandezas_no_tempo_da_corrida",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa",
+   "esperado": "8/8",
+   "obtido": "8/8",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_portao_oito_imprime_a_folha_e_os_dois_valores",
+   "esperado": "p8/ms=3->2",
+   "obtido": "p8/ms=3->2",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_que_nao_e_numero_chumba_o_oito",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_portao_oito_e_o_unico_vermelho_desse_par",
+   "esperado": "portao_8_todo_tempo_de_corrida_divergente_e_numero",
+   "obtido": "portao_8_todo_tempo_de_corrida_divergente_e_numero",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_que_o_produtor_nao_declara_vira_grandeza",
+   "esperado": "grandeza_medida",
+   "obtido": "grandeza_medida",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_nao_declarada_pelo_produtor_chumba_o_cinco",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_dois_pontos",
+   "esperado": "duracao_ms",
+   "obtido": "duracao_ms",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_atribuicao",
+   "esperado": "ms",
+   "obtido": "ms",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_espaco_antes_do_operador",
+   "esperado": "ms",
+   "obtido": "ms",
+   "bate": true
+  },
+  {
+   "nome": "negativo_relogio_sem_subtracao_nao_e_duracao",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_chamada_de_relogio_sem_chave_antes_nao_inventa",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_carimbo_iso_nao_e_lido_como_duracao",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_carrega_a_causa_medida",
+   "esperado": "p241/emissor_bytes|1454|1|false",
+   "obtido": "p241/emissor_bytes|1454|1|false",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_carrega_a_pegada_do_emissor",
+   "esperado": "39604|ec225e",
+   "obtido": "39604|ec225e",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos",
+   "esperado": "portao_7",
+   "obtido": "portao_7",
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece",
+   "esperado": "null|2",
+   "obtido": "null|2",
+   "bate": true
+  }
+ ],
+ "portoes": [
+  {
+   "portao": "fixture_todos_os_casos_batiram",
+   "verde": true,
+   "valor": {
+    "corridos": 53,
+    "batidas": 53,
+    "maus": []
+   }
+  },
+  {
+   "portao": "fixture_ha_positivos_e_negativos",
+   "verde": true,
+   "valor": {
+    "positivos": 28,
+    "negativos": 25
+   }
+  },
+  {
+   "portao": "fixture_as_quatro_faces_da_causa_estao_las",
+   "verde": true,
+   "valor": 4
+  },
+  {
+   "portao": "fixture_os_cinco_casos_das_faces_dos_portoes_estao_las",
+   "verde": true,
+   "valor": 5
+  },
+  {
+   "portao": "fixture_o_tempo_da_corrida_tem_positivo_e_negativo",
+   "verde": true,
+   "valor": 13
+  },
+  {
+   "portao": "fixture_a_ausencia_de_causa_tem_as_duas_faces",
+   "verde": true,
+   "valor": 4
+  },
+  {
+   "portao": "fixture_o_corpo_vermelho_persiste_o_achado",
+   "verde": true,
+   "valor": {
+    "casos": 4,
+    "faltam": []
+   }
+  },
+  {
+   "portao": "fixture_a_leitura_da_fonte_e_o_nome_do_registo_disparam",
+   "verde": true,
+   "valor": 10
+  },
+  {
+   "portao": "fixture_a_ordem_dos_pares_tem_positivo_e_negativo",
+   "verde": true,
+   "valor": 3
+  }
+ ],
+ "veredicto": "P170_FIXTURES_OK 9/0 · 53 casos",
+ "emissor_bytes": 42720,
+ "emissor_md5": "db58b6dffdd91eeb9735ce4e5165dd67",
+ "em": "2026-11-30T13:48:14.156Z"
+}

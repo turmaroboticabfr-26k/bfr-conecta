@@ -119,7 +119,7 @@ const out = {
   larguras: LARGURAS, altura: ALTURA, janela_inativa_ms: JANELA_INATIVA_MS,
   emissor_p192: { caminho: 'scripts/p192-toque-paint-do-menu-mobile.mjs', bytes: Buffer.byteLength(EU, 'utf8'), md5: createHash('md5').update(EU).digest('hex') },
   ar: { bytes: AR.bytes, md5: AR.md5, declarada_por: maisNovo.n, em_registo: new Date(maisNovo.ms).toISOString(), bate_com_o_registo_mais_novo: true },
-  previsao_estatica_do_menu: PREVISAO, definicao_de_destino: 'window.__p192_destino se existir, senao BFR_APP_RUNTIME.activeSection|activeView — o marco da latencia decisiva e o quadro em que este valor muda, registado pelo laco de quadros e nao por um leitor dentro do touchstart',
+  previsao_estatica_do_menu: PREVISAO, definicao_de_destino: 'window.__p192_destino se existir, senao UNIESCO_APP_RUNTIME.activeSection|activeView — o marco da latencia decisiva e o quadro em que este valor muda, registado pelo laco de quadros e nao por um leitor dentro do touchstart',
   observacao_da_pagina: 'desde o ARMAR corre um laco de requestAnimationFrame que so le o destino e carimba as mudancas; nao escreve no DOM. As latencias saem da clock da pagina (performance.now e timeStamp do evento), porque a amostragem do lado do Node, a 600 ms como no ah2-mobile2, nao distingue 200 ms de 1200 ms.',
   limite_de_atribuicao: 'uma mudanca de destino posta por um escritor periodico dentro da janela do toque seria atribuida ao toque; por isso a mesma ficha traz as mudancas de destino contadas na janela quieta, sem toque.',
   bandas: {},
@@ -254,7 +254,7 @@ const LIMPAR = `(function () {
   e.carimbos.length = 0; e.carimbos_controlo.length = 0; e.carimbos_perdidos = 0; e.carimbos_controlo_perdidos = 0;
   e.ultimo_destino = (function () {
     if (typeof window.__p192_destino === 'string') return window.__p192_destino;
-    var r = window.BFR_APP_RUNTIME;
+    var r = window.UNIESCO_APP_RUNTIME;
     if (r) return String(r.activeSection === undefined ? '?' : r.activeSection) + '|' + String(r.activeView === undefined ? '?' : r.activeView);
     return 'sem_runtime';
   })();
@@ -265,7 +265,7 @@ const ARMAR = `(function () {
   if (window.__p192_estado) return { armado: true, ja_estava_armado: true, suporte_event_timing: window.__p192_estado.suporte_event_timing };
   var le_destino = function () {
     if (typeof window.__p192_destino === 'string') return window.__p192_destino;
-    var r = window.BFR_APP_RUNTIME;
+    var r = window.UNIESCO_APP_RUNTIME;
     if (r) return String(r.activeSection === undefined ? '?' : r.activeSection) + '|' + String(r.activeView === undefined ? '?' : r.activeView);
     return 'sem_runtime';
   };
@@ -410,10 +410,10 @@ const retangulo = (sel) => '(function () { var b = document.querySelector(' + JS
 
 const ESTADO_MOBILE = `(function () {
   var app = document.getElementById('appShell');
-  var nav = document.getElementById('bfrMobileBottomNav');
-  var dr = document.getElementById('bfrMobileDrawer');
-  var rot = Array.from(document.querySelectorAll('#bfrMobileBottomNav [data-bfr-mobile-route]')).map(function (b) { var r = b.getBoundingClientRect(); return { rota: b.getAttribute('data-bfr-mobile-route'), largura: Math.round(r.width), altura: Math.round(r.height), texto: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 18) }; });
-  return { presentation: app ? app.getAttribute('data-presentation') : null, body_mobile: document.body.classList.contains('bfr-mobile-presentation'), barra_existe: !!nav, rotas: rot, hamb: !!document.querySelector('[data-bfr-open-drawer]'), gaveta_existe: !!dr, gaveta_classes: dr ? String(dr.className).slice(0, 60) : null, gaveta_display: dr ? getComputedStyle(dr).display : null, vw: document.documentElement.clientWidth, destino: (function () { var r = window.BFR_APP_RUNTIME; return r ? String(r.activeSection) + '|' + String(r.activeView) : null; })() };
+  var nav = document.getElementById('uniescoMobileBottomNav');
+  var dr = document.getElementById('uniescoMobileDrawer');
+  var rot = Array.from(document.querySelectorAll('#uniescoMobileBottomNav [data-uniesco-mobile-route]')).map(function (b) { var r = b.getBoundingClientRect(); return { rota: b.getAttribute('data-uniesco-mobile-route'), largura: Math.round(r.width), altura: Math.round(r.height), texto: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 18) }; });
+  return { presentation: app ? app.getAttribute('data-presentation') : null, body_mobile: document.body.classList.contains('bfr-mobile-presentation'), barra_existe: !!nav, rotas: rot, hamb: !!document.querySelector('[data-bfr-open-drawer]'), gaveta_existe: !!dr, gaveta_classes: dr ? String(dr.className).slice(0, 60) : null, gaveta_display: dr ? getComputedStyle(dr).display : null, vw: document.documentElement.clientWidth, destino: (function () { var r = window.UNIESCO_APP_RUNTIME; return r ? String(r.activeSection) + '|' + String(r.activeView) : null; })() };
 })()`;
 
 // O fundo da gaveta e o gesto com que um utilizador a fecha sem escolher rota. Este corpo procura um ponto do
@@ -502,7 +502,7 @@ await waitFor("!!document.getElementById('loginScreen')", 60000);
 const sessao = await renova();
 out.cadeia = { access_bytes: Buffer.byteLength(JSON.stringify(sessao.access_token || ''), 'utf8'), expira_em_s: sessao.expires_in || null, renovada_à_custa_do_refresh: true };
 
-const PRONTOS = "document.getElementById('appShell') && document.getElementById('appShell').classList.contains('ready') && window.BFR_CURRENT_PROFILE && window.BFR_CURRENT_PROFILE.role === " + JSON.stringify(PAPEL);
+const PRONTOS = "document.getElementById('appShell') && document.getElementById('appShell').classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE && window.UNIESCO_CURRENT_PROFILE.role === " + JSON.stringify(PAPEL);
 for (const w of LARGURAS) {
   const b = { largura: w };
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: ALTURA, deviceScaleFactor: 2, mobile: true });
@@ -552,7 +552,7 @@ for (const w of LARGURAS) {
   const classe_hist = {};
   const metodos_toque = {};
   const alvos = [];
-  for (const rota of rotasParaTocar) alvos.push({ sel: '#bfrMobileBottomNav [data-bfr-mobile-route="' + rota.rota + '"]', nome: 'rota:' + rota.rota, texto: rota.texto });
+  for (const rota of rotasParaTocar) alvos.push({ sel: '#uniescoMobileBottomNav [data-bfr-mobile-route="' + rota.rota + '"]', nome: 'rota:' + rota.rota, texto: rota.texto });
   if (moDepois.hamb) alvos.push({ sel: '[data-bfr-open-drawer]', nome: 'hamburger', texto: 'abre-gaveta' });
   for (const alvo of alvos) {
     // Cada fila e medida a partir do mesmo estado: o toque em Mais abre a gaveta, e com ela aberta o painel

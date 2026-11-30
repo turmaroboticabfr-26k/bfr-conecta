@@ -82,10 +82,10 @@ const E = async (expr) => { const r = await send('Runtime.evaluate', { expressio
 await send('Page.enable'); await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: LARG, height: ALT, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E('!!document.querySelector("#bfrMunicipalView, [data-bfr-municipal-nav]")')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E('!!document.querySelector("#uniescoMunicipalView, [data-uniesco-municipal-nav]")')) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 60; i++) { if (await E('!!(window.BFR_MUNICIPAL)')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 60; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL)')) break; await new Promise((r) => setTimeout(r, 500)); }
 await new Promise((r) => setTimeout(r, 3000));
 
 const GEOM = `(() => {
@@ -93,10 +93,10 @@ const GEOM = `(() => {
   const noEcra = (el) => { const r = el.getBoundingClientRect(); const de = document.documentElement; return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < de.clientHeight && r.right > 0 && r.left < de.clientWidth; };
   const estilo = (el) => { const c = getComputedStyle(el); return { display: c.display, visibility: c.visibility, opacity: c.opacity, overflowX: c.overflowX, position: c.position }; };
   const cadeia = (el) => { const out = []; let p = el; for (let i = 0; i < 9 && p && p.nodeType === 1; i++) { const c = getComputedStyle(p); out.push({ nome: (p.tagName + '.' + String(p.className || '').split(/\\s+/).slice(0, 3).join('.') + (p.id ? '#' + p.id : '')).slice(0, 70), caixa: caixa(p), display: c.display, overflowX: c.overflowX, scrollW: p.scrollWidth, clientW: p.clientWidth, transborda: p.scrollWidth > p.clientWidth }); p = p.parentElement; } return out; };
-  const navs = [...document.querySelectorAll('[data-bfr-municipal-nav]')].map((b) => ({ rotulo: String(b.textContent || '').trim().slice(0, 40), classe: String(b.className).slice(0, 60), hidden: b.classList.contains('hidden'), munApto: b.dataset.munApto || null, caixa: caixa(b), noEcra: noEcra(b), estilo: estilo(b), cadeia: cadeia(b), paiDireto: (b.parentElement && b.parentElement.tagName + '.' + String(b.parentElement.className || '')).slice(0, 70) }));
-  const side = document.querySelector('.sidebar') || document.querySelector('nav.bfr-platform-nav') || document.querySelector('.bfr-platform-nav');
+  const navs = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].map((b) => ({ rotulo: String(b.textContent || '').trim().slice(0, 40), classe: String(b.className).slice(0, 60), hidden: b.classList.contains('hidden'), munApto: b.dataset.munApto || null, caixa: caixa(b), noEcra: noEcra(b), estilo: estilo(b), cadeia: cadeia(b), paiDireto: (b.parentElement && b.parentElement.tagName + '.' + String(b.parentElement.className || '')).slice(0, 70) }));
+  const side = document.querySelector('.sidebar') || document.querySelector('nav.uniesco-platform-nav') || document.querySelector('.uniesco-platform-nav');
   const itensSide = [...document.querySelectorAll('.sidebar .nav-item[data-section]')].map((b) => ({ s: b.dataset.section, caixa: caixa(b), noEcra: noEcra(b), hidden: b.classList.contains('hidden') }));
-  const pills = [...document.querySelectorAll('.bfr-platform-nav button, .nav-list button')].map((b) => ({ rot: String(b.textContent || '').trim().slice(0, 26), sec: b.dataset.section || b.getAttribute('data-bfr-municipal-nav') || null, caixa: caixa(b), noEcra: noEcra(b) }));
+  const pills = [...document.querySelectorAll('.uniesco-platform-nav button, .nav-list button')].map((b) => ({ rot: String(b.textContent || '').trim().slice(0, 26), sec: b.dataset.section || b.getAttribute('data-uniesco-municipal-nav') || null, caixa: caixa(b), noEcra: noEcra(b) }));
   const gaveta = document.querySelector('.mobile-more-grid, #bfrMoreDrawer, [data-more-grid]');
   const de = document.documentElement;
   return {
@@ -106,7 +106,7 @@ const GEOM = `(() => {
     itens_sidebar_total: itensSide.length, itens_sidebar_no_ecra: itensSide.filter((i) => i.noEcra).length,
     municipal_navs: navs, pills_total: pills.length, pills_no_ecra: pills.filter((p) => p.noEcra).length, pills_fora: pills.filter((p) => !p.noEcra).slice(0, 12),
     gaveta: gaveta ? { classe: String(gaveta.className).slice(0, 50), estilo: estilo(gaveta), itens: gaveta.querySelectorAll('button').length } : null,
-    vista_municipal: (() => { const v = document.getElementById('bfrMunicipalView'); return v ? { existe: true, caixa: caixa(v), display: getComputedStyle(v).display, chars: (v.textContent || '').length } : { existe: false }; })(),
+    vista_municipal: (() => { const v = document.getElementById('uniescoMunicipalView'); return v ? { existe: true, caixa: caixa(v), display: getComputedStyle(v).display, chars: (v.textContent || '').length } : { existe: false }; })(),
   };
 })()`;
 const g = await E(GEOM);

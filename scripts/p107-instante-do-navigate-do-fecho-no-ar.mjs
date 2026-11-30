@@ -110,10 +110,10 @@ const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000)
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF[0]}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const f = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (f) f.click(); return !!f; })()`);
 await espera(1000);
@@ -122,7 +122,7 @@ await espera(1000);
 // NA HORA. O runtime e um valor simples (medido: descriptor.get === undefined), por isso o Proxy e visivel para
 // quem le `window.BFR_APP_RUNTIME` a cada chamada — como faz o modulo. ———
 const SONDA = () => E(`(() => {
-  if (window.__P107_PROXIED === window.BFR_APP_RUNTIME) return { ok: true, motivo: 'proxy ainda no sitio', instalacoes: window.__P107_instalacoes || 0 };
+  if (window.__P107_PROXIED === window.UNIESCO_APP_RUNTIME) return { ok: true, motivo: 'proxy ainda no sitio', instalacoes: window.__P107_instalacoes || 0 };
   const d = Object.getOwnPropertyDescriptor(window, 'BFR_APP_RUNTIME');
   if (!d || typeof d.value !== 'object' || !d.value) return { ok: false, motivo: 'BFR_APP_RUNTIME nao e um objecto gravavel: ' + JSON.stringify(d && { get: typeof d.get, valor: typeof d.value }) };
   const o = d.value;
@@ -130,7 +130,7 @@ const SONDA = () => E(`(() => {
   if (typeof nv !== 'function') return { ok: false, motivo: 'navigate nao e funcao: ' + typeof nv };
   window.__P107 = window.__P107 || [];
   window.__P107_instalacoes = (window.__P107_instalacoes || 0) + 1;
-  window.BFR_APP_RUNTIME = new Proxy(o, {
+  window.UNIESCO_APP_RUNTIME = new Proxy(o, {
     get(t, k) {
       if (k === 'navigate') return function (sec) {
         window.__P107.push({
@@ -151,7 +151,7 @@ const SONDA = () => E(`(() => {
       return Reflect.set(t, k, v);
     }
   });
-  window.__P107_PROXIED = window.BFR_APP_RUNTIME;
+  window.__P107_PROXIED = window.UNIESCO_APP_RUNTIME;
   return { ok: true, motivo: 'proxy instalado sobre o valor do runtime', instalacoes: window.__P107_instalacoes };
 })()`);
 const instalação = await SONDA();
@@ -159,11 +159,11 @@ if (!instalação || instalação.ok !== true) { out = { instalacao_da_sonda: in
 
 const LOG = () => E('window.__P107.slice()');
 const zera = () => E("window.__P107 = []; window.__P107.length");
-const estado = () => E(`(() => { const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, seccao: rt.activeSection, painel_aberto: M.painelAberto(), oculto_pela_classe: el ? el.classList.contains('hidden') : null, fecho: M.ultimoFecho() }; })()`);
+const estado = () => E(`(() => { const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, seccao: rt.activeSection, painel_aberto: M.painelAberto(), oculto_pela_classe: el ? el.classList.contains('hidden') : null, fecho: M.ultimoFecho() }; })()`);
 
 const rotulos = await E(`[...document.querySelectorAll('.role-toggle button')].map((b, i) => ({ i, rot: String(b.textContent || '').trim().slice(0,22) }))`);
 const vai = async (nome) => { const i = rotulos.findIndex((r) => String(r.rot).toLowerCase() === String(nome).toLowerCase() || new RegExp('^' + String(nome).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i').test(r.rot)); if (i < 0) throw new Error('ABORTA: sem pessoa com rotulo ' + JSON.stringify(nome) + ' — existentes: ' + rotulos.map((r) => r.rot).join('|')); await E(`(() => { document.querySelectorAll('.role-toggle button')[${i}].click(); return true; })()`); await espera(2200); return await estado(); };
-const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await estado(); };
+const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await estado(); };
 
 const CELULAS = [];
 for (const par of [['Admin', 'Professor'], ['Admin', 'Direção'], ['Secretaria da escola', 'Professor'], ['Admin', 'Pais']]) {
@@ -172,7 +172,7 @@ for (const par of [['Admin', 'Professor'], ['Admin', 'Direção'], ['Secretaria 
   try {
     const o = await vai(origem);
     c.origem_estado = o;
-    if (o.painel_aberto === true) { await E(`(() => { const b = document.querySelector('[data-bfr-municipal-nav]'); if (b) b.click(); return true; })()`); await espera(1500); }
+    if (o.painel_aberto === true) { await E(`(() => { const b = document.querySelector('[data-uniesco-municipal-nav]'); if (b) b.click(); return true; })()`); await espera(1500); }
     const a = await abre();
     c.painel_aberto_na_origem = a.painel_aberto;
     if (a.painel_aberto !== true) { c.bloqueado = 'o painel nao abriu na origem ' + origem; CELULAS.push(c); continue; }
@@ -196,7 +196,7 @@ for (const par of [['Admin', 'Professor'], ['Admin', 'Direção'], ['Secretaria 
   console.log(`${origem} -> ${alvo}: lida_no_instante=${JSON.stringify(c.vista_lida_no_instante)} navegado=${JSON.stringify(c.destino_navegado)} modulo[entrante]=${c.esperado_pela_regra_do_modulo_com_a_vista_entrante} modulo[deixada]=${c.esperado_pela_regra_do_modulo_com_a_vista_deixada} shell[entrante]=${c.esperado_pela_regra_do_shell_para_a_entrante} tipo_mapa=${c.tipo_mapa_no_instante} navegados=${(c.navigate_log || []).length} painel_fechado=${c.estado_final ? c.estado_final.oculto_pela_classe : '?'}`);
 }
 
-const desinstala = await E(`(() => { try { delete window.BFR_APP_RUNTIME; return 'tentada'; } catch (e) { return 'nao removivel'; } })()`);
+const desinstala = await E(`(() => { try { delete window.UNIESCO_APP_RUNTIME; return 'tentada'; } catch (e) { return 'nao removivel'; } })()`);
 out = {
   programa: 'scripts/p107-instante-do-navigate-do-fecho-no-ar.mjs', em: new Date().toISOString(), duracao_ms: 0, url: URL_APP,
   pergunta: 'que activeView o modulo lia no instante em que o fecho chamou navigate?',

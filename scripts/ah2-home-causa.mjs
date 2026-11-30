@@ -85,13 +85,13 @@ const CLICAR_HOME = `(async (de) => {
   const t0 = performance.now();
   const res0 = performance.getEntriesByType('resource').length;
   const muts0 = window.__HC.muts.length, longos0 = window.__HC.longos.length;
-  const antes = window.BFR_APP_RUNTIME?.activeSection ?? null;
+  const antes = window.UNIESCO_APP_RUNTIME?.activeSection ?? null;
   const b = document.querySelector('button[data-section="inicio"]');
   if (!b) return { sem_botao: true };
   b.click();
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const t_pintura = Math.round(performance.now() - t0);
-  const seccao_ja = window.BFR_APP_RUNTIME?.activeSection ?? null;
+  const seccao_ja = window.UNIESCO_APP_RUNTIME?.activeSection ?? null;
   // o mesmo teto de 6 s da varredura: «estabilizar» = 2 amostras iguais do maior painel visível
   const candidatos = () => Array.from(document.querySelectorAll('[id$="Panel"], [id$="View"], [id$="Section"], section, main')).filter(e => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 50 && r.height > 40 && e.id; });
   const caracteres = () => { let m = null, mc = -1; for (const e of candidatos()) { const c = (e.innerText || '').trim().length; if (c > mc) { mc = c; m = e; } } return { id: m ? m.id : null, c: mc }; };
@@ -120,7 +120,7 @@ await send('Page.navigate', { url: URL_APP });
 await waitFor("!!document.getElementById('loginScreen')", 60000);
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 75000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 75000);
 out.boot_ms = await E(`(function(){ const e = performance.getEntriesByType('paint').find(p => p.name === 'first-contentful-paint'); return { fcp: e ? Math.round(e.startTime) : null, nav: Math.round(performance.now()) }; })()`);
 await E(MONTAR);
 

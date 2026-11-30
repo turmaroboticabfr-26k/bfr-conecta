@@ -87,7 +87,7 @@ for (const w of LARGURAS) {
   await waitFor("!!document.getElementById('loginScreen')", 45000).catch(() => {});
   await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
   await send('Page.navigate', { url: URL_APP });
-  const ms = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch(() => null);
+  const ms = await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000).catch(() => null);
   await E(`new Promise(r => setTimeout(r, 2500))`);
   const s = await E(SONDA);
   s.ms_ready = ms;

@@ -122,37 +122,37 @@ const msLogin = await waitFor("!!document.getElementById('loginScreen')", 60000)
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify(SESSAO))})`);
 await send('Page.navigate', { url: URL_APP });
 const msReady = await waitFor("!!document.getElementById('appShell')?.classList.contains('ready')", 60000);
-const msModulo = await waitFor('!!window.BFR_MUNICIPAL', 40000).catch(() => -1);
-const msInject = await waitFor(`document.querySelectorAll('#appShell [data-bfr-municipal-nav]').length > 0`, 30000).catch(() => -1);
+const msModulo = await waitFor('!!window.UNIESCO_MUNICIPAL', 40000).catch(() => -1);
+const msInject = await waitFor(`document.querySelectorAll('#appShell [data-uniesco-municipal-nav]').length > 0`, 30000).catch(() => -1);
 // A barra de baixo e a gaveta são construídas pelo módulo de apresentação responsiva DEPOIS do
 // `appShell.ready`: a corrida 1 censou-as demasiado cedo e apanhou null (`#bfrMobileBottomNav` e
 // `#bfrMobileDrawer` ainda não existiam), o que fez todos os portões do toque caírem de arrasto.
 // Espera-se pelo predicate do produtor, não por um tempo meu.
-const msChrome = await waitFor("!!document.getElementById('bfrMobileBottomNav') && !!document.getElementById('bfrMobileDrawer')", 25000).catch(() => -1);
+const msChrome = await waitFor("!!document.getElementById('uniescoMobileBottomNav') && !!document.getElementById('uniescoMobileDrawer')", 25000).catch(() => -1);
 
 // 5) o censo: o que o telemóvel mostra, onde a porta vive e o que está por cima de cada alvo
 const CENSO = `(() => {
   const cx = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { disp: cs.display, vis: cs.visibility, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
   const id = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/)[0] : '');
-  const dr = document.getElementById('bfrMobileDrawer');
+  const dr = document.getElementById('uniescoMobileDrawer');
   const mm = document.getElementById('mobileMoreMenu');
-  const nav = document.getElementById('bfrMobileBottomNav');
-  const mais = nav ? nav.querySelector('[data-bfr-mobile-route="more"]') : null;
-  const item = dr ? dr.querySelector('[data-bfr-drawer-route="' + ${JSON.stringify(SECT)} + '"]') : null;
+  const nav = document.getElementById('uniescoMobileBottomNav');
+  const mais = nav ? nav.querySelector('[data-uniesco-mobile-route="more"]') : null;
+  const item = dr ? dr.querySelector('[data-uniesco-drawer-route="' + ${JSON.stringify(SECT)} + '"]') : null;
   const modalAberto = () => [...document.querySelectorAll('.modal')].find((x) => !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none' && (x.offsetWidth || x.offsetHeight));
   return {
     gaveta: dr ? { el: id(dr), aberta: dr.classList.contains('is-open'), aria_hidden: dr.getAttribute('aria-hidden'), inert: !!dr.inert, ...cx(dr) } : null,
-    gaveta_itens: dr ? [...dr.querySelectorAll('[data-bfr-drawer-route]')].map((x) => x.getAttribute('data-bfr-drawer-route')) : null,
+    gaveta_itens: dr ? [...dr.querySelectorAll('[data-uniesco-drawer-route]')].map((x) => x.getAttribute('data-uniesco-drawer-route')) : null,
     item_municipal: item ? { rota: item.getAttribute('data-bfr-drawer-route'), texto: (item.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 34), ...cx(item), centro: { x: Math.round(item.getBoundingClientRect().x + item.getBoundingClientRect().width / 2), y: Math.round(item.getBoundingClientRect().y + item.getBoundingClientRect().height / 2) } } : null,
     more_menu: mm ? { el: id(mm), escondida: mm.classList.contains('hidden'), disp: getComputedStyle(mm).display, n_itens: mm.querySelectorAll('.mobile-more-option').length, ...cx(mm) } : null,
     gatilho_mais: mais ? { ...cx(mais), centro: { x: Math.round(mais.getBoundingClientRect().x + mais.getBoundingClientRect().width / 2), y: Math.round(mais.getBoundingClientRect().y + mais.getBoundingClientRect().height / 2) } } : null,
-    barra_rotas: nav ? [...nav.querySelectorAll('[data-bfr-mobile-route]')].map((x) => x.getAttribute('data-bfr-mobile-route')) : null,
+    barra_rotas: nav ? [...nav.querySelectorAll('[data-uniesco-mobile-route]')].map((x) => x.getAttribute('data-uniesco-mobile-route')) : null,
     gatilho_more_menu: (() => { const b = document.querySelector('[data-mobile-more]'); return b ? cx(b) : null; })(),
-    copia_na_gaveta: item ? !!item.querySelector('[data-bfr-municipal-nav]') : null,
-    botoes_municipais: [...document.querySelectorAll('#appShell [data-bfr-municipal-nav]')].map((el) => { const p = el.parentElement; return { dentro: p ? id(p) : null, na_gaveta: !!el.closest('#bfrMobileDrawer'), no_more_menu: !!el.closest('#mobileMoreMenu'), munApto: el.dataset.munApto ?? null, disp: getComputedStyle(el).display, caixa: cx(el) }; }),
-    n_botoes: document.querySelectorAll('#appShell [data-bfr-municipal-nav]').length,
-    modal: (() => { const m = modalAberto(); if (!m) return { havido: false }; const f = m.querySelector('.modal-close'); const fcx = f ? cx(f) : null; return { havido: true, el: id(m), z: getComputedStyle(m).zIndex, tem_fecho: !!f, fecho: fcx, por_cima_do_gatilho_mais: (() => { const mais2 = document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'); if (!mais2) return null; const r = mais2.getBoundingClientRect(); const e = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return e ? id(e) : null; })() }; })(),
-    apto_para_sessao: (window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.aptoParaSessao) ? window.BFR_MUNICIPAL.aptoParaSessao() : null,
+    copia_na_gaveta: item ? !!item.querySelector('[data-uniesco-municipal-nav]') : null,
+    botoes_municipais: [...document.querySelectorAll('#appShell [data-uniesco-municipal-nav]')].map((el) => { const p = el.parentElement; return { dentro: p ? id(p) : null, na_gaveta: !!el.closest('#uniescoMobileDrawer'), no_more_menu: !!el.closest('#mobileMoreMenu'), munApto: el.dataset.munApto ?? null, disp: getComputedStyle(el).display, caixa: cx(el) }; }),
+    n_botoes: document.querySelectorAll('#appShell [data-uniesco-municipal-nav]').length,
+    modal: (() => { const m = modalAberto(); if (!m) return { havido: false }; const f = m.querySelector('.modal-close'); const fcx = f ? cx(f) : null; return { havido: true, el: id(m), z: getComputedStyle(m).zIndex, tem_fecho: !!f, fecho: fcx, por_cima_do_gatilho_mais: (() => { const mais2 = document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]'); if (!mais2) return null; const r = mais2.getBoundingClientRect(); const e = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return e ? id(e) : null; })() }; })(),
+    apto_para_sessao: (window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.aptoParaSessao) ? window.UNIESCO_MUNICIPAL.aptoParaSessao() : null,
     viewport: { w: innerWidth, h: innerHeight },
   };
 })()`;
@@ -185,12 +185,12 @@ if (fresco.gatilho_mais && fresco.gatilho_mais.w > 0) {
   alvo = fresco.gatilho_mais.centro;
   emCima = await E(`(() => { const e = document.elementFromPoint(${alvo.x}, ${alvo.y}); return e ? e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/)[0] : '') : null; })()`);
   await toca(alvo.x, alvo.y);
-  abriu = await waitFor("document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')", 8000).then(() => true).catch(() => false);
-  const apAssentada = await waitFor("(() => { const d = document.getElementById('bfrMobileDrawer'); return d.classList.contains('is-open') && getComputedStyle(d).visibility === 'visible'; })()", 8000).then(() => true).catch(() => false);
+  abriu = await waitFor("document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')", 8000).then(() => true).catch(() => false);
+  const apAssentada = await waitFor("(() => { const d = document.getElementById('uniescoMobileDrawer'); return d.classList.contains('is-open') && getComputedStyle(d).visibility === 'visible'; })()", 8000).then(() => true).catch(() => false);
   const depois = await E(CENSO);
   // rolar como o utilizador: a gaveta tem 26+ itens e 720 px. `inline` fica a 'nearest' porque
   // 'center' empurrou o item para x negativo na corrida «d» da sonda — régua errada, não app.
-  const itemRolado = await E(`(() => { const a = document.querySelector('#bfrMobileDrawer [data-bfr-drawer-route="' + ${JSON.stringify(SECT)} + '"]'); if (!a) return null; a.scrollIntoView({ block: 'center', inline: 'nearest' }); const r = a.getBoundingClientRect(); const e = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { caixa: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }, dentro_do_ecra: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, no_alvo: !!(e && (e === a || a.contains(e))), em_cima: e ? e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/)[0] : '') : null, rota_do_em_cima: e && e.closest ? (e.closest('[data-bfr-drawer-route]') ? e.closest('[data-bfr-drawer-route]').getAttribute('data-bfr-drawer-route') : null) : null }; })()`).catch(() => null);
+  const itemRolado = await E(`(() => { const a = document.querySelector('#uniescoMobileDrawer [data-uniesco-drawer-route="' + ${JSON.stringify(SECT)} + '"]'); if (!a) return null; a.scrollIntoView({ block: 'center', inline: 'nearest' }); const r = a.getBoundingClientRect(); const e = document.elementFromPoint(Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)); return { caixa: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }, dentro_do_ecra: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, no_alvo: !!(e && (e === a || a.contains(e))), em_cima: e ? e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/)[0] : '') : null, rota_do_em_cima: e && e.closest ? (e.closest('[data-uniesco-drawer-route]') ? e.closest('[data-uniesco-drawer-route]').getAttribute('data-uniesco-drawer-route') : null) : null }; })()`).catch(() => null);
   passos.push({ o: 'toque_no_mais', alvo, em_cima_antes_do_toque: emCima, abriu, gaveta_assentada: apAssentada, item_rolado: itemRolado, e: depois });
 } else {
   passos.push({ o: 'toque_no_mais', nota: 'sem gatilho «mais» com caixa na barra de baixo', barra_rotas: fresco.barra_rotas });
@@ -222,7 +222,7 @@ const out = {
   programa: 'scripts/bu12-gaveta-municipal-toque.mjs', em: new Date().toISOString(),
   http: 'só GET ao ar + renovação de sessão com gravação do par rotacionado; 0 escrita na base, 0 DDL, 0 deploy',
   pergunta: `no ar publicado, a ${LARGURA}x${ALTO} com o papel ${PAPEL}: um toque real abre a gaveta do telemóvel, e a rota «${SECT}» está nela e é tocável?`,
-  metodo: 'fetch do ar + md5 contra esperado-v136; Chrome headless via CDP; Emulation.setDeviceMetricsOverride {width:' + LARGURA + ',height:' + ALTO + ',deviceScaleFactor:2,mobile:true} ANTES do Page.navigate; esperas pelo predicate do produtor (window.BFR_MUNICIPAL e o botão injetado) e pelo estado da gaveta (is-open + visibility), não por cronómetro; toque = touchStart+touchEnd (nunca element.click, nunca touch+mouse no mesmo gesto); hit-test elementFromPoint por alvo, com rolagem block:center/inline:nearest.',
+  metodo: 'fetch do ar + md5 contra esperado-v136; Chrome headless via CDP; Emulation.setDeviceMetricsOverride {width:' + LARGURA + ',height:' + ALTO + ',deviceScaleFactor:2,mobile:true} ANTES do Page.navigate; esperas pelo predicate do produtor (window.UNIESCO_MUNICIPAL e o botão injetado) e pelo estado da gaveta (is-open + visibility), não por cronómetro; toque = touchStart+touchEnd (nunca element.click, nunca touch+mouse no mesmo gesto); hit-test elementFromPoint por alvo, com rolagem block:center/inline:nearest.',
   servido: { url: URL_APP, md5: md5Shell, bytes: Buffer.byteLength(shellTxt, 'utf8'), esperado_md5: ESPERADO.htmlMd5, esperado_bytes: ESPERADO.htmlBytes, bate_com_esperado: ESPERADO.htmlMd5 === md5Shell && ESPERADO.htmlBytes === Buffer.byteLength(shellTxt, 'utf8') },
   sessao: { papel: PAPEL, registos_gravados: registos.length, rodou: antesHash !== h(jsAuth.refresh_token), expira_em: new Date(jsAuth.expires_at * 1000).toISOString(), access_len: String(jsAuth.access_token).length, refresh_len: String(jsAuth.refresh_token).length },
   tempos_ms: { login: msLogin, shell_ready: msReady, modulo: msModulo, inject: msInject, chrome_mobile: msChrome },

@@ -128,7 +128,7 @@ await dorme(1500);
 // O módulo tenta registar-se durante 30 s (`setTimeout(clearInterval(timer), 30000)`), e a vigília é de 600 ms.
 // Espera-se pelo predicate do produtor, não por um cronómetro meu.
 let msModulo = null;
-try { msModulo = await waitFor(`!!window.BFR_MUNICIPAL && !!document.querySelector('[data-bfr-municipal-nav]')`, 40000); } catch { msModulo = -1; }
+try { msModulo = await waitFor(`!!window.UNIESCO_MUNICIPAL && !!document.querySelector('[data-uniesco-municipal-nav]')`, 40000); } catch { msModulo = -1; }
 
 // A 390 px a única cópia da porta vive dentro de #mobileMoreMenu, e uma gaveta fechada não tem caixa por
 // desenho. BU11_ABRE_GAVETA=1 faz o gesto do utilizador — toque no gatilho do «Mais» — antes da leitura, para
@@ -138,7 +138,7 @@ try { msModulo = await waitFor(`!!window.BFR_MUNICIPAL && !!document.querySelect
 // ah2-mobile2.mjs:1-9 já o documenta. O que se usou fica registado, com as caixas de todos os candidatos.
 let gaveta_aberta_por_toque = null;
 if (process.env.BU11_ABRE_GAVETA === '1') {
-  const GATILHOS = ['#bfrMobileBottomNav button[data-bfr-mobile-route="more"]', '[data-mobile-more]', '[data-bfr-open-drawer]'];
+  const GATILHOS = ['#uniescoMobileBottomNav button[data-bfr-mobile-route="more"]', '[data-mobile-more]', '[data-bfr-open-drawer]'];
   const cand = await E(`(() => { const alvos = ${JSON.stringify(GATILHOS)};
     const vistos = alvos.map((s) => { const b = document.querySelector(s); if (!b) return { sel: s, existe: false };
       const r = b.getBoundingClientRect(); const c = getComputedStyle(b);
@@ -163,7 +163,7 @@ if (process.env.BU11_ABRE_GAVETA === '1') {
       await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       try { await waitFor("!document.getElementById('mobileMoreMenu')?.classList.contains('hidden')", 8000); aberta = true; } catch {}
     }
-    const depois = await E(`(() => { const menu = document.getElementById('mobileMoreMenu'); const hit = menu ? menu.querySelector('[data-bfr-municipal-nav]') : null;
+    const depois = await E(`(() => { const menu = document.getElementById('mobileMoreMenu'); const hit = menu ? menu.querySelector('[data-uniesco-municipal-nav]') : null;
       const r = hit ? hit.getBoundingClientRect() : null; const c = hit ? getComputedStyle(hit) : null;
       const topo = document.elementFromPoint(${alme.x}, ${alme.y});
       const id = (n) => n ? n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className ? '.' + n.className.split(/\\s+/).filter(Boolean).slice(0, 2).join('.') : '') : null;
@@ -174,11 +174,11 @@ if (process.env.BU11_ABRE_GAVETA === '1') {
 }
 
 const PROBE = `(() => {
-  const rt = window.BFR_APP_RUNTIME || {};
+  const rt = window.UNIESCO_APP_RUNTIME || {};
   const mapa = rt.roleSectionAccess || {};
   const cs = (e) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { disp: c.display, vis: c.visibility, pe: c.pointerEvents, op: c.opacity, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), offsetParent_nulo: e.offsetParent === null }; };
   const nome = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(/\\s+/).filter(Boolean).slice(0, 3).join('.') : '');
-  const botoes = Array.from(document.querySelectorAll('[data-bfr-municipal-nav]')).map((b) => ({
+  const botoes = Array.from(document.querySelectorAll('[data-uniesco-municipal-nav]')).map((b) => ({
     el: nome(b), host: b.parentElement ? nome(b.parentElement) : null, indice: b.parentElement ? Array.from(b.parentElement.children).indexOf(b) : -1,
     irmaos: b.parentElement ? b.parentElement.children.length : -1, munApto: b.dataset.munApto ?? null, sec: b.dataset.section,
     rotulo: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40), dentro_do_mapa: !!(b.closest('.sidebar')), na_gaveta: !!(b.closest('.mobile-more-grid')),
@@ -192,9 +192,9 @@ const PROBE = `(() => {
   const gaveta_aberta = !!gaveta && !gaveta.classList.contains('hidden');
   const sidebar_aberta = !!sidebar && (() => { const c = getComputedStyle(sidebar); const r = sidebar.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0; })();
   let veredito = null, erroFuncao = null;
-  try { veredito = window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.aptoParaSessao ? window.BFR_MUNICIPAL.aptoParaSessao() : null; } catch (e) { erroFuncao = String(e.message || e).slice(0, 160); }
-  const sonda = window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.sonda ? { feita: sonda_ref().feita, executavel: sonda_ref().executavel, erro: String(sonda_ref().erro || '').slice(0, 160), nota: String(sonda_ref().nota || '').slice(0, 160) } : null;
-  function sonda_ref() { return window.BFR_MUNICIPAL.sonda; }
+  try { veredito = window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.aptoParaSessao ? window.UNIESCO_MUNICIPAL.aptoParaSessao() : null; } catch (e) { erroFuncao = String(e.message || e).slice(0, 160); }
+  const sonda = window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.sonda ? { feita: sonda_ref().feita, executavel: sonda_ref().executavel, erro: String(sonda_ref().erro || '').slice(0, 160), nota: String(sonda_ref().nota || '').slice(0, 160) } : null;
+  function sonda_ref() { return window.UNIESCO_MUNICIPAL.sonda; }
   const botoes2 = botoes.map((b) => ({ ...b, recipiente: b.na_gaveta ? 'gaveta' : 'sidebar', recipiente_aberto: b.na_gaveta ? gaveta_aberta : sidebar_aberta }));
   return {
     viewport: { inner_width: window.innerWidth, doc_client_width: document.documentElement.clientWidth, media_max_800: matchMedia('(max-width: 800px)').matches, dpr: window.devicePixelRatio },
@@ -203,21 +203,21 @@ const PROBE = `(() => {
       education_supervisor_tem_sect: Array.isArray(mapa.education_supervisor) && mapa.education_supervisor.includes(${JSON.stringify(SECT)}),
       secretary_tem_sect: Array.isArray(mapa.secretary) && mapa.secretary.includes(${JSON.stringify(SECT)}),
       n_de_admin: Array.isArray(mapa.admin) ? mapa.admin.length : null },
-    modulo: { existe: !!window.BFR_MUNICIPAL, sect: window.BFR_MUNICIPAL ? window.BFR_MUNICIPAL.SECT : null,
-      papeis: window.BFR_MUNICIPAL ? window.BFR_MUNICIPAL.PAPEIS_MUNICIPAIS : null,
+    modulo: { existe: !!window.UNIESCO_MUNICIPAL, sect: window.UNIESCO_MUNICIPAL ? window.UNIESCO_MUNICIPAL.SECT : null,
+      papeis: window.UNIESCO_MUNICIPAL ? window.UNIESCO_MUNICIPAL.PAPEIS_MUNICIPAIS : null,
       vista_existe: !!vista, vista_hidden: vista ? vista.classList.contains('hidden') : null, vista_munApto: vista ? (vista.dataset.munApto ?? null) : null,
       vista_caixa: vista ? cs(vista) : null },
     apto_para_sessao: veredito, erro_funcao: erroFuncao, sonda,
     botoes: botoes2, n_botoes: botoes.length, aberturas: { gaveta_aberta, sidebar_aberta },
     recipiente: { sidebar: sidebar ? cs(sidebar) : null, sidebar_nav_itens: document.querySelectorAll('.sidebar .nav-item[data-section]').length,
       gaveta: gaveta ? { ...cs(gaveta), aberta: !gaveta.classList.contains('hidden') } : null,
-      mobile_bottom_nav: !!document.getElementById('bfrMobileBottomNav') },
+      mobile_bottom_nav: !!document.getElementById('uniescoMobileBottomNav') },
     barra_papeis: Array.from(document.querySelectorAll('.role-toggle [data-preview-role]')).map((b) => b.dataset.previewRole),
   };
 })()`;
 const med = await E(PROBE);
 // a sonda do backend é assíncrona: se ainda não respondeu, espera-se pelo predicate, não por um palpite
-if (med.sonda && med.sonda.feita === false) { try { await waitFor('window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.sonda && window.BFR_MUNICIPAL.sonda.feita === true', 20000); const outra = await E(PROBE); med.sonda = outra.sonda; } catch { /* fica registada como não respondida */ } }
+if (med.sonda && med.sonda.feita === false) { try { await waitFor('window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.sonda && window.UNIESCO_MUNICIPAL.sonda.feita === true', 20000); const outra = await E(PROBE); med.sonda = outra.sonda; } catch { /* fica registada como não respondida */ } }
 
 const visivel = (b) => b.caixa.disp !== 'none' && b.caixa.vis !== 'hidden' && b.caixa.w > 0 && b.caixa.h > 0;
 const apto = med.apto_para_sessao && med.apto_para_sessao.apto === true;

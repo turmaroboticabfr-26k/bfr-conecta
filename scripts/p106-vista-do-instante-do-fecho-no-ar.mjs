@@ -136,10 +136,10 @@ const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000)
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF[0]}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const f = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (f) f.click(); return !!f; })()`);
 await espera(1000);
@@ -147,7 +147,7 @@ await espera(1000);
 // O amostrador vive DENTRO da página: um só `evaluate` que clica e amostra a 20 ms, para que o instante do fecho
 // não dependa do ida-e-volta do CDP (que é de dezenas de ms e não nomearia o instante).
 const AMOSTRA = (iBotao) => E(`(async () => {
-  const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL;
+  const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL;
   const bot = document.querySelectorAll('.role-toggle button')[${iBotao}];
   if (!bot) return { erro: 'sem botao ' + ${iBotao} };
   const antes = { vista: rt.activeView, seccao: rt.activeSection, painel: M.painelAberto(), fecho: M.ultimoFecho() };
@@ -166,8 +166,8 @@ const AMOSTRA = (iBotao) => E(`(async () => {
 })()`, 60000);
 
 const rotulos = await E(`[...document.querySelectorAll('.role-toggle button')].map((b, i) => ({ i, rot: String(b.textContent || '').trim().slice(0,22) }))`);
-const vaiCelula = async (i) => { await E(`(() => { const b = document.querySelectorAll('.role-toggle button')[${i}]; if (b) b.click(); return !!b; })()`); await espera(1800); return await E(`(() => { const rt = window.BFR_APP_RUNTIME; return { vista: rt.activeView, seccao: rt.activeSection, aberto: window.BFR_MUNICIPAL.painelAberto() }; })()`); };
-const abrePainel = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (b) b.click(); return !!b; })()`); await espera(3500); return await E(`(() => { const rt = window.BFR_APP_RUNTIME; const p = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, aberto: window.BFR_MUNICIPAL.painelAberto(), display: p ? getComputedStyle(p).display : null, oculto: p ? p.classList.contains('hidden') : null }; })()`); };
+const vaiCelula = async (i) => { await E(`(() => { const b = document.querySelectorAll('.role-toggle button')[${i}]; if (b) b.click(); return !!b; })()`); await espera(1800); return await E(`(() => { const rt = window.UNIESCO_APP_RUNTIME; return { vista: rt.activeView, seccao: rt.activeSection, aberto: window.UNIESCO_MUNICIPAL.painelAberto() }; })()`); };
+const abrePainel = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (b) b.click(); return !!b; })()`); await espera(3500); return await E(`(() => { const rt = window.UNIESCO_APP_RUNTIME; const p = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, aberto: window.UNIESCO_MUNICIPAL.painelAberto(), display: p ? getComputedStyle(p).display : null, oculto: p ? p.classList.contains('hidden') : null }; })()`); };
 
 const idxAdmin = rotulos.findIndex((r) => /admin/i.test(r.rot));
 const CELULAS = [];
@@ -177,7 +177,7 @@ for (const r of rotulos) {
   const op = await abrePainel();
   if (op.aberto !== true) { CELULAS.push({ rotulo: r.rot, bloqueado: 'o painel nao abriu na origem admin', op }); continue; }
   const am = await AMOSTRA(r.i);
-  const p = await E(`(() => { const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, seccao: rt.activeSection, aberto: M.painelAberto(), fecho: M.ultimoFecho(), pintados: [...document.querySelectorAll('#appShell .content')].filter((v) => !v.classList.contains('hidden') && v.id !== '${VIEW_ID}').length }; })()`);
+  const p = await E(`(() => { const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL; const el = document.getElementById('${VIEW_ID}'); return { vista: rt.activeView, seccao: rt.activeSection, aberto: M.painelAberto(), fecho: M.ultimoFecho(), pintados: [...document.querySelectorAll('#appShell .content')].filter((v) => !v.classList.contains('hidden') && v.id !== '${VIEW_ID}').length }; })()`);
   CELULAS.push({
     rotulo: r.rot, vista_deixada: op.vista, vista_entrante: p.vista, seccao_final: p.seccao,
     destino: (p.fecho || {}).destino ?? null, fechado: (p.fecho || {}).fechado ?? null,
@@ -194,7 +194,7 @@ for (const r of rotulos) {
 // Degrau da chamada directa: com a vista jA assentada (Portador=null -> professor), chamar a MESMA função e ver
 // que destino nomeia quando a vista lida é, sem ambiguidade, a entrante. Isto falsifica H-a e H-b por estado.
 const directCall = await E(`(async () => {
-  const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL;
+  const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL;
   const alv = rt.activeView;
   const antes = { vista: alv, aberto: M.painelAberto(), fecho: M.ultimoFecho() };
   const res = M.fecharPainelForaDaVista('sonda de chamada directa com vista conhecida');
@@ -204,7 +204,7 @@ const directCall = await E(`(async () => {
 
 const idxTeacher = rotulos.findIndex((r) => /professor/i.test(r.rot));
 const teacherAssentado = idxTeacher >= 0 ? await vaiCelula(idxTeacher) : null;
-const directTeacher = teacherAssentado && teacherAssentado.vista === 'teacher' ? await E(`(() => { const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL; const antes = { vista: rt.activeView, aberto: M.painelAberto() }; const res = M.fecharPainelForaDaVista('sonda directa com activeView=teacher'); return { antes, res, vista: rt.activeView, tipo: Object.prototype.toString.call(rt.roleSectionAccess), teacher_vivo: Array.isArray(rt.roleSectionAccess) ? null : (rt.roleSectionAccess.teacher || [])[0] }; })()`, 40000) : { bloqueado: 'a vista teacher nao assentou' };
+const directTeacher = teacherAssentado && teacherAssentado.vista === 'teacher' ? await E(`(() => { const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL; const antes = { vista: rt.activeView, aberto: M.painelAberto() }; const res = M.fecharPainelForaDaVista('sonda directa com activeView=teacher'); return { antes, res, vista: rt.activeView, tipo: Object.prototype.toString.call(rt.roleSectionAccess), teacher_vivo: Array.isArray(rt.roleSectionAccess) ? null : (rt.roleSectionAccess.teacher || [])[0] }; })()`, 40000) : { bloqueado: 'a vista teacher nao assentou' };
 
 out = {
   programa: 'scripts/p106-vista-do-instante-do-fecho-no-ar.mjs', em: new Date().toISOString(), duracao_ms: 0, url: URL_APP,

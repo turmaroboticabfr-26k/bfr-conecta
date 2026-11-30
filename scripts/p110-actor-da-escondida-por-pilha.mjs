@@ -156,10 +156,10 @@ const espera = (ms) => E(`new Promise(rz => setTimeout(rz, ${ms}))`, ms + 15000)
 
 await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringToFront');
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-bfr-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 40; i++) { if (await E("!!document.querySelector('[data-uniesco-municipal-nav]')")) break; await new Promise((r) => setTimeout(r, 500)); }
 await E(`(() => { localStorage.setItem('sb-${REF[0]}-auth-token', ${JSON.stringify(JSON.stringify({ currentSession: 'access_token', access_token: tok.access_token, token: tok.access_token, refresh_token: tok.refresh_token, expires_at: tok.expires_at, expires_in: 3600, user: tok.user }))}); return 1; })()`);
 await send('Page.navigate', { url: URL_APP }, 60000);
-for (let i = 0; i < 80; i++) { if (await E('!!(window.BFR_MUNICIPAL && window.BFR_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
+for (let i = 0; i < 80; i++) { if (await E('!!(window.UNIESCO_MUNICIPAL && window.UNIESCO_MUNICIPAL.painelAberto && document.getElementById("appShell"))')) break; await new Promise((r) => setTimeout(r, 500)); }
 await espera(2500);
 await E(`(() => { const f = [...document.querySelectorAll('button, a')].find((b) => /agora nao|agora não/i.test(String(b.textContent || '').trim())); if (f) f.click(); return !!f; })()`);
 await espera(1000);
@@ -220,23 +220,23 @@ const INSTALA = `(() => {
 const instalação = await E(INSTALA);
 if (!instalação || instalação.ok !== true) { writeFileSync(OUT, JSON.stringify({ aborta: 'sonda nao instalada', instalação }, null, 2) + '\n'); throw new Error('ABORTA: ' + JSON.stringify(instalação)); }
 
-const estado = () => E(`(() => { const rt = window.BFR_APP_RUNTIME, M = window.BFR_MUNICIPAL, el = document.getElementById(${JSON.stringify(VIEW_ID)}); return { vista: rt.activeView, seccao: rt.activeSection, escondido: el ? el.classList.contains('hidden') : null, painel_aberto: M.painelAberto(), fecho_id: window.__P110_fid ? window.__P110_fid(M.ultimoFecho()) : null }; })()`);
-const ids = await E(`(() => { const M = window.BFR_MUNICIPAL; let k = 0; const map = new WeakMap(); window.__P110_fid = (f) => { if (!f) return null; if (!map.has(f)) map.set(f, 'F' + (++k)); return map.get(f); }; return 'weakmap criado'; })()`);
+const estado = () => E(`(() => { const rt = window.UNIESCO_APP_RUNTIME, M = window.UNIESCO_MUNICIPAL, el = document.getElementById(${JSON.stringify(VIEW_ID)}); return { vista: rt.activeView, seccao: rt.activeSection, escondido: el ? el.classList.contains('hidden') : null, painel_aberto: M.painelAberto(), fecho_id: window.__P110_fid ? window.__P110_fid(M.ultimoFecho()) : null }; })()`);
+const ids = await E(`(() => { const M = window.UNIESCO_MUNICIPAL; let k = 0; const map = new WeakMap(); window.__P110_fid = (f) => { if (!f) return null; if (!map.has(f)) map.set(f, 'F' + (++k)); return map.get(f); }; return 'weakmap criado'; })()`);
 const rotulos = await E(`[...document.querySelectorAll('.role-toggle button')].map((b, i) => ({ i, rot: String(b.textContent || '').trim().slice(0,22) }))`);
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const vai = async (nome) => { const i = rotulos.findIndex((r) => norm(r.rot) === norm(nome)); if (i < 0) throw new Error('ABORTA: sem pessoa com rotulo ' + JSON.stringify(nome) + ' — existentes: ' + rotulos.map((r) => r.rot).join('|')); await E(`(() => { document.querySelectorAll('.role-toggle button')[${i}].click(); return true; })()`); await espera(2200); return await estado(); };
-const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-bfr-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await estado(); };
+const abre = async () => { await E(`(() => { const b = [...document.querySelectorAll('[data-uniesco-municipal-nav]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none'; }); if (!b) return false; b.click(); return true; })()`); await espera(3200); return await estado(); };
 
 for (const [alvo, motivo] of CELULAS_PLAN) {
   const c = { alvo, motivo_celula: motivo };
   try {
     const o = await vai('Admin');
-    if (o.escondido === false) { await E(`(() => { const b = document.querySelector('[data-bfr-municipal-nav]'); if (b) b.click(); return true; })()`); await espera(1500); }
+    if (o.escondido === false) { await E(`(() => { const b = document.querySelector('[data-uniesco-municipal-nav]'); if (b) b.click(); return true; })()`); await espera(1500); }
     const a = await abre();
     c.painel_aberto_na_origem = a.escondido === false && a.painel_aberto === true;
     const re = await E(INSTALA);
     c.reinstalacao = re;
-    await E(`(() => { const el = document.getElementById(${JSON.stringify(VIEW_ID)}); window.__P110.escritas.length = 0; window.__P110.mutacoes.length = 0; window.__P110_T0 = Date.now(); window.__P110_fecho_antes = window.__P110_fid(window.BFR_MUNICIPAL.ultimoFecho()); return 1; })()`);
+    await E(`(() => { const el = document.getElementById(${JSON.stringify(VIEW_ID)}); window.__P110.escritas.length = 0; window.__P110.mutacoes.length = 0; window.__P110_T0 = Date.now(); window.__P110_fecho_antes = window.__P110_fid(window.UNIESCO_MUNICIPAL.ultimoFecho()); return 1; })()`);
     c.escondido_antes = (await E(`(() => { const el = document.getElementById(${JSON.stringify(VIEW_ID)}); return el.classList.contains('hidden'); })()`));
     c.vista_deixada = (await estado()).vista;
     await vai(alvo);

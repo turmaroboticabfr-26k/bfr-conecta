@@ -83,8 +83,8 @@ const conta = (a) => (a.clicks_vistos || []).length;
 const toca = toca_toque;
 
 const ESTADO = `(() => {
-  const dr = document.getElementById('bfrMobileDrawer'); const nav = document.getElementById('bfrMobileBottomNav');
-  const mais = nav?.querySelector('[data-bfr-mobile-route="more"]'); const hamb = document.querySelector('[data-bfr-open-drawer]');
+  const dr = document.getElementById('uniescoMobileDrawer'); const nav = document.getElementById('uniescoMobileBottomNav');
+  const mais = nav?.querySelector('[data-uniesco-mobile-route="more"]'); const hamb = document.querySelector('[data-bfr-open-drawer]');
   const cx = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { cls: (e.className || '').slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y), disp: cs.display, vis: cs.visibility, pe: cs.pointerEvents, z: cs.zIndex, inert: !!e.inert, aria: e.getAttribute('aria-hidden') }; };
   const centro = mais ? { x: Math.round(mais.getBoundingClientRect().x + mais.getBoundingClientRect().width / 2), y: Math.round(mais.getBoundingClientRect().y + mais.getBoundingClientRect().height / 2) } : null;
   const em_cima = centro ? document.elementFromPoint(centro.x, centro.y) : null;
@@ -100,11 +100,11 @@ await waitFor("!!document.getElementById('loginScreen')", 60000);
 const sessao = await renova();
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
 await E(`new Promise(r => setTimeout(r, 1500))`);
 // registo de cliques no mesmo sítio onde a app ouve (document, fase de bolha): se o meu toque não aparece
 // aqui, o problema é do disparo; se aparece e a gaveta não abre, o handler é que não chegou ao 'more'.
-await E(`window.__SG = []; document.addEventListener('click', (e) => { const t = e.target; window.__SG.push((t.tagName || '?').toLowerCase() + '.' + String(t.className || '').split(/\\s+/)[0] + '|more=' + !!(t.closest && t.closest('[data-bfr-mobile-route=\\"more\\"]')) + '|hamb=' + !!(t.closest && t.closest('[data-bfr-open-drawer]'))); }, true); true`);
+await E(`window.__SG = []; document.addEventListener('click', (e) => { const t = e.target; window.__SG.push((t.tagName || '?').toLowerCase() + '.' + String(t.className || '').split(/\\s+/)[0] + '|more=' + !!(t.closest && t.closest('[data-uniesco-mobile-route=\\"more\\"]')) + '|hamb=' + !!(t.closest && t.closest('[data-bfr-open-drawer]'))); }, true); true`);
 out.passos.push({ o: 'estado_inicial', e: await E(ESTADO) });
 // Fechar o modal de primeiro acesso, como faria um dedo: enquanto ele está por cima (z=1300 vs 1200 da
 // barra), nenhum toque chega ao «Mais». Só depois desta linha a pergunta «a gaveta abre ao toque?» é limpa.
@@ -113,9 +113,9 @@ if (rm) { await toca(rm.x, rm.y); await dorme(700); out.passos.push({ o: 'fechar
 else out.passos.push({ o: 'fechar_modal_a_toque', alvo: null, e: await E(ESTADO) });
 for (const [modo, fn] of [['duplo touch+mouse (como estava)', toca_duplo], ['só toque', toca_toque], ['só mouse', toca_mouse]]) {
   // cada tentativa parte da gaveta FECHADA e do contador a zero, senão o toggle do modo anterior contamina
-  await E(`(() => { const d = document.getElementById('bfrMobileDrawer'); if (d?.classList.contains('is-open')) document.querySelector('[data-bfr-close-drawer]')?.click(); return !d?.classList.contains('is-open'); })()`);
+  await E(`(() => { const d = document.getElementById('uniescoMobileDrawer'); if (d?.classList.contains('is-open')) document.querySelector('[data-bfr-close-drawer]')?.click(); return !d?.classList.contains('is-open'); })()`);
   await dorme(400); await zera();
-  const r = await E(`(() => { const b = document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'); if (!b) return null; const q = b.getBoundingClientRect(); return { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + q.height / 2) }; })()`);
+  const r = await E(`(() => { const b = document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]'); if (!b) return null; const q = b.getBoundingClientRect(); return { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + q.height / 2) }; })()`);
   if (!r) { out.passos.push({ o: modo, alvo: null, e: await E(ESTADO) }); continue; }
   await fn(r.x, r.y);
   await dorme(600);
@@ -123,11 +123,11 @@ for (const [modo, fn] of [['duplo touch+mouse (como estava)', toca_duplo], ['só
   out.passos.push({ o: modo, alvo: r, e });
   console.log(`${modo}: gaveta_aberta=${e.drawer.cls.includes('is-open')} clicks_por_toque=${conta(e)} alvos=${JSON.stringify(e.clicks_vistos)}`);
 }
-const r1 = await E(`(() => { const b = document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
+const r1 = await E(`(() => { const b = document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
 if (r1) { await toca(r1.x, r1.y); await dorme(600); out.passos.push({ o: 'toque_no_mais', alvo: r1, e: await E(ESTADO) }); }
-const r2 = await E(`(() => { const b = document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
+const r2 = await E(`(() => { const b = document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
 if (r2) { await toca(r2.x, r2.y); await dorme(600); out.passos.push({ o: 'toque_no_mais_2a_vez_toggle', alvo: r2, e: await E(ESTADO) }); }
-if (r1) { await E(`document.querySelector('#bfrMobileBottomNav [data-bfr-mobile-route="more"]').click(); true`); await dorme(600); out.passos.push({ o: 'element_click_no_mais', e: await E(ESTADO) }); }
+if (r1) { await E(`document.querySelector('#uniescoMobileBottomNav [data-uniesco-mobile-route="more"]').click(); true`); await dorme(600); out.passos.push({ o: 'element_click_no_mais', e: await E(ESTADO) }); }
 const rh = await E(`(() => { const b = document.querySelector('[data-bfr-open-drawer]'); if (!b || !(b.offsetWidth || b.offsetHeight)) return null; const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
 if (rh) { await toca(rh.x, rh.y); await dorme(600); out.passos.push({ o: 'toque_no_hamburguer', alvo: rh, e: await E(ESTADO) }); }
 else out.passos.push({ o: 'toque_no_hamburguer', e: { sem_caixa: await E(`(() => { const h = document.querySelector('[data-bfr-open-drawer]'); return h ? { w: h.offsetWidth, h: h.offsetHeight, disp: getComputedStyle(h).display, pai: h.parentElement?.className } : null; })()`) } });

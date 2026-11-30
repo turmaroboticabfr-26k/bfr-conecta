@@ -71,13 +71,13 @@ const RET = (sel) => `(() => { const b = document.querySelector(${JSON.stringify
 const tocavel = (r) => r && !r.invisivel && !r.fora_do_ecra && !r.tapado;
 // O estado, sempre pelo mesmo canudo: quem está por cima de cada controlo de navegação.
 const BARRA = `(() => { const id = (e) => e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/)[0] : '') : null;
-  const alvos = Array.from(document.querySelectorAll('#bfrMobileBottomNav [data-bfr-mobile-route]')).map(b => ['barra:' + b.dataset.bfrMobileRoute, b]).concat(Array.from(document.querySelectorAll('[data-bfr-open-drawer]')).map(b => ['hamburguer', b]));
+  const alvos = Array.from(document.querySelectorAll('#uniescoMobileBottomNav [data-uniesco-mobile-route]')).map(b => ['barra:' + b.dataset.bfrMobileRoute, b]).concat(Array.from(document.querySelectorAll('[data-bfr-open-drawer]')).map(b => ['hamburguer', b]));
   const livres = [];
   for (const [n, b] of alvos) { const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const topo = document.elementFromPoint(x, y);
     let e = topo, culpado = null; while (e && e !== document.body) { const c = getComputedStyle(e); if (c.position === 'fixed' && parseInt(c.zIndex || '0', 10) >= 1000) { culpado = id(e) + ' z=' + c.zIndex; break; } e = e.parentElement; }
     livres.push({ n, livre: topo === b || b.contains(topo), topo: id(topo), culpado }); }
   const m = document.getElementById(${JSON.stringify('bfrStudentPhotoManager')}); const cm = m ? getComputedStyle(m) : null;
-  return { ativa: window.BFR_APP_RUNTIME?.activeSection ?? null, gaveta_aberta: !!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open'),
+  return { ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null, gaveta_aberta: !!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open'),
     manager: m ? { existe: true, pos: cm.position, z: cm.zIndex, disp: cm.display, vis: cm.visibility, caixa: (r => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }))(m.getBoundingClientRect()) } : { existe: false },
     controlos: m ? Array.from(m.querySelectorAll('button, [role="button"], a')).slice(0, 40).map(b => { const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2); const topo = (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) ? document.elementFromPoint(x, y) : null;
       return { txt: (b.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 22), aria: b.getAttribute('aria-label'), title: b.getAttribute('title'), classe: String(b.className || '').split(/\\s+/)[0], caixa: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }, visivel: !!(b.offsetWidth || b.offsetHeight) && r.width > 0 && r.height > 0, no_ecra: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight, livre: topo === b || b.contains(topo) }; }) : [], barra: livres }; })()`;
@@ -91,20 +91,20 @@ await waitFor("!!document.getElementById('loginScreen')", 60000);
 const sessao = await renova();
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 70000);
 await dorme(1500);
 out.passos.push({ o: 'boot', e: await E(BARRA) });
 const rm = await E(RET('.modal:not(.hidden) .modal-close'));
 if (tocavel(rm)) { await toca(rm.x, rm.y); await dorme(700); }
 out.passos.push({ o: 'modal', tocavel: !!rm, e: await E(BARRA) });
 // entrar na rota pelo caminho do utilizador: barra se estiver lá, senão gaveta
-const rb = await E(RET(`#bfrMobileBottomNav [data-bfr-mobile-route="${ROTA}"]`));
+const rb = await E(RET(`#uniescoMobileBottomNav [data-bfr-mobile-route="${ROTA}"]`));
 let via = null;
 if (tocavel(rb)) { await toca(rb.x, rb.y); via = 'barra'; }
 else {
-  const rmais = await E(RET('#bfrMobileBottomNav [data-bfr-mobile-route="more"]'));
+  const rmais = await E(RET('#uniescoMobileBottomNav [data-bfr-mobile-route="more"]'));
   if (tocavel(rmais)) { await toca(rmais.x, rmais.y); await dorme(600); }
-  const rl = await E(RET(`#bfrMobileDrawer [data-bfr-drawer-route="${ROTA}"]`));
+  const rl = await E(RET(`#uniescoMobileDrawer [data-bfr-drawer-route="${ROTA}"]`));
   if (tocavel(rl)) { await toca(rl.x, rl.y); via = 'gaveta'; } else out.entrada_recusada = rl || { sem_link: true };
 }
 await E(`new Promise(r => setTimeout(r, 2800))`);
@@ -121,7 +121,7 @@ if (saida) {
   out.passos.push({ o: 'depois_da_saida', toque: { x, y }, e: await E(BARRA) });
 }
 // e se não houver saída: a barra de baixo ainda responde a um toque no centro?
-const rin = await E(RET('#bfrMobileBottomNav [data-bfr-mobile-route="inicio"]'));
+const rin = await E(RET('#uniescoMobileBottomNav [data-bfr-mobile-route="inicio"]'));
 out.barra_inicio_tocavel_agora = rin && !rin.invisivel && !rin.tapado && !rin.fora_do_ecra ? 'sim' : (rin ? (rin.tapado ? 'nao_tapado_por_' + rin.tapado.topo : 'nao_' + (rin.invisivel ? 'invisivel' : 'fora_do_ecra')) : 'nao_sem_botao');
 if (tocavel(rin)) { await toca(rin.x, rin.y); await E(`new Promise(r => setTimeout(r, 2400))`); out.passos.push({ o: 'barra_inicio_apertada', e: await E(BARRA) }); }
 const final = out.passos[out.passos.length - 1].e;

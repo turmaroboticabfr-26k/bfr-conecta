@@ -106,13 +106,13 @@ await send('Page.enable'); await send('Runtime.enable');
 
 // Uma única expressão assíncrona por persona: as duas rpc, o veredicto do mapa, e o estado pintado do botão.
 const LER = `(async () => {
-  const M = window.BFR_MUNICIPAL || null;
-  const rt = window.BFR_APP_RUNTIME || null;
-  const c = (window.BFR_SUPABASE_CLIENT || null) || (rt && rt.client) || null;
+  const M = window.UNIESCO_MUNICIPAL || null;
+  const rt = window.UNIESCO_APP_RUNTIME || null;
+  const c = (window.UNIESCO_SUPABASE_CLIENT || null) || (rt && rt.client) || null;
   const out = { modulo_presente: !!M, cliente_presente: !!c };
   if (M) { try { const v = M.aptoParaSessao(); out.mapa_apto = v.apto === true; out.mapa_por = String(v.por || '').slice(0, 160); } catch (e) { out.mapa_erro = String(e.message || e).slice(0, 120); } }
-  const b = document.querySelector('[data-bfr-municipal-nav]');
-  out.nav_qtd = document.querySelectorAll('[data-bfr-municipal-nav]').length;
+  const b = document.querySelector('[data-uniesco-municipal-nav]');
+  out.nav_qtd = document.querySelectorAll('[data-uniesco-municipal-nav]').length;
   out.nav_existe = !!b;
   if (b) { const r = b.getBoundingClientRect(); const cs = getComputedStyle(b);
     out.nav_display = cs.display; out.nav_hidden_class = b.classList.contains('hidden'); out.nav_caixa = { w: Math.round(r.width), h: Math.round(r.height) };
@@ -122,7 +122,7 @@ const LER = `(async () => {
     try { const a = await c.rpc('bfr_is_municipal_authority'); out.backend_autorizada = a.error ? null : a.data; if (a.error) out.rpc_erro = 'authority: ' + String(a.error.code || a.error.message).slice(0, 80); } catch (e) { out.rpc_erro = 'authority throw ' + String(e.message || e).slice(0, 80); }
     try { const p = await c.rpc('bfr_is_platform_admin'); out.backend_admin = p.error ? null : p.data; if (p.error) out.rpc_erro = (out.rpc_erro || '') + ' admin: ' + String(p.error.code || p.error.message).slice(0, 80); } catch (e) { out.rpc_erro = (out.rpc_erro || '') + ' admin throw'; }
   }
-  out.papel_sessao = (window.BFR_CURRENT_PROFILE && window.BFR_CURRENT_PROFILE.role) || (rt && rt.profile && rt.profile.role) || null;
+  out.papel_sessao = (window.UNIESCO_CURRENT_PROFILE && window.UNIESCO_CURRENT_PROFILE.role) || (rt && rt.profile && rt.profile.role) || null;
   return out; })()`;
 
 for (const papel of PAPEIS) {

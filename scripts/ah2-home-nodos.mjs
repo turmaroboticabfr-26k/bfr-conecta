@@ -112,7 +112,7 @@ await send('Page.navigate', { url: URL_APP });
 await waitFor("!!document.getElementById('loginScreen')", 60000);
 await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${JSON.stringify(sessao)}))`);
 await send('Page.navigate', { url: URL_APP });
-await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 90000);
+await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === ${JSON.stringify(PAPEL)}`, 90000);
 out.censo_ao_boot = await E(CENSO);
 console.log(`boot: elementos=${out.censo_ao_boot.elementos} paineis=${out.censo_ao_boot.paineis_content} heap=${out.censo_ao_boot.heap_mb}MB`);
 

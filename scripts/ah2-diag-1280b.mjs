@@ -57,7 +57,7 @@ let pageFrame = null;
 const send = (method, params = {}) => new Promise((res, rej) => { const i = ++seq; pend.set(i, { res, rej }); try { ws.send(JSON.stringify({ id: i, method, params })); } catch (e) { rej(e); } });
 const E = async (e) => { const r = await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error('eval: ' + String(r.exceptionDetails.exception?.description || r.exceptionDetails.text).slice(0, 240)); return r.result?.value; };
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
-const amostra = `(async () => ({ pronto: !!document.getElementById('appShell')?.classList.contains('ready'), papel: window.BFR_CURRENT_PROFILE?.role ?? null, botoes: document.querySelectorAll('button[data-section]').length, nos: document.querySelectorAll('*').length, chars: (document.body?.innerText || '').trim().length, readyState: document.readyState }))()`;
+const amostra = `(async () => ({ pronto: !!document.getElementById('appShell')?.classList.contains('ready'), papel: window.UNIESCO_CURRENT_PROFILE?.role ?? null, botoes: document.querySelectorAll('button[data-section]').length, nos: document.querySelectorAll('*').length, chars: (document.body?.innerText || '').trim().length, readyState: document.readyState }))()`;
 
 const out = { ciclo: 'AH-2-D2', aceite: 'coordinator/1280: lento, morto ou pendurado num pedido', em: new Date().toISOString(), token_vive_por_s: viveiro, secoes_percorridas: SECOES.length, url: URL_APP, stages: {} };
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Page.bringToFront');

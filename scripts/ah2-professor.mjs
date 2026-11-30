@@ -92,8 +92,8 @@ for (const banda of BANDAS) {
   consoleErros.length = 0;
   await send('Emulation.setDeviceMetricsOverride', { width: banda.w, height: banda.h, deviceScaleFactor: 1, mobile: banda.mobile });
   await send('Page.navigate', { url: URL_APP });
-  await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.BFR_CURRENT_PROFILE?.role === 'pedagogical'`, 120000);
-  const lêEscopo = `(() => { const s = window.BFR_SECURE_TEACHER_SCOPE, t = window.BFR_TEACHER_SCHEDULE, st = window.BFR_SECURE_TEACHER_STATE; const f = (v) => v === undefined ? 'undefined' : v === null ? 'null' : Array.isArray(v) ? 'array:' + v.length : typeof v === 'object' ? 'objeto{' + Object.keys(v).slice(0, 12).join(',') + '}' : String(v).slice(0, 24); return { scope: f(s), schedule: f(t), state: f(st), teacher_id_bate_com_a_fixture: !!(s && (s.teacher_id === '${fix.directory_id}' || s.id === '${fix.directory_id}' || s.teacherId === '${fix.directory_id}')) }; })()`;
+  await waitFor(`document.getElementById('appShell')?.classList.contains('ready') && window.UNIESCO_CURRENT_PROFILE?.role === 'pedagogical'`, 120000);
+  const lêEscopo = `(() => { const s = window.UNIESCO_SECURE_TEACHER_SCOPE, t = window.UNIESCO_TEACHER_SCHEDULE, st = window.UNIESCO_SECURE_TEACHER_STATE; const f = (v) => v === undefined ? 'undefined' : v === null ? 'null' : Array.isArray(v) ? 'array:' + v.length : typeof v === 'object' ? 'objeto{' + Object.keys(v).slice(0, 12).join(',') + '}' : String(v).slice(0, 24); return { scope: f(s), schedule: f(t), state: f(st), teacher_id_bate_com_a_fixture: !!(s && (s.teacher_id === '${fix.directory_id}' || s.id === '${fix.directory_id}' || s.teacherId === '${fix.directory_id}')) }; })()`;
   // O `exposeScope()` do bundle (app/index.html:17445) corre dentro de `loadSecureTeacherData`, que só é
   // chamado pelas telas docentes — lê-lo ao boot dava «undefined» e o portão ficava vermelho sem defeito.
   // Leio antes E depois da volta, e o portão vale pelo valor de depois; os dois ficam no artefacto.

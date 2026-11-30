@@ -72,22 +72,22 @@ await E(`localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(${J
 await send('Page.navigate', { url: URL_APP });
 saida.ms_ready = await waitFor("document.getElementById('appShell')?.classList.contains('ready')", 70000).catch(() => null);
 saida.md5_shell = MD5;
-saida.papel_inicial = await E(`window.BFR_CURRENT_PROFILE?.role ?? null`);
+saida.papel_inicial = await E(`window.UNIESCO_CURRENT_PROFILE?.role ?? null`);
 const TOQUE = async (x, y) => { await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
 const CENTRA = (sel) => `(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; b.scrollIntoView({block:'center'}); const r = b.getBoundingClientRect(); return JSON.stringify({x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2)}); })()`;
 const clica = async (sel) => { const r = await E(CENTRA(sel)); if (!r || !r.startsWith('{')) return false; const p = JSON.parse(r); await TOQUE(p.x, p.y); await dorme(700); return true; };
 saida.modal = await E(`(() => { const m = Array.from(document.querySelectorAll('.modal')).find(x => !x.classList.contains('hidden') && getComputedStyle(x).display !== 'none' && (x.offsetWidth || x.offsetHeight)); return m ? { id: m.id || null } : null; })()`);
 if (saida.modal?.id) saida.modal_fechado = await clica('#' + saida.modal.id + ' .modal-close');
-saida.ms_barra = await waitFor("!!document.getElementById('bfrMobileBottomNav')", 30000).catch(() => null);
-saida.gaveta_aberta = await clica('#bfrMobileBottomNav button[data-bfr-mobile-route="more"]');
-saida.gaveta_estado = await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`);
+saida.ms_barra = await waitFor("!!document.getElementById('uniescoMobileBottomNav')", 30000).catch(() => null);
+saida.gaveta_aberta = await clica('#uniescoMobileBottomNav button[data-bfr-mobile-route="more"]');
+saida.gaveta_estado = await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`);
 // O censo que interessa: para cada uma das três, se ela está NA GAVETA, se o botão da sidebar existe, se está
 // `.hidden` (por classe própria ou herdada de um ancestral `.hidden` — a regra do `drawerItems()` em
 // bfr-responsive-presentation.js:74-79 é exatamente `:not(.hidden)` + `closest('.hidden')`), e o `signature`
 // que decide se o `renderDrawer()` reescreve a lista.
-const CENSO = `(() => { const d = (r) => { const item = document.querySelector('#bfrMobileDrawer [data-bfr-drawer-route="' + r + '"]'); const nav = document.querySelector('#appShell button[data-section="' + r + '"]') || document.querySelector('[data-monitor-nav] , [data-gate-nav] , [data-psychology-nav]'); const sel = { monitor: '[data-monitor-nav]', gate: '[data-gate-nav]', psychology: '[data-psychology-nav]' }[r]; const b = document.querySelector(sel) || nav; return { gaveta: !!item, nav_existe: !!b, nav_hidden: b ? b.classList.contains('hidden') : null, ancestro_hidden: b ? !!b.closest('.hidden') : null }; };
-  const links = document.querySelector('#bfrMobileDrawer .bfr-drawer-links, #bfrMobileDrawer');
-  return { aberta: !!(document.getElementById('bfrMobileDrawer') || {}).classList?.contains('is-open'), papeis: { sessao: window.BFR_CURRENT_PROFILE?.role ?? null, view: window.BFR_APP_RUNTIME?.activeView ?? null, ativa: window.BFR_APP_RUNTIME?.activeSection ?? null }, gaveta_itens: Array.from(document.querySelectorAll('#bfrMobileDrawer [data-bfr-drawer-route]')).map(x => x.getAttribute('data-bfr-drawer-route')), html_links: links ? links.innerHTML.length : null, tres: ${JSON.stringify(TRES)}.map(d) }; })()`;
+const CENSO = `(() => { const d = (r) => { const item = document.querySelector('#uniescoMobileDrawer [data-uniesco-drawer-route="' + r + '"]'); const nav = document.querySelector('#appShell button[data-section="' + r + '"]') || document.querySelector('[data-monitor-nav] , [data-gate-nav] , [data-psychology-nav]'); const sel = { monitor: '[data-monitor-nav]', gate: '[data-gate-nav]', psychology: '[data-psychology-nav]' }[r]; const b = document.querySelector(sel) || nav; return { gaveta: !!item, nav_existe: !!b, nav_hidden: b ? b.classList.contains('hidden') : null, ancestro_hidden: b ? !!b.closest('.hidden') : null }; };
+  const links = document.querySelector('#uniescoMobileDrawer .bfr-drawer-links, #uniescoMobileDrawer');
+  return { aberta: !!(document.getElementById('uniescoMobileDrawer') || {}).classList?.contains('is-open'), papeis: { sessao: window.UNIESCO_CURRENT_PROFILE?.role ?? null, view: window.UNIESCO_APP_RUNTIME?.activeView ?? null, ativa: window.UNIESCO_APP_RUNTIME?.activeSection ?? null }, gaveta_itens: Array.from(document.querySelectorAll('#uniescoMobileDrawer [data-uniesco-drawer-route]')).map(x => x.getAttribute('data-uniesco-drawer-route')), html_links: links ? links.innerHTML.length : null, tres: ${JSON.stringify(TRES)}.map(d) }; })()`;
 saida.censo_antes = await E(CENSO);
 if (!saida.censo_antes || !saida.censo_antes.gaveta_itens.length) { saida.veredito = 'a gaveta não abriu ou não tem itens — nada a medir'; grava(2); }
 const presente = (c, r) => c.gaveta_itens.includes(r);
@@ -98,8 +98,8 @@ let anterior = saida.censo_antes;
 // DOM de uma gaveta fechada, pelo que «nada sumiu» media a persistência do DOM e não a lista reconstruída. O
 // `sem_botao` da grelha nasce precisamente do `renderDrawer()` que corre em cada reabertura.
 const abre_gaveta = async (rota) => {
-  if (await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`)) return 'ja_aberta';
-  const sel = await E(`!!document.querySelector('#bfrMobileBottomNav button[data-bfr-mobile-route="more"]')`) ? '#bfrMobileBottomNav button[data-bfr-mobile-route="more"]' : '[data-bfr-open-drawer]';
+  if (await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`)) return 'ja_aberta';
+  const sel = await E(`!!document.querySelector('#uniescoMobileBottomNav button[data-uniesco-mobile-route="more"]')`) ? '#uniescoMobileBottomNav button[data-uniesco-mobile-route="more"]' : '[data-bfr-open-drawer]';
   const alvo = await E(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; b.scrollIntoView({block:'center'}); const r = b.getBoundingClientRect(); const x = Math.round(r.x + r.width/2), y = Math.round(r.y + r.height/2); const topo = document.elementFromPoint(x, y); const pilha = []; let n = topo; for (let i = 0; i < 6 && n; i++) { const c = getComputedStyle(n); pilha.push(n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className.trim() ? '.' + n.className.trim().split(/\\s+/).slice(0, 2).join('.') : '') + ' z' + c.zIndex + ' pe' + c.pointerEvents + ' disp' + c.display); n = n.parentElement; } return { x, y, w: Math.round(r.width), h: Math.round(r.height), dentro: topo === b || b.contains(topo), em_cima: pilha }; })()`);
   if (!alvo || !alvo.dentro || !alvo.w || !alvo.h) {
     (saida.diagnostico_mais = saida.diagnostico_mais || []).push({ antes_de: rota, porque: 'MAIS_NAO_TOCAVEL', sel, alvo });
@@ -107,12 +107,12 @@ const abre_gaveta = async (rota) => {
   }
   await TOQUE(alvo.x, alvo.y);
   await dorme(600);
-  const aberta = await E(`!!document.getElementById('bfrMobileDrawer')?.classList.contains('is-open')`);
+  const aberta = await E(`!!document.getElementById('uniescoMobileDrawer')?.classList.contains('is-open')`);
   if (!aberta) (saida.diagnostico_mais = saida.diagnostico_mais || []).push({ antes_de: rota, porque: 'toque_nao_abriu', sel, alvo });
   return aberta ? 'abriu_a_toque' : 'toque_nao_abriu';
 };
 for (const rota of saida.ordem) {
-  const sel = `#bfrMobileDrawer [data-bfr-drawer-route="${rota}"]`;
+  const sel = `#uniescoMobileDrawer [data-bfr-drawer-route="${rota}"]`;
   const abriu = await abre_gaveta(rota);
   const existia = await E(`!!document.querySelector(${JSON.stringify(sel)})`);
   const t0 = Date.now();
