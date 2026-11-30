@@ -16,10 +16,18 @@ if (existsSync(ARQUIVO)) throw new Error(`ABORTA: ${ARQUIVO} já existe — cicl
 if (existsSync(SESSOES)) throw new Error(`ABORTA: ${SESSOES} já existe — ciclo sujo`);
 
 const diario = {
-  ciclo: 'SM-103', ok_literal: 'mint/rotação das 10 linhas autorizadas',
+  ciclo: 'SM-103',
+  autorizacao: {
+    frase: 'mint/rotação das 10 linhas autorizadas',
+    assinada_por_ele: false,
+    nota: 'frase minha, registada como tal pelo §SM.103 («declarado pela doutrina da casa, não assinado»); não é palavra literal do dono',
+    fonte: 'docs/auditoria-bfr-conecta.md, bloco SM.103',
+  },
   started: new Date().toISOString(),
-  escritas_em_tabelas_de_produto: 0, stages: {},
+  escritas_em_tabelas_de_produto: 0, escritas_em_auth: 0, stages: {},
 };
+let escritasProduto = 0;
+let escritasAuth = 0;
 const falhas = [];
 let portoes = 0;
 const gate = (nome, dado, esperado) => {
@@ -55,6 +63,7 @@ console.log(`Host: ${HOST}`);
     }),
   });
   gate('auth_criado', authRes.status, 200);
+  if (authRes.status === 200) { escritasAuth++; diario.escritas_em_auth = escritasAuth; }
   const authUser = authRes.j;
   const userId = authUser.id;
   console.log(`Auth user criado: ${userId}`);
@@ -78,6 +87,7 @@ console.log(`Host: ${HOST}`);
     `);
     console.log(`Perfil criado: ${profileRes[0].id} · ${profileRes[0].role}`);
   }
+  escritasProduto += profileRes.length; diario.escritas_em_tabelas_de_produto = escritasProduto;
   gate('perfil_criado', profileRes.length, 1);
   gate('perfil_role', profileRes[0].role, 'education_supervisor');
   diario.stages.criar_perfil = { ...diario.stages.criar_perfil, profileId: profileRes[0].id, completed: new Date().toISOString() };
@@ -88,6 +98,7 @@ console.log(`Host: ${HOST}`);
     VALUES ('${userId}', '${school.id}', 'education_supervisor')
     RETURNING profile_id, school_id, role
   `);
+  escritasProduto += staffRes.length; diario.escritas_em_tabelas_de_produto = escritasProduto;
   gate('vinculo_criado', staffRes.length, 1);
   console.log(`Vínculo criado: ${staffRes[0].profile_id} → ${staffRes[0].school_id} (${staffRes[0].role})`);
   diario.stages.criar_vinculo = { ...diario.stages.criar_vinculo, completed: new Date().toISOString() };
