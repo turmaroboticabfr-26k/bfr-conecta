@@ -1,0 +1,263 @@
+{
+  "peca": "scripts/p224-preflight-v146.mjs",
+  "sufixo": "pf1d",
+  "em": "2026-11-30T00:08:24.802Z",
+  "emissor_bytes": 20362,
+  "emissor_md5": "3637538ab3ac77928b1a073446115e51",
+  "pergunta": "o que exactamente vai mudar no ar se o proximo comando for o deploy da v146, e como se volta atras",
+  "origem_dos_numeros": {
+    "registo_do_ar": "evidence/p206-activos-do-ar-por-http-cr1a.json",
+    "registo_do_bundle": "evidence/p223-gera-bundle-v146-cr1f.json",
+    "esperado_da_base": "worker-deploy-v145-uniesco/esperado-v145.json",
+    "diario_de_publicacao": "audit-publicacao-v145.json",
+    "diario_de_corrida": "docs/auditoria-bfr-conecta.md"
+  },
+  "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+  "ar_agora": {
+    "shell_md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "shell_bytes": 3557248,
+    "casca_md5": "b83b4c2666fc909d50a358b86b99de05",
+    "casca_bytes": 52532,
+    "versao_no_ar": "v145"
+  },
+  "bundle": {
+    "worker_md5": "df77a79f8bef61607eec3590079d7e34",
+    "worker_bytes": 3623041,
+    "html_md5": "8bc99dc66231e338fe272a9129aef57a",
+    "casca_md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+    "cache_label": "bfr-conecta-v146",
+    "manifesto_md5": "61cba0fcc84eecd4053c3ad75b011fd4"
+  },
+  "o_que_muda_no_ar": [
+    "a shell servida: 32 linhas novas e 19 linhas removidas no censo por ocorrencia, com 610 B de diferenca liquida do ficheiro (certificada pelo p223 em 610 B) e uma janela continua de 2799329 B, que no HTML embutido em JSON custam 623 B no worker",
+    "o activo /bfr-responsive-presentation.js: 52532 B servidos para 52520 B (-12 B)",
+    "a etiqueta do cache do service worker: bfr-conecta-v145 para bfr-conecta-v146"
+  ],
+  "o_que_NAO_muda": [
+    "o manifest.json servido (byte a byte, medido no ar)",
+    "os icones",
+    "os pdf e js de sempre",
+    "o wrangler.toml",
+    "os _headers",
+    "a CSP",
+    "o worker fora dos tres embeds"
+  ],
+  "reversao": "wrangler deploy a partir de worker-deploy-v145-uniesco (worker 8c3799dba1edaacffa351e9e932b3787, 3622418 B) devolve o ar ao que este pre-voo mediu",
+  "varredura_de_credencial_no_delta": [],
+  "o_que_prova": [
+    "o ar nao mudou desde a corrida do p206 (shell e casca relidas por HTTP nesta corrida)",
+    "o bundle em disco e o bundle que o p223 certificou, embed a embed",
+    "a reversao existe como directorio integro com o mesmo wrangler.toml",
+    "o pin do wrangler esta escrito no diario com a razao dele",
+    "a diferenca do ar para a candidata conta-se por linhas (multiset com ocurrencias), a diferenca liquida de bytes bate com a certidao do p223, e o contador tem os seus dois controlos: zero para o mesmo texto e uma linha para uma insercao de uma linha",
+    "o delta nao contem nada da classe de credencial, e a varredura tem o seu positivo"
+  ],
+  "o_que_NAO_prova": [
+    "que o deploy vai correr — nenhuma chamada de escrita e feita por esta peca",
+    "que um navegador instalado reflicta a nova etiqueta antes de o service worker ser buscado de novo",
+    "o que o crachá fica a mostrar no ar — isso e a re-verificacao pos-deploy, nao este pre-voo"
+  ],
+  "portoes": {
+    "p01_a_certidao_do_bundle_e_verde_e_declarase_nao_publicada": {
+      "passou": true,
+      "detalhe": {
+        "veredito_lido": "P223_BUNDLE_V146_OK 23/0",
+        "publicado_no_registo": false,
+        "registo_do_ar_que_o_p223_leu": "evidence/p206-activos-do-ar-por-http-cr1a.json"
+      }
+    },
+    "p02_as_reguas_que_aqui_se_julgam_existem_no_registo_do_gerador": {
+      "passou": true,
+      "detalhe": {
+        "ausentes": []
+      }
+    },
+    "p03_o_ar_ainda_e_a_shell_que_o_p206_mediu": {
+      "passou": true,
+      "detalhe": {
+        "status": 200,
+        "lido": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        },
+        "p206": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        },
+        "esperado_v145": "f3a9dc7fcdc1e805b0fb29c39db8b098"
+      }
+    },
+    "p04_a_casca_servida_e_a_casca_da_base_e_nao_e_a_do_bundle": {
+      "passou": true,
+      "detalhe": {
+        "no_ar": {
+          "status": 200,
+          "md5": "b83b4c2666fc909d50a358b86b99de05",
+          "bytes": 52532
+        },
+        "na_base_em_disco": {
+          "md5": "b83b4c2666fc909d50a358b86b99de05",
+          "bytes": 52532
+        },
+        "no_bundle": {
+          "md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+          "bytes": 52520
+        },
+        "certificadas_pelo_p223": {
+          "base": "b83b4c2666fc909d50a358b86b99de05",
+          "bundle": "d08b995e7937460e5f7a8a3e8e9f8559"
+        }
+      }
+    },
+    "p05_o_bundle_a_publicar_bate_com_o_esperado_que_o_gerador_escreveu": {
+      "passou": true,
+      "detalhe": {
+        "no_disco": {
+          "worker": "df77a79f8bef61607eec3590079d7e34",
+          "bytes": 3623041,
+          "manifesto": "61cba0fcc84eecd4053c3ad75b011fd4"
+        },
+        "no_registo": {
+          "worker": "df77a79f8bef61607eec3590079d7e34",
+          "bytes": 3623041,
+          "manifesto": "61cba0fcc84eecd4053c3ad75b011fd4"
+        },
+        "base_intacta": true
+      }
+    },
+    "p06_a_reversao_esta_pronta_a_disco_com_o_mesmo_wrangler": {
+      "passou": true,
+      "detalhe": {
+        "worker_reversao": "8c3799dba1edaacffa351e9e932b3787 / 3622418 B",
+        "esperado": "8c3799dba1edaacffa351e9e932b3787 / 3622418 B",
+        "wrangler_toml_igual": true
+      }
+    },
+    "p07_a_diferenca_do_ar_para_a_candidata_e_contada_por_linhas_e_a_soma_de_bytes_bate_com_a_certidao": {
+      "passou": true,
+      "detalhe": {
+        "linhas": {
+          "novas": 32,
+          "removidas": 19
+        },
+        "bytes": {
+          "linhas_novas": 7309,
+          "linhas_removidas": 6712,
+          "liquidos_do_ficheiro": 610
+        },
+        "certificado_pelo_p223": 610,
+        "html_md5": {
+          "disco": "8bc99dc66231e338fe272a9129aef57a",
+          "registo": "8bc99dc66231e338fe272a9129aef57a"
+        },
+        "janela_continua": {
+          "bytes": 2799329,
+          "prefixo_comum": 290387,
+          "sufixo_comum": 463748
+        },
+        "dente": {
+          "uma_linha_inserida": {
+            "novas": 1,
+            "removidas": 0
+          },
+          "mesmo_texto": {
+            "novas": 0,
+            "removidas": 0
+          }
+        }
+      }
+    },
+    "p08_a_etiqueta_do_cache_muda_de_v145_para_v146_e_somente_ela": {
+      "passou": true,
+      "detalhe": {
+        "no_ar": "bfr-conecta-v145",
+        "no_bundle": "bfr-conecta-v146",
+        "ocorrencias_no_sw_do_bundle": {
+          "antiga": 0,
+          "nova": 1
+        },
+        "ocorrencias_no_sw_da_base": {
+          "antiga": 1,
+          "nova": 0
+        },
+        "bytes": {
+          "base": 5210,
+          "bundle": 5210
+        }
+      }
+    },
+    "p09_a_csp_e_o_resto_do_worker_estao_intactos_fora_dos_tres_dentes": {
+      "passou": true,
+      "detalhe": {
+        "csp_identica": true,
+        "csp_bytes": 766,
+        "embeds_por_marcador": {
+          "html": 1,
+          "sw": 1,
+          "csp": 1
+        }
+      }
+    },
+    "p10_manifesto_e_headers_do_bundle_sao_os_que_o_ar_ja_serve_byte_a_byte": {
+      "passou": true,
+      "detalhe": {
+        "no_ar": {
+          "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+          "bytes": 626,
+          "name": "UNIESCO"
+        },
+        "no_bundle": {
+          "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+          "bytes": 626
+        },
+        "headers": {
+          "no_bundle": "6f1f82a390b0e6111e3b8aff7d6415b2 / 118 B",
+          "na_base": "6f1f82a390b0e6111e3b8aff7d6415b2 / 118 B"
+        }
+      }
+    },
+    "p11_o_pin_do_wrangler_e_lido_do_diario_e_nao_lembrado": {
+      "passou": true,
+      "detalhe": {
+        "linha_do_diario_com_a_causa": 3751,
+        "ocorrencias_do_pin_nessa_linha": 1,
+        "linhas_do_diario_que_nomeiam_o_pin": 2,
+        "codigo_do_erro_na_mesma_linha": 1
+      }
+    },
+    "p12_a_conta_e_o_nome_do_worker_sao_lidos_do_diario_e_nao_impressos": {
+      "passou": true,
+      "detalhe": {
+        "worker": "bfr-conecta",
+        "conta_md5": "db36d277cfa1 (hash, nunca o endereco)",
+        "url_bate_com_a_que_o_p206_leu": true
+      }
+    },
+    "p13_o_delta_do_html_e_a_casca_que_sobe_nao_carregam_credencial_e_a_varredura_tem_positivo": {
+      "passou": true,
+      "detalhe": {
+        "no_delta_html_e_na_casca": [],
+        "no_fixture_positivo": [
+          "token_formato_jwt"
+        ],
+        "bytes_varridos": 59860,
+        "partes": {
+          "delta_novo": 7340,
+          "casca": 52520
+        }
+      }
+    },
+    "p14_o_registo_do_pre_voo_nao_guarda_texto_servido": {
+      "passou": true,
+      "detalhe": {
+        "chaves_de_corpo": [],
+        "bytes_do_registo_antes_do_portao": 6581
+      }
+    }
+  },
+  "total": {
+    "ok": 14,
+    "falha": 0
+  },
+  "veredito": "P224_PREFLIGHT_V146_OK 14/0"
+}

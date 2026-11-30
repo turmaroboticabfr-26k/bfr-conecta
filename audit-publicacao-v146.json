@@ -1,0 +1,91 @@
+{
+  "version": "v146",
+  "data": "2026-11-30T00:15:21.422Z",
+  "ok_literal": "ok para todos de 1 ao 5",
+  "nota_do_ok": "item 1 do bloco «ok para todos de 1 ao 5» de 29/11; os itens 2 a 5 tem o seu degrau registado à parte e este ficheiro nao os toca",
+  "escopo_do_ok": "só a publicação (deploy) da candidata v146 do crachá",
+  "tarefa": "SM.101: publicar o crachá corrigido (§2 nome uma vez, §3 gradiente, §4 foto, §5 organização, §6 QR) e a casca que o desenha",
+  "porque_esta_versao": "o PROMPT BU pedia o crachá corrigido no produto; a candidata v146 deriva da v145 publicada e o p223 certificou o bundle com tres superficies trocadas: o HTML embutido, o activo da casca e a etiqueta do service worker",
+  "origem_dos_numeros": "registos p223/p224/p206 em evidence/ + stdout do wrangler + esperado-v145.json + audit-publicacao-v145.json; nada copiado da conversa",
+  "deploy": {
+    "worker": "bfr-conecta",
+    "conta": "turmaroboticabfr@gmail.com",
+    "version_id": "e7cc86d8-1160-40ac-bc6a-23240c12e9f0",
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "assets_novos": [
+      "bfr-responsive-presentation.js"
+    ],
+    "reversao": "wrangler deploy a partir de worker-deploy-v145-uniesco devolve o ar à v145 (worker 8c3799dba1edaacffa351e9e932b3787, shell f3a9dc7fcdc1e805b0fb29c39db8b098)"
+  },
+  "bundle": {
+    "workerMd5": "df77a79f8bef61607eec3590079d7e34",
+    "workerBytes": 3623041,
+    "htmlMd5": "8bc99dc66231e338fe272a9129aef57a",
+    "htmlBytes": 3557858,
+    "swMd5": "73f7d76ef03aca3fe28428b7b04b2c44",
+    "cascaMd5": "d08b995e7937460e5f7a8a3e8e9f8559",
+    "cacheLabel": "bfr-conecta-v146",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "deltaHtmlCru": 610,
+    "deltaCascaCru": -12,
+    "deltaWorkerCodificado": 623
+  },
+  "conferencia_no_ar": {
+    "shell_md5": "8bc99dc66231e338fe272a9129aef57a",
+    "shell_bytes": 3557858,
+    "versao": "e7cc86d8-1160-40ac-bc6a-23240c12e9f0",
+    "nome_antigo_visivel": 0,
+    "nome_antigo_em_scripts": 0,
+    "nome_antigo_em_downloads": 0,
+    "nome_antigo_no_sw": 0,
+    "UNIESCO": 9,
+    "og_site_name": "UNIESCO",
+    "casca": {
+      "href": "/bfr-responsive-presentation.js",
+      "http": 200,
+      "bytes": 52520,
+      "md5": "d08b995e7937460e5f7a8a3e8e9f8559"
+    },
+    "manifest": {
+      "http": 200,
+      "bytes": 626,
+      "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+      "igual_ao_que_a_v145_servia": true
+    },
+    "icones": {
+      "uniesco-icon-192.png": "200/21725/114493b1",
+      "uniesco-icon-180.png": "200/19789/03e9ef9f"
+    },
+    "sw": {
+      "caminho": "/sw-v4.js?v=45",
+      "http": 200,
+      "bytes": 5210,
+      "md5": "73f7d76ef03aca3fe28428b7b04b2c44",
+      "etiqueta": "bfr-conecta-v146"
+    }
+  },
+  "portoes": {
+    "C1_a_shell_servida_e_a_candidata_que_o_p223_certificou_e_ja_nao_e_a_de_antes": true,
+    "C2_a_casca_servida_e_a_do_bundle_e_nao_a_da_base": true,
+    "C3_a_etiqueta_do_sw_servido_e_a_nova_uma_sozinha_e_o_sw_bate_com_o_embed": true,
+    "C4_manifesto_e_icones_servidos_nao_mudaram_um_byte": true,
+    "C5_o_stdout_do_wrangler_bate_com_a_previsao_do_pre_voo": true,
+    "C6_a_conta_de_assets_do_stdout_e_a_soma_dos_que_sobem_mais_os_que_nao_sobem_por_nome": true,
+    "C7_a_realidade_bate_com_o_que_o_pre_voo_disse_que_mudava": true,
+    "C8_o_residuo_da_marca_antiga_continua_zero_nas_quatro_reguas": true,
+    "C9_a_marca_nova_nao_regride_e_a_meta_e_uma_so": true,
+    "C10_a_reversao_esta_pronta_a_disco_com_o_worker_da_v145": true
+  },
+  "o_que_este_deploy_muda_para_um_usuario_real": [
+    "o crachá impresso: nome uma só vez, fundo em gradiente, foto alinhada e QR com o payload de sempre",
+    "a casca que desenha o crachá mudou 12 bytes",
+    "a etiqueta do cache mudou de v145 para v146, por isso um navegador instalado revalida a shell"
+  ],
+  "o_que_este_diario_nao_autoriza": [
+    "nenhum push",
+    "nenhum DDL/DML/grants",
+    "nenhuma rotação ou mint de credenciais",
+    "nenhuma nova publicação"
+  ],
+  "estado_do_remoto_medido_agora": "os comites locais seguem por enviar; este ficheiro nao toca no git"
+}

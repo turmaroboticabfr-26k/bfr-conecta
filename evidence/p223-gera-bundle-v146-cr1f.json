@@ -1,0 +1,319 @@
+{
+  "veredito": "P223_BUNDLE_V146_OK 23/0",
+  "em": "2026-11-29T23:58:58.798Z",
+  "sufixo": "cr1f",
+  "programa": "scripts/p223-gera-bundle-v146.mjs",
+  "emissor_bytes": 23647,
+  "emissor_md5": "26652df88f12fba7098365b67ec4cfec",
+  "publicado": false,
+  "base": "worker-deploy-v145-uniesco (esperado-v145.json)",
+  "candidata": "bfr-candidata-v146-cracha-uniesco (portoes-v146-candidata.json, P218_V146_DERIVADA 26/0)",
+  "registo_do_ar_lido": "evidence/p206-activos-do-ar-por-http-cr1a.json",
+  "estado_do_directorio_antes_da_corrida": {
+    "existia": false,
+    "estava_completo": false
+  },
+  "o_que_muda_no_ar": "o embed HTML, o activo bfr-responsive-presentation.js e a etiqueta do cache do service worker (bfr-conecta-v145 para bfr-conecta-v146)",
+  "o_que_NAO_muda": "manifest.json, os tres icones, os dois pdf, os dois png de horario, os dois js de teacher, lia-avatar, _headers, wrangler.toml - tudo byte a byte com a base v145",
+  "o_que_NAO_faz": "nenhum deploy, nenhuma publicacao, nenhuma escrita no banco, nenhum DDL, nenhum mint, nenhuma rotagao",
+  "o_que_NAO_prova": "que o ar fique certo depois do deploy - isso e do pos-deploy; nem que o cracha se le bem no browser servido - isso e da re-corrida do p220 contra o URL do ar",
+  "reguas": {
+    "workerMd5": "df77a79f8bef61607eec3590079d7e34",
+    "workerBytes": 3623041,
+    "swMd5": "73f7d76ef03aca3fe28428b7b04b2c44",
+    "swBytes": 5210,
+    "cacheLabel": "bfr-conecta-v146",
+    "htmlMd5": "8bc99dc66231e338fe272a9129aef57a",
+    "htmlBytes": 3557858,
+    "cascaMd5": "d08b995e7937460e5f7a8a3e8e9f8559",
+    "cascaBytes": 52520,
+    "baseWorkerMd5": "8c3799dba1edaacffa351e9e932b3787",
+    "baseHtmlMd5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+    "baseSwMd5": "daa6fc44f09d6bb9027d013c192081be",
+    "baseCacheLabel": "bfr-conecta-v145",
+    "baseCascaMd5": "b83b4c2666fc909d50a358b86b99de05",
+    "baseCascaBytes": 52532,
+    "headersMd5": "6f1f82a390b0e6111e3b8aff7d6415b2",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "manifestoBytes": 626,
+    "deltaWorkerBytes_codificado": 623,
+    "deltaHtmlBytes_cru": 610,
+    "deltaCascaBytes_cru": -12,
+    "activos_na_base": 16,
+    "activos_trocados": [
+      "bfr-responsive-presentation.js"
+    ],
+    "ar_no_momento": {
+      "registo": "evidence/p206-activos-do-ar-por-http-cr1a.json",
+      "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+      "versao": "v145",
+      "shell_md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+      "shell_bytes": 3557248,
+      "veredito_do_registo": "P206_AR_OK 9/0"
+    },
+    "origemReguas": [
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/esperado-v145.json",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/bfr-candidata-v146-cracha-uniesco/portoes-v146-candidata.json",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p206-activos-do-ar-por-http-cr1a.json",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/bfr-candidata-v146-cracha-uniesco/index.html",
+      "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/bfr-candidata-v146-cracha-uniesco/bfr-responsive-presentation.js"
+    ]
+  },
+  "portoes": {
+    "b1_o_esperado_da_base_declara_as_reguas_que_a_peca_usa": {
+      "passou": true,
+      "detalhe": {
+        "chaves_usadas": "workerMd5,workerBytes,htmlMd5,htmlBytes,swMd5,cacheLabel,manifestoMd5,manifestoBytes",
+        "ausentes": []
+      }
+    },
+    "b2_a_base_e_o_worker_que_o_esperado_v145_certificou": {
+      "passou": true,
+      "detalhe": {
+        "lido": {
+          "md5": "8c3799dba1edaacffa351e9e932b3787",
+          "bytes": 3622418
+        },
+        "esperado": {
+          "md5": "8c3799dba1edaacffa351e9e932b3787",
+          "bytes": 3622418
+        }
+      }
+    },
+    "b3_o_embed_html_da_base_e_a_shell_que_o_ar_devolve_hoje": {
+      "passou": true,
+      "detalhe": {
+        "embed": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        },
+        "ar_do_p206": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        },
+        "esperado": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        }
+      }
+    },
+    "b4_a_certidao_e_do_p218_e_verde": {
+      "passou": true,
+      "detalhe": {
+        "programa": "scripts/p218-deriva-v146-cracha.mjs",
+        "veredito": "P218_V146_DERIVADA 26/0",
+        "falhas": 0,
+        "regua_de_dente": "uma certidao que nomeasse um vermelho no veredito chumaria nas duas clausuras de texto"
+      }
+    },
+    "b5_a_base_declarada_pelo_p218_e_o_que_esta_em_disco": {
+      "passou": true,
+      "detalhe": {
+        "candidata": {
+          "md5": "8bc99dc66231e338fe272a9129aef57a",
+          "bytes": 3557858
+        },
+        "certidao_derivado": {
+          "bytes": 3557858,
+          "md5": "8bc99dc66231e338fe272a9129aef57a",
+          "delta_bytes": 610
+        },
+        "certidao_base": {
+          "ficheiro": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/bfr-candidata-v145-manifesto-uniesco/index.html",
+          "bytes": 3557248,
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "certificado": "P203_MANIFESTO_OK 8/0"
+        },
+        "esperado_ar": {
+          "md5": "f3a9dc7fcdc1e805b0fb29c39db8b098",
+          "bytes": 3557248
+        }
+      }
+    },
+    "b6_a_casca_base_do_p218_e_a_que_o_directorio_da_base_tem": {
+      "passou": true,
+      "detalhe": {
+        "lida": {
+          "md5": "b83b4c2666fc909d50a358b86b99de05",
+          "bytes": 52532
+        },
+        "certidao": {
+          "ficheiro": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/worker-deploy-v145-uniesco/public/bfr-responsive-presentation.js",
+          "bytes": 52532,
+          "md5": "b83b4c2666fc909d50a358b86b99de05"
+        }
+      }
+    },
+    "b7_a_casca_candidata_bate_com_a_certidao": {
+      "passou": true,
+      "detalhe": {
+        "lida": {
+          "md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+          "bytes": 52520
+        },
+        "certidao": {
+          "bytes": 52520,
+          "md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+          "delta_bytes": -12
+        }
+      }
+    },
+    "b8_a_etiqueta_do_sw_da_base_e_v145_uma_vez_e_nao_contem_v146": {
+      "passou": true,
+      "detalhe": {
+        "v145": 1,
+        "v146": 0,
+        "etiqueta_do_esperado": "bfr-conecta-v145"
+      }
+    },
+    "b9_o_sw_novo_differe_da_base_so_na_etiqueta_e_a_regua_tem_dente": {
+      "passou": true,
+      "detalhe": {
+        "bytes_sw_base": 5210,
+        "bytes_sw_novo": 5210,
+        "ocorrencias_novas": 1,
+        "ocorrencias_velhas": 0
+      }
+    },
+    "b10_o_sw_novo_compila": {
+      "passou": true,
+      "detalhe": {
+        "bytes": 5210,
+        "compila": true
+      }
+    },
+    "b11_os_embeds_reextraidos_batem_com_a_candidata_e_com_o_sw_novo": {
+      "passou": true,
+      "detalhe": {
+        "html": "8bc99dc66231e338fe272a9129aef57a",
+        "sw_igual": true,
+        "csp_igual": true
+      }
+    },
+    "b12_fora_dos_tres_embeds_o_worker_e_byte_a_byte_e_a_regua_tem_dente": {
+      "passou": true,
+      "detalhe": {
+        "antes": "80394e9f940451d85d2273214bcc9e10",
+        "depois": "80394e9f940451d85d2273214bcc9e10"
+      }
+    },
+    "b13_o_worker_novo_compila": {
+      "passou": true,
+      "detalhe": {
+        "status": 0,
+        "erro": null
+      }
+    },
+    "b14_todos_os_assets_menos_a_casca_sao_copia_byte_a_byte_da_base": {
+      "passou": true,
+      "detalhe": {
+        "na_base": 16,
+        "copiados_iguais": 15,
+        "trocados": [
+          "bfr-responsive-presentation.js"
+        ]
+      }
+    },
+    "b15_a_casca_escrita_bate_com_a_candidata_e_a_regua_tem_dente": {
+      "passou": true,
+      "detalhe": {
+        "gravada": {
+          "md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+          "bytes": 52520
+        },
+        "candidata": {
+          "md5": "d08b995e7937460e5f7a8a3e8e9f8559",
+          "bytes": 52520
+        }
+      }
+    },
+    "b16_a_casca_escrita_compila": {
+      "passou": true,
+      "detalhe": {
+        "bytes": 52520,
+        "compila": true
+      }
+    },
+    "b17_o_manifesto_do_bundle_novo_e_o_da_base_byte_a_byte": {
+      "passou": true,
+      "detalhe": {
+        "gravado": {
+          "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+          "bytes": 626
+        },
+        "esperado": {
+          "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+          "bytes": 626
+        }
+      }
+    },
+    "b18_o_manifesto_da_candidata_nao_ia_ser_o_servido_e_isto_medido_nos_dois_lados": {
+      "passou": true,
+      "detalhe": {
+        "no_bundle": [
+          "description=\"Portal escolar UNIESCO da Escola Benício Ferr",
+          "id=\"/\"",
+          "display_override=[\"standalone\",\"minimal-ui\"]"
+        ],
+        "na_candidata": [
+          "description=ausente",
+          "id=ausente",
+          "display_override=ausente"
+        ],
+        "bytes_bundle": 626,
+        "bytes_candidata": 633
+      }
+    },
+    "b19_o_wrangler_toml_e_o_headers_sao_identicos_a_base": {
+      "passou": true,
+      "detalhe": {
+        "wrangler_md5": "f82b42bdf2952fa7c261fd1343ef60b0",
+        "headers_md5": "6f1f82a390b0e6111e3b8aff7d6415b2"
+      }
+    },
+    "b20_o_worker_escrito_bate_com_o_desta_corrida_e_cada_delta_tem_a_sua_regua": {
+      "passou": true,
+      "detalhe": {
+        "delta_cru": 610,
+        "delta_codificado": 623,
+        "escapa_a_mais": 13,
+        "escapados_na_candidata": 56749,
+        "escapados_na_base": 56736,
+        "bytes_na_janela_inserida": 2799329,
+        "bytes_na_janela_removida": 2798719,
+        "prefixo_comum": 290387,
+        "sufixo_comum": 463748,
+        "delta_certificado_p218": 610,
+        "gravado_em_worker": 623
+      }
+    },
+    "b21_o_delta_da_casca_bate_com_a_certidao": {
+      "passou": true,
+      "detalhe": {
+        "delta": -12,
+        "certidao": -12
+      }
+    },
+    "b22_o_directorio_novo_nao_ganhou_nem_perdeu_um_activo_e_o_html_nao_e_activo": {
+      "passou": true,
+      "detalhe": {
+        "na_base": 16,
+        "no_novo": 16,
+        "index_como_activo": false,
+        "index_na_raiz_do_directorio": false,
+        "dente": true
+      }
+    },
+    "b23_o_esperado_re_lido_bate_com_as_reguas": {
+      "passou": true,
+      "detalhe": {
+        "campos": 25,
+        "divergentes": []
+      }
+    }
+  },
+  "total": {
+    "ok": 23,
+    "falha": 0
+  }
+}
