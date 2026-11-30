@@ -19365,6 +19365,17 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
   function render() {
     const host = view()?.querySelector('[data-bfr-guardian-directory]');
     if (!host) return;
+    const errorHost = host.querySelector('[data-guardian-error]');
+    if (errorHost) errorHost.remove();
+    if (state.error) {
+      const errorElement = document.createElement('div');
+      errorElement.className = 'bfr-student-error';
+      errorElement.setAttribute('role', 'alert');
+      errorElement.setAttribute('aria-live', 'polite');
+      errorElement.dataset.guardianError = 'true';
+      errorElement.textContent = state.error;
+      host.insertBefore(errorElement, host.firstChild);
+    }
     const yearSelect = host.querySelector('[data-guardian-year]');
     const classSelect = host.querySelector('[data-guardian-class]');
     const years = [...new Set(state.classes.map(item => String(item.year || '')).filter(Boolean))].sort((a, b) => Number(a) - Number(b));
@@ -19408,19 +19419,25 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
     if (!db || !current || !ROLES.includes(profile()?.role)) return;
     if (state.loading || state.loadedFor === current.id) { render(); return; }
     state.loading = true;
-    const [{ data:students }, { data:profiles }, { data:classes }, { data:links }] = await Promise.all([
-      db.from('students').select('id,official_name,class_id,active').eq('active', true).order('official_name').limit(500),
-      db.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(500),
-      db.from('classes').select('id,year,class_code').order('year').order('class_code'),
-      db.from('guardian_students').select('student_id,profiles(full_name,phone)').limit(500)
-    ]);
-    const profileByStudent = new Map((profiles || []).map(item => [item.student_id, item]));
-    const accountByStudent = new Map((links || []).map(item => { const account = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles; return [item.student_id, account || {}]; }));
-    state.rows = (students || []).map(item => { const stored = profileByStudent.get(item.id) || {}; const account = accountByStudent.get(item.id) || {}; return { ...item, profile:{ ...account, ...stored, guardian_name:stored.guardian_name || account.full_name, guardian_phone:stored.guardian_phone || account.phone } }; });
-    state.classes = classes || [];
-    state.loadedFor = current.id;
-    state.loading = false;
-    render();
+    try {
+      const [{ data:students }, { data:profiles }, { data:classes }, { data:links }] = await Promise.all([
+        db.from('students').select('id,official_name,class_id,active').eq('active', true).order('official_name').limit(500),
+        db.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(500),
+        db.from('classes').select('id,year,class_code').order('year').order('class_code'),
+        db.from('guardian_students').select('student_id,profiles(full_name,phone)').limit(500)
+      ]);
+      const profileByStudent = new Map((profiles || []).map(item => [item.student_id, item]));
+      const accountByStudent = new Map((links || []).map(item => { const account = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles; return [item.student_id, account || {}]; }));
+      state.rows = (students || []).map(item => { const stored = profileByStudent.get(item.id) || {}; const account = accountByStudent.get(item.id) || {}; return { ...item, profile:{ ...account, ...stored, guardian_name:stored.guardian_name || account.full_name, guardian_phone:stored.guardian_phone || account.phone } }; });
+      state.classes = classes || [];
+      state.loadedFor = current.id;
+      state.error = '';
+    } catch (error) {
+      state.error = 'Não foi possível carregar o diretório de responsáveis. Tente novamente.';
+    } finally {
+      state.loading = false;
+      render();
+    }
   }
 
   function ensure() {
@@ -19718,7 +19735,18 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
      }
      function renderCommitments() { const panel = root()?.querySelector('[data-bfr-coordination-dashboard]'); if (!panel) return; const state = data(); const commitments = [...(state.events || []).map(item => ({title:item.title || 'Evento escolar',meta:`Evento${item.location ? ` · ${item.location}` : ''}`,date:item.starts_at})), ...(state.activities || []).filter(item => item.due_date).map(item => ({title:item.title || 'Atividade escolar',meta:item.subject || 'Atividade',date:item.due_date}))].sort((a,b) => new Date(a.date) - new Date(b.date)).slice(0,4); panel.querySelector('[data-coord-commitments]').innerHTML = commitments.length ? commitments.map(item => `<article class="bfr-coord-v3-commitment"><div><strong>${esc(item.title)}</strong><span>${esc(item.meta)} · ${date(item.date)}</span></div><em>${date(item.date)}</em></article>`).join('') : `<div class="coordinator-empty">${state.loaded ? 'Nenhum compromisso futuro registrado.' : 'Carregando agenda...'}</div>`; }
      const baseRender = render; render = () => { baseRender(); renderCommitments(); };
-     async function load(force = false) { if (window.BFRCoordinatorData?.refresh) await window.BFRCoordinatorData.refresh(force); render(); }
+     async function load(force = false) {
+       try {
+         if (window.BFRCoordinatorData?.refresh) await window.BFRCoordinatorData.refresh(force);
+       } catch (error) {
+         const state = window.BFRCoordinatorData?.state;
+         if (state) {
+           state.errors = state.errors || [];
+           if (!state.errors.includes('dashboard')) state.errors.push('dashboard');
+         }
+       }
+       render();
+     }
      function enhance() { const host = root(); if (!host || host.classList.contains('hidden')) return; style(); host.querySelector('[data-bfr-coordination-command]:not([data-bfr-coordination-dashboard])')?.remove(); let panel = host.querySelector('[data-bfr-coordination-dashboard]'); if (!panel) { host.insertAdjacentHTML('afterbegin',markup()); panel = host.querySelector('[data-bfr-coordination-dashboard]'); } markSecondary(panel); render(); }
      function revealSection(selector) { if (selector === '#adminStudentDirectoryPanel') window.bfrPrepareAdminStudentDirectory?.(); setTimeout(() => reveal(selector), selector === '#adminStudentDirectoryPanel' ? 80 : 0); }
      window.bfrCoordinationDashboard = { enhance, render, load };
@@ -21293,6 +21321,17 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
   function render() {
     const host = view()?.querySelector('[data-bfr-guardian-directory]');
     if (!host) return;
+    const errorHost = host.querySelector('[data-guardian-error]');
+    if (errorHost) errorHost.remove();
+    if (state.error) {
+      const errorElement = document.createElement('div');
+      errorElement.className = 'bfr-student-error';
+      errorElement.setAttribute('role', 'alert');
+      errorElement.setAttribute('aria-live', 'polite');
+      errorElement.dataset.guardianError = 'true';
+      errorElement.textContent = state.error;
+      host.insertBefore(errorElement, host.firstChild);
+    }
     const yearSelect = host.querySelector('[data-guardian-year]');
     const classSelect = host.querySelector('[data-guardian-class]');
     const years = [...new Set(state.classes.map(item => String(item.year || '')).filter(Boolean))].sort((a, b) => Number(a) - Number(b));
@@ -21336,19 +21375,25 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
     if (!db || !current || !ROLES.includes(profile()?.role)) return;
     if (state.loading || state.loadedFor === current.id) { render(); return; }
     state.loading = true;
-    const [{ data:students }, { data:profiles }, { data:classes }, { data:links }] = await Promise.all([
-      db.from('students').select('id,official_name,class_id,active').eq('active', true).order('official_name').limit(500),
-      db.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(500),
-      db.from('classes').select('id,year,class_code').order('year').order('class_code'),
-      db.from('guardian_students').select('student_id,profiles(full_name,phone)').limit(500)
-    ]);
-    const profileByStudent = new Map((profiles || []).map(item => [item.student_id, item]));
-    const accountByStudent = new Map((links || []).map(item => { const account = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles; return [item.student_id, account || {}]; }));
-    state.rows = (students || []).map(item => { const stored = profileByStudent.get(item.id) || {}; const account = accountByStudent.get(item.id) || {}; return { ...item, profile:{ ...account, ...stored, guardian_name:stored.guardian_name || account.full_name, guardian_phone:stored.guardian_phone || account.phone } }; });
-    state.classes = classes || [];
-    state.loadedFor = current.id;
-    state.loading = false;
-    render();
+    try {
+      const [{ data:students }, { data:profiles }, { data:classes }, { data:links }] = await Promise.all([
+        db.from('students').select('id,official_name,class_id,active').eq('active', true).order('official_name').limit(500),
+        db.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(500),
+        db.from('classes').select('id,year,class_code').order('year').order('class_code'),
+        db.from('guardian_students').select('student_id,profiles(full_name,phone)').limit(500)
+      ]);
+      const profileByStudent = new Map((profiles || []).map(item => [item.student_id, item]));
+      const accountByStudent = new Map((links || []).map(item => { const account = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles; return [item.student_id, account || {}]; }));
+      state.rows = (students || []).map(item => { const stored = profileByStudent.get(item.id) || {}; const account = accountByStudent.get(item.id) || {}; return { ...item, profile:{ ...account, ...stored, guardian_name:stored.guardian_name || account.full_name, guardian_phone:stored.guardian_phone || account.phone } }; });
+      state.classes = classes || [];
+      state.loadedFor = current.id;
+      state.error = '';
+    } catch (error) {
+      state.error = 'Não foi possível carregar o diretório de responsáveis. Tente novamente.';
+    } finally {
+      state.loading = false;
+      render();
+    }
   }
 
   function ensure() {
@@ -22509,19 +22554,25 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
     const client = db();
     if (!client || !user() || !managerRoles.has(role()) || (state.loading && !force)) return;
     state.loading = true; state.error = ''; state.flash = ''; render();
-    const [students, occurrences, links, schoolProfiles] = await Promise.all([
-      client.from('students').select('id,official_name,class_id,classes(year,class_code)').eq('active',true).order('official_name').limit(800),
-      client.from('occurrences').select('id,student_id,title,description,occurred_at,acknowledged_at').order('occurred_at',{ascending:false}).limit(300),
-      client.from('guardian_students').select('student_id,profile_id,profiles(full_name,phone,email)').limit(1000),
-      client.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(800)
-    ]);
-    state.students = students.data || [];
-    state.occurrences = occurrences.data || [];
-    const profilesByStudent = new Map((schoolProfiles.data || []).map(item => [item.student_id, item]));
-    state.contacts = (links.data || []).map(item => { const nested = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles || {}; const stored = profilesByStudent.get(item.student_id) || {}; return { student_id:item.student_id, profile_id:item.profile_id, name:stored.guardian_name || nested.full_name || nested.email || 'Responsável', phone:stored.guardian_phone || nested.phone || '' }; });
-    state.loaded = true; state.loading = false;
-    state.error = students.error || occurrences.error ? 'Não foi possível carregar todos os registros. Verifique as permissões e tente novamente.' : '';
-    render();
+    try {
+      const [students, occurrences, links, schoolProfiles] = await Promise.all([
+        client.from('students').select('id,official_name,class_id,classes(year,class_code)').eq('active',true).order('official_name').limit(800),
+        client.from('occurrences').select('id,student_id,title,description,occurred_at,acknowledged_at').order('occurred_at',{ascending:false}).limit(300),
+        client.from('guardian_students').select('student_id,profile_id,profiles(full_name,phone,email)').limit(1000),
+        client.from('student_school_profiles').select('student_id,guardian_name,guardian_phone').limit(800)
+      ]);
+      state.students = students.data || [];
+      state.occurrences = occurrences.data || [];
+      const profilesByStudent = new Map((schoolProfiles.data || []).map(item => [item.student_id, item]));
+      state.contacts = (links.data || []).map(item => { const nested = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles || {}; const stored = profilesByStudent.get(item.student_id) || {}; return { student_id:item.student_id, profile_id:item.profile_id, name:stored.guardian_name || nested.full_name || nested.email || 'Responsável', phone:stored.guardian_phone || nested.phone || '' }; });
+      state.loaded = true;
+      state.error = students.error || occurrences.error ? 'Não foi possível carregar todos os registros. Verifique as permissões e tente novamente.' : '';
+    } catch (error) {
+      state.error = 'Não foi possível carregar os registros. Tente novamente.';
+    } finally {
+      state.loading = false;
+      render();
+    }
   }
 
   let occurrenceCreating = false;
@@ -25170,17 +25221,30 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
   function periodMeta(){const now=new Date();if(state.period==='yesterday'){const d=new Date(now);d.setDate(d.getDate()-1);return{label:'Ontem',start:dayKey(d),end:dayKey(d)}}if(state.period==='7d'){const d=new Date(now);d.setDate(d.getDate()-6);return{label:'Últimos 7 dias',start:dayKey(d),end:dayKey(now)}}if(state.period==='month')return{label:'Este mês',start:`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`,end:dayKey(now)};return{label:'Hoje',start:dayKey(now),end:dayKey(now)}}
   const inPeriod=value=>{if(!value)return true;const meta=periodMeta(),key=String(value).slice(0,10);return key>=meta.start&&key<=meta.end};
   const safeQuery=async(label,request)=>{try{const result=await request;if(result?.error)state.errors.push(label);return result?.data||[]}catch{state.errors.push(label);return[]}};
-  async function load(force=false){const client=db();if(!client||!allowed()||(state.loading&&!force))return;state.loading=true;state.errors=[];render();const monitorId=user()?.id;const [students,classes,occurrences,routeIncidents,gateAlerts,restrictions,messages,events,meetings]=await Promise.all([
-    safeQuery('alunos',client.from('students').select('id,official_name,class_id,active,classes(year,class_code,shift)').eq('active',true).order('official_name').limit(1000)),
-    safeQuery('turmas',client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(300)),
-    safeQuery('ocorrências',client.from('occurrences').select('id,student_id,title,description,occurred_at,acknowledged_at').order('occurred_at',{ascending:false}).limit(500)),
-    safeQuery('percurso',client.from('route_incidents').select('id,student_id,class_id,monitor_id,incident_type,description,occurred_at,created_at,notification_status,notified_at').eq('monitor_id',monitorId).order('occurred_at',{ascending:false}).limit(300)),
-    safeQuery('alertas de entrada',client.from('gate_entry_alerts').select('id,student_id,reason,created_at,acknowledged_at,resolved_at,students(official_name)').is('resolved_at',null).order('created_at',{ascending:false}).limit(100)),
-    safeQuery('restrições',client.from('entry_restrictions').select('id,student_id,reason,created_at,students(official_name,classes(year,class_code))').eq('active',true).order('created_at',{ascending:false}).limit(100)),
-    safeQuery('comunicações',client.from('student_messages').select('id,student_id,body,created_at,sender_id,recipient_id,category').eq('recipient_id',monitorId).order('created_at',{ascending:false}).limit(100)),
-    safeQuery('eventos',client.from('school_events').select('id,title,starts_at,location').gte('starts_at',new Date().toISOString()).order('starts_at').limit(50)),
-    safeQuery('reuniões',client.from('school_meetings').select('id,title,starts_at,location,status').gte('starts_at',new Date().toISOString()).order('starts_at').limit(50))
-  ]);Object.assign(state,{students,classes,occurrences,routeIncidents,gateAlerts,restrictions,messages,events,meetings,loaded:true,loading:false});render()}
+  async function load(force=false){
+    const client=db();
+    if(!client||!allowed()||(state.loading&&!force))return;
+    state.loading=true;state.errors=[];render();
+    try {
+      const monitorId=user()?.id;
+      const [students,classes,occurrences,routeIncidents,gateAlerts,restrictions,messages,events,meetings]=await Promise.all([
+        safeQuery('alunos',client.from('students').select('id,official_name,class_id,active,classes(year,class_code,shift)').eq('active',true).order('official_name').limit(1000)),
+        safeQuery('turmas',client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(300)),
+        safeQuery('ocorrências',client.from('occurrences').select('id,student_id,title,description,occurred_at,acknowledged_at').order('occurred_at',{ascending:false}).limit(500)),
+        safeQuery('percurso',client.from('route_incidents').select('id,student_id,class_id,monitor_id,incident_type,description,occurred_at,created_at,notification_status,notified_at').eq('monitor_id',monitorId).order('occurred_at',{ascending:false}).limit(300)),
+        safeQuery('alertas de entrada',client.from('gate_entry_alerts').select('id,student_id,reason,created_at,acknowledged_at,resolved_at,students(official_name)').is('resolved_at',null).order('created_at',{ascending:false}).limit(100)),
+        safeQuery('restrições',client.from('entry_restrictions').select('id,student_id,reason,created_at,students(official_name,classes(year,class_code))').eq('active',true).order('created_at',{ascending:false}).limit(100)),
+        safeQuery('comunicações',client.from('student_messages').select('id,student_id,body,created_at,sender_id,recipient_id,category').eq('recipient_id',monitorId).order('created_at',{ascending:false}).limit(100)),
+        safeQuery('eventos',client.from('school_events').select('id,title,starts_at,location').gte('starts_at',new Date().toISOString()).order('starts_at').limit(50)),
+        safeQuery('reuniões',client.from('school_meetings').select('id,title,starts_at,location,status').gte('starts_at',new Date().toISOString()).order('starts_at').limit(50))
+      ]);
+      Object.assign(state,{students,classes,occurrences,routeIncidents,gateAlerts,restrictions,messages,events,meetings,loaded:true});
+    } catch (error) {
+      state.errors.push('carregamento geral');
+    } finally {
+      state.loading=false;render();
+    }
+  }
   function recordsForStudent(id=''){const occurrences=state.occurrences.filter(item=>(!id||item.student_id===id)&&inPeriod(item.occurred_at)).map(item=>({...item,kind:'Ocorrência',title:item.title||'Ocorrência escolar',at:item.occurred_at,source:'Registro escolar',open:!item.acknowledged_at}));const routes=state.routeIncidents.filter(item=>(!id||item.student_id===id)&&inPeriod(item.occurred_at||item.created_at)).map(item=>({...item,kind:'Percurso',title:item.incident_type||'Registro de percurso',at:item.occurred_at||item.created_at,source:'Monitor',open:item.notification_status!=='sent'}));const alerts=state.gateAlerts.filter(item=>(!id||item.student_id===id)&&inPeriod(item.created_at)).map(item=>({...item,kind:'Alerta de entrada',title:item.reason||'Alerta de entrada',at:item.created_at,source:'Portaria',open:!item.acknowledged_at}));return[...occurrences,...routes,...alerts].sort((a,b)=>new Date(b.at)-new Date(a.at))}
   const openRecords=id=>recordsForStudent(id).filter(item=>item.open), filteredStudents=()=>state.students.filter(item=>(state.classId==='all'||item.class_id===state.classId)&&(!state.query||lower(`${item.official_name} ${classLabel(group(item.class_id))}`).includes(lower(state.query))));
   const agenda=()=>[...state.events.map(item=>({title:item.title,meta:`Evento · ${item.location||'local não informado'}`,at:item.starts_at})),...state.meetings.map(item=>({title:item.title,meta:`Reunião · ${item.location||'local não informado'}`,at:item.starts_at}))].sort((a,b)=>new Date(a.at)-new Date(b.at)).slice(0,8);
@@ -25775,23 +25839,29 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
     if (!client || !allowed() || (state.loading && !force)) return;
     if (state.camera||api().getState?.()?.scanning) { await api().stop?.(); state.camera=false; }
     state.loading = true; state.errors = []; render();
-    const checkinsQuery = client.from('gate_checkins').select('id,student_id,direction,checked_at,entry_status,restriction_reason,guardian_present,guardian_confirmed_at,students(official_name),classes(year,class_code,shift)').order('checked_at', { ascending:false });
-    const todayStart = new Date(`${dateKey()}T00:00:00-03:00`);
-    const tomorrowStart = new Date(todayStart.getTime() + 24 * 60 * 60 * 1000);
-    const checkinsRequest = canAudit()
-      ? checkinsQuery.limit(500)
-      : checkinsQuery.gte('checked_at', todayStart.toISOString()).lt('checked_at', tomorrowStart.toISOString()).limit(1500);
-    const [students, classes, checkins, alerts, restrictions, shiftSettings, calendar] = await Promise.all([
-      safeQuery('alunos', client.from('students').select('id,official_name,class_id,active,classes(year,class_code,shift)').eq('active', true).order('official_name').limit(1500)),
-      safeQuery('turmas', client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(400)),
-      safeQuery('movimentações', checkinsRequest),
-      safeQuery('alertas', client.from('gate_entry_alerts').select('id,student_id,reason,created_at,acknowledged_at,resolved_at,students(official_name)').is('resolved_at', null).order('created_at', { ascending:false }).limit(100)),
-      safeQuery('restrições', client.from('entry_restrictions').select('id,student_id,reason,created_at,active,students(official_name,classes(year,class_code))').eq('active', true).order('created_at', { ascending:false }).limit(100)),
-       safeQuery('configuração de turnos', client.from('bfr_school_shift_settings').select('school_year,shift,entry_opens_at,class_starts_at,shift_closes_at,active_weekdays,late_grace_minutes,confirmed_at').eq('school_year',Number(dateKey().slice(0,4))).order('shift')),
-      safeQuery('calendário letivo', client.from('bfr_school_calendar_days').select('school_year,school_date,calendar_status,label,source_status,confirmed_at').eq('school_year',Number(dateKey().slice(0,4))).eq('school_date',dateKey()).limit(1))
-    ]);
-    Object.assign(state, { students, classes, checkins, alerts, restrictions, shiftSettings, schoolCalendarDay:calendar[0]||null, schoolDate:dateKey(), loaded:true, loading:false });
-    render();
+    try {
+      const checkinsQuery = client.from('gate_checkins').select('id,student_id,direction,checked_at,entry_status,restriction_reason,guardian_present,guardian_confirmed_at,students(official_name),classes(year,class_code,shift)').order('checked_at', { ascending:false });
+      const todayStart = new Date(`${dateKey()}T00:00:00-03:00`);
+      const tomorrowStart = new Date(todayStart.getTime() + 24 * 60 * 60 * 1000);
+      const checkinsRequest = canAudit()
+        ? checkinsQuery.limit(500)
+        : checkinsQuery.gte('checked_at', todayStart.toISOString()).lt('checked_at', tomorrowStart.toISOString()).limit(1500);
+      const [students, classes, checkins, alerts, restrictions, shiftSettings, calendar] = await Promise.all([
+        safeQuery('alunos', client.from('students').select('id,official_name,class_id,active,classes(year,class_code,shift)').eq('active', true).order('official_name').limit(1500)),
+        safeQuery('turmas', client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(400)),
+        safeQuery('movimentações', checkinsRequest),
+        safeQuery('alertas', client.from('gate_entry_alerts').select('id,student_id,reason,created_at,acknowledged_at,resolved_at,students(official_name)').is('resolved_at', null).order('created_at', { ascending:false }).limit(100)),
+        safeQuery('restrições', client.from('entry_restrictions').select('id,student_id,reason,created_at,active,students(official_name,classes(year,class_code))').eq('active', true).order('created_at', { ascending:false }).limit(100)),
+         safeQuery('configuração de turnos', client.from('bfr_school_shift_settings').select('school_year,shift,entry_opens_at,class_starts_at,shift_closes_at,active_weekdays,late_grace_minutes,confirmed_at').eq('school_year',Number(dateKey().slice(0,4))).order('shift')),
+        safeQuery('calendário letivo', client.from('bfr_school_calendar_days').select('school_year,school_date,calendar_status,label,source_status,confirmed_at').eq('school_year',Number(dateKey().slice(0,4))).eq('school_date',dateKey()).limit(1))
+      ]);
+      Object.assign(state, { students, classes, checkins, alerts, restrictions, shiftSettings, schoolCalendarDay:calendar[0]||null, schoolDate:dateKey(), loaded:true });
+    } catch (error) {
+      state.errors.push('carregamento geral');
+    } finally {
+      state.loading = false;
+      render();
+    }
   }
 
   function movementRows() {
@@ -27759,40 +27829,47 @@ html body #bfrMobileDrawer .bfr-mobile-drawer-link[data-bfr-drawer-logout] > .bf
     if (isStudent()) return loadStudent(force);
     if (state.loading || (!force && state.loaded)) return;
     state.loading = true; state.errors = []; render();
-    const resources = await Promise.all([
-      query(client.from('learning_action_plans').select('*').order('created_at', {ascending:false}).limit(300), 'learning_action_plans'),
-      query(client.from('learning_action_items').select('*').order('created_at', {ascending:false}).limit(500), 'learning_action_items'),
-      query(client.from('learning_teacher_actions').select('*').order('created_at', {ascending:false}).limit(800), 'learning_teacher_actions'),
-      query(client.from('learning_assessments').select('*').order('applied_on', {ascending:false}).limit(300), 'learning_assessments'),
-      query(client.from('learning_assessment_results').select('*').order('recorded_at', {ascending:false}).limit(3000), 'learning_assessment_results'),
-      query(client.from('learning_external_results').select('*').order('year', {ascending:false}).limit(1000), 'learning_external_results'),
-      query(client.from('learning_student_progress').select('*').order('recorded_at', {ascending:false}).limit(1500), 'learning_student_progress'),
-      query(client.from('learning_indicator_settings').select('*').order('school_year', {ascending:false}).limit(1).maybeSingle(), 'learning_indicator_settings'),
-      canTeach() ? Promise.resolve({data:[],error:null}) : query(client.from('students').select('id,official_name,class_id,active').eq('active',true).order('official_name').limit(1500), 'students'),
-      canTeach() ? Promise.resolve({data:[],error:null}) : query(client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(400), 'classes'),
-      canManage() ? query(client.from('profiles').select('id,full_name,email,role').eq('role','pedagogical').order('full_name').limit(500), 'teachers') : Promise.resolve({data:[],error:null}),
-      query(client.from('learning_skills').select('id,name,subject_name,descriptor').order('subject_name').order('name').limit(1000), 'learning_skills'),
-      canManage() ? query(client.from('grades').select('student_id,subject,assessment,score,term,created_at').order('created_at',{ascending:false}).limit(8000), 'grades') : Promise.resolve({data:[],error:null}),
-      canManage() ? query(client.from('attendance').select('student_id,attendance_date,status').order('attendance_date',{ascending:false}).limit(8000), 'attendance') : Promise.resolve({data:[],error:null}),
-      canManage() ? query(client.from('school_activities').select('id,title,subject,due_date,published_at,class_id').order('published_at',{ascending:false}).limit(500), 'school_activities') : Promise.resolve({data:[],error:null})
-    ]);
-    const [plans,items,teacherActions,assessments,results,external,progress,settings,students,classes,teachers,skills,grades,attendance,activities] = resources;
-    state.plans = plans.data || []; state.items = items.data || []; state.teacherActions = teacherActions.data || []; state.assessments = assessments.data || []; state.results = results.data || []; state.external = external.data || []; state.progress = progress.data || []; state.students = students.data || []; state.classes = classes.data || []; state.teachers = teachers.data || []; state.skills = skills.data || [];
-    state.grades = grades.data || []; state.attendance = attendance.data || []; state.activities = activities.data || [];
-    if (canTeach()) {
-      const contextResult = await query(client.rpc('bfr_teacher_context'),'bfr_teacher_context');
-      const context = contextResult.data || {};
-      if (contextResult.error || context.error) state.errors.push('Não foi possível confirmar as turmas e os dados autorizados deste professor.');
-      else {
-        state.classes = Array.isArray(context.classes) ? context.classes : [];
-        state.students = Array.isArray(context.students) ? context.students : [];
-        state.grades = Array.isArray(context.grades) ? context.grades : [];
-        state.attendance = Array.isArray(context.attendance) ? context.attendance : [];
+    try {
+      const resources = await Promise.all([
+        query(client.from('learning_action_plans').select('*').order('created_at', {ascending:false}).limit(300), 'learning_action_plans'),
+        query(client.from('learning_action_items').select('*').order('created_at', {ascending:false}).limit(500), 'learning_action_items'),
+        query(client.from('learning_teacher_actions').select('*').order('created_at', {ascending:false}).limit(800), 'learning_teacher_actions'),
+        query(client.from('learning_assessments').select('*').order('applied_on', {ascending:false}).limit(300), 'learning_assessments'),
+        query(client.from('learning_assessment_results').select('*').order('recorded_at', {ascending:false}).limit(3000), 'learning_assessment_results'),
+        query(client.from('learning_external_results').select('*').order('year', {ascending:false}).limit(1000), 'learning_external_results'),
+        query(client.from('learning_student_progress').select('*').order('recorded_at', {ascending:false}).limit(1500), 'learning_student_progress'),
+        query(client.from('learning_indicator_settings').select('*').order('school_year', {ascending:false}).limit(1).maybeSingle(), 'learning_indicator_settings'),
+        canTeach() ? Promise.resolve({data:[],error:null}) : query(client.from('students').select('id,official_name,class_id,active').eq('active',true).order('official_name').limit(1500), 'students'),
+        canTeach() ? Promise.resolve({data:[],error:null}) : query(client.from('classes').select('id,year,class_code,shift').order('year').order('class_code').limit(400), 'classes'),
+        canManage() ? query(client.from('profiles').select('id,full_name,email,role').eq('role','pedagogical').order('full_name').limit(500), 'teachers') : Promise.resolve({data:[],error:null}),
+        query(client.from('learning_skills').select('id,name,subject_name,descriptor').order('subject_name').order('name').limit(1000), 'learning_skills'),
+        canManage() ? query(client.from('grades').select('student_id,subject,assessment,score,term,created_at').order('created_at',{ascending:false}).limit(8000), 'grades') : Promise.resolve({data:[],error:null}),
+        canManage() ? query(client.from('attendance').select('student_id,attendance_date,status').order('attendance_date',{ascending:false}).limit(8000), 'attendance') : Promise.resolve({data:[],error:null}),
+        canManage() ? query(client.from('school_activities').select('id,title,subject,due_date,published_at,class_id').order('published_at',{ascending:false}).limit(500), 'school_activities') : Promise.resolve({data:[],error:null})
+      ]);
+      const [plans,items,teacherActions,assessments,results,external,progress,settings,students,classes,teachers,skills,grades,attendance,activities] = resources;
+      state.plans = plans.data || []; state.items = items.data || []; state.teacherActions = teacherActions.data || []; state.assessments = assessments.data || []; state.results = results.data || []; state.external = external.data || []; state.progress = progress.data || []; state.students = students.data || []; state.classes = classes.data || []; state.teachers = teachers.data || []; state.skills = skills.data || [];
+      state.grades = grades.data || []; state.attendance = attendance.data || []; state.activities = activities.data || [];
+      if (canTeach()) {
+        const contextResult = await query(client.rpc('bfr_teacher_context'),'bfr_teacher_context');
+        const context = contextResult.data || {};
+        if (contextResult.error || context.error) state.errors.push('Não foi possível confirmar as turmas e os dados autorizados deste professor.');
+        else {
+          state.classes = Array.isArray(context.classes) ? context.classes : [];
+          state.students = Array.isArray(context.students) ? context.students : [];
+          state.grades = Array.isArray(context.grades) ? context.grades : [];
+          state.attendance = Array.isArray(context.attendance) ? context.attendance : [];
+        }
       }
+      if (settings.data) state.settings = {...state.settings,...settings.data};
+      resources.forEach(result => { if (result.error) state.errors.push(result.error.message?.includes('does not exist') ? result.error.message : result.error.message || 'não disponível'); });
+      state.loaded = true;
+    } catch (error) {
+      state.errors.push('Não foi possível carregar os dados pedagógicos.');
+    } finally {
+      state.loading = false;
+      render();
     }
-    if (settings.data) state.settings = {...state.settings,...settings.data};
-    resources.forEach(result => { if (result.error) state.errors.push(result.error.message?.includes('does not exist') ? result.error.message : result.error.message || 'não disponível'); });
-    state.loaded = true; state.loading = false; render();
   }
   async function savePlan(form) {
     if (!canManage() || !db() || !user()) return status(form, 'Apenas a equipe pedagógica autorizada pode criar planos.', true);
