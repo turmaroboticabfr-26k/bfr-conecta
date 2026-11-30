@@ -1,18 +1,18 @@
-const CACHE = 'bfr-conecta-v60';
-const CACHE_PREFIX = 'bfr-conecta-';
+const CACHE = 'uniesco-conecta-v60';
+const CACHE_PREFIX = 'uniesco-conecta-';
 const SHELL_PATHS = new Set(['/', '/index.html']);
 // A query precisa de bater com a que o index.html pede (?v=12 / ?v=2): caches.match compara a URL
 // inteira, e um PRECACHE desalinhado só se nota no fallback offline, porque o fetch é network-first.
-const PRECACHE_PATHS = ['/', '/manifest.json', '/bfr-app-logo.png', '/lia-avatar.svg', '/lia-avatar.png', '/bfr-responsive-presentation.js?v=14', '/bfr-teacher-arrivals.js?v=2'];
+const PRECACHE_PATHS = ['/', '/manifest.json', '/uniesco-app-logo.png', '/lia-avatar.svg', '/lia-avatar.png', '/uniesco-responsive-presentation.js?v=14', '/uniesco-teacher-arrivals.js?v=2'];
 const PUBLIC_ASSETS = new Set([
-  '/manifest.json', '/bfr-app-logo.png', '/lia-avatar.svg', '/lia-avatar.png',
+  '/manifest.json', '/uniesco-app-logo.png', '/lia-avatar.svg', '/lia-avatar.png',
   '/calendario-letivo-2026.pdf', '/horario-matutino-2026.pdf',
   '/horario-vespertino-2026.pdf', '/horario-matutino-2026.png',
   '/horario-vespertino-2026.png'
 ]);
 
 function isPublicAsset(url) {
-  return PUBLIC_ASSETS.has(url.pathname) || /^\/bfr-[a-z0-9-]+\.js$/i.test(url.pathname);
+  return PUBLIC_ASSETS.has(url.pathname) || /^\/uniesco-[a-z0-9-]+\.js$/i.test(url.pathname);
 }
 
 function cacheable(request, url, response) {

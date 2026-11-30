@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  if (window.__bfrTeacherArrivals) return;
-  window.__bfrTeacherArrivals = true;
+  if (window.__uniescoTeacherArrivals) return;
+  window.__uniescoTeacherArrivals = true;
 
   const state = {
     channel:null,
@@ -22,12 +22,12 @@
   };
   let toastTimer = 0;
 
-  const profile = () => window.BFR_CURRENT_PROFILE || window.BFR_APP_RUNTIME?.profile || null;
-  const user = () => window.BFR_CURRENT_USER || window.BFR_APP_RUNTIME?.user || null;
-  const client = () => window.BFR_SUPABASE_CLIENT || window.BFR_APP_RUNTIME?.client || null;
+  const profile = () => window.UNIESCO_CURRENT_PROFILE || window.UNIESCO_APP_RUNTIME?.profile || null;
+  const user = () => window.UNIESCO_CURRENT_USER || window.UNIESCO_APP_RUNTIME?.user || null;
+  const client = () => window.UNIESCO_SUPABASE_CLIENT || window.UNIESCO_APP_RUNTIME?.client || null;
   const isTeacher = () => {
     const role = profile()?.role;
-    const activeView = window.BFR_APP_RUNTIME?.activeView;
+    const activeView = window.UNIESCO_APP_RUNTIME?.activeView;
     return ['pedagogical','teacher'].includes(role) && (!activeView || ['pedagogical','teacher'].includes(activeView));
   };
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
@@ -67,13 +67,13 @@
     let panel = screen.querySelector('[data-teacher-arrivals-panel]');
     if (!panel) {
       panel = document.createElement('section');
-      panel.className = 'panel bfr-teacher-arrivals-panel';
+      panel.className = 'panel uniesco-teacher-arrivals-panel';
       panel.dataset.teacherArrivalsPanel = 'true';
       panel.dataset.teacherCommand = 'true';
       panel.innerHTML = `<div class="teacher-arrivals-head"><div><div class="eyebrow">Portaria · chegadas de hoje</div><h2>Chegadas na escola</h2><p>Entradas confirmadas pelo QR nas suas turmas. Atualiza automaticamente.</p></div><span class="teacher-arrivals-live" data-teacher-arrivals-live role="status">CONECTANDO</span></div><div class="teacher-arrivals-list" data-teacher-arrivals-list></div><p class="teacher-arrivals-footnote">Este registro confirma a chegada à escola; não substitui a chamada da aula.</p>`;
     }
     const anchor = position === 'home'
-      ? screen.querySelector('[data-teacher-command] .bfr-teacher-command-head') || screen.querySelector('.teacher-pro-metrics')
+      ? screen.querySelector('[data-teacher-command] .uniesco-teacher-command-head') || screen.querySelector('.teacher-pro-metrics')
       : screen.querySelector('.teacher-pro-data-panel');
     if (anchor) {
       if (position === 'home' && anchor.nextElementSibling !== panel) anchor.after(panel);
@@ -106,11 +106,11 @@
 
   function showToast(item) {
     if (!item) return;
-    let toast = document.getElementById('bfrTeacherArrivalToast');
+    let toast = document.getElementById('uniescoTeacherArrivalToast');
     if (!toast) {
       toast = document.createElement('div');
-      toast.id = 'bfrTeacherArrivalToast';
-      toast.className = 'bfr-teacher-arrival-toast';
+      toast.id = 'uniescoTeacherArrivalToast';
+      toast.className = 'uniesco-teacher-arrival-toast';
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
       document.body.append(toast);
@@ -193,7 +193,7 @@
     const db = client();
     if (state.channel || !state.studentIds.size || !db?.channel) return;
     const id = user()?.id || 'teacher';
-    state.channel = db.channel(`bfr-teacher-arrivals-${id}`)
+    state.channel = db.channel(`uniesco-teacher-arrivals-${id}`)
       .on('postgres_changes', {
         event:'*', schema:'public', table:'gate_checkins',
         filter:`student_id=in.(${[...state.studentIds].join(',')})`
@@ -222,7 +222,7 @@
     state.error = '';
     state.liveStatus = 'connecting';
     document.querySelectorAll('#teacherView [data-teacher-arrivals-panel]').forEach(panel => panel.remove());
-    document.getElementById('bfrTeacherArrivalToast')?.remove();
+    document.getElementById('uniescoTeacherArrivalToast')?.remove();
   }
 
   function sync() {
@@ -264,9 +264,9 @@
   }
 
   const style = document.createElement('style');
-  style.id = 'bfr-teacher-arrivals-style';
+  style.id = 'uniesco-teacher-arrivals-style';
   style.textContent = `
-    #teacherView .bfr-teacher-arrivals-panel{min-width:0}
+    #teacherView .uniesco-teacher-arrivals-panel{min-width:0}
     #teacherView .teacher-arrivals-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
     #teacherView .teacher-arrivals-head h2{margin-top:4px;color:#172554;font-size:18px}
     #teacherView .teacher-arrivals-head p{margin-top:4px;color:#64748b;font-size:11px;line-height:1.45}
@@ -280,15 +280,15 @@
     #teacherView .teacher-arrival-row>b{color:#1d4ed8;font-size:11px;white-space:nowrap}
     #teacherView .teacher-arrivals-empty{padding:13px;border:1px dashed #cbd5e1;border-radius:11px;color:#64748b;background:#f8fafc;font-size:11px;line-height:1.45}
     #teacherView .teacher-arrivals-footnote{margin-top:9px;color:#71809a;font-size:11px;line-height:1.4}
-    .bfr-teacher-arrival-toast{position:fixed;z-index:1500;right:20px;bottom:22px;max-width:min(420px,calc(100vw - 32px));padding:13px 16px;border:1px solid #b7d8fa;border-radius:13px;color:#173b79;background:#fff;box-shadow:0 12px 34px rgba(16,41,95,.2);font:700 12px/1.45 'DM Sans',sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-    .bfr-teacher-arrival-toast.is-visible{opacity:1;transform:translateY(0)}
-    @media(max-width:800px){.bfr-teacher-arrival-toast{right:12px;bottom:calc(88px + env(safe-area-inset-bottom));left:12px;max-width:none}}
+    .uniesco-teacher-arrival-toast{position:fixed;z-index:1500;right:20px;bottom:22px;max-width:min(420px,calc(100vw - 32px));padding:13px 16px;border:1px solid #b7d8fa;border-radius:13px;color:#173b79;background:#fff;box-shadow:0 12px 34px rgba(16,41,95,.2);font:700 12px/1.45 'DM Sans',sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+    .uniesco-teacher-arrival-toast.is-visible{opacity:1;transform:translateY(0)}
+    @media(max-width:800px){.uniesco-teacher-arrival-toast{right:12px;bottom:calc(88px + env(safe-area-inset-bottom));left:12px;max-width:none}}
     @media(max-width:430px){#teacherView .teacher-arrivals-head{gap:7px}#teacherView .teacher-arrival-row{grid-template-columns:minmax(0,1fr);gap:4px}}
   `;
   document.head.append(style);
 
-  window.addEventListener('bfr:app-ready', sync);
-  window.addEventListener('bfr:role-change', sync);
+  window.addEventListener('uniesco:app-ready', sync);
+  window.addEventListener('uniesco:role-change', sync);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && isTeacher()) refresh(); });
   setInterval(sync, 1000);
   setInterval(() => { if (isTeacher() && state.signature) refresh(); }, 30000);

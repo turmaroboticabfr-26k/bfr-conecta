@@ -155,9 +155,20 @@ const INSTALA_CONTADOR = `(() => {
 })()`;
 
 // Estatísticas de silêncio a partir das marcas de tempo do contador, com o PISO copiado do módulo servido
-// (lido do ficheiro do repo, byte-idêntico ao ar — conferido por md5 neste ciclo) e não inventado aqui.
-const PISO_MS = parseInt(/const PISO = (\d+), TETO = (\d+)/.exec(readFileSync(`${REPO}/app/bfr-responsive-presentation.js`, 'utf8'))[1], 10);
-const TETO_MS = parseInt(/const PISO = (\d+), TETO = (\d+)/.exec(readFileSync(`${REPO}/app/bfr-responsive-presentation.js`, 'utf8'))[2], 10);
+// (lido do ficheiro do repo) e não inventado aqui. O §SM.106 renomeou o `app/` para a família uniesco, por
+// isso o alvo resolve por família e o nome lido vai no registo — uma lista de nomes lembrada envelheceria.
+const MODULO_APP = ['app/uniesco-responsive-presentation.js', 'app/bfr-responsive-presentation.js'].find((n) => existsSync(`${REPO}/${n}`));
+if (!MODULO_APP) throw new Error('ABORTA: nenhum módulo de apresentação da família bfr/uniesco está em app/');
+const MODULO_APP_TXT = readFileSync(`${REPO}/${MODULO_APP}`, 'utf8');
+const TEMPO_DECLARADO = /const PISO = (\d+), TETO = (\d+)/.exec(MODULO_APP_TXT);
+if (!TEMPO_DECLARADO) throw new Error('ABORTA: o módulo lido (' + MODULO_APP + ') não declara as constantes de tempo');
+const PISO_MS = parseInt(TEMPO_DECLARADO[1], 10);
+const TETO_MS = parseInt(TEMPO_DECLARADO[2], 10);
+// Os dois números que a folha declarava à mão passam a ser os lidos do módulo: 60 e 250 deixam de ser
+// memória e passam a medir-se, e o nome do ficheiro lido vai no registo para a proveniência ser conferível.
+saida.leitura_do_codigo.modulo_lido = MODULO_APP;
+saida.leitura_do_codigo.piso_ms = PISO_MS;
+saida.leitura_do_codigo.janela_do_teto_ms = TETO_MS;
 const SILENCIOS = `(() => {
   const t = window.__p73v_t || [];
   const gaps = []; for (let i = 1; i < t.length; i++) gaps.push(t[i] - t[i-1]);

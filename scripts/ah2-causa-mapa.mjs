@@ -1,5 +1,5 @@
 // A varredura mobile mede o que um dedo alcança; este programa responde ao «porque» sem abrir browser.
-// Causa provada até agora em leitura de código: #71-92 de app/bfr-responsive-presentation.js constrói a
+// Causa provada até agora em leitura de código: #71-92 de app/uniesco-responsive-presentation.js constrói a
 // gaveta a partir dos nós `#appShell .sidebar .nav-item[data-section]:not(.hidden)` — logo uma seção que o
 // mapa de acessos concede ao papel, mas que não tem botão na sidebar do HTML servido, não tem porta no
 // telemóvel. E o caminho inverso também acontece: botão há, mapa não concede. Isto confirma as duas
@@ -33,7 +33,7 @@ for (const s of SECOES) {
   console.log('  botões no markup servido: ' + bs.length);
   bs.slice(0, 6).forEach((b) => console.log('    ' + b.replace(/\s+/g, ' ').slice(0, 190)));
   const ocultos = bs.filter((b) => /class="[^"]*\bhidden\b/.test(b) || /hidden(?=[\s>])/.test(b.replace(/data-[a-z-]+="[^"]*"/g, '')));
-  console.log('  botões marcados hidden: ' + ocultos.length + (ocultos.length ? '  <-- é estes que a gaveta do telemóvel não vê (bfr-responsive-presentation.js:77)' : ''));
+  console.log('  botões marcados hidden: ' + ocultos.length + (ocultos.length ? '  <-- é estes que a gaveta do telemóvel não vê (uniesco-responsive-presentation.js:77)' : ''));
   // Vista associada: é o container `id` que o painel mede; se não existir nada com este nome, a rota cai vazia.
   const vistas = [...txt.matchAll(/id="([A-Za-z0-9_-]*(?:View|Panel|Section))"/g)].map((m) => m[1]);
   const provavel = vistas.filter((v) => v.toLowerCase().includes(s.split('-').slice(-1)[0].slice(0, 6).toLowerCase()));

@@ -3,7 +3,8 @@
 // `jogos-escolares` TÊM botões no markup (4× cada), enquanto `escola-historia`, `coordenacao-chat`,
 // `admin-crachas`, `videos-aprender`, `supervisao` e `professor-agenda-hoje` não têm casa nem botão nenhum.
 // Mas o que decide se uma porta existe para UMA PESSOA é o DOM daquele papel naquele instante, e a regra do
-// produto está escrita em `app/bfr-responsive-presentation.js:71-89` (`drawerItems()`): a gaveta só apanha
+// produto está no `drawerItems()` do módulo de apresentação servido (família uniesco/bfr em `app/`, nome e
+// linhas lidos pelo fonte e registados em `regra_do_produto.citacao_de_fonte`): a gaveta só apanha
 // `#appShell .sidebar .nav-item[data-section]:not(.hidden)` e `#mobileMoreMenu
 // .mobile-more-option[data-section]:not(.hidden)`, e ainda descarta quem tenha `closest('.hidden')` ou
 // texto vazio. «Porta inexistente» pode portanto significar quatro coisas diferentes, e só o browser as
@@ -27,7 +28,8 @@
 // `visivel_no_ecra` responde se aquele papel o pode ver — existe, sem `.hidden` em si nem em ancestral, com
 // etiqueta não vazia e com caixa pintada. No modo matriz o portão de arranque é a barra lateral pintada, e a
 // gaveta não é afordância obrigatória porque o modo corre na largura onde a barra é a superfície.
-// O `drawerItems()` citado acima vive em `app/bfr-responsive-presentation.js:71` e medido agora dá 0
+// O `drawerItems()` citado acima vive no módulo de apresentação (nome e linhas lidos pelo fonte, registados
+// em `regra_do_produto`) e medido agora dá 0
 // ocorrências no `index.html` servido: a regra que o ar serve é o seletor literal, que o p187 registou em
 // `regra_servida.linhas_onde_o_seletor_aparece_entre_aspas`. Continuo a não afirmar o que só a fonte tem.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
@@ -35,7 +37,21 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const DIR = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a';
-const EV = `${DIR}/bfr-conecta/evidence`;
+const REPO = `${DIR}/bfr-conecta`;
+const EV = `${REPO}/evidence`;
+// A citação da regra era um nome e uma linha lembrados: o caminho renomeou-se com a família e o fecho do
+// corpo já não batia. Passa a derivar do ficheiro que existe — o nome resolve por família, o início e o fim
+// leem-se — e degrada para o nome da função quando não há ficheiro, em vez de citar um caminho morto.
+const MODULO_GAVETA = ['uniesco', 'bfr'].map((f) => `${REPO}/app/${f}-responsive-presentation.js`).find((p) => existsSync(p));
+const CITA_GAVETA = (() => {
+  if (!MODULO_GAVETA) return 'app/(uniesco ou bfr)-responsive-presentation.js:drawerItems()';
+  const rel = MODULO_GAVETA.slice(REPO.length + 1);
+  const linhas = readFileSync(MODULO_GAVETA, 'utf8').split(/\r?\n/);
+  const ini = linhas.findIndex((l) => l.includes('function drawerItems('));
+  if (ini < 0) return `${rel}:drawerItems()`;
+  const fim = linhas.findIndex((l, i) => i > ini && /^  \}$/.test(l));
+  return fim < 0 ? `${rel}:${ini + 1}` : `${rel}:${ini + 1}-${fim + 1}`;
+})();
 const PREFIXO = process.argv[2] || 'm5';
 const LARGURA = parseInt(process.argv[3] || '390', 10);
 const ROTULO = process.argv[4] || 'pp1';
@@ -436,8 +452,8 @@ const saida = {
   ciclo: 'AH-PORTAS-POR-PAPEL', em: new Date().toISOString(), modo: MODO_MATRIZ ? 'matriz' : 'celulas',
   largura: LARGURA, md5_shell: MD5, limite_ms: LIMITE_MS,
   regra_do_produto: MODO_MATRIZ
-    ? { citacao_de_fonte: 'app/bfr-responsive-presentation.js:71 drawerItems()', seletor_servido_lido_do_registo: SELETOR_DA_REGRA, superficie_censurada: SELETOR_SIDEBAR }
-    : 'app/bfr-responsive-presentation.js:71-89 drawerItems()',
+    ? { citacao_de_fonte: `${CITA_GAVETA} drawerItems()`, seletor_servido_lido_do_registo: SELETOR_DA_REGRA, superficie_censurada: SELETOR_SIDEBAR }
+    : `${CITA_GAVETA} drawerItems()`,
   proveniencia_matriz: PROVENIENCIA_MATRIZ, universo: MODO_MATRIZ ? UNIVERSO : null, papéis: {}, resumo: null,
   vocabulario_de_classes: vocabulario_do_source(),
   o_que_prova: MODO_MATRIZ ? 'quais destas portas aparecem pintadas na barra lateral, neste shell, para cada papel com cadeia viva — e quais das visíveis o mapa não autorizou' : null,

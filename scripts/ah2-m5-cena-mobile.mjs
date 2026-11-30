@@ -1,5 +1,5 @@
 // §AI.16 deixou uma pergunta em aberto que só o artefacto novo responde: o professor NÃO tem botão «Mais»
-// na barra de baixo (app/bfr-responsive-presentation.js:395 — `if (!teacherRole) items.push(['Mais',…])`),
+// na barra de baixo (app/uniesco-responsive-presentation.js:395 — `if (!teacherRole) items.push(['Mais',…])`),
 // por isso as ~18 rotas dele fora das 4 quickRoutes só se alcançam pelo hambúrguer do appbar. «Barra coerente»
 // no consolidador não prova que a gaveta abriu a toque — prova só que a lista de baixo tinha botões. Este
 // programa imprime, por (papel × largura), os elementos de moldura mobile que o censo viu: se a barra e a

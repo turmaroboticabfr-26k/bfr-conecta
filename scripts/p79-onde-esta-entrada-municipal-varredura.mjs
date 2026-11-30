@@ -230,7 +230,7 @@ out = {
   pergunta: 'em que banda a entrada «Secretaria Municipal» desaparece da vista, e a que caminho é que ela fica acessível?',
   metodo: 'uma sessão de chrome headless, várias bandas por Emulation.setDeviceMetricsOverride; a apresentação é lida do próprio shell (#appShell[data-presentation]); cada clique é precedido de elementFromPoint. Zero DDL, zero deploy, zero escrita de produto.',
   ar: { url: URL_APP, md5_servido: MD5 },
-  media_query_do_shell: '(max-width: 800px), (orientation: landscape) and (max-width: 1000px) and (max-height: 500px) — lida de app/bfr-responsive-presentation.js:7',
+  media_query_do_shell: '(max-width: 800px), (orientation: landscape) and (max-width: 1000px) and (max-height: 500px) — lida de app/uniesco-responsive-presentation.js:7',
   papel: PAPEL, bandas, pngs, excecoes: excecoes.slice(0, 8),
   o_que_este_verde_nao_autoriza: 'Não prova números do painel municipal nem autoriza publicar, DDL ou mudar o bundle: prova só onde a ENTRADA está em cada banda.',
   falhas,

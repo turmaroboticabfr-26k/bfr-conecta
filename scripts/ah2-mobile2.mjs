@@ -1,6 +1,6 @@
 // AH-7b — §5 do briefing corrido com o markup CERTO. A primeira passagem (ah2-mobile.mjs, rótulo m-coord)
 // procurou `button[data-section]` e `[data-mobile-more]`: isso é a barra do DESKTOP, que em ≤800 px está
-// `display:none` por decisão do próprio app. O que um telemóvel tem, lido em app/bfr-responsive-presentation.js
+// `display:none` por decisão do próprio app. O que um telemóvel tem, lido em app/uniesco-responsive-presentation.js
 // (createNav, :399-419; routes, :384-397; drawer, :130-190), é `#bfrMobileBottomNav
 // button[data-bfr-mobile-route]` (4 rotas primárias + «Mais»), o hamburger `[data-bfr-open-drawer]` e os
 // links `#bfrMobileDrawer [data-bfr-drawer-route]`. Medir com o markup errado deu 12 portões vermelhos e
@@ -133,7 +133,7 @@ const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 // UM toque = UMA pressão de dedo. A versão anterior enviava touchStart/touchEnd e depois
 // mousePressed/mouseReleased: o browser sintetiza o click do touchEnd, pelo que os dois pares dão DOIS
 // clicks por gesto. Em botões de navegação isso é invisível (navegar para a mesma seção é idempotente) mas
-// num botão toggle é fatal — o «Mais» da barra inferior (bfr-responsive-presentation.js:515 faz
+// num botão toggle é fatal — o «Mais» da barra inferior (uniesco-responsive-presentation.js:515 faz
 // setMenu(!is-open)) abria e fechava no mesmo gesto e o instrumento media «a gaveta não abre ao toque».
 // ah2-sonda-gaveta-390e mede os dois modos: só toque → aberta=true; touch+mouse → aberta=false.
 const toca = async (x, y) => {
@@ -218,7 +218,7 @@ const DIALOGO = `(() => { const id = (e) => e ? e.tagName.toLowerCase() + (e.id 
   return { tapa_barra: true, tapadas: tapadas.length, total: alvos.length, culpado: id(culpado), z: cs.zIndex, caixa: { w: Math.round(ra.width), h: Math.round(ra.height) }, controles: cand.length,
     saida: s ? { rot: s.rot, aria: s.aria, el: s.el, x: s.x, y: s.y, w: s.w, h: s.h, alvo_miudo: Math.min(s.w, s.h) < 44 } : null }; })()`;
 
-const out = { ciclo: 'AH-7b-MOBILE', em: new Date().toISOString(), papel: PAPEL, larguras: LARGURAS, altura: ALTURA, url: URL_APP, md5_shell: createHash('md5').update(shellTxt).digest('hex'), contas: { id: conta.id.slice(0, 8) }, markup: 'toque em #bfrMobileBottomNav button[data-bfr-mobile-route] e #bfrMobileDrawer [data-bfr-drawer-route]; a barra do desktop está display:none abaixo de 800px por decisão do app (bfr-responsive-presentation.js:233)', declaradas: secoesDe(PAPEL), bandas: {} };
+const out = { ciclo: 'AH-7b-MOBILE', em: new Date().toISOString(), papel: PAPEL, larguras: LARGURAS, altura: ALTURA, url: URL_APP, md5_shell: createHash('md5').update(shellTxt).digest('hex'), contas: { id: conta.id.slice(0, 8) }, markup: 'toque em #bfrMobileBottomNav button[data-bfr-mobile-route] e #bfrMobileDrawer [data-bfr-drawer-route]; a barra do desktop está display:none abaixo de 800px por decisão do app (uniesco-responsive-presentation.js:233)', declaradas: secoesDe(PAPEL), bandas: {} };
 const falhas = []; let portoes = 0;
 const gate = (n, d, e) => { portoes++; const ok = JSON.stringify(d) === JSON.stringify(e); if (!ok) falhas.push(`${n} | dado=${JSON.stringify(d)} | esperado=${JSON.stringify(e)}`); console.log(`${ok ? 'VERDE' : 'VERMELHO'}  ${n}`); return ok; };
 
@@ -305,7 +305,7 @@ for (const w of LARGURAS) {
   gate(`${w}px: o modal de primeiro acesso fecha com um toque real`, b.modal ? b.modal_fechou_a_toque : null, b.modal ? true : null);
   // Um shell ready SEM barra montada não é um defeito de navegação — é o módulo de apresentação que não
   // correu nesse carregamento: #bfrMobileBottomNav e a classe bfr-mobile-presentation do body são criados
-  // SÓ por createNav (app/bfr-responsive-presentation.js:412 e :417-418), a que o sync() chega depois do
+  // SÓ por createNav (app/uniesco-responsive-presentation.js:412 e :417-418), a que o sync() chega depois do
   // portão de `ready` (:592). Medir por cima disto fabrica falsos vermelhos — foi assim que
   // pedagogical@320/360 saíram com «a gaveta não abre ao toque» e 0 abertas, e a célula ainda contou como
   // medido. Rechega uma vez; se persistir, a célula fica BLOQUEADA com causa e NÃO é escrita como banda.

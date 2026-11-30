@@ -27,7 +27,7 @@ import { existsSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const REPO = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta';
-const OUT = join(REPO, 'evidence/sm24-estado-final-do-fecho-19-11.json');
+const OUT = join(REPO, 'evidence/sm24-estado-final-do-fecho-19-11' + ((process.env.SM24_SUF || '').trim() ? '-' + (process.env.SM24_SUF || '').trim() : '') + '.json');
 const OUT_R = OUT.replace(/\.json$/, '-VERMELHO.json');
 // O aborta cobre os DOIS nomes: um vermelho desta peça é evidência tanto como um verde, e sem este guard a
 // segunda tentativa de fecho apagaria o vermelho da primeira.
@@ -36,12 +36,15 @@ const t0 = Date.now();
 
 // Lê o blob do índice em BYTES. `execFileSync(..., {encoding:'utf8'})` destruiria os dois PNG citados, e um
 // md5 de texto re-codificado não é a pega do artefacto — é a pega da minha leitura.
-const gitBlob = (p) => {
-  try { return { erro: null, b: execFileSync('git', ['cat-file', 'blob', ':' + p], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 }) }; }
+const gitBlob = (p, ref) => {
+  // `ref` nomeado permite pinar um caminho que já não está na árvore: o §SM.106 renomeou o `app/` para a
+  // família uniesco, pelo que o nome antigo só continua alcançável como blob dum comite.
+  const alvo = (ref ? ref + ':' : ':') + p;
+  try { return { erro: null, b: execFileSync('git', ['cat-file', 'blob', alvo], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 }) }; }
   catch (e) { return { erro: String(e.message || e).slice(0, 160), b: Buffer.alloc(0) }; }
 };
-const do_blob = (p) => {
-  const r = gitBlob(p);
+const do_blob = (p, ref) => {
+  const r = gitBlob(p, ref);
   const texto = r.b.toString('utf8');
   return { erro: r.erro, bytes: r.b.length, md5: r.erro ? null : createHash('md5').update(r.b).digest('hex'), texto };
 };
@@ -129,12 +132,14 @@ const PIN = [
   ['worker-deploy-v136-secretaria-de-educacao/worker.mjs', 3612332, 'f963b932af5b296e00584ae636ab8397'],
   ['bfr-candidata-v134-sidebar-escondida/index.html', 3546846, 'b272fd4f3a737c518e888250ab8167f1'],
   ['worker-deploy-v134-sidebar/worker.mjs', 3611114, 'f0de99f6ab5584d10e3b4484663f5090'],
-  ['app/bfr-responsive-presentation.js', 51742, 'a83f77baba7453851b287080686c7afb'],
+  // Quarto elemento = comite do blob: o §SM.106 renomeou o `app/` para a família uniesco, pelo que a pega só
+  // continua conferível lida no comite em que o nome antigo ainda está no índice.
+  ['app/bfr-responsive-presentation.js', 51742, 'a83f77baba7453851b287080686c7afb', '15ac32c50331da6eb72c7ac93d5896395284d05b'],
   ['worker-deploy-v135-headers/public/_headers', 118, '6f1f82a390b0e6111e3b8aff7d6415b2'],
   ['worker-deploy-v136-secretaria-de-educacao/public/_headers', 118, '6f1f82a390b0e6111e3b8aff7d6415b2'],
 ];
-const pins = PIN.map(([c, bytes, md5]) => {
-  const b = do_blob(c);
+const pins = PIN.map(([c, bytes, md5, ref]) => {
+  const b = do_blob(c, ref);
   return { caminho: c, bytes_citado: bytes, md5_citado: md5, bytes_medido: b.erro ? null : b.bytes, md5_medido: b.erro ? null : b.md5, erro: b.erro, bate: !b.erro && b.bytes === bytes && b.md5 === md5 };
 });
 const pins_mas = pins.filter((p) => !p.bate);

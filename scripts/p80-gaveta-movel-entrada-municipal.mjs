@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // P80 — A GAVETA MÓVEL («MAIS») TEM A ENTRADA MUNICIPAL? (21/11, noite)
 // A P79 provou o facto de banda: com `#appShell[data-presentation]="mobile"` (media query `(max-width:800px)` ou
-// paisagem ≤1000×≤500, lida de app/bfr-responsive-presentation.js:7) o `<aside class="sidebar">` vai a
+// paisagem ≤1000×≤500, lida de app/uniesco-responsive-presentation.js:7) o `<aside class="sidebar">` vai a
 // `display:none` e as duas cópias do botão municipal ficam 0×0. Mas a P79 procurou a gaveta errada: o shell móvel
 // não abre `#mobileMoreMenu` (legado), abre `#bfrMobileDrawer`, cuja lista é construída por `drawerItems()`
 // (linhas 71-92) a partir de `.sidebar .nav-item[data-section]:not(.hidden)` e `#mobileMoreMenu .mobile-more-option`.

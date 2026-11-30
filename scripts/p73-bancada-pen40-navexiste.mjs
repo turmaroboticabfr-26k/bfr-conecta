@@ -3,14 +3,15 @@
 // ledger é a re-corrida do ah2-mobile2 no AR depois da publicação; este instrumento corre o que se pode correr
 // sem publicar: o mesmo shell que o ar serve hoje (index.html da candidata v136, embed idêntico ao do bundle
 // v137) servido por um HTTP local, com o módulo de apresentação trocado por BASE ou CANDIDATA consoante o modo.
-// A/B: modo base = app/bfr-responsive-presentation.js (byte-idêntico ao módulo servido no ar, md5 a83f77…);
-// modo candidata = bfr-candidata-v137-remendo-pen40/bfr-responsive-presentation.js (b83b4c26…). Sessões reais
+// A/B: modo base = o blob pinado do módulo de apresentação (md5 a83f77…), modo candidata =
+// bfr-candidata-v137-remendo-pen40/bfr-responsive-presentation.js (b83b4c26…). Sessões reais
 // (ficheiros ah2-sessao-<papel>.json, renovação por refresh_token como na sonda P73-T; nada de mint, nada de
 // escrita em banco). O SW do app não existe na bancada (404 no /sw-v4.js): sem cache a interferir, o módulo
 // que o browser executa é exatamente o do modo. 0 publicação, 0 DDL, 0 escrita de produto, 0 impressão de token.
-// Uso: node scripts/p73-bancada-pen40-navexiste.mjs <base|candidata> [porta-http] [sufixo]
+// Uso: node scripts/p73-bancada-pen40-navexiste.mjs <base|candidata|pino> [porta-http] [sufixo]
+// O modo `pino` só confere o pino do modo base e sai — existe para a conferência correr sem navegador.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import { PATCH_SRC, NOME_DO_MODULO } from './p73-patch-timer-piso-lib.mjs';
@@ -19,8 +20,28 @@ const DIR = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a';
 const REPO = `${DIR}/bfr-conecta`;
 const EV = `${REPO}/evidence`;
 const PUBLIC = `${REPO}/worker-deploy-v137-remendo-pen40/public`;
+// O pino do modo base lê-se do blob e não do disco: o §SM.106 renomeou o `app/` para a família uniesco, pelo
+// que o nome antigo já não está na árvore de trabalho, mas o comite nomeado guarda os bytes que a conferência
+// do §SM.24 assinou. O assertivo tem positivo — outro byte aborta — e o modo `pino` confere sem navegador.
+const md5 = (b) => createHash('md5').update(Buffer.from(b)).digest('hex');
+const PIN_APP_COMITE = '15ac32c50331da6eb72c7ac93d5896395284d05b';
+const PIN_APP_CAMINHO = 'app/bfr-responsive-presentation.js';
+const PIN_APP_MD5 = process.env.P73B_MD5_FALSO || 'a83f77baba7453851b287080686c7afb';
+const le_blob_pinado = () => {
+  const buf = execFileSync('git', ['cat-file', 'blob', `${PIN_APP_COMITE}:${PIN_APP_CAMINHO}`], { cwd: REPO, maxBuffer: 64 * 1024 * 1024 });
+  const p = md5(buf);
+  if (p !== PIN_APP_MD5) throw new Error('ABORTA: o blob pinado dá md5 ' + p + ', não o pino do diário ' + PIN_APP_MD5);
+  return buf;
+};
 const MODO = (process.argv[2] || 'candidata').trim();
-if (MODO !== 'base' && MODO !== 'candidata') throw new Error('USO: p73-bancada-pen40-navexiste.mjs <base|candidata> [porta-http] [sufixo]');
+if (MODO === 'pino') {
+  // Prova do pino sem navegador: o blob tem de resolver e a pega tem de bater, e o negativo é o caminho
+  // inexistente, que aborta. Sem este modo a única forma de conferir o pino era correr a bancada inteira.
+  const buf = le_blob_pinado();
+  console.log(`P73B_PINO_OK md5=${md5(buf)} bytes=${buf.length}`);
+  process.exit(0);
+}
+if (MODO !== 'base' && MODO !== 'candidata') throw new Error('USO: p73-bancada-pen40-navexiste.mjs <base|candidata|pino> [porta-http] [sufixo]');
 const PORT = parseInt(process.argv[3] || '9611', 10);
 const SUF = (process.argv[4] || '20-11e').trim();
 const PAPEL = 'monitor';
@@ -32,11 +53,10 @@ const PERFIL = `${DIR}/.ah2nv-chrome-profile-p73b-${MODO}-${SUF}`;
 const OUT = `${EV}/p73-bancada-pen40-monitor-${MODO}-${SUF}.json`;
 if (existsSync(OUT)) throw new Error('ABORTA: ' + OUT + ' existe — renomeie como ANTERIOR e re-corra');
 
-const md5 = (b) => createHash('md5').update(Buffer.from(b)).digest('hex');
 const HTML_PATH = `${REPO}/bfr-candidata-v136-secretaria-de-educacao/index.html`;
 const HTML_TXT = readFileSync(HTML_PATH, 'utf8');
 const HTML_MD5 = md5(HTML_TXT);
-const MOD_BASE_TXT = readFileSync(`${REPO}/app/bfr-responsive-presentation.js`, 'utf8');
+const MOD_BASE_TXT = le_blob_pinado().toString('utf8');
 const MOD_CAND_TXT = readFileSync(`${REPO}/bfr-candidata-v137-remendo-pen40/bfr-responsive-presentation.js`, 'utf8');
 const MD5_BASE = md5(MOD_BASE_TXT);
 const MD5_CAND = md5(MOD_CAND_TXT);
@@ -125,7 +145,7 @@ mkdirSync(PERFIL, { recursive: true });
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--remote-debugging-port=' + CDP_PORT, '--user-data-dir=' + PERFIL, '--headless=new', '--window-size=' + LARGURAS[0] + ',' + ALTURA, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 let fecho = false;
 const saida = {
-  programa: 'scripts/p73-bancada-pen40-navexiste.mjs', em: new Date().toISOString(), modo: MODO, bancada: { url: URL_BANCADA, sw: 'ausente na bancada (404 — sem cache a interferir)', html: { path: HTML_PATH.split('/').pop(), md5: HTML_MD5 }, modulos: { base: { origem: 'app/bfr-responsive-presentation.js', md5: MD5_BASE }, candidata: { origem: 'bfr-candidata-v137-remendo-pen40/bfr-responsive-presentation.js', md5: MD5_CAND }, leg: MODO, md5_leg: MD5_LEG, selfcheck_servido_igual: md5(self_mod) === MD5_LEG } },
+  programa: 'scripts/p73-bancada-pen40-navexiste.mjs', em: new Date().toISOString(), modo: MODO, bancada: { url: URL_BANCADA, sw: 'ausente na bancada (404 — sem cache a interferir)', html: { path: HTML_PATH.split('/').pop(), md5: HTML_MD5 }, modulos: { base: { origem: `${PIN_APP_COMITE}:${PIN_APP_CAMINHO} (blob lido por git cat-file)`, md5: MD5_BASE }, candidata: { origem: 'bfr-candidata-v137-remendo-pen40/bfr-responsive-presentation.js', md5: MD5_CAND }, leg: MODO, md5_leg: MD5_LEG, selfcheck_servido_igual: md5(self_mod) === MD5_LEG } },
   papel: PAPEL, larguras: LARGURAS, piso_ms: PISO_MS, teto_ms: TETO_MS, sessoes,
   legenda: { leitura: 'nav_existe = #bfrMobileBottomNav presente; botoes_com_caixa = botões data-bfr-mobile-route com caixa de layout; contadores de timer via PATCH (delay=PISO e pilha a nomear o módulo)', veredicto: 'MONTA / MONTA_SO_QUANDO_SOSSEGA / NAO_MONTA (sem_toque, depois 2 resize, depois 5 s de sossego)' },
   resultados: {},

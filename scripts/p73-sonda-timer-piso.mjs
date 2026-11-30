@@ -49,7 +49,12 @@ const SRC_MODULO = (/src="([^"]*bfr-responsive-presentation[^"]*)"/.exec(shellTx
 if (!SRC_MODULO) throw new Error('ABORTA: o shell servido não referencia bfr-responsive-presentation');
 const URL_MODULO = new URL(SRC_MODULO, URL_APP).href;
 const MODULO_TXT = await (await fetch(URL_MODULO, { headers: { 'cache-control': 'no-cache' } })).text();
-const MODULO_REPO = readFileSync(`${REPO}/app/bfr-responsive-presentation.js`, 'utf8');
+// O §SM.106 renomeou o `app/` para a família uniesco: o alvo resolve por família, e a igualdade de pegas
+// abaixo continua a medir o que media — se o fonte do repo divergir do que o ar serve, o aborta nomeia os
+// dois md5, que é a face da linhagem, não um defeito do nome.
+const MODULO_APP = ['app/uniesco-responsive-presentation.js', 'app/bfr-responsive-presentation.js'].find((n) => existsSync(`${REPO}/${n}`));
+if (!MODULO_APP) throw new Error('ABORTA: nenhum módulo de apresentação da família bfr/uniesco está em app/');
+const MODULO_REPO = readFileSync(`${REPO}/${MODULO_APP}`, 'utf8');
 const md5_servido = md5(Buffer.from(MODULO_TXT));
 const md5_repo = md5(Buffer.from(MODULO_REPO));
 if (md5_servido !== md5_repo) throw new Error('ABORTA: modulo servido ' + md5_servido + ' != repo ' + md5_repo + ' — a pilha não atribui ao código que eu li');
@@ -110,7 +115,7 @@ mkdirSync(PERFIL, { recursive: true });
 
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--remote-debugging-port=' + PORT, '--user-data-dir=' + PERFIL, '--headless=new', '--window-size=' + LARGURAS[0] + ',' + ALTURA, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 let fecho = false;
-const saida = { programa: 'scripts/p73-sonda-timer-piso.mjs', em: new Date().toISOString(), ar: { url: URL_APP, md5: AR_MD5 }, modulo: { url: URL_MODULO, md5_servido, md5_repo, iguais: true, piso_ms: PISO_MS, teto_ms: TETO_MS }, papel: PAPEL, papel_de_controlo: CONTROLO, larguras: LARGURAS, sessoes, leitura_do_codigo: { armador_do_timer: 'schedule -> setTimeout(dispara, PISO)', cancelador: 'clearTimeout no topo do schedule', outros_chamadores_de_schedule: ['media change', 'resize', 'bfr:app-ready', 'bfr:role-change', 'bfr:navigation', 'MutationObserver do corpo'], atribuicao: 'pilha do setTimeout com delay=PISO', ramo_que_nao_chama_createNav: 'pintaSozinho -> paintHighlight' }, resultados: {} };
+const saida = { programa: 'scripts/p73-sonda-timer-piso.mjs', em: new Date().toISOString(), ar: { url: URL_APP, md5: AR_MD5 }, modulo: { url: URL_MODULO, origem_do_repo: MODULO_APP, md5_servido, md5_repo, iguais: md5_servido === md5_repo, piso_ms: PISO_MS, teto_ms: TETO_MS }, papel: PAPEL, papel_de_controlo: CONTROLO, larguras: LARGURAS, sessoes, leitura_do_codigo: { armador_do_timer: 'schedule -> setTimeout(dispara, PISO)', cancelador: 'clearTimeout no topo do schedule', outros_chamadores_de_schedule: ['media change', 'resize', 'bfr:app-ready', 'bfr:role-change', 'bfr:navigation', 'MutationObserver do corpo'], atribuicao: 'pilha do setTimeout com delay=PISO', ramo_que_nao_chama_createNav: 'pintaSozinho -> paintHighlight' }, resultados: {} };
 const abort = (c, m) => { try { spawn('taskkill', ['/pid', String(chrome.pid), '/t', '/f'], { stdio: 'ignore' }); } catch {} if (!fecho) console.log('PAROU: ' + m); if (m === 'fecho normal') { console.log('PAROU: ' + m); process.exit(c); } try { saida.em_parcial = true; saida.INTERROMPIDA = m; writeFileSync(OUT, JSON.stringify(saida, null, 2) + '\n'); } catch {} console.log('registo ' + OUT); process.exit(c); };
 const DEGRAUS = 1 + LARGURAS.length;
 const TETO_GERAL_MS = DEGRAUS * 150000 + 90000;
