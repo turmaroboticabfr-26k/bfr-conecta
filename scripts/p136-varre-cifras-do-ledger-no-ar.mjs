@@ -31,7 +31,16 @@ const d = JSON.parse(readFileSync(join(REPO, DIARIO), 'utf8'));
 const url = d.deploy && d.deploy.url;
 if (!url) throw new Error(`ABORTA: ${DIARIO} nao tem deploy.url`);
 const reg = d.conferencia_no_ar || {};
-if (!reg.md5_agora || !reg.bytes_agora) throw new Error(`ABORTA: ${DIARIO} nao tem conferencia_no_ar.md5_agora/bytes_agora`);
+// Duas grafias do mesmo campo, ambas medidas no disco: os diarios ate a v142 escrevem `md5_agora`/
+// `bytes_agora`; os de a partir da v144 escrevem `shell_md5`/`shell_bytes`. Aceito as duas e imprimo qual
+// li — a identidade e a predicate do portao, nao a memoria de um nome. Nenhuma das duas = aborta.
+const grafia = reg.md5_agora && reg.bytes_agora ? 'md5_agora/bytes_agora'
+  : reg.shell_md5 && reg.shell_bytes ? 'shell_md5/shell_bytes' : '';
+if (!grafia) {
+  throw new Error(`ABORTA: ${DIARIO} nao tem conferencia_no_ar em nenhuma das duas grafias — chaves lidas: ${Object.keys(reg).join(',')}`);
+}
+const md5_do_diario = grafia === 'md5_agora/bytes_agora' ? reg.md5_agora : reg.shell_md5;
+const bytes_do_diario = grafia === 'md5_agora/bytes_agora' ? reg.bytes_agora : reg.shell_bytes;
 
 // 2) apanha o shell sem cache e confere a identidade ANTES de contar
 const r = await fetch(url + '/', { headers: { 'cache-control': 'no-cache' }, cache: 'no-store' });
@@ -41,12 +50,12 @@ const md5 = createHash('md5').update(buf).digest('hex');
 const identidade = {
   diario: DIARIO, versao_registada: diarios[0].v, url_lida_do_diario: url,
   status: r.status, bytes_apanhados: buf.length, md5_apanhado: md5,
-  bytes_registrados_no_diario: reg.bytes_agora, md5_registrado_no_diario: reg.md5_agora,
-  byte_identico_ao_ar_registrado: md5 === reg.md5_agora && buf.length === reg.bytes_agora,
+  bytes_registrados_no_diario: bytes_do_diario, md5_registrado_no_diario: md5_do_diario, grafia_do_campo_lido: grafia,
+  byte_identico_ao_ar_registrado: md5 === md5_do_diario && buf.length === bytes_do_diario,
 };
 if (!identidade.byte_identico_ao_ar_registrado) {
   writeFileSync(OUT, JSON.stringify({ identidade, estado: 'DIVERGE_DO_AR_REGISTRADO — nenhuma cifra contada', em: new Date().toISOString() }, null, 2) + '\n');
-  console.log('DIVERGE: ar apanhado ' + md5 + '/' + buf.length + ' vs registado ' + reg.md5_agora + '/' + reg.bytes_agora);
+  console.log('DIVERGE: ar apanhado ' + md5 + '/' + buf.length + ' vs registado ' + md5_do_diario + '/' + bytes_do_diario);
   process.exit(1);
 }
 

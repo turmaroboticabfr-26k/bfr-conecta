@@ -316,7 +316,7 @@ A auditoria foi contínua e iterativa: cada defeito encontrado foi atribuído po
 - Boot @1280: ~1–2s
 - Cascata de mutações: 0 nós/s no perfil aluno (medido no publicado)
 - Escritor periódico: `navButton` a cada 1,2s, 2 nós/ciclo, candidata pronta (não publicada)
-- 55 MutationObserver estruturais: refactor pendente (não cabe em patch)
+- 56 MutationObserver estruturais (re-contados a 30/11 §SM.109 sobre os bytes servidos da v147, `evidence/p243-ganchos-e-escritores-sm109g.json`; os 55 citados aqui desde 26/11 vinham de 12/11 e nenhuma peça os imprimia): refactor pendente (não cabe em patch)
 
 ---
 
@@ -447,7 +447,7 @@ A auditoria foi contínua e iterativa: cada defeito encontrado foi atribuído po
 
 | # | Item | Descrição |
 |---|---|---|
-| 1 | 55 MutationObserver | Refactor do laço de observação do shell (22 sobre body, 14 sobre appShell) |
+| 1 | 56 MutationObserver | Refactor do laço de observação do shell. Re-contados a 30/11 §SM.109 sobre os bytes servidos da v147 pela peça `p243` (`evidence/p243-ganchos-e-escritores-sm109g.json`): «sobre body» são três leituras medidas e nenhuma é «22» sozinha — **22** pela régua do produtor, **23** pela régua da `p243`, **32** mencionando o body (decompostos em 23 alvos iguais a `document.body` mais 9 condicionais). O pino do shell: **2** ganchos com alvo igual a `appShell` (linhas 12123 e 12721) e **10** com o pino dentro da expressão, **8** dos quais são os condicionais — somar as duas famílias daria 12 onde há 10 sitios. A cifra «55 / 22 / 14» citada aqui desde 26/11 nunca teve instrumento que a imprimisse. |
 | 2 | navButton | Escritor periódico a cada 1,2s, candidata pronta mas não publicada |
 | 3 | Testes automatizados | Harness CDP existe mas não está organizado como suite Playwright/Vitest |
 | 4 | Load testing | Não executado (brief proíbe testes de carga agressivos em produção) |
