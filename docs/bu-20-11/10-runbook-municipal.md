@@ -1595,6 +1595,29 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     entrar no índice: cai a frase desta lista, ou muda um comprimento medido, e o guard volta a dar vermelho por
     nome.
 
+11. **O script de mint do SM.103 (chip da PEN-33), declarado com frase e fora do índice.** A varredura de `30/11`
+    (`evidence/p125-portadores-fora-do-indice-21-11-sm104.json`, vermelho preservado: 253 candidatos, 120 lidos,
+    1 portador não declarado) deixou a descoberto um nome só: `scripts/sm103-mint-edsup-30-11.mjs`. O casamento é
+    único e medido no registo — classe `jwt`, 1 ocorrência de 153 caracteres — e o campo que o padrão casa é o
+    rótulo `apikey`, que carrega a chave anon do projeto. O ficheiro é ferramenta de operação, não
+    produto: corre em nó local, gera as senhas em runtime e grava os tokens só em ficheiro fora do repo. A chave
+    anon foi decodificada uma vez só para ler as claims (papel `anon`, emissor do projeto de demonstração, sem
+    ref na claims) e nunca impressa; não existe em nenhum ficheiro versionado nem em outro ficheiro fora do índice.
+    A decisão é a mesma doutrina da lista 9: **o script de mint do SM.103 carrega a chave anon numa linha e fica
+    fora do índice com a frase** — declaração aqui, não assinatura nas excepções do emissor, e o ficheiro continua
+    sem `add`. Se um dia entrar no índice, tem de o fazer assinado na lista de excepções do `portao-indice.mjs`;
+    se esta frase cair, o guard volta a chamar-lhe esquecimento.
+
+12. **A terceira cobertura do guard dos portadores, e a dependência que ela cria.** O bloco de higiene de `30/11`
+    no `.gitignore` (a porta ainda por aceitar) esconde do sweep sete nomes declarados na lista 9 — medido por
+    `git check-ignore -v`: `evidence/.*` na linha 221, `evidence/ah2-*` na 225, `evidence/sm7-*` na 232 e
+    `evidence/ANTERIOR-*` na 233. Para o guard isso não é apodrecimento: o sweep é «o que um add amplo levaria»,
+    e um nome que uma regra nomeada esconde já não é levado por ele. O `p125` passou a medir a regra por
+    `git check-ignore -v` e regista-a como `fonte:linha:padrao` — nunca presume que o valor escondido é
+    inofensivo. Efeito colateral declarado: com o bloco por aceitar, o guard depende dele; se o bloco for
+    rejeitado ou revertido, os sete voltam ao sweep e o guard dá vermelho **por nome** até as frases da lista 9
+    voltarem a valer como cobertura — envelhecimento honesto, não surpresa.
+
 
 ## 6 · Índice das peças nomeadas
 

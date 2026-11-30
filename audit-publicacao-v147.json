@@ -1,0 +1,111 @@
+{
+  "version": "v147",
+  "data": "2026-11-30T07:14:37.170Z",
+  "ok_literal": "1",
+  "nota_do_ok": "a resposta «1» a folha da porta de 30/11 escolheu a opcao «Publicar a v147 agora»; este ficheiro registra so esse acto",
+  "escopo_do_ok": "só a publicação (deploy) da candidata v147 (renome mecanico BFR->UNIESCO sobre os bytes da v146)",
+  "tarefa": "SM.104: o dono decidiu que «uniesco é o nome original agora» e escolheu o renome completo do codigo; a v147 leva ao ar a marca nova em nome, meta, og, manifest, service worker e nomes de activos, sem outra mudanca funcional",
+  "porque_esta_versao": "as tres provas locais fecharam antes do deploy: o p230 certificou o bundle (23/0), o p231 provou a pagina renderizada com toda a ocorrencia residual classificada (3/0, outro=0) e o p232 censou a familia em maiusculas que o p229 nunca cobriu (158 camel-maiusculo, 0 sem classe) — essa fica como porta aberta para uma v148 de codigo se o dono quiser",
+  "origem_dos_numeros": "registos p230 (sm104g), p206 ar antes (sm104k), p231 (sm104h), stdout do wrangler (sm104l) e p206 pos-deploy vermelho (sm104m) em evidence/ + audit-publicacao-v146.json; nada copiado da conversa",
+  "deploy": {
+    "worker": "bfr-conecta",
+    "conta": "turmaroboticabfr@gmail.com",
+    "version_id": "982516cc-33a9-4041-afc6-bf27a484535b",
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "assets_novos": [
+      "uniesco-responsive-presentation.js",
+      "uniesco-teacher-arrivals.js",
+      "uniesco-teacher-audit.js"
+    ],
+    "assets_renomeados_por_conteudo": [
+      "uniesco-app-logo.png"
+    ],
+    "reversao": "wrangler deploy a partir de worker-deploy-v146-cracha-uniesco devolve o ar a v146 (worker df77a79f8bef61607eec3590079d7e34, shell 8bc99dc66231e338fe272a9129aef57a, etiqueta do sw bfr-conecta-v146)"
+  },
+  "bundle": {
+    "workerMd5": "107bbaf5ffc97ea6d14dea3b267cb9a5",
+    "workerBytes": 3669537,
+    "htmlMd5": "89b945ce283359b295f4a30d2d23a413",
+    "htmlBytes": 3604318,
+    "swMd5": "17faa51b02fb3646f909cbdb8388a158",
+    "swBytes": 5246,
+    "cascaMd5": "88fe3409ff20394e184f8aa8e41bb6a3",
+    "cascaBytes": 53924,
+    "cacheLabel": "uniesco-conecta-v147",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "deltaHtmlCru": 46460,
+    "deltaSwCru": 36,
+    "deltaCascaCru": 1404,
+    "deltaWorkerCodificado": 46496
+  },
+  "conferencia_no_ar": {
+    "shell_md5": "89b945ce283359b295f4a30d2d23a413",
+    "shell_bytes": 3604318,
+    "versao": "982516cc-33a9-4041-afc6-bf27a484535b",
+    "og_site_name": "UNIESCO",
+    "residuo_da_marca_antiga_no_shell": {
+      "tokens_minusculos_total": 159,
+      "classes": {
+        "dentro_do_host_de_infra": 4,
+        "identificador_snake_case": 112,
+        "global_do_codigo": 43,
+        "outro": 0
+      }
+    },
+    "manifest": {
+      "http": 200,
+      "bytes": 626,
+      "md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+      "igual_ao_que_os_dois_registos_do_p206_serviam": true
+    },
+    "icones": {
+      "uniesco-icon-192.png": "200/21725/114493b1",
+      "uniesco-icon-180.png": "200/19789/03e9ef9f"
+    },
+    "sw": {
+      "caminho": "/sw-v4.js?v=45",
+      "http": 200,
+      "bytes": 5246,
+      "md5": "17faa51b02fb3646f909cbdb8388a158",
+      "etiqueta": "uniesco-conecta-v147"
+    },
+    "js_renomeados": {
+      "uniesco-responsive-presentation.js": "200/53924/88fe3409ff20394e184f8aa8e41bb6a3",
+      "uniesco-teacher-arrivals.js": "200/14059/3db87d4ca758cee0115c4d004e6cc78e",
+      "uniesco-teacher-audit.js": "200/3590/e89517787354ac67340641db7c689e5a"
+    },
+    "js_antigos": {
+      "bfr-responsive-presentation.js": "404/9e076f58",
+      "bfr-teacher-arrivals.js": "404/9e076f58",
+      "bfr-teacher-audit.js": "404/9e076f58"
+    }
+  },
+  "portoes": {
+    "C1_a_shell_servida_e_a_candidata_que_o_p230_certificou_e_ja_nao_e_a_de_antes": true,
+    "C2_o_sw_servido_bate_com_o_embed_certificado_e_a_etiqueta_e_a_nova_uma_so_vez": true,
+    "C3_os_tres_js_renomeados_sao_servidos_do_bundle_e_os_nomes_antigos_ja_nao_servem_js": true,
+    "C4_manifesto_e_icones_servidos_nao_mudaram_um_byte": true,
+    "C5_o_stdout_do_wrangler_bate_com_a_previsao_do_p230": true,
+    "C6_a_conta_de_assets_fecha_e_o_png_renomeado_sobe_por_conteudo_identico": true,
+    "C7_a_realidade_bate_com_o_que_o_p230_previu_que_mudava": true,
+    "C8_o_ar_serve_byte_a_byte_a_pagina_que_o_p231_provou_localmente": true,
+    "C9_o_registo_vermelho_do_p206_mede_a_v147_e_o_rotulo_v146_dele_e_do_diario_nao_do_ar": true
+  },
+  "o_que_este_deploy_muda_para_um_usuario_real": [
+    "o nome visivel do produto: a shell servida mostra UNIESCO no titulo e na meta og, e o manifest diz UNIESCO",
+    "os nomes dos ficheiros publicos: os tres js e o logo passaram de bfr-* para uniesco-*; ligacoes antigas a esses ficheiros deixam de ser servidas como js",
+    "a etiqueta do cache mudou de bfr-conecta-v146 para uniesco-conecta-v147, por isso um navegador instalado revalida a shell"
+  ],
+  "o_que_este_diario_nao_autoriza": [
+    "nenhum push",
+    "nenhum DDL/DML/grants",
+    "nenhuma rotacao ou mint de credenciais",
+    "nenhuma nova publicacao",
+    "nenhum renome da familia em MAIUSCULAS (158 camel-maiusculo, registo p232) nem dos 112 identificadores snake da base"
+  ],
+  "estado_do_remoto_medido_agora": {
+    "linha_do_status": "## main...origin/main",
+    "entradas_por_commitarem": 114,
+    "nota": "lido de git status -sb no instante da escrita; este ficheiro nao toca no git"
+  }
+}

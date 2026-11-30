@@ -1,0 +1,267 @@
+{
+  "veredito": "P231_PROVA_LOCAL_OK 3/0",
+  "em": "2026-11-30T07:00:00.801Z",
+  "sufixo": "sm104h",
+  "programa": "scripts/p231-confere-local-v147.mjs",
+  "emissor_bytes": 9790,
+  "emissor_md5": "ebe00ef15a4ca0edf0e3dea84823e9d0",
+  "publicado": false,
+  "fonte_do_servidor": "evidence/p231-servidor-v147-sm104h.json",
+  "log": "evidence/p231-pedidos-v147-sm104h.jsonl",
+  "medida_do_browser": "evidence/p231-medida-browser-v147-sm104h.json",
+  "o_que_prova": "que o bundle v147, servido do disco, entrega a shell certificada e que o browser a renderiza com a marca nova; e que cada ocorrencia em MINUSCULAS da marca antiga no HTML tem classe nomeada — nada fica sem nome (a familia em maiusculas e medida a parte pelo p232)",
+  "o_que_NAO_prova": "o comportamento no ar depois do deploy (pos-deploy), nem o service worker local (e virtual do worker e falha aqui por construcao), nem as rotas autenticadas, nem a familia em MAIUSCULAS da marca antiga (p232)",
+  "classes_residuais": {
+    "dentro_do_host_de_infra": 4,
+    "identificador_snake_case": 112,
+    "global_do_codigo": 43,
+    "outro": 0
+  },
+  "nomes_no_banco": [
+    "bfr_boletim_componente",
+    "bfr_confirm_school_calendar",
+    "bfr_coordination_messages",
+    "bfr_coordination_threads",
+    "bfr_correct_grade",
+    "bfr_create_school_meeting",
+    "bfr_create_targeted_announcement",
+    "bfr_get_student_photo_path",
+    "bfr_grade_audit",
+    "bfr_grading_rules",
+    "bfr_is_municipal_authority",
+    "bfr_lesson_attendance",
+    "bfr_lesson_attendance_audit",
+    "bfr_list_staff_birthdays",
+    "bfr_municipal_access_grants",
+    "bfr_municipal_audit",
+    "bfr_municipal_distribuicao_por_zona",
+    "bfr_municipal_municipio_totais",
+    "bfr_resolve_communication_recipients",
+    "bfr_schedule_entries",
+    "bfr_schedule_versions",
+    "bfr_school_calendar_days",
+    "bfr_school_calendar_month_targets",
+    "bfr_school_shift_settings",
+    "bfr_set_staff_birthday",
+    "bfr_specialized_audit_log",
+    "bfr_teacher_",
+    "bfr_teacher_class_subjects",
+    "bfr_teacher_content",
+    "bfr_teacher_context",
+    "bfr_teacher_diary",
+    "bfr_teacher_directory",
+    "bfr_teacher_events",
+    "bfr_teacher_lesson_gate_evidence",
+    "bfr_teacher_plans",
+    "bfr_update_school_meeting"
+  ],
+  "globais_do_codigo": [
+    "bfrAeeOpsChannel",
+    "bfrCoordinationRealtime",
+    "bfrDirectionOperationsWrapped",
+    "bfrFamilyScope",
+    "bfrForegroundPush",
+    "bfrMultiprofessionalChannel",
+    "bfrMultiprofessionalReturnsChannel",
+    "bfrMultiprofessionalTabWatcher",
+    "bfrNavTopTimer",
+    "bfrOccurrenceChannelBridge",
+    "bfrParentAttentionHook",
+    "bfrParentNavigationV2",
+    "bfrPortalContentInteractions",
+    "bfrPortalWindowNav",
+    "bfrPsychologyChannel",
+    "bfrReadingIntegration",
+    "bfrSchoolGamesWindowNav",
+    "bfrSupportOpsChannel",
+    "bfrUnifiedCatalog"
+  ],
+  "pedidos": 10,
+  "os_404": [
+    {
+      "caminho": "/sw-v4.js?v=45",
+      "classe": "sw_virtual_do_worker"
+    },
+    {
+      "caminho": "/cdn-cgi/rum?",
+      "classe": "beacon_da_borda_cloudflare"
+    }
+  ],
+  "browser": {
+    "titulo": "UNIESCO | Escola Benício Ferreira Reis",
+    "og": "UNIESCO",
+    "sw_api": true,
+    "sw_controlador": false
+  },
+  "portoes": {
+    "c1_o_servidor_serviu_o_embed_do_bundle_certificado": {
+      "passou": true,
+      "detalhe": {
+        "servidor": {
+          "bytes": 3604318,
+          "md5": "89b945ce283359b295f4a30d2d23a413"
+        },
+        "certidao_p230": {
+          "htmlMd5": "89b945ce283359b295f4a30d2d23a413",
+          "htmlBytes": 3604318
+        }
+      }
+    },
+    "c2_o_log_mostra_raiz_certa_activos_do_public_e_404_so_nas_classes_nomeadas": {
+      "passou": true,
+      "detalhe": {
+        "pedidos": 10,
+        "raiz": 2,
+        "activos_200": 6,
+        "activos_fora_do_mapa": [],
+        "os_404": [
+          "/sw-v4.js?v=45",
+          "/cdn-cgi/rum?"
+        ],
+        "classes_404": [
+          "sw_virtual_do_worker",
+          "beacon_da_borda_cloudflare"
+        ],
+        "js_novos_pedidos": [
+          "uniesco-responsive-presentation.js",
+          "uniesco-teacher-arrivals.js",
+          "uniesco-teacher-audit.js"
+        ],
+        "pedidos_com_marca_antiga_no_caminho": []
+      }
+    },
+    "c3_a_pagina_renderiza_a_marca_nova_e_toda_a_ocorrencia_residual_tem_classe": {
+      "passou": true,
+      "detalhe": {
+        "titulo": "UNIESCO | Escola Benício Ferreira Reis",
+        "og": "UNIESCO",
+        "readyState": "complete",
+        "token_total_no_browser": 159,
+        "ocorrencias_no_embed": 159,
+        "classes": {
+          "dentro_do_host_de_infra": 4,
+          "identificador_snake_case": 112,
+          "global_do_codigo": 43,
+          "outro": 0
+        },
+        "soma_classes": 159,
+        "nomes_no_banco": [
+          "bfr_boletim_componente",
+          "bfr_confirm_school_calendar",
+          "bfr_coordination_messages",
+          "bfr_coordination_threads",
+          "bfr_correct_grade",
+          "bfr_create_school_meeting",
+          "bfr_create_targeted_announcement",
+          "bfr_get_student_photo_path",
+          "bfr_grade_audit",
+          "bfr_grading_rules",
+          "bfr_is_municipal_authority",
+          "bfr_lesson_attendance",
+          "bfr_lesson_attendance_audit",
+          "bfr_list_staff_birthdays",
+          "bfr_municipal_access_grants",
+          "bfr_municipal_audit",
+          "bfr_municipal_distribuicao_por_zona",
+          "bfr_municipal_municipio_totais",
+          "bfr_resolve_communication_recipients",
+          "bfr_schedule_entries",
+          "bfr_schedule_versions",
+          "bfr_school_calendar_days",
+          "bfr_school_calendar_month_targets",
+          "bfr_school_shift_settings",
+          "bfr_set_staff_birthday",
+          "bfr_specialized_audit_log",
+          "bfr_teacher_",
+          "bfr_teacher_class_subjects",
+          "bfr_teacher_content",
+          "bfr_teacher_context",
+          "bfr_teacher_diary",
+          "bfr_teacher_directory",
+          "bfr_teacher_events",
+          "bfr_teacher_lesson_gate_evidence",
+          "bfr_teacher_plans",
+          "bfr_update_school_meeting"
+        ],
+        "globais_do_codigo": [
+          "bfrAeeOpsChannel",
+          "bfrCoordinationRealtime",
+          "bfrDirectionOperationsWrapped",
+          "bfrFamilyScope",
+          "bfrForegroundPush",
+          "bfrMultiprofessionalChannel",
+          "bfrMultiprofessionalReturnsChannel",
+          "bfrMultiprofessionalTabWatcher",
+          "bfrNavTopTimer",
+          "bfrOccurrenceChannelBridge",
+          "bfrParentAttentionHook",
+          "bfrParentNavigationV2",
+          "bfrPortalContentInteractions",
+          "bfrPortalWindowNav",
+          "bfrPsychologyChannel",
+          "bfrReadingIntegration",
+          "bfrSchoolGamesWindowNav",
+          "bfrSupportOpsChannel",
+          "bfrUnifiedCatalog"
+        ],
+        "amostras_outro": [],
+        "js_novos_carregados": [
+          "uniesco-responsive-presentation.js",
+          "uniesco-teacher-arrivals.js",
+          "uniesco-teacher-audit.js"
+        ],
+        "recursos": [
+          {
+            "name": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap",
+            "transferSize": 0,
+            "duration": 2
+          },
+          {
+            "name": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js",
+            "transferSize": 0,
+            "duration": 2
+          },
+          {
+            "name": "uniesco-app-logo.png",
+            "transferSize": 253179,
+            "duration": 4
+          },
+          {
+            "name": "https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495",
+            "transferSize": 0,
+            "duration": 1
+          },
+          {
+            "name": "uniesco-responsive-presentation.js?v=14",
+            "transferSize": 54224,
+            "duration": 4
+          },
+          {
+            "name": "uniesco-teacher-arrivals.js?v=2",
+            "transferSize": 14359,
+            "duration": 6
+          },
+          {
+            "name": "uniesco-teacher-audit.js?v=1",
+            "transferSize": 3890,
+            "duration": 7
+          },
+          {
+            "name": "lia-avatar.png",
+            "transferSize": 1736766,
+            "duration": 7
+          },
+          {
+            "name": "cdn-cgi/rum?",
+            "transferSize": 314,
+            "duration": 5
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "ok": 3,
+    "falha": 0
+  }
+}

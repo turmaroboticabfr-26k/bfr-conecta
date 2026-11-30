@@ -14,6 +14,11 @@
 // Regras: so leitura. 0 deploy, 0 publicacao, 0 escrita no banco, 0 byte de produto. Escrita unica em
 // evidence/p206-*.json. O sufixo e obrigatorio: sem P206_SUF a peca aborta, porque um nome lembrado e o
 // mesmo defeito do campo lembrado.
+//
+// (29/11) A directoria publicada era composta como 'worker-deploy-' + versao + '-uniesco', e a v146 vive em
+// 'worker-deploy-v146-cracha-uniesco' — a corrida sm104c abortou la. A resolucao passou a ser medida: o
+// bundle.workerMd5 que o diario registou escolhe as candidatas, e a assinatura do conteudo publico exige que
+// todas tenham os MESMOS bytes — assim a escolha do nome nao pode mudar o R4. Se diferirem, aborta.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -30,6 +35,19 @@ if (existsSync(EV)) throw new Error('ABORTA: ' + EV + ' existe — use outro suf
 const md5 = (b) => createHash('md5').update(Buffer.isBuffer(b) ? b : Buffer.from(String(b))).digest('hex');
 const B = (s) => Buffer.byteLength(s);
 const n = (t, x) => String(t).split(x).length - 1;
+
+// Identidade de conteudo de uma pasta publicada: lista ordenada caminho:md5:bytes, hasheada uma vez. Serve a
+// resolucao da directoria publicada: duas directorias com a mesma assinatura sao o mesmo ar, seja qual for o nome.
+const listaRecursiva = (base, pre) => {
+  const saida = [];
+  for (const e of readdirSync(base, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    const rel = pre ? pre + '/' + e.name : e.name;
+    if (e.isDirectory()) saida.push.apply(saida, listaRecursiva(base + '/' + e.name, rel));
+    else { const b = readFileSync(base + '/' + e.name); saida.push(rel + ':' + md5(b) + ':' + b.length); }
+  }
+  return saida;
+};
+const assinaturaPublica = (dir) => md5(listaRecursiva(dir, '').join('\n'));
 
 // ------- extractores, escritos uma so vez: o mesmo codigo serve o ar, a directora e o fixture
 const refsLocais = (html) => [...String(html).matchAll(/<link[^>]*rel="(manifest|icon|apple-touch-icon)"[^>]*href="([^"]+)"[^>]*>/g)]
@@ -118,11 +136,21 @@ const main = async () => {
   checa('R1', REGRAS.R1_a_url_e_as_reguas_sao_lidas_do_diario_de_publicacao_mais_novo({ diario: DIARIO, url, versao_do_diario: D.version, md5_do_diario: md5Diario, bytes_do_diario: bytesDiario }));
   if (!url || !md5Diario || !bytesDiario) throw new Error('ABORTA: o diario ' + DIARIO + ' nao declara deploy.url com conferencia_no_ar.shell_md5/shell_bytes — a identidade do ar tem de ser lida (campos do topo: ' + Object.keys(D).join(',') + ')');
   const base = url.replace(/\/+$/, '');
-  const DIR_PUBLICADA = 'worker-deploy-' + D.version + '-uniesco';
+  // A directoria publicada nao se compoe de memoria: resolve-se pelo worker que o diario diz ter publicado,
+  // e exige-se que todas as candidatas tenham o MESMO conteudo publico — se tiverem, o nome nao muda o R4;
+  // se nao tiverem, aborta em vez de escolher uma.
+  const workerDoDiario = (D.bundle && D.bundle.workerMd5) || null;
+  if (typeof workerDoDiario !== 'string' || !/^[0-9a-f]{32}$/.test(workerDoDiario)) throw new Error('ABORTA: o diario ' + DIARIO + ' nao declara bundle.workerMd5 — a directoria publicada resolve-se pelo worker publicado, nunca por um nome composto (chaves do bundle: ' + Object.keys(D.bundle || {}).join(',') + ')');
+  const pref = 'worker-deploy-' + D.version;
+  const dirsDaVersao = readdirSync(REPO).filter((f) => (f === pref || f.startsWith(pref + '-')) && statSync(REPO + '/' + f).isDirectory() && existsSync(REPO + '/' + f + '/public') && existsSync(REPO + '/' + f + '/worker.mjs'));
+  const comWorkerDoDiario = dirsDaVersao.filter((f) => md5(readFileSync(REPO + '/' + f + '/worker.mjs')) === workerDoDiario);
+  if (comWorkerDoDiario.length < 1) throw new Error('ABORTA: nenhuma de ' + dirsDaVersao.length + ' directorias ' + pref + '* tem worker.mjs com o md5 que o diario registou (' + workerDoDiario + ') — o ar publicado nao se compara com uma pasta que nao o gerou');
+  const assinaturas = new Set(comWorkerDoDiario.map((f) => assinaturaPublica(REPO + '/' + f + '/public')));
+  if (assinaturas.size !== 1) throw new Error('ABORTA: ' + comWorkerDoDiario.length + ' directorias com o worker do diario tem conteudos publicos DIFERENTES (' + comWorkerDoDiario.join(', ') + ') — a directoria publicada nao se escolhe por nome');
+  const DIR_PUBLICADA = comWorkerDoDiario.slice().sort()[0];
   const candidatas = readdirSync(REPO).filter((f) => f.startsWith('bfr-candidata-' + D.version) && statSync(REPO + '/' + f).isDirectory());
   if (candidatas.length !== 1) throw new Error('ABORTA: ' + candidatas.length + ' directorias comecam por bfr-candidata-' + D.version + ' — a rota da candidata so pode ser medida contra uma, nunca contra um nome lembrado');
   const DIR_CANDIDATA = candidatas[0];
-  if (!existsSync(REPO + '/' + DIR_PUBLICADA + '/public')) throw new Error('ABORTA: ' + DIR_PUBLICADA + '/public nao esta em disco — nao posso comparar o ar com uma directora que nao existe');
 
   const get = async (p) => {
     const r = await fetch(base + p, { headers: { 'Cache-Control': 'no-cache' }, cache: 'no-store' });
@@ -260,6 +288,7 @@ const main = async () => {
     pergunta: 'o que a shell servida promete contra o que o ar realmente devolve — medido por HTTP, nao por existsSync numa pasta de candidata',
     origem_das_reguas: { diario: DIARIO, url_do_campo: 'deploy.url', hash_do_campo: 'conferencia_no_ar.shell_md5', manifest_do_diario: manifestoDoDiario },
     url: base, versao_no_ar: D.version,
+    directoria_publicada: { nome: DIR_PUBLICADA, candidatas_com_o_worker_do_diario: comWorkerDoDiario, assinatura_do_conteudo_publico: assinaturas.values().next().value },
     shell: { status: shell.status, bytes: shell.bytes, md5: shell.md5, theme_color: tema, og_site_name: og.presente ? og.valor : null },
     manifesto_servido: { status: man.status, bytes: man.bytes, md5: man.md5, name: manJson.name, short_name: manJson.short_name, theme_color: manJson.theme_color, id: manJson.id, icons: Array.isArray(manJson.icons) ? manJson.icons.length : 0 },
     activos_no_ar: noAr,
@@ -271,6 +300,7 @@ const main = async () => {
       'o hash da shell servida bate com o que o diario de publicacao conferiu',
       'o manifesto servido devolve name, short_name, theme_color e id lidos do JSON servido',
       'os bytes de cada activo do ar batem com os do directorio publicado',
+      'a directoria publicada foi resolvida pelo bundle.workerMd5 do diario e pela assinatura do conteudo publico — nunca por um nome composto',
       'as duas rotas (ar e directora da candidata) ficam como listas separadas, com a divergencia em lista propria',
     ],
     o_que_NAO_prova: [

@@ -63,6 +63,11 @@ const DECLARADOS = [
   { arquivo: 'evidence/p220-cracha-no-browser-cracha6-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'evidence/p220-cracha-no-browser-cracha7-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'scripts/p218-deriva-v146-cracha.mjs', a_prosa_diz: 'o casamento do gerador é trecho de programa da linha do aborto' },
+  // O script de mint do SM.103 (rótulo do chip da PEN-33): ferramenta de operação, não produto. Carrega a chave
+  // anon do projeto numa linha — o casamento é a classe `jwt`, 153 caracteres, decodificada uma vez só para ler
+  // as claims (papel e emissor), nunca impressa. Gera senhas em runtime e grava tokens só em ficheiro fora do
+  // repo; fica fora do índice pela frase do runbook, não assinado nas exceções do emissor.
+  { arquivo: 'scripts/sm103-mint-edsup-30-11.mjs', a_prosa_diz: 'o script de mint do SM.103 carrega a chave anon numa linha e fica fora do índice com a frase' },
 ];
 
 const git = (args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8' });
@@ -72,6 +77,15 @@ const noIndice = new Set(git(['-c', 'core.quotePath=false', 'ls-files']).split(/
 const naoVersionados = git(['-c', 'core.quotePath=false', 'ls-files', '--others', '--exclude-standard']).split(/\r?\n/).filter(Boolean);
 const modificados = git(['-c', 'core.quotePath=false', 'diff', '--name-only']).split(/\r?\n/).filter(Boolean);
 const varridos = [...new Set([...naoVersionados, ...modificados])].sort();
+// A terceira cobertura, medida: um declarado que continua fora do índice mas que uma regra do `.gitignore`
+// passou a esconder do sweep. O sweep é «o que um add amplo levaria», e um nome ignorado por regra já não é
+// levado por ele; a decisão que o mantém fora passa a ser a regra — que aqui se nomeia `fonte:linha:padrao`,
+// nunca se presume inofensiva. Corrida `sm104`: sete declarados da ronda de 21/11 passaram a cobertos pelo bloco
+// novo do `.gitignore` (a porta de higiene de 30/11), e a régua antiga chamava-lhes apodrecimento.
+const regraDeIgnorado = (arq) => {
+  try { return execFileSync('git', ['check-ignore', '-v', '--', arq], { cwd: REPO, encoding: 'utf8' }).trim() || null; }
+  catch { return null; }
+};
 
 const md5 = (b) => createHash('md5').update(b).digest('hex');
 // O conjunto varrido persiste-se a si mesmo e nao apenas a sua contagem. No §SM.98, T6, duas corridas desta peca
@@ -120,11 +134,14 @@ const semDeclaracao = portadores.filter((p) => !DECLARADOS.some((d) => d.arquivo
 const fichasDeclaradas = DECLARADOS.map((d) => {
   const p = portadores.find((x) => x.arquivo === d.arquivo);
   const noIndiceAinda = !noIndice.has(d.arquivo);
+  const regra = regraDeIgnorado(d.arquivo);
   return { arquivo: d.arquivo, existe_em_disco: existsSync(join(REPO, d.arquivo)), continua_fora_do_indice: noIndiceAinda,
-    continua_no_sweep: !!p, assinado_no_emissor_se_entrou: excecoesDoEmissor.includes(d.arquivo), frase_no_corpus: fraseNoRunbook(d.a_prosa_diz) };
+    continua_no_sweep: !!p, coberto_por_regra_de_ignorado: regra !== null, regra_de_ignorado: regra,
+    assinado_no_emissor_se_entrou: excecoesDoEmissor.includes(d.arquivo), frase_no_corpus: fraseNoRunbook(d.a_prosa_diz) };
 });
 const declaradosRuins = fichasDeclaradas.filter((f) => !f.existe_em_disco || !f.frase_no_corpus
-  || (!(f.continua_fora_do_indice) && !f.assinado_no_emissor_se_entrou) || (f.continua_fora_do_indice && !f.continua_no_sweep));
+  || (!(f.continua_fora_do_indice) && !f.assinado_no_emissor_se_entrou)
+  || (f.continua_fora_do_indice && !f.continua_no_sweep && !f.coberto_por_regra_de_ignorado));
 
 // O fixture compõe-se em tempo de execução: escrever o literal no próprio instrumento faria do verificador o
 // ofensor que ele procura (a varredura do índice e esta varredura leem este ficheiro).
@@ -133,6 +150,11 @@ const VALOR = 'x'.repeat(12);
 const FIX_POSITIVO = ROTULO + '=' + '"' + VALOR + '"';
 const FIX_NEGATIVO = 'contagem_de_linhas=' + '"' + VALOR + '"';
 const FIX_JWT = 'eyJ' + 'A'.repeat(12) + '.' + 'B'.repeat(12) + '.' + 'C'.repeat(8);
+// Os dois nomes do fixture da terceira cobertura foram medidos com `git check-ignore -v` antes de entrarem aqui:
+// um dispara na regra versionada `*-fixtures.json` (linha 20 do `.gitignore`) e o outro nome não é ignorado por
+// regra nenhuma. Nenhum dos dois existe em disco — o portão mede só as duas classes de caminho.
+const FIX_IGNORADO = 'evidence/prova-p125-fixtures.json';
+const FIX_NAO_IGNORADO = 'evidence/prova-p125-sem-regra.txt';
 
 const falhas = [];
 const portoes = [];
@@ -148,6 +170,13 @@ gate('a_sonda_de_credencial_dispara_no_fixture_e_chumba_no_contrario',
   [new RegExp(P.senha.RE.source, 'g').test(FIX_POSITIVO), new RegExp(P.senha.RE.source, 'g').test(FIX_NEGATIVO),
     new RegExp(P.jwt.RE.source, 'g').test(FIX_JWT), varridos.length > 0],
   [true, false, true, true]);
+gate('a_regra_de_ignorado_le_a_fonte_e_distingue_as_duas_classes', [
+  regraDeIgnorado(FIX_IGNORADO) !== null,
+  regraDeIgnorado(FIX_NAO_IGNORADO) === null,
+  (regraDeIgnorado(FIX_IGNORADO) || '').includes('.gitignore'),
+  existsSync(join(REPO, FIX_IGNORADO)) === false,
+  existsSync(join(REPO, FIX_NAO_IGNORADO)) === false,
+], [true, true, true, true, true]);
 gate('nenhum_portador_do_sweep_fica_sem_declaracao', semDeclaracao.map((p) => p.arquivo), []);
 gate('cada_declarado_continua_em_disco_fora_do_indice_e_com_a_frase', declaradosRuins.map((f) => f.arquivo), []);
 // A régua de conjunto, não a da soma: um portador pode esconder-se se o sweep só vir uma das duas fontes, por
@@ -165,22 +194,36 @@ gate('a_varredura_e_a_uniao_das_duas_fontes_do_add_amplo',
 // Ficaram duas réguas, uma por classe, cada uma com o seu positivo, mais uma prova de que a primeira ainda morde.
 const declaradosForaDoIndice = DECLARADOS.filter((d) => !noIndice.has(d.arquivo));
 const declaradosNoSweep = DECLARADOS.filter((d) => portadores.some((p) => p.arquivo === d.arquivo));
+// A cobertura do declarado tem duas formas medidas: varrido (com declaração) ou escondido por regra nomeada do
+// `.gitignore`. A corrida `sm104b` é a primeira em que a segunda forma tem membros.
+const declaradosCobertos = DECLARADOS.filter((d) => portadores.some((p) => p.arquivo === d.arquivo) || regraDeIgnorado(d.arquivo) !== null);
+const declaradosForaSemCobertura = declaradosForaDoIndice.filter((d) => !portadores.some((p) => p.arquivo === d.arquivo) && regraDeIgnorado(d.arquivo) === null);
 gate('cada_declaracao_fora_do_indice_continua_a_ser_varrida',
-  declaradosForaDoIndice.filter((d) => !portadores.some((p) => p.arquivo === d.arquivo)).map((d) => d.arquivo), []);
+  declaradosForaSemCobertura.map((d) => d.arquivo), []);
 // Os dentes deixaram de depender da posição na lista: a cara antiga usava `slice(1)` e só mordia se o primeiro
 // item da lista cobrisse um varrido, e depois desta ronda o primeiro item já não cobria. Agora cada declaração
 // que cobre um varrido tem de ser a única razão de algum varrido estar coberto, ou a lista de não-dentes enche.
 gate('o_portao_tem_dentes_se_a_declaracao_for_apagada',
   declaradosNoSweep.filter((d) => portadores.filter((p) => DECLARADOS.some((x) => x !== d && x.arquivo === p.arquivo)).length
     === portadores.length).map((d) => d.arquivo), []);
-gate('as_duas_classes_de_declaracao_tem_membros', [declaradosForaDoIndice.length > 0, declaradosNoSweep.length > 0], [true, true]);
-// E a prova de que a régua nova ainda morde, sem tocar no mundo: um nome declarado que continua fora do índice e
-// não está no sweep tem de aparecer na lista. Sem esta cara, o verde de `0` poderia ser o verde duma régua cega.
+// A segunda face era `declaradosNoSweep.length > 0` e envelheceu com a terceira cobertura: quando o bloco de
+// higiene esconde do sweep todas as declarações que continuam fora do índice, a classe «varrida» pode ficar
+// legitimamente vazia — o que tem de ter membros é a cobertura, em qualquer das duas formas medidas.
+gate('as_duas_classes_de_declaracao_tem_membros', [declaradosForaDoIndice.length > 0, declaradosCobertos.length > 0], [true, true]);
+// E a prova de que a régua nova ainda morde, sem tocar no mundo: a mesma prédica aplicada a um nome inventado
+// tem de o apanhar, e o número de presas tem de ser exactamente o medido mais uma. A constante `=== 1` da
+// primeira versão era uma régua que se recusava a acompanhar o medido (com sete fora do sweep nunca teria
+// positivo), e por isso o esperado deriva-se agora da própria lista.
 const nomeInventadoFora = 'nome-declarado-que-o-sweep-nao-ve.md';
-const mordeAReguaNova = declaradosForaDoIndice.length > 0
-  && declaradosForaDoIndice.concat([{ arquivo: nomeInventadoFora }]).filter((d) => !noIndice.has(d.arquivo)
-    && !portadores.some((p) => p.arquivo === d.arquivo)).length === 1;
-gate('a_regua_nova_morde_num_nome_fora_do_sweep', [mordeAReguaNova, noIndice.has(nomeInventadoFora), existsSync(join(REPO, nomeInventadoFora))], [true, false, false]);
+const foraSemCobertura = (d) => !noIndice.has(d.arquivo) && !portadores.some((p) => p.arquivo === d.arquivo) && regraDeIgnorado(d.arquivo) === null;
+const presasDaRegua = declaradosForaDoIndice.concat([{ arquivo: nomeInventadoFora }]).filter(foraSemCobertura);
+gate('a_regua_nova_morde_num_nome_fora_do_sweep', [
+  presasDaRegua.length === declaradosForaSemCobertura.length + 1,
+  presasDaRegua.some((d) => d.arquivo === nomeInventadoFora),
+  declaradosForaSemCobertura.every((d) => presasDaRegua.some((x) => x.arquivo === d.arquivo)),
+  noIndice.has(nomeInventadoFora),
+  existsSync(join(REPO, nomeInventadoFora)),
+], [true, true, true, false, false]);
 
 const listaSemUltimo = varridos.slice(0, -1);
 const listaInvertida = varridos.slice().reverse();
@@ -207,6 +250,7 @@ const saida = {
   emissor: { arquivo: EMISSOR, bytes: Buffer.byteLength(fonte), md5: md5(Buffer.from(fonte)), runbook: RUNBOOK },
   contagens: { varridos: varridos.length, lidos: lidos.length, portadores: portadores.length,
     casamentos: portadores.reduce((a, p) => a + p.classes.reduce((b, c) => b + c.n, 0), 0), declarados: DECLARADOS.length,
+    declarados_cobertos_por_regra: fichasDeclaradas.filter((f) => f.coberto_por_regra_de_ignorado).length,
     nao_versionados: naoVersionados.length, modificados: modificados.length, no_indice: noIndice.size },
   portadores, declarados: fichasDeclaradas, nao_declarados: semDeclaracao.map((p) => p.arquivo),
   conjunto_varrido: {
@@ -228,7 +272,7 @@ saida.veredito = falhas.length === 0
 writeFileSync(OUT, JSON.stringify(saida, null, 2) + '\n');
 console.log(`VARREDURA ${saida.contagens.varridos} candidatos (${naoVersionados.length} nao-versionados + ${modificados.length} modificados) · ${saida.contagens.lidos} lidos · ${saida.contagens.casamentos} casamentos em ${portadores.length} ficheiros · conjunto ${saida.conjunto_varrido.n} caminhos em ${saida.conjunto_varrido.directorias} directorias hash=${saida.conjunto_varrido.hash}`);
 for (const p of portadores) console.log(`  PORTADOR ${p.arquivo} ${JSON.stringify(p.classes)}`);
-for (const f of fichasDeclaradas) console.log(`  DECLARADO ${f.arquivo} disco=${f.existe_em_disco} fora=${f.continua_fora_do_indice} no_sweep=${f.continua_no_sweep} frase=${f.frase_no_corpus} assinado_no_emissor=${f.assinado_no_emissor_se_entrou}`);
+for (const f of fichasDeclaradas) console.log(`  DECLARADO ${f.arquivo} disco=${f.existe_em_disco} fora=${f.continua_fora_do_indice} no_sweep=${f.continua_no_sweep} regra=${f.regra_de_ignorado ? JSON.stringify(f.regra_de_ignorado) : 'nenhuma'} frase=${f.frase_no_corpus} assinado_no_emissor=${f.assinado_no_emissor_se_entrou}`);
 if (semDeclaracao.length) console.log(`  SEM_DECLARACAO ${JSON.stringify(semDeclaracao.map((p) => p.arquivo))}`);
 if (falhas.length) console.log(`FALHAS ${JSON.stringify(falhas)}`);
 console.log(`${saida.veredito} · registo ${OUT}`);
