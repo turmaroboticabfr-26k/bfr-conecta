@@ -1,0 +1,33 @@
+{
+  "peca": "p238-origem-da-chave-de-login.mjs",
+  "rondas": "fixtures",
+  "em": "2026-11-30T12:19:53.382Z",
+  "casos": [
+    {
+      "nome": "a_fonte_com_literal",
+      "fonte": "headers: { 'apikey': 'x.y.z' }",
+      "espera": "dactilografada"
+    },
+    {
+      "nome": "b_fonte_lida_do_servido",
+      "fonte": "const k = (/SUPABASE_PUBLISHABLE_KEY\\s*=\\s*['\\\"]([^'\\\"]+)['\\\"]/ .exec(txt) || [])[1];",
+      "espera": "lida_dos_bytes"
+    },
+    {
+      "nome": "c_fonte_sem_chave",
+      "fonte": "const a = 1;",
+      "espera": "nenhuma_chave_no_fonte"
+    }
+  ],
+  "guardas": {
+    "feixe_vazio_nao_declara_publicavel": true,
+    "feixe_real_declara_publicavel": true,
+    "url_do_login_le_se_do_molde": true,
+    "url_de_host_dactilografado_nao_casa": true,
+    "import_do_host_reconhecido": true,
+    "import_sem_host_rejeitado": true
+  },
+  "portoes": 9,
+  "falhas": [],
+  "veredito": "P238_FIXTURES_OK"
+}

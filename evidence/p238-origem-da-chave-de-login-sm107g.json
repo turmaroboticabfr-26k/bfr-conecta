@@ -1,0 +1,77 @@
+{
+  "peca": "p238-origem-da-chave-de-login.mjs",
+  "modo": "antes",
+  "em": "2026-11-30T12:19:58.997Z",
+  "emissor_bytes": 15697,
+  "emissor_md5": "e6cc524008c2bec8efcef2435d51eb28",
+  "pergunta": "a chave com que o mint falou do /auth/v1/token e a mesma que os bytes servidos declaram?",
+  "metodo": "o feixe le-se do caminho que o registo do censo declara e confere por bytes e md5 antes de contar; as chaves se comparam por md5, nunca por valor; as claims se leem como booleans",
+  "fontes": {
+    "mint": "scripts/sm103-mint-edsup-30-11.mjs",
+    "irmao": "scripts/p73-entrar-por-senha-cadeias-20-11.mjs",
+    "reg_mint": "evidence/sm103-mint-edsup-30-11.json",
+    "reg_censo": "evidence/p236-ganchos-do-ar-sm106l.json",
+    "captura_irmao": "evidence/p73-entrar-por-senha-cadeias-20-11e.txt",
+    "lib": "scripts/c2-lib.mjs",
+    "mint_lido": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/sm103-mint-edsup-30-11.mjs.ANTEDESPORTA"
+  },
+  "feixe": {
+    "caminho": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/feixe-sm106l.html",
+    "bytes": 3604318,
+    "md5": "89b945ce283359b295f4a30d2d23a413",
+    "diario_que_o_declara": "p234-pos-deploy-v147-sm104p.json",
+    "publicaveis_declaradas": 1,
+    "publicaveis_distintas": 1
+  },
+  "mint": {
+    "fonte_bytes": 6702,
+    "fonte_md5": "ab06cd3286bd873c6348635b37d3ada2",
+    "classificacao_da_origem": "dactilografada",
+    "literais_apikey": 1,
+    "md5": [
+      "a38cb37e10c2"
+    ],
+    "comprimentos": [
+      153
+    ],
+    "claims": [
+      {
+        "papel": "anon",
+        "emissor_e_o_ref_do_projecto": false,
+        "emissor_parece_instancia_de_demo": true,
+        "tem_claim_ref": false
+      }
+    ],
+    "le_do_servido": false
+  },
+  "irmao": {
+    "le_a_chave_dos_bytes_servidos": true,
+    "capturas_na_fonte": 8,
+    "linhas_com_login_200": 6
+  },
+  "tenant": {
+    "ref_do_projecto_lido_do_produtor": "yyzqoxlkcvqpessypfjo",
+    "o_mint_pede_a_url_ao_HOST_do_lib": true,
+    "caminho_do_login_lido_do_fonte": "/auth/v1/token?grant_type=password",
+    "a_chave_de_login_declara_o_mesmo_ref": false
+  },
+  "reg_mint": {
+    "chave_do_veredicto": "veredicto",
+    "veredito": "SM103_MINT_VERMELHO",
+    "chave_das_escritas": "escritas_em_tabelas_de_produto",
+    "falhas_de_login": 1,
+    "escritas_de_nome": 0
+  },
+  "chaves_sao_a_mesma": false,
+  "chave_que_o_fonte_usa": {
+    "regra_lida_do_fonte": null,
+    "ocorrencias_no_feixe": 0,
+    "md5": [],
+    "igual_a_publicavel_do_feixe": null
+  },
+  "o_que_prova": "quantas chaves o fonte do mint carrega e de onde virem, se a chave carregada e byte-identica a publicavel que o feixe mais novo serve, que emissor ela declara, e com que codigo o mesmo endpoint respondeu ao irmao que le a chave dos bytes servidos",
+  "o_que_NAO_prova": "que o 401 tenha tido essa unica causa — a hipotese alternativa (a senha gerada) so se separa com uma chamada nova ao endpoint de autenticao, e isso e porta do dono; nem que a conta criada hoje ainda exista com esta chave",
+  "portoes": 12,
+  "falhas": [],
+  "veredito": "P238_ORIGEM_DA_CHAVE_MEDIDA"
+}

@@ -63,11 +63,10 @@ const DECLARADOS = [
   { arquivo: 'evidence/p220-cracha-no-browser-cracha6-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'evidence/p220-cracha-no-browser-cracha7-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'scripts/p218-deriva-v146-cracha.mjs', a_prosa_diz: 'o casamento do gerador é trecho de programa da linha do aborto' },
-  // O script de mint do SM.103 (rótulo do chip da PEN-33): ferramenta de operação, não produto. Carrega a chave
-  // anon do projeto numa linha — o casamento é a classe `jwt`, 153 caracteres, decodificada uma vez só para ler
-  // as claims (papel e emissor), nunca impressa. Gera senhas em runtime e grava tokens só em ficheiro fora do
-  // repo; fica fora do índice pela frase do runbook, não assinado nas exceções do emissor.
-  { arquivo: 'scripts/sm103-mint-edsup-30-11.mjs', a_prosa_diz: 'o script de mint do SM.103 carrega a chave anon numa linha e fica fora do índice com a frase' },
+  // O script de mint do SM.103 saiu desta lista no §SM.107: a varredura `sm107e` mediu-lhe zero casamentos depois
+  // de a chave dactilografada ter passado a ler-se dos bytes servidos, e um nome sem casamento no sweep nao e um
+  // portador declarado — e um ficheiro comum, que entrou no indice. A frase correspondente do runbook (item 11)
+  // foi actualizada na mesma volta; a classe que ela cobria nao tem hoje membros, e a razao le-se no registo.
 ];
 
 const git = (args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8' });

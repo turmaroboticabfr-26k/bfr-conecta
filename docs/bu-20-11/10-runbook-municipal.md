@@ -1595,18 +1595,57 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     entrar no índice: cai a frase desta lista, ou muda um comprimento medido, e o guard volta a dar vermelho por
     nome.
 
-11. **O script de mint do SM.103 (chip da PEN-33), declarado com frase e fora do índice.** A varredura de `30/11`
-    (`evidence/p125-portadores-fora-do-indice-21-11-sm104.json`, vermelho preservado: 253 candidatos, 120 lidos,
-    1 portador não declarado) deixou a descoberto um nome só: `scripts/sm103-mint-edsup-30-11.mjs`. O casamento é
-    único e medido no registo — classe `jwt`, 1 ocorrência de 153 caracteres — e o campo que o padrão casa é o
-    rótulo `apikey`, que carrega a chave anon do projeto. O ficheiro é ferramenta de operação, não
-    produto: corre em nó local, gera as senhas em runtime e grava os tokens só em ficheiro fora do repo. A chave
-    anon foi decodificada uma vez só para ler as claims (papel `anon`, emissor do projeto de demonstração, sem
-    ref na claims) e nunca impressa; não existe em nenhum ficheiro versionado nem em outro ficheiro fora do índice.
-    A decisão é a mesma doutrina da lista 9: **o script de mint do SM.103 carrega a chave anon numa linha e fica
-    fora do índice com a frase** — declaração aqui, não assinatura nas excepções do emissor, e o ficheiro continua
-    sem `add`. Se um dia entrar no índice, tem de o fazer assinado na lista de excepções do `portao-indice.mjs`;
-    se esta frase cair, o guard volta a chamar-lhe esquecimento.
+11. **O script de mint do SM.103 (chip da PEN-33): declarado a 30/11, des-portado e versionado no §SM.107.** A
+    varredura de `30/11` (`evidence/p125-portadores-fora-do-indice-21-11-sm104.json`, vermelho preservado: 253
+    candidatos, 120 lidos, 1 portador não declarado) deixou a descoberto um nome só:
+    `scripts/sm103-mint-edsup-30-11.mjs`. O casamento era único e medido no registo — classe `jwt`, 1 ocorrência de
+    153 caracteres — e o campo que o padrão casa é o rótulo `apikey` do pedido de autenticação. A decisão daquela
+    volta foi a doutrina da lista 9: **o script de mint do SM.103 carrega a chave anon numa linha e fica fora do
+    índice com a frase** — declaração aqui, não assinatura nas excepções do emissor, e o ficheiro continuava sem
+    `add`. Essa decisão ficou a valer para o estado medido em 30/11; o estado de hoje é outro, e está medido abaixo.
+
+    O §SM.107 primeiro provou a causa que essa chave tinha e só depois lha tirou do fonte.
+    `scripts/p238-origem-da-chave-de-login.mjs`, modo `antes`, registo
+    `evidence/p238-origem-da-chave-de-login-sm107g.json` com `12` portões verdes: o literal carregado declara papel
+    `anon` e um emissor que **não** é o `REF` do projecto lido do produtor `scripts/c2-lib.mjs`
+    (`yyzqoxlkcvqpessypfjo`) — tem forma de instância de demonstração e nenhuma `ref` nas claims — enquanto o POST
+    do mesmo fonte pede a url ao `HOST` desse projecto e cai em `/auth/v1/token?grant_type=password`; o irmão que
+    lê a chave dos bytes servidos entrou nesse mesmo endpoint com `200` em `6` das `8` capturas versionadas de
+    `evidence/p73-entrar-por-senha-cadeias-20-11e.txt`. A peça não imprime valores: só md5 (`a38cb37e10c2`),
+    comprimento (`153`) e claims como booleanos. Isto é o que o `login_status dado=401` do SM.103 nunca disse, e
+    fica escrito no `o_que_NAO_prova` da peça: separar a hipótese alternativa (a palavra-passe gerada) exige uma
+    chamada nova ao endpoint de autenticação, e isso é porta do dono.
+
+    O remendo passou a ler a publicável dos bytes servidos — alvo lido do diário de publicação, regex lida do
+    próprio fonte — e o mesmo instrumento em modo `depois`
+    (`evidence/p238-origem-da-chave-de-login-sm107h.json`, `13` portões verdes) mede o reparo: `0` literais no
+    fonte, leitura derivada dos bytes servidos, e a regra extraída da linha de atribuição produz exactamente `1`
+    chave no feixe cujo md5 o censo do `p236` jurou (`431c6ecc36c1`, igual à publicável que esse feixe declara).
+    Fontes por medida: `6 702` B / `ab06cd3286bd873c6348635b37d3ada2` antes do remendo, `7 452` /
+    `a2de8d48a2a92b78df52787ab66ef4bb` depois; `151` linhas antes, `160` depois (`wc -l`, os dois do mesmo lado).
+    O instantâneo do fonte pré-remendo e a peça duma única utilização que aplicou o delta ficaram **fora do repo**
+    (`C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/sm103-mint-edsup-30-11.mjs.ANTEDESPORTA` e
+    `…/2e9c4296/p238b-desporta-mint.mjs`): um fonte com a chave dentro não entra no índice, e uma peça que aborta
+    quando já não há nada a remendar não é peça para re-correr. O script remendado continua ferramenta de
+    operação: gera as palavras-passe em execução e grava tokens só em ficheiro fora do repo, e **não foi
+    re-corrido** nesta volta — re-correr é escrever no banco.
+
+    Consequência de higiene, medida na mesma volta: a peneira passou a ver `3` portadores novos
+    (`evidence/p125-portadores-fora-do-indice-21-11-sm107i.json`, vermelho preservado: `1` de `11` portões), e os
+    três eram registos do próprio `p238` — classe `senha`, `1` casamento de `14` caracteres cada. A causa era o
+    nome dum campo meu: o rótulo de estado ficava colado à palavra que o padrão procura, e a prosa do registo
+    passou a ser a ofensora que o portão caça. O campo chama-se hoje `classificacao_da_origem`, as três corridas
+    substituídas ficaram preservadas fora do índice sob `evidence/ANTERIOR-*` (regra `.gitignore:233`, a terceira
+    cobertura que a lista 12 mede por nome), e a declaração deste mint saiu da lista `DECLARADOS` do `p125`: um
+    nome sem casamento no sweep não é portador declarado, é ficheiro comum, e por isso entrou no índice.
+
+    O que a reescrita de cima levou, e que volta a ficar dito porque é registo e não prosa: a chave anon deste
+    projecto foi decodificada **uma vez só**, para ler as claims, e nunca impressa — o `p238` lê as claims como
+    booleanos e compara a chave por md5, sem a mostrar; a ferramenta continua a
+    correr em nó local, a gerar as palavras-passe em execução e a gravar tokens só em ficheiro fora do repo; e a
+    cláusula condicional da volta de 30/11 — entrar no índice tinha de ser assinado nas excepções do `portao-indice.mjs` —
+    não caducou, apenas não foi esta a porta por que o ficheiro entrou: deixou de carregar literal e passou a
+    ficheiro comum. Se um dia voltar a carregar, a entrada volta a ser assinatura nas excepções, não declaração.
 
 12. **A terceira cobertura do guard dos portadores, e a dependência que ela cria.** O bloco de higiene de `30/11`
     no `.gitignore` (a porta ainda por aceitar) esconde do sweep sete nomes declarados na lista 9 — medido por
