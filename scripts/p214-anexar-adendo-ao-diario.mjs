@@ -33,7 +33,9 @@ const PROVA = fs.readFileSync(prova, 'utf8');
 
 if (!corpo.endsWith('\n')) fail('diario nao termina em salto de linha');
 if (bloco_txt.trim().length === 0) fail('bloco vazio');
-if (!bloco_txt.startsWith('- Adendo (29/11): **')) fail('o bloco nao comeca pela forma de adendo');
+const FORMA_DE_ADENDO = /^- Adendo \(\d{1,2}\/\d{1,2}(?:,[^)]*)?\): \*\*/;
+const mForma = bloco_txt.match(FORMA_DE_ADENDO);
+if (!mForma) fail('o bloco nao comeca pela forma de adendo - a guarda velha era um literal datado do dia em que a peca nasceu e recusava as duas formas que o proprio diario usa (virgula de volta e outra data)');
 if (!bloco_txt.endsWith('\n')) fail('o bloco nao termina em salto de linha');
 const conteudo = bloco_txt.split('\n').filter((s) => s.trim() !== '');
 if (conteudo.length !== 1) fail('o bloco nao e uma linha de conteudo, tem ' + conteudo.length);
@@ -76,6 +78,7 @@ console.log('linhas_split_antes=' + L.length + ' linhas_split_depois=' + R.lengt
 console.log('prefixo_inalterado=' + String(relido.slice(0, corpo.length) === corpo));
 console.log('sufixo_inserido_so_no_fim=' + String(relido.slice(corpo.length) === texto));
 console.log('agulha=' + agulha);
+console.log('data_do_adendo_lida_pela_guarda=[' + mForma[0].replace(/^- Adendo \(/, '').replace(/\): \*\*$/, '') + ']');
 console.log('agulha_no_bloco=' + occBloco + ' agulha_no_diario_antes=' + occDiarioAntes + ' agulha_no_diario_depois=' + (relido.split(agulha).length - 1));
 console.log('agulha_acrescentou_uma=' + String(relido.split(agulha).length - corpo.split(agulha).length === 1));
 console.log('linha_nova_precedida_de_branco=' + String(relido[corpo.length] === '\n' && corpo.endsWith('\n')));
