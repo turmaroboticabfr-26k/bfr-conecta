@@ -62,7 +62,9 @@ const julga = (rotulo, headTexto, discoTexto, hunks) => {
   for (const linha of W) {
     if (linha === H[ponteiro]) ponteiro += 1;
   }
-  chk('p4_toda_linha_de_head_aparece_no_disco_na_ordem', ponteiro === H.length, { emparelhadas: ponteiro, head_linhas: H.length });
+  // Nome diferente de proposito: o campo de topo head_linhas conta linhas (H.length - 1, o ultimo elemento do
+  // split e a cauda depois do \n final); este conta unidades do split, que e a grandeza do laco acima.
+  chk('p4_toda_linha_de_head_aparece_no_disco_na_ordem', ponteiro === H.length, { emparelhadas: ponteiro, head_split_comprimento: H.length });
   const vermelhos = portoes.filter((p) => !p.ok);
   return {
     rotulo,
