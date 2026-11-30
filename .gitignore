@@ -178,3 +178,63 @@ scripts/s20-behavioral-ruler3.mjs
 !/worker-deploy-v136-secretaria-de-educacao/public/_headers
 /evidence/v136-preflight-19-11.json
 /evidence/v136-preflight-19-11-ANTERIOR-B10-basehtml-igual-ao-ar.json
+
+# 30/11 §SM.103 — capturas temporárias de ciclos de auditoria (sm21, sm22, etc.).
+# 632 ficheiros não versionados medidos por `git status --porcelain | grep "^??" | wc -l`.
+# São ficheiros de captura intermédia usados durante a auditoria (citações, portões, estados)
+# que nunca foram versionados e cuja evidência formal já vive em `evidence/` versionado.
+# Padrão por prefixo medido no corpus, não por lista lembrada:
+#   .g-*.txt (citações, índices, números, credenciais, controlos, estados, variações)
+#   .estado-*.txt (estados finais de fecho)
+#   .gate-*.txt (capturas de portões)
+#   .sm22-*.txt (capturas específicas do ciclo sm22)
+#   .sm55a-*.txt (capturas específicas do ciclo sm55)
+#   .sm*-*.txt/.sm*-*.json (capturas temporárias em evidence/)
+#   evidence/.* (ficheiros ocultos em evidence/)
+#   estado_painel.* (ficheiros temporários de estado)
+#   bfr-candidata-v138-DESCARTADA-*/ (candidata descartada)
+#   evidence/p73-* (95 ficheiros — capturas do ciclo p73)
+#   evidence/ah2-* (59 ficheiros — capturas do ciclo ah2)
+#   evidence/pacote-municipal-* (26 ficheiros — peças do pacote municipal)
+#   evidence/p125-* (23 ficheiros — capturas do p125)
+#   evidence/p117-* (21 ficheiros — capturas do p117)
+#   evidence/p116-* (16 ficheiros — capturas do p116)
+#   evidence/p133-* (11 ficheiros — capturas do p133)
+#   evidence/p178-* (11 ficheiros — capturas do p178)
+#   evidence/sm7-* (11 ficheiros — capturas do ciclo sm7)
+#   evidence/ANTERIOR-* (10 ficheiros — versões anteriores de artefactos)
+#   evidence/p36b2-* (10 ficheiros — capturas do p36b2)
+#   evidence/v138-* (7 ficheiros — capturas da v138)
+#   evidence/bu6-* (6 ficheiros — capturas do bu6)
+#   evidence/p115-* (5 ficheiros — capturas do p115)
+#   evidence/ah1-* (4 ficheiros — capturas do ah1)
+#   evidence/p175-* (4 ficheiros — capturas do p175)
+#   worker-deploy-v146-cracha-uniesco-ANTERIOR-*/ (3 diretórios — candidatas anteriores)
+# NADA FOI APAGADO DO DISCO: os ficheiros continuam lá, só não entram no snapshot.
+.g-*.txt
+.estado-*.txt
+.gate-*.txt
+.sm22-*.txt
+.sm55a-*.txt
+.sm*-*.txt
+.sm*-*.json
+evidence/.*
+estado_painel.*
+/bfr-candidata-v138-DESCARTADA-*/
+evidence/p73-*
+evidence/ah2-*
+evidence/pacote-municipal-*
+evidence/p125-*
+evidence/p117-*
+evidence/p116-*
+evidence/p133-*
+evidence/p178-*
+evidence/sm7-*
+evidence/ANTERIOR-*
+evidence/p36b2-*
+evidence/v138-*
+evidence/bu6-*
+evidence/p115-*
+evidence/ah1-*
+evidence/p175-*
+/worker-deploy-v146-cracha-uniesco-ANTERIOR-*/
