@@ -120,10 +120,31 @@ const fichasDoGit = new Set(execFileSync('git', ['-c', 'core.quotePath=false', '
 // por isso este portão lê a declaração na FONTE do guard e só exclui um nome do esquecimento enquanto o guard
 // continuar a afirmá-lo. Apagar a lista ou o ficheiro do guard dá aborta, não verde.
 const GUARD_PORTADORES = 'scripts/p125-portadores-fora-do-indice.mjs';
-const DECLARADOS_PELO_GUARD = (() => {
+const EMISSOR_DO_INDICE = 'scripts/portao-indice.mjs';
+// O par `{arquivo, a_prosa_diz}` lê-se linha a linha: as duas chaves vivem na mesma linha de cada entrada, e uma
+// varredura cega do bloco por `arquivo:` daria nomes sem a frase que os declara — a frase é o que a classe exige.
+const DECLARACOES_DO_GUARD = (() => {
   const t = readFileSync(join(REPO, GUARD_PORTADORES), 'utf8');
   const bloco = /const DECLARADOS = \[([\s\S]*?)\n\];/.exec(t);
   if (!bloco) throw new Error(`GUARD_SEM_LISTA_DECLARADOS em ${GUARD_PORTADORES}`);
+  const pares = [];
+  for (const linha of bloco[1].split('\n')) {
+    const a = /arquivo: '([^']+)'/.exec(linha);
+    if (!a) continue;
+    const p = /a_prosa_diz: '([^']+)'/.exec(linha);
+    pares.push({ arquivo: a[1], a_prosa_diz: p ? p[1] : null });
+  }
+  if (pares.length !== (bloco[1].match(/arquivo: '/g) || []).length) throw new Error('GUARD_LINHA_SEM_A_PROSA_DIZ');
+  return [...new Map(pares.map((d) => [d.arquivo, d])).values()].sort((x, y) => x.arquivo.localeCompare(y.arquivo));
+})();
+const DECLARADOS_PELO_GUARD = DECLARACOES_DO_GUARD.map((d) => d.arquivo);
+// A segunda cobertura que o próprio guard anuncia em comentário: um nome pode entrar no índice desde que esteja
+// assinado, caso a caso, na lista de exceções do emissor. Lê-se da fonte do emissor e a corrida aborta se não a
+// ler — «está assinado» dito por mim não é assinatura.
+const ASSINADOS_NO_EMISSOR = (() => {
+  const t = readFileSync(join(REPO, EMISSOR_DO_INDICE), 'utf8');
+  const bloco = /^const EXCECOES = \[([\s\S]*?)\n\];/m.exec(t);
+  if (!bloco) throw new Error(`EMISSOR_SEM_LISTA_EXCECOES em ${EMISSOR_DO_INDICE}`);
   return [...new Set([...bloco[1].matchAll(/arquivo: '([^']+)'/g)].map((m) => m[1]))].sort();
 })();
 // Um caminho citado que existe, não está no índice, não é exceção de si e não é ignorado: «esquecido», a menos
@@ -133,17 +154,95 @@ const foraDoGitSemDeclaracoes = (c) => existsSync(join(REPO, c)) && !fichasDoGit
 const esquecidosNoIndice = citados.filter((c) => foraDoGitSemDeclaracoes(c) && !FORA_DO_INDICE_POR_DECISAO.some((d) => d.caminho === c) && !DECLARADOS_PELO_GUARD.includes(c));
 const citadosIgnoradosPorDesignio = citados.filter((c) => existsSync(join(REPO, c)) && !fichasDoGit.has(c) && ignoradoPeloGit(c));
 // O outro lado da mesma régua, para o verde não ser cortesia: um nome declarado «fora por decisão» tem de
-// continuar fora, continuar em disco, continuar não-ignorado e continuar declarado. Se algum dia ele entrar no
-// índice à mesma, a lista deixa de descrever o pacote e o portão diz-me isso por nome.
-const fichasDeDecisao = FORA_DO_INDICE_POR_DECISAO.map((d) => ({ caminho: d.caminho, existe_em_disco: existsSync(join(REPO, d.caminho)),
-  esta_no_indice: fichasDoGit.has(d.caminho), ignorado_pelo_git: ignoradoPeloGit(d.caminho), frase_da_decisao_no_corpus: fraseNoCorpus(d.a_prosa_diz) }));
-const fichasDeDecisaoNova = NO_INDICE_POR_DECISAO_NOVA.map((d) => ({ caminho: d.caminho, existe_em_disco: existsSync(join(REPO, d.caminho)),
-  esta_no_indice: fichasDoGit.has(d.caminho), ignorado_pelo_git: ignoradoPeloGit(d.caminho), frase_da_decisao_no_corpus: fraseNoCorpus(d.a_prosa_diz) }));
-// Ficha do lado do guard: cada nome que ele declara tem de continuar em disco, continuar FORA do índice e
-// continuar não-ignorado. `ignorado_pelo_git=false` é o ponto da casa — foi precisamente por não serem
-// ignorados que estes ficheiros ficaram à distância de um `git add -A` de serem publicados.
-const fichasGuard = DECLARADOS_PELO_GUARD.map((c) => ({ caminho: c, existe_em_disco: existsSync(join(REPO, c)),
-  esta_no_indice: fichasDoGit.has(c), ignorado_pelo_git: ignoradoPeloGit(c), citado_no_corpus: citados.includes(c) }));
+// continuar fora do índice, continuar em disco e continuar declarado pela sua frase. O terceiro ponto — não ser
+// ignorado — era a proteção possível em 18/11; desde o bloco de higiene de 30/11 há nomes da classe cobertos por
+// regra do `.gitignore`, que é uma proteção mais forte do que a frase, e o portão passou a julgar o estado medido
+// em vez da classe antiga. Se um nome entrar no índice à mesma, a lista deixa de descrever o pacote e o portão
+// diz-me isso por nome.
+// A regra que cobre um nome ignorado lê-se do `check-ignore -v`, não do que eu lembro: um nome dado como coberto
+// sem linha de regra medida é um estado que este portão recusa.
+const regraDoGitignore = (rel) => {
+  try { return execFileSync('git', ['-c', 'core.quotePath=false', 'check-ignore', '-v', rel], { cwd: REPO, encoding: 'utf8' }).trim() || null; }
+  catch { return null; }
+};
+// O estado de proteção, medido e não escolhido. As quatro classes legítimas dizem cada uma qual é a prova: a
+// frase do corpus enquanto o nome continua fora; a regra do `.gitignore` lida do `check-ignore -v`; a entrada no
+// índice sem nada dever, porque os padrões do emissor não lhe casam no blob; ou a entrada assinada na lista do
+// emissor. Os estados perigosos são o que o portão tem de nomear: entrou devendo assinatura, está ignorado sem
+// regra, está fora sem frase, não existe, ou é um nome que o emissor não varre (binário) e por isso a ausência de
+// casamento nele não é prova de nada.
+const ESTADOS_PROTEGIDOS = ['FORA_PROTEGIDO_POR_FRASE', 'ENTROU_ASSINADO', 'ENTROU_SEM_CREDENCIAL_MEDIDA', 'COBERTO_POR_REGRA'];
+// Um nome que entrou no índice só deve assinatura se for portador. A palavra «portador» pertence ao emissor, por
+// isso os quatro padrões lêem-se da fonte dele e a corrida aborta se algum não for lido — dizer «esta captura não
+// leva credencial» de memória era inventar uma segunda régua, e `scripts/v134-verifica-excecao-certidao.mjs` já
+// deixou o precedente de a prova ser a igualdade byte a byte do padrão com o do portão. O que se imprime são
+// contagens: nunca um valor casado, como no emissor.
+const PADROES_DO_EMISSOR = (() => {
+  const t = readFileSync(join(REPO, EMISSOR_DO_INDICE), 'utf8');
+  const literal = (nome) => {
+    const m = new RegExp('^const ' + nome + ' = (/(?:[^/\\\\]|\\\\.)+/[a-z]*);', 'm').exec(t);
+    if (!m) throw new Error('EMISSOR_SEM_PADRAO_' + nome + '_EM_' + EMISSOR_DO_INDICE);
+    const corte = m[1].lastIndexOf('/');
+    return new RegExp(m[1].slice(1, corte), m[1].slice(corte + 1));
+  };
+  return { JWT: literal('JWT'), SENHA: literal('SENHA'), URLTOK: literal('URLTOK'), BIN: literal('BIN') };
+})();
+// Um leitor só para o blob do índice: a régua dos registos de aplicação e a classificação dos portadores têm de
+// bater sobre os mesmos bytes, e dois leitores com salvaguardas diferentes são duas verdades na mesma corrida.
+const BLOBS_DO_INDICE = new Map();
+const lerBlobDoIndice = (c) => {
+  if (!BLOBS_DO_INDICE.has(c)) {
+    let b;
+    try { b = execFileSync('git', ['show', ':' + c], { cwd: REPO, maxBuffer: 64 * 1024 * 1024 }); }
+    catch { b = Buffer.alloc(0); }
+    BLOBS_DO_INDICE.set(c, b);
+  }
+  return BLOBS_DO_INDICE.get(c);
+};
+// Os casamentos da mesma contagem do emissor, aplicados ao blob de um nome: três classes somadas, com o JWT
+// contado uma vez só quando uma `?token=` o envolve — copiar a prédica do emissor é o que autoriza a palavra
+// «portador» a significar a mesma coisa nos dois portões. Saem contagens, nunca valores.
+const casamentosNoBlob = (c) => {
+  if (!fichasDoGit.has(c)) return null;
+  if (PADROES_DO_EMISSOR.BIN.test(c)) return 'nome_fora_da_varredura_do_emissor';
+  const t = lerBlobDoIndice(c).toString('utf8');
+  const jwt = [...t.matchAll(PADROES_DO_EMISSOR.JWT)];
+  const senha = [...t.matchAll(PADROES_DO_EMISSOR.SENHA)].length;
+  const url = [...t.matchAll(PADROES_DO_EMISSOR.URLTOK)]
+    .filter((m) => !jwt.some((k) => k.index >= m.index && k.index < m.index + m[0].length)).length;
+  return senha + jwt.length + url;
+};
+const classeDeProteccao = (d) => {
+  if (!d.existe_em_disco) return 'NAO_EXISTE';
+  if (d.esta_no_indice) {
+    if (d.casamentos_no_blob === 'nome_fora_da_varredura_do_emissor') return 'ENTROU_FORA_DA_VARREDURA';
+    if (d.casamentos_no_blob === 0) return 'ENTROU_SEM_CREDENCIAL_MEDIDA';
+    return ASSINADOS_NO_EMISSOR.includes(d.caminho) ? 'ENTROU_ASSINADO' : 'ENTROU_SEM_ASSINATURA';
+  }
+  if (d.ignorado_pelo_git) return d.regra_do_gitignore ? 'COBERTO_POR_REGRA' : 'IGNORADO_SEM_REGRA';
+  return d.frase_no_corpus ? 'FORA_PROTEGIDO_POR_FRASE' : 'FORA_SEM_PROTECCAO';
+};
+const fichaProtegida = (c, frase) => {
+  const ignorado = ignoradoPeloGit(c);
+  const base = { caminho: c, existe_em_disco: existsSync(join(REPO, c)), esta_no_indice: fichasDoGit.has(c),
+    ignorado_pelo_git: ignorado, regra_do_gitignore: ignorado ? regraDoGitignore(c) : null,
+    casamentos_no_blob: casamentosNoBlob(c), frase_no_corpus: frase };
+  return Object.assign(base, { classe: classeDeProteccao(base) });
+};
+const porClasse = (lista) => { const h = {}; for (const d of lista) h[d.classe] = (h[d.classe] || 0) + 1;
+  return Object.fromEntries(Object.keys(h).sort().map((k) => [k, h[k]])); };
+const estadosPerigosos = (lista) => lista.filter((d) => !ESTADOS_PROTEGIDOS.includes(d.classe)).map((d) => d.caminho + ' :: ' + d.classe).sort();
+const fichasDeDecisao = FORA_DO_INDICE_POR_DECISAO.map((d) => Object.assign(
+  fichaProtegida(d.caminho, fraseNoCorpus(d.a_prosa_diz)), { frase_da_decisao_no_corpus: fraseNoCorpus(d.a_prosa_diz) }));
+const fichasDeDecisaoNova = NO_INDICE_POR_DECISAO_NOVA.map((d) => Object.assign(
+  fichaProtegida(d.caminho, fraseNoCorpus(d.a_prosa_diz)), { frase_da_decisao_no_corpus: fraseNoCorpus(d.a_prosa_diz) }));
+// Ficha do lado do guard: cada nome que ele declara tem de continuar em disco e tem de estar num dos estados
+// protegidos, com a prova desse estado lida no git. `ignorado_pelo_git=false` deixou de ser exigência universal em
+// 01/12: das 19 declarações, 12 entraram assinadas e 7 passaram a ter regra no `.gitignore` — a classe que a
+// régua velha descrevia ficou vazia, e chumbar factos por nome é o portão a mentir sobre o mundo, não o mundo a
+// mentir sobre o portão. O perigo real (entrar sem assinatura) continua vermelho, agora com a classe no nome.
+const fichasGuard = DECLARACOES_DO_GUARD.map((d) => Object.assign(
+  fichaProtegida(d.arquivo, d.a_prosa_diz !== null && fraseNoCorpus(d.a_prosa_diz)), { a_prosa_diz: d.a_prosa_diz, citado_no_corpus: citados.includes(d.arquivo) }));
 // A classe lida do git, não da lista: qualquer ponto que entre em `evidence/` aparece aqui, esteja ou não na
 // declaração. É isto que dá dentes à lista nova — um nome varrido por um `git add` amplo chumba por si.
 const pontosVersionadosEmEvidence = [...fichasDoGit].filter((c) => c.startsWith('evidence/.')).sort();
@@ -160,10 +259,25 @@ const nomesDe = (t) => [...t.matchAll(/CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(
 // A família de prefixo não é fixa: as peças municipais começaram em `p73-` e a PEN-44 é `p74-`. Uma régua que
 // exige o prefixo do primeiro instrumento deixa sair da classe a peça mais recente, e o censo de `sem_registo`
 // passa a omiti-la sem que nada o diga — foi assim que a PEN-44 ficou fora desta contagem no primeiro fecho.
-const FICHEIROS_CANDIDATAS = readdirSync(join(REPO, 'scripts'))
-  .filter((n) => /^p7\d-pen\d+-ddl-candidata\.sql$/.test(n))
-  .map((n) => ({ peca: 'PEN-' + /^p7\d-pen(\d+)-/.exec(n)[1], caminho: 'scripts/' + n, texto: readFileSync(join(REPO, 'scripts', n), 'utf8') }))
+// 01/12, o mesmo defeito com outro nome: `^p7\d` varria 7 dos 14 ficheiros que o disco tem com o sufixo da
+// família, e as quatro candidatas de §SM.117 (`p255`/`p256`/`p258`/`p260`) saíam da classe em silêncio, pelo que
+// `pecas_sem_registo_de_aplicacao` se imprimia vazia sobre um mundo com quatro peças sem registo. A régua passa
+// a ser o sufixo medido; o identificador lê-se do token `penNN` do nome **onde ele existe**, e os três nomes que
+// não o trazem (`p143`/`p144`/`p145`) não viram `PEN-NN` inventado — ficam em classe própria, impressa por nome,
+// porque os registos de aplicação deles são de outra família de ficheiros.
+const RE_FAMILIA_CANDIDATA = /^p\d+(?:-[a-z0-9]+)*-ddl-candidata\.sql$/;
+const RE_ID_DA_PECA = /(?:^|-)pen(\d+)(?:-|$)/;
+const REGUA_VELHA = /^p7\d-pen\d+-ddl-candidata\.sql$/;
+const idDaPeca = (n) => { const m = RE_ID_DA_PECA.exec(n); return m ? 'PEN-' + m[1] : null; };
+const FICHAS_DA_FAMILIA = readdirSync(join(REPO, 'scripts'))
+  .filter((n) => RE_FAMILIA_CANDIDATA.test(n))
+  .map((n) => ({ peca: idDaPeca(n), caminho: 'scripts/' + n, texto: readFileSync(join(REPO, 'scripts', n), 'utf8') }));
+const FICHEIROS_CANDIDATAS = FICHAS_DA_FAMILIA.filter((c) => c.peca !== null)
   .sort((a, b) => Number(a.peca.slice(4)) - Number(b.peca.slice(4)));
+const CANDIDATAS_SEM_ID_PEN = FICHAS_DA_FAMILIA.filter((c) => c.peca === null)
+  .sort((a, b) => a.caminho.localeCompare(b.caminho))
+  .map((c) => ({ caminho: c.caminho, nomes_declarados: nomesDe(c.texto) }));
+const PECAS_DA_REGUA_VELHA = FICHAS_DA_FAMILIA.filter((c) => REGUA_VELHA.test(c.caminho.slice('scripts/'.length))).map((c) => c.peca);
 const REGISTOS_APLICACAO = (() => {
   const porPeca = {};
   for (const n of readdirSync(join(REPO, 'evidence')).filter((x) => /^p73-municipal-aplicacao-PEN-\d+.*\.json$/.test(x) && !x.includes('VERMELHO'))) {
@@ -241,11 +355,15 @@ gate('os_fantasmas_da_prosa_continuam_fantasmas_declarados',
 // existe nesta máquina, e que portanto não existe para quem cloneda o repo ou para um OK dado amanhã.
 gate('nenhum_caminho_citado_fica_fora_do_git', esquecidosNoIndice, []);
 // ...e o contrário dele, para o verde não ser cortesia: o que a prosa declara «fora do índice por decisão» tem
-// de continuar fora, em disco, não ignorado, e com a frase da decisão no corpus. Duas famílias de nomes que
-// trocam de classe em silêncio eram o mesmo buraco com o sinal invertido.
-gate('os_fora_do_indice_por_decisao_continuam_decididos',
-  fichasDeDecisao.map((d) => [d.existe_em_disco, d.esta_no_indice, d.ignorado_pelo_git, d.frase_da_decisao_no_corpus]),
-  FORA_DO_INDICE_POR_DECISAO.map(() => [true, false, false, true]));
+// de continuar fora do índice, em disco, e com a frase da decisão no corpus. Duas famílias de nomes que
+// trocam de classe em silêncio eram o mesmo buraco com o sinal invertido. A cláusula «não é ignorado» saiu daqui
+// em 01/12: a regra de higiene do `.gitignore` cobre hoje o único nome da classe, e estar coberto por uma regra
+// lida do `check-ignore -v` é proteção mais forte do que estar à distância de um `git add`. O portão passou a
+// julgar o estado medido de cada nome; entrar no índice continua vermelho, por nome.
+gate('os_fora_do_indice_por_decisao_continuam_decididos', [
+  fichasDeDecisao.every((d) => d.existe_em_disco && !d.esta_no_indice && d.frase_no_corpus),
+  estadosPerigosos(fichasDeDecisao),
+  fichasDeDecisao.length === FORA_DO_INDICE_POR_DECISAO.length], [true, [], true]);
 // O lado novo da mesma classe: entrou, continua em disco, não é ignorado, e a frase que assina a entrada tem de
 // estar no corpus. E a classe inteira, medida do git, tem de ser exactamente a declarada — um ponto varrido por
 // engano entra pela lista medida, não pela que eu lembrei.
@@ -262,15 +380,44 @@ gate('a_regua_da_classe_de_pontos_tem_dentes', [
   pontosVersionadosEmEvidence.every((c) => fichasDeDecisaoNova.some((d) => d.caminho === c && d.frase_da_decisao_no_corpus)) === true,
   NO_INDICE_POR_DECISAO_NOVA.every((d) => fraseNoCorpus(d.a_prosa_diz) === true),
   pontosVersionadosEmEvidence.length >= 1], [true, true, true, true]);
-gate('os_portadores_do_guard_continuam_fora_do_indice_em_disco_e_nao_ignorados',
-  fichasGuard.map((d) => [d.existe_em_disco, !d.esta_no_indice, !d.ignorado_pelo_git]),
-  DECLARADOS_PELO_GUARD.map(() => [true, true, true]));
-// O guard é a única coisa entre estes nomes e um `git add -A` de publicação. A exclusão tem de estar a tapar um
-// buraco REAL (cada nome continua fora-do-git) e a prédica não pode ter degenerado para «sempre true»: o
-// controlo contrário são os caminhos citados que ESTÃO no índice, e nesses a prédica tem de dar falsa.
+// Sexta cara do mesmo buraco, medida em 01/12: das 19 declarações do `p125`, 12 entraram no índice assinadas na
+// lista de exceções do emissor e 7 passaram a estar cobertas por uma regra do `.gitignore` — o que a classe
+// descrevia (fora, em disco, não ignorado) ficou vazio, e o portão chumbava factos, não defeitos. A régua passou
+// a julgar o estado de cada nome com a prova lida no git, e o nome antigo foi aposentado porque passou a mentir:
+// continuaria verde com a classe vazia, que é o verde sem poder de fogo que a casa já apanhou outras vezes.
+gate('os_portadores_do_guard_estao_todos_num_estado_protegido_nomeado', [
+  fichasGuard.length === DECLARADOS_PELO_GUARD.length && DECLARADOS_PELO_GUARD.length === DECLARACOES_DO_GUARD.length,
+  estadosPerigosos(fichasGuard)], [true, []]);
+// Dentes da régua nova, nos dois sentidos e com mundos fabricados: as quatro classes legítimas têm de ser
+// alcançáveis e os cinco estados perigosos têm de disparar. O nome «entrou assinado» lê-se da lista do emissor —
+// se ela fosse vazia, esse mundo rebate para `ENTROU_SEM_ASSINATURA` e o portão chumba em vez de dar cortesia.
+// O esperado são nove nomes distintos, o que também fecha a classe de dois mundos diferentes colapsarem no mesmo
+// rótulo: se a régua perder uma distinção, a igualdade da linha rebate em vermelho com as duas classes na falha.
+gate('a_regua_do_estado_de_proteccao_tem_dentes', [
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: false, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: null, frase_no_corpus: true, caminho: 'evidence/.fixture-fora.txt' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: true, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: 1, frase_no_corpus: true, caminho: ASSINADOS_NO_EMISSOR[0] || 'nenhum-nome-na-lista' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: true, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: 0, frase_no_corpus: true, caminho: 'evidence/.fixture-entrou-sem-casamento.txt' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: true, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: 1, frase_no_corpus: true, caminho: 'evidence/.fixture-entrou-sem-assinatura.json' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: true, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: 'nome_fora_da_varredura_do_emissor', frase_no_corpus: true, caminho: 'evidence/.fixture-captura.zip' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: false, ignorado_pelo_git: true, regra_do_gitignore: '.gitignore:221:evidence/.*\tevidence/.fixture.txt', casamentos_no_blob: null, frase_no_corpus: true, caminho: 'evidence/.fixture.txt' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: false, ignorado_pelo_git: true, regra_do_gitignore: null, casamentos_no_blob: null, frase_no_corpus: true, caminho: 'evidence/.fixture.txt' }),
+  classeDeProteccao({ existe_em_disco: true, esta_no_indice: false, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: null, frase_no_corpus: false, caminho: 'evidence/.fixture.txt' }),
+  classeDeProteccao({ existe_em_disco: false, esta_no_indice: false, ignorado_pelo_git: false, regra_do_gitignore: null, casamentos_no_blob: null, frase_no_corpus: true, caminho: 'evidence/.fixture.txt' })],
+  ['FORA_PROTEGIDO_POR_FRASE', 'ENTROU_ASSINADO', 'ENTROU_SEM_CREDENCIAL_MEDIDA', 'ENTROU_SEM_ASSINATURA', 'ENTROU_FORA_DA_VARREDURA', 'COBERTO_POR_REGRA', 'IGNORADO_SEM_REGRA', 'FORA_SEM_PROTECCAO', 'NAO_EXISTE']);
+// O mundo contrafactual, impresso e não gateado: sem as regras do `.gitignore` nem as entradas no índice, quantos
+// dos nomes declarados cairiam na classe que só a frase protege. É a prova de que as rotas novas são
+// load-bearing, e a régua que o disser é o histograma, não a minha memória.
+const CONTRAFACTUAL_GUARD = porClasse(fichasGuard.map((d) => ({ classe: classeDeProteccao(Object.assign({}, d,
+  { esta_no_indice: false, ignorado_pelo_git: false, regra_do_gitignore: null })) })));
+const CONTRAFACTUAL_DECISAO = porClasse(fichasDeDecisao.map((d) => ({ classe: classeDeProteccao(Object.assign({}, d,
+  { esta_no_indice: false, ignorado_pelo_git: false, regra_do_gitignore: null })) })));
+// O guard era a única coisa entre estes nomes e um `git add -A` de publicação; desde 01/12 há duas rotas a mais, e
+// a cláusula passou a ser «cada nome tem prova do estado em que está» — o perigo (entrar sem assinatura, ou ficar
+// fora sem frase) continua vermelho. A prédica não pode ter degenerado para «sempre true»: o controlo contrário
+// são os caminhos citados que ESTÃO no índice e não são ignorados, e nesses `foraDoGitSemDeclaracoes` tem de dar falsa.
 gate('a_exclusao_dos_portadores_tem_dentes_e_o_contrario_tambem', [
   DECLARADOS_PELO_GUARD.length >= 1,
-  DECLARADOS_PELO_GUARD.every((c) => foraDoGitSemDeclaracoes(c) === true),
+  fichasGuard.every((d) => ESTADOS_PROTEGIDOS.includes(d.classe) === true),
   citados.filter((c) => fichasDoGit.has(c) && !ignoradoPeloGit(c)).every((c) => foraDoGitSemDeclaracoes(c) === false)], [true, true, true]);
 gate('as_saidas_de_passos_nao_autorizados_estao_mesmo_ausentes', SAIDAS_AINDA_NAO_CORRIDAS.map((c) => existsSync(join(REPO, c))), SAIDAS_AINDA_NAO_CORRIDAS.map(() => false));
 gate('os_fora_do_git_estao_ignorados_e_nao_e_que_faltasse_a_peca', FORA_DO_GIT.map((c) => ignoradoPeloGit(c)), [true, true]);
@@ -303,6 +450,21 @@ gate('a_regua_do_estado_de_aplicacao_tem_dentes_e_o_mundo_real_e_o_normal',
     FIX_PECA_A_MENOS.esperados.join() !== realRegua.esperados.join(), realRegua.todasVerdes === true,
     FIX_MD5_TROCADO.todasVerdes === false, PECAS_COM_REGISTO.length >= 2],
   [true, true, true, true, true]);
+// Dentes da régua de família, nos dois sentidos e na mesma corrida. As três formas de nome que o disco mede têm
+// de entrar; dois nomes que não são candidata têm de ficar fora — sem o lado negativo, uma régua allargada até
+// «qualquer .sql» passa verde e o censo deixa de significar seja o que for. A partição prova que nenhum ficheiro
+// da família se perdeu entre as duas classes, e a última cláusula é o lado que a régua velha não podia ver: se
+// a família nova voltasse a encolher até ao prefixo `p7\d`, o `>` passava a `=` e o portão chumbava.
+const FIX_CANDIDATAS = ['p73-pen38-ddl-candidata.sql', 'p74-pen44-ddl-candidata.sql',
+  'p255-pen47-politicas-de-negacao-ddl-candidata.sql', 'p143-revoke-anon-e-publico-ddl-candidata.sql'];
+const FIX_NAO_CANDIDATAS = ['p73-pen38-preflight.mjs', 'p92-reversao-dados-municipais.sql'];
+gate('a_regua_da_familia_de_candidatas_aceita_as_tres_formas_e_recusa_as_outras', [
+  FIX_CANDIDATAS.every((n) => RE_FAMILIA_CANDIDATA.test(n)),
+  FIX_NAO_CANDIDATAS.every((n) => !RE_FAMILIA_CANDIDATA.test(n)),
+  FIX_CANDIDATAS.map(idDaPeca),
+  FICHEIROS_CANDIDATAS.length + CANDIDATAS_SEM_ID_PEN.length === FICHAS_DA_FAMILIA.length,
+  FICHEIROS_CANDIDATAS.length > PECAS_DA_REGUA_VELHA.length],
+[true, true, ['PEN-38', 'PEN-44', 'PEN-47', null], true, true]);
 // O índice, não o disco. A régua acima compara o registo com o ficheiro da árvore de trabalho, e isso não vê um
 // `git add` esquecido: o banco fica com um SQL que o pacote publicado não tem. aconteceu na PEN-42 — o índice tinha
 // a candidata pré-estreitamento (3 520 B, `GRANT … TO authenticated, service_role`, sem `BEGIN;`/`COMMIT;`) enquanto
@@ -310,10 +472,6 @@ gate('a_regua_do_estado_de_aplicacao_tem_dentes_e_o_mundo_real_e_o_normal',
 // marcas. Nove dos dez caminhos batiam, e os dois que não batiam eram exactamente esses. Ler o blob do índice é
 // outra fonte que ler o disco, por isso é portão próprio — e só pode estar verde depois de os caminhos estarem
 // stageados, que é o lugar desta régua no fôlego de fecho.
-const blobDoIndice = (caminho) => {
-  try { return execFileSync('git', ['show', ':' + caminho], { cwd: REPO, maxBuffer: 64 * 1024 * 1024 }); }
-  catch { return Buffer.alloc(0); }
-};
 const reguaRegistosNoIndice = (pecas, registos, lerBlob) => pecas.map((p) => {
   const lados = [['candidata', registos[p].candidata], ['reversao', registos[p].reversao]];
   return [p, ...lados.flatMap(([, l]) => {
@@ -321,8 +479,6 @@ const reguaRegistosNoIndice = (pecas, registos, lerBlob) => pecas.map((p) => {
     return [b.length > 0, md5(b) === l.md5, b.length === l.bytes];
   })];
 });
-const BLOBS_DO_INDICE = new Map();
-const lerBlobDoIndice = (c) => { if (!BLOBS_DO_INDICE.has(c)) BLOBS_DO_INDICE.set(c, blobDoIndice(c)); return BLOBS_DO_INDICE.get(c); };
 const reguaIndiceReal = reguaRegistosNoIndice(PECAS_COM_REGISTO, REGISTOS_APLICACAO, lerBlobDoIndice);
 // A primeira versão desta linha comparava a linha de sete elementos (nome + três colunas por lado) com um esperado
 // de seis, e por isso **não tinha positivo possível**: verde-era-impossível dentro do portão que prova que os
@@ -470,10 +626,24 @@ const out = {
   fora_do_indice: { fichas_lidas_do_indice: fichasDoGit.size, esquecidos: esquecidosNoIndice,
     citados_ignorados_por_designio: citadosIgnoradosPorDesignio, por_decisao_assinada: fichasDeDecisao,
     por_decisao_nova_entraram: fichasDeDecisaoNova, pontos_versionados_em_evidence: pontosVersionadosEmEvidence,
-    portadores_fora_do_indice_do_guard: { fonte_da_lista: GUARD_PORTADORES, declarados: fichasGuard } },
+    estados_protegidos: ESTADOS_PROTEGIDOS, por_classe_decisao: porClasse(fichasDeDecisao),
+    por_classe_decisao_nova: porClasse(fichasDeDecisaoNova),
+    portadores_fora_do_indice_do_guard: { fonte_da_lista: GUARD_PORTADORES, declarados: fichasGuard,
+      por_classe: porClasse(fichasGuard), estados_perigosos: estadosPerigosos(fichasGuard) },
+    // A prova de «está assinado» é o ficheiro do emissor lido nesta corrida, não a minha memória: a lista inteira
+    // sai daqui para o registo poder ser conferido sem re-correr o portão.
+    emissor_das_assinaturas: EMISSOR_DO_INDICE, assinados_no_emissor: ASSINADOS_NO_EMISSOR,
+    // A pegada do emissor é o que autoriza a palavra «portador» a querer dizer o mesmo nos dois portões: os quatro
+    // padrões vêm do fonte carimbado aqui, e uma futura edição do emissor muda este par de campos em vez de
+    // deixar a régua deste portão a decidir sozinha o que é credencial.
+    pegada_do_emissor_dos_padroes: mede(EMISSOR_DO_INDICE), padroes_lidos_do_emissor: Object.keys(PADROES_DO_EMISSOR),
+    contrafactual_guard: CONTRAFACTUAL_GUARD, contrafactual_decisao: CONTRAFACTUAL_DECISAO },
   vivo, nomes_de_funcoes_varridos: NOMES_FUNCOES_NOVAS, policies_alvo: POLICIES_ALVO,
   aplicacao: {
     candidatas_lidas_do_disco: FICHEIROS_CANDIDATAS.map((c) => ({ peca: c.peca, caminho: c.caminho, nomes_declarados: nomesDe(c.texto) })),
+    regua_da_familia: RE_FAMILIA_CANDIDATA.source, fichas_da_familia_no_disco: FICHAS_DA_FAMILIA.length,
+    varridas_pela_regua_velha: PECAS_DA_REGUA_VELHA,
+    candidatas_da_familia_sem_id_pen_no_nome: CANDIDATAS_SEM_ID_PEN,
     pecas_com_registo: PECAS_COM_REGISTO.map((p) => ({ peca: p, registo: REGISTOS_APLICACAO[p].registo, ok_literal_usado: REGISTOS_APLICACAO[p].ok_literal_usado, em: REGISTOS_APLICACAO[p].em,
       preflight_entrada_codigo: REGISTOS_APLICACAO[p].preflight_candidata && REGISTOS_APLICACAO[p].preflight_candidata.codigo,
       preflight_saida_codigo: REGISTOS_APLICACAO[p].preflight_reversao && REGISTOS_APLICACAO[p].preflight_reversao.codigo })),
@@ -494,7 +664,11 @@ out.o_que_este_verde_nao_autoriza = 'nada: este portão é leitura. Aplicar DDL,
 writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 console.log(`CORPUS ${out.corpus.total_citados} citados · ${presentes.length} presentes · ${emFaltaReal.length} em falta · familias ${JSON.stringify(porFamilia)}`);
 console.log(`DECLARADOS_NAO_EXISTENTES ${JSON.stringify({ saidas_nao_corridas: SAIDAS_AINDA_NAO_CORRIDAS, fora_do_git: out.fora_do_git })}`);
-console.log(`FORA_DO_INDICE ${esquecidosNoIndice.length} esquecidos de ${out.fora_do_indice.fichas_lidas_do_indice} fichas · ignorados_por_designio ${citadosIgnoradosPorDesignio.length} · por_decisao_assinada ${fichasDeDecisao.filter((d) => d.existe_em_disco && !d.esta_no_indice && !d.ignorado_pelo_git && d.frase_da_decisao_no_corpus).length} de ${fichasDeDecisao.length}${esquecidosNoIndice.length ? ' · ' + JSON.stringify(esquecidosNoIndice) : ''}`);
+// A etiqueta impressa mudou de nome em 01/12: `por_decisao_assinada` contava a conjunction velha (fora, em disco,
+// nao ignorado, com frase) e passou a contar o estado medido, que tem tres rotas legitimas. A chave do registo
+// mantem-se porque ali mora a lista de fichas com a classe de cada nome, nao uma cifra; as linhas datadas do
+// runbook que citam a etiqueta velha ficam a descrever as corridas de 18/11, que e o que elas fazem.
+console.log(`FORA_DO_INDICE ${esquecidosNoIndice.length} esquecidos de ${out.fora_do_indice.fichas_lidas_do_indice} fichas · ignorados_por_designio ${citadosIgnoradosPorDesignio.length} · decisao_protegida ${fichasDeDecisao.filter((d) => ESTADOS_PROTEGIDOS.includes(d.classe)).length} de ${fichasDeDecisao.length} · decisao_nova_protegida ${fichasDeDecisaoNova.filter((d) => ESTADOS_PROTEGIDOS.includes(d.classe)).length} de ${fichasDeDecisaoNova.length} · guard_protegido ${fichasGuard.filter((d) => ESTADOS_PROTEGIDOS.includes(d.classe)).length} de ${fichasGuard.length} · classes ${JSON.stringify({ decisao: porClasse(fichasDeDecisao), decisao_nova: porClasse(fichasDeDecisaoNova), guard: porClasse(fichasGuard) })} · perigosos_do_guard ${estadosPerigosos(fichasGuard).length}${esquecidosNoIndice.length ? ' · ' + JSON.stringify(esquecidosNoIndice) : ''}`);
 console.log(`VIVO ${JSON.stringify(vivo)}`);
 console.log(`DADOS registo=${REGISTO_DADOS.caminho} esperado_da_cadeia=${JSON.stringify(REGISTO_DADOS.esperado)} vivo=${JSON.stringify([vivo.escolas_com_municipio, vivo.municipios, vivo.concessoes_na_mesa, vivo.concessoes_ativas])} preflight_38=${JSON.stringify(estadoPreflight)} familia=${REGISTO_DADOS.familia} remocoes=${REGISTO_DADOS.remocoes_lidas.length}`);
 console.log(`APLICACAO com_registo=${JSON.stringify(PECAS_COM_REGISTO)} sem_registo=${JSON.stringify(PECAS_SEM_REGISTO)} nomes_no_banco=${JSON.stringify(vivosNovos)} esperados=${JSON.stringify(realRegua.esperados)}`);

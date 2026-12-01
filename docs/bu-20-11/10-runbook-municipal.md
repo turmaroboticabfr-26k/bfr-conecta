@@ -1822,3 +1822,29 @@ passou a citar mais ficheiros. Não pinho aqui nenhum dos números pelo motivo e
 censo obriga a re-escrever esta frase a cada caminho acrescentado, e a frase que o conta é ela própria um
 caminho acrescentado. Nenhum destes registos lista a sua própria pegada: mudam com a secção que os cita, e um
 número medido antes do commit já nasce ultrapassado. A pegada deste runbook é a do commit que o versionar.
+
+## 7 · 01/12 — a família de candidatas lida pelo sufixo, e o motivo das quatro sem registo
+
+Até aqui, a enumeração das candidatas do pacote usava o prefixo do primeiro instrumento. Medido no disco em
+01/12: o sufixo `-ddl-candidata.sql` casa 14 ficheiros, dos quais a régua velha varria 7. As quatro peças de
+§SM.117 saíam da classe em silêncio, pelo que `pecas_sem_registo_de_aplicacao` se imprimia vazia sobre um mundo
+que tinha quatro peças sem registo — a mesma raiz do caso da PEN-44, com outro nome. A régua passou a ser o
+sufixo medido e o identificador da peça lê-se do token `pen` do nome onde ele existe; os três nomes que não o
+trazem ficam numa classe própria, impressa por caminho, porque os registos de aplicação deles nunca pertenceram
+à família `p73-municipal-aplicacao-PEN-` — são `evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json` e
+`evidence/p144-rm52-conteudo-aplicacao-20261124T041524Z.json`, lidos do disco nesta volta.
+
+As quatro peças novas entram portanto em `pecas_sem_registo_de_aplicacao`, e a marca que o portão exige para
+cada uma é esta, dita no corpus e não num literal do script:
+
+MOTIVO-SEM-REGISTO · PEN-47 — a candidata `scripts/p255-pen47-politicas-de-negacao-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+MOTIVO-SEM-REGISTO · PEN-50 — a candidata `scripts/p256-pen50-graus-de-anon-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+MOTIVO-SEM-REGISTO · PEN-08 — a candidata `scripts/p258-pen08-correccao-de-portaria-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+MOTIVO-SEM-REGISTO · PEN-17 — a candidata `scripts/p260-pen17-aviso-ao-responsavel-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+O que estas quatro linhas provam é a ausência de registo, e nada mais: nenhuma delas é OK de aplicação, e o
+cruzamento vivo continua a ser lido pelo portão `o_banco_tem_as_funcoes_das_pecas_com_registo_e_somente_essas`,
+que é justamente a régua que dirá, em verde ou em vermelho, se alguma das quatro declara um nome já vivo.
