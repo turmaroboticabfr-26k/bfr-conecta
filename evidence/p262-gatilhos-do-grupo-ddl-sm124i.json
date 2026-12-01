@@ -1,0 +1,1855 @@
+{
+  "sufixo": "sm124i",
+  "em": "2026-12-01T17:11:09.870Z",
+  "peca": "scripts/p262-gatilhos-do-grupo-ddl.mjs",
+  "emissor_bytes": 56801,
+  "emissor_md5": "c217f02bd0f448a68eabf282bced6458",
+  "produtor_lido": {
+    "caminho_lido": "scripts/p133-inventario-das-pendencias-abertas.mjs",
+    "bytes": 56801,
+    "md5": "c217f02bd0f448a68eabf282bced6458"
+  },
+  "pegada_no_registo": {
+    "bytes": 56801,
+    "prefixo": "c217f02b",
+    "comprimento": 8
+  },
+  "registo_lido": "evidence/p133-inventario-das-pendencias-abertas-22-11-sm124c.json",
+  "ledger_lido": "docs/roadmap-master.md",
+  "familia": "OK de aplicacao de DDL",
+  "corpo_da_regex": "\\bDDL\\b|polic|grant|revoke|alter table|create (or replace )?(function|view)|aplicar",
+  "flags_da_regex": "i",
+  "constante_escapado_lida": "String.fromCharCode(92) + '|'",
+  "ramos": [
+    "\\bDDL\\b",
+    "polic",
+    "grant",
+    "revoke",
+    "alter table",
+    "create (or replace )?(function|view)",
+    "aplicar"
+  ],
+  "ramos_de_objeto": [
+    "polic",
+    "grant",
+    "revoke",
+    "alter table",
+    "create (or replace )?(function|view)"
+  ],
+  "ramos_de_palavra": [
+    "\\bDDL\\b",
+    "aplicar"
+  ],
+  "marcas_de_negacao": [
+    "nao",
+    "não",
+    "nem",
+    "sem ",
+    "0 ",
+    "nada",
+    "nunca",
+    "dispens"
+  ],
+  "separador_de_clausula": "[;:]|(?:(?<=\\S)\\.(?=\\s))",
+  "janela": 44,
+  "tamanho_do_grupo": 21,
+  "por_linha": [
+    {
+      "id": "PEN-02",
+      "linha_do_ledger": 559,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 1153,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "so_negacao",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1016,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " não escreve no banco e não precisa de DDL. O OK literal exigido ao dono é «publica a candidata que liga XP, trilhas e conquistas à consulta». Nada foi escrito neste ciclo.]** |"
+        }
+      ]
+    },
+    {
+      "id": "PEN-05",
+      "linha_do_ledger": 562,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 1284,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "so_negacao",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1128,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "nem"
+          ],
+          "contexto": " é escrita no bundle, logo candidata nova e publicação, e não escreve no banco nem precisa de DDL. O OK literal exigido ao dono é «publica a candidata que move marcar em análise para o módulo vivo». Nenhum byte de produto foi escrito neste ciclo.]** |"
+        }
+      ]
+    },
+    {
+      "id": "PEN-08",
+      "linha_do_ledger": 565,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 6164,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "palavra_solta": 1
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "so_negacao",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1156,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " o conteúdo está semeado, mas falta o corpo do `correct_gate_attendance` (DDL) e a decisão de sábado é do dono"
+        }
+      ]
+    },
+    {
+      "id": "PEN-13",
+      "linha_do_ledger": 570,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 4813,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "so_palavra",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4584,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "nem"
+          ],
+          "contexto": " função ou transição no catálogo (DDL), conta de aprovador (mint), mudança de papel duma conta real (DML), interface no bundle (candidata e publicação). Cada um pede OK próprio e o primeiro deles é o desenho. Nenhum dos quatro foi pedido nem dado neste ciclo.]** |"
+        }
+      ]
+    },
+    {
+      "id": "PEN-17",
+      "linha_do_ledger": 574,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 1706,
+      "ocorrencias_pelo_corpo": 3,
+      "ocorrencias_por_ramos": 3,
+      "por_classe": {
+        "palavra_solta": 2,
+        "objeto_em_nome": 1
+      },
+      "particao": {
+        "clausula": "so_objeto_em_nome",
+        "janela_44": "so_objeto_em_nome",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "grant=objeto_em_nome"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1677,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " é produto mais DDL, e DDL pede OK próprio.] |"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1684,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " é produto mais DDL, e DDL pede OK próprio.] |"
+        },
+        {
+          "ramo": "grant",
+          "casou": "grant",
+          "coluna": 507,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `attendance_records`, `notifications`, `routes`, `vehicles`, `behavior_records`, `bfr_municipal_grants`, `municipalities` — conjunto que bate linha a linha com o que `evidence/bu2-censo-catalogo-20-11-23-11-aud.json` (56 198 B, md5 `e54cf9439f69ad20ea1d5583cf7dd990`) registara em 23/11. Escrita em `notifications`"
+        }
+      ]
+    },
+    {
+      "id": "PEN-22",
+      "linha_do_ledger": 579,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 3527,
+      "ocorrencias_pelo_corpo": 12,
+      "ocorrencias_por_ramos": 12,
+      "por_classe": {
+        "palavra_solta": 1,
+        "negacao_ou_zeros": 5,
+        "objeto_em_nome": 4,
+        "objeto": 2
+      },
+      "particao": {
+        "clausula": "com_objeto",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "\\bDDL\\b=negacao_ou_zeros",
+        "polic=negacao_ou_zeros",
+        "grant=objeto_em_nome",
+        "grant=objeto",
+        "grant=negacao_ou_zeros",
+        "revoke=negacao_ou_zeros",
+        "revoke=objeto",
+        "revoke=objeto_em_nome"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 878,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " são o DDL municipal (sm4) e o RM-6.8 a deixarem grants em funções novas"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2299,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "0 ",
+            "nada"
+          ],
+          "contexto": " censo vivo **164 funções · EXECUTE a anon em 0 · a public em 0 · 0 com `proacl` nula** (a lista `nomes_com_execute_anon` imprime-se vazia). A cláusula nova não soma categorias do próprio censo — lê a SQL versionada `scripts/p143-revoke-anon-e-publico-ddl-candidata.sql`, extrai **19 nomes em 29 statements (15 para anon, 14 para PUBLIC)** e exige que nenhum deles tenha EXECUTE vivo"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2831,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " ela deixa de ser lista e passa a censo — 0 em 164 inclui os nomes fora do alvo, logo nenhum DDL pendente dessa superfície. O que continua processo, e não se fecha com este verde"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 1669,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " das 8 nomes, 6 continuam com EXECUTE a anon porque são predicado de policy, e é essa a diferença que o portão `fin2` existe para impedir que se perca. A linha continua processo, não produto"
+        },
+        {
+          "ramo": "grant",
+          "casou": "grant",
+          "coluna": 13,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": "| PEN-22 | `grant` a `anon` reaparece em funções novas (processo) | Higiene | A | Portão de re-verificação criado 12/11 (`scripts/fin2-higiene-rm62.mjs`)"
+        },
+        {
+          "ramo": "grant",
+          "casou": "grant",
+          "coluna": 637,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `bfr_has_municipal_grant`, `bfr_is_municipal_authority`, `bfr_is_platform_admin`, `bfr_municipal_network_totals`, `bfr_municipalities_visible`, `bfr_rls_director_manages_student`, `bfr_rls_is_developer`, `bfr_rls_session_role`. Não é defeito de produto"
+        }
+      ]
+    },
+    {
+      "id": "PEN-23",
+      "linha_do_ledger": 580,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 4570,
+      "ocorrencias_pelo_corpo": 3,
+      "ocorrencias_por_ramos": 3,
+      "por_classe": {
+        "palavra_solta": 2,
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "so_palavra",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1013,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " um GET anónimo a ela devolve **401 com `42501 permission denied for function bfr_school_in_municipal_scope`** — a barreira é o privilégio da função-predicado, como no sm10.]**  **[Re-emitida 18/11, noite, pela peça (b) do OK «DDL municipal + calendário»"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 4125,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "nunca"
+          ],
+          "contexto": " `scripts/ae2-vistas-reversao-16-11.sql` devolve o estado-antes por `ALTER VIEW` com `RESET` — `5` ocorrências, nenhuma linha a fixar a opção a falso, que só aparece citada na nota de reparo — porque o estado medido destes nomes é `reloptions` nulo, a regra que a casa escreveu em `scripts/sm23-ddl-view-funcoes-reversao.sql`. Reprodução medida nesta volta, contra cópia de sessão e nunca contra o alvo"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4496,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " `0` DDL corrido, `0` escrita no banco, `0` publicação, `0` mint, `0` push.]** |"
+        }
+      ]
+    },
+    {
+      "id": "PEN-29",
+      "linha_do_ledger": 587,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 3245,
+      "ocorrencias_pelo_corpo": 6,
+      "ocorrencias_por_ramos": 6,
+      "por_classe": {
+        "palavra_solta": 4,
+        "negacao_ou_zeros": 2
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "so_palavra",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "\\bDDL\\b=negacao_ou_zeros",
+        "polic=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1096,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " 3 / 3 / 1. Continua em aberto porque o fecho é DDL (`scripts/ah2-ddl-calendario-candidata.sql`) e pede OK.]**  **[Fechada por execução 18/11, noite — §SM.23, ao abrigo do OK literal «DDL municipal + calendário». Aplicado às 2026-11-18T20"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 1114,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " 3 / 3 / 1. Continua em aberto porque o fecho é DDL (`scripts/ah2-ddl-calendario-candidata.sql`) e pede OK.]**  **[Fechada por execução 18/11, noite — §SM.23, ao abrigo do OK literal «DDL municipal + calendário». Aplicado às 2026-11-18T20"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1232,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " 3 / 3 / 1. Continua em aberto porque o fecho é DDL (`scripts/ah2-ddl-calendario-candidata.sql`) e pede OK.]**  **[Fechada por execução 18/11, noite — §SM.23, ao abrigo do OK literal «DDL municipal + calendário». Aplicado às 2026-11-18T20"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 1370,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": "40.631Z com preflight fresco no mesmo instante (24/24, `evidence/sm23-preflight-ddl-18-11.json`) e catálogo antes/depois no registo da corrida, cujo nome conserva o meu único vermelho de portão"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 3130,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " passou a `pen29_tabelas_do_alvo_no_esquema_alcancavel`, uma cláusula por eixo, com aborta se o registo do alvo não vier no artefacto — as três mesas eram esperadas 3 e medidas 0, e a causa do zero era o predicado velho, não o catálogo. O vermelho anterior à correção fica preservado em `evidence/fin2-higiene-rm62-25-11-sm71b.json`. Nada nesta linha é DDL pendente"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 1774,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " **3 mesas · RLS ligada e forçada 3/3 · 2 policies por mesa · 0 linhas em cada**, política de escrita `bfr_school_calendar_days_managers_write` com `using_txt ((bfr_rls_session_role())"
+        }
+      ]
+    },
+    {
+      "id": "PEN-33",
+      "linha_do_ledger": 592,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 4316,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "so_negacao",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1665,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " **0 DDL, 0 escrita em banco, 0 mint, 0 Edge, 0 `git push`**"
+        }
+      ]
+    },
+    {
+      "id": "PEN-36",
+      "linha_do_ledger": 597,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 12867,
+      "ocorrencias_pelo_corpo": 3,
+      "ocorrencias_por_ramos": 3,
+      "por_classe": {
+        "negacao_ou_zeros": 2,
+        "objeto_em_nome": 1
+      },
+      "particao": {
+        "clausula": "so_objeto_em_nome",
+        "janela_44": "so_objeto_em_nome",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "grant=objeto_em_nome"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2794,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "sem ",
+            "nada"
+          ],
+          "contexto": " \"array\"`). Criada sem alterar byte de app, sem privilégio, sem DDL, sem publicação, sem `git push`.  **[Re-medido 18/11, só leitura — nada re-medido nesta tranche"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 10000,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " 0 DDL, 0 deploy, 0 linha de produto. Consequência para a resposta ao usuário"
+        },
+        {
+          "ramo": "grant",
+          "casou": "grant",
+          "coluna": 10425,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " concessão municipal no banco para a conta em causa (escrita em `bfr_municipal_access_grants`), mudar `PAPEIS_MUNICIPAIS` no bundle (produto + publicar), publicar a v138 para os agregados passarem a ser chamados (nenhum módulo servido os chama — sonda de uso de 20/11).]** **[Aberta 22/11 §SM.34, porque a declaração de 19/11 é falsa a meio.** A cláusula de 19/11 que dava as duas metades por fechadas só vale para a metade (a)"
+        }
+      ]
+    },
+    {
+      "id": "PEN-37",
+      "linha_do_ledger": 598,
+      "gatilho_do_registo": "grant",
+      "caracteres_da_linha": 3905,
+      "ocorrencias_pelo_corpo": 22,
+      "ocorrencias_por_ramos": 22,
+      "por_classe": {
+        "negacao_ou_zeros": 14,
+        "objeto_em_nome": 4,
+        "objeto": 4
+      },
+      "particao": {
+        "clausula": "com_objeto",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "polic=objeto_em_nome",
+        "polic=objeto",
+        "polic=negacao_ou_zeros",
+        "grant=negacao_ou_zeros",
+        "grant=objeto",
+        "grant=objeto_em_nome",
+        "revoke=negacao_ou_zeros",
+        "revoke=objeto_em_nome"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1793,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " **não aplicado — exige OK literal, porque é DDL**. Duas coisas que esta linha NÃO prova"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2149,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "sem "
+          ],
+          "contexto": " o acréscimo é o DDL municipal (sm4) mais o RM-6.8, e nenhuma das duas cifras foi substituída sem re-correr o censo. Confissão de instrumento"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 441,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " (a) **`pg_policy` de `public` — 489 policies**, contadas por duas réguas que têm de bater por função (SQL `strpos` sobre `pg_get_expr` e JS sobre o texto já baixado) e bateram"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 467,
+          "classe": "objeto",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " (a) **`pg_policy` de `public` — 489 policies**, contadas por duas réguas que têm de bater por função (SQL `strpos` sobre `pg_get_expr` e JS sobre o texto já baixado) e bateram"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 908,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " 6 delas são citadas dentro de policies** (logo o grant é predicado de RLS, não superfície de leitura) **e 2 não aparecem em nenhuma policy, em nenhuma definição de view e em nenhum `/rpc` do bundle** — `bfr_municipal_network_totals` e `bfr_has_municipal_grant`. Da primeira há POST anónimo medido hoje"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 1010,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " 6 delas são citadas dentro de policies** (logo o grant é predicado de RLS, não superfície de leitura) **e 2 não aparecem em nenhuma policy, em nenhuma definição de view e em nenhum `/rpc` do bundle** — `bfr_municipal_network_totals` e `bfr_has_municipal_grant`. Da primeira há POST anónimo medido hoje"
+        }
+      ]
+    },
+    {
+      "id": "PEN-38",
+      "linha_do_ledger": 599,
+      "gatilho_do_registo": "polic",
+      "caracteres_da_linha": 6957,
+      "ocorrencias_pelo_corpo": 12,
+      "ocorrencias_por_ramos": 12,
+      "por_classe": {
+        "negacao_ou_zeros": 6,
+        "palavra_solta": 5,
+        "objeto_em_nome": 1
+      },
+      "particao": {
+        "clausula": "so_objeto_em_nome",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "\\bDDL\\b=palavra_solta",
+        "polic=negacao_ou_zeros",
+        "polic=objeto_em_nome",
+        "create (or replace )?(function|view)=negacao_ou_zeros",
+        "aplicar=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 3500,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " essa contradição é a outra metade desta linha e a policy `schools_platform_admin_read` da candidata existe para a fechar. Candidata `scripts/p73-pen38-ddl-candidata.sql` (9 148 B, `ee98c29129cbf1bb59987597fc6cd97d`) — bloco A troca o predicado de `schools_municipal_read` por `bfr_school_in_municipal_scope(id)`, bloco B cria `schools_platform_admin_read`, blocos C/D criam `bfr_school_set_municipality(uuid, uuid, text)` com trilha em `bfr_municipal_audit` e `bfr_municipal_scope_diagnostico()` — e reversão `scripts/p73-pen38-ddl-reversao.sql` (1 461 B, `b0c65599c2ced2fe10d5fcc7bd4a494b`), com as linhas de trilha preservadas de propósito (§7.442). Preflight só-leitura `scripts/p73-pen38-preflight.mjs` (11 911 B, `5aaf656f876faf71e20c5c85bd11cbc7`) → `evidence/p73-pen38-preflight-candidata-20-11e.json` (11 549 B, `ee509bb9afad6d3446efd20c83cd2d88`), **`P73_PEN38_PREFLIGHT_VERDE_CANDIDATA 10/0`**, 7 354 ms, contexto `postgres`/`postgres`, números `concessoes_ativas=4 · municipios=1 · escolas=6 · escolas_com_municipio=0 · pontes_confirmadas=3 · municipios_de_fixture=1`"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 3877,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " essa contradição é a outra metade desta linha e a policy `schools_platform_admin_read` da candidata existe para a fechar. Candidata `scripts/p73-pen38-ddl-candidata.sql` (9 148 B, `ee98c29129cbf1bb59987597fc6cd97d`) — bloco A troca o predicado de `schools_municipal_read` por `bfr_school_in_municipal_scope(id)`, bloco B cria `schools_platform_admin_read`, blocos C/D criam `bfr_school_set_municipality(uuid, uuid, text)` com trilha em `bfr_municipal_audit` e `bfr_municipal_scope_diagnostico()` — e reversão `scripts/p73-pen38-ddl-reversao.sql` (1 461 B, `b0c65599c2ced2fe10d5fcc7bd4a494b`), com as linhas de trilha preservadas de propósito (§7.442). Preflight só-leitura `scripts/p73-pen38-preflight.mjs` (11 911 B, `5aaf656f876faf71e20c5c85bd11cbc7`) → `evidence/p73-pen38-preflight-candidata-20-11e.json` (11 549 B, `ee509bb9afad6d3446efd20c83cd2d88`), **`P73_PEN38_PREFLIGHT_VERDE_CANDIDATA 10/0`**, 7 354 ms, contexto `postgres`/`postgres`, números `concessoes_ativas=4 · municipios=1 · escolas=6 · escolas_com_municipio=0 · pontes_confirmadas=3 · municipios_de_fixture=1`"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4705,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " aplicar o DDL (OK literal), etiquetar escolas (o único município vivo é a fixture `Sao Paulo (SM8 fixture — apagar)`, `municipios_de_fixture=1` de 1 — decisão de produto), e só depois a célula discriminante do §10. O que as mesas de alunos e turmas fazem por cargo é agora linha própria"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 2349,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " o motivo exato está medido ao nível do catálogo e a candidata existe em disco, não aplicada.** O censo de policies (`evidence/p73-politicas-municipais-20-11e.json`, 60 policies em 11 mesas) dá em `schools` duas de leitura e nenhuma com conjunção de escopo"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 2411,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " o motivo exato está medido ao nível do catálogo e a candidata existe em disco, não aplicada.** O censo de policies (`evidence/p73-politicas-municipais-20-11e.json`, 60 policies em 11 mesas) dá em `schools` duas de leitura e nenhuma com conjunção de escopo"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 3399,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " essa contradição é a outra metade desta linha e a policy `schools_platform_admin_read` da candidata existe para a fechar. Candidata `scripts/p73-pen38-ddl-candidata.sql` (9 148 B, `ee98c29129cbf1bb59987597fc6cd97d`) — bloco A troca o predicado de `schools_municipal_read` por `bfr_school_in_municipal_scope(id)`, bloco B cria `schools_platform_admin_read`, blocos C/D criam `bfr_school_set_municipality(uuid, uuid, text)` com trilha em `bfr_municipal_audit` e `bfr_municipal_scope_diagnostico()` — e reversão `scripts/p73-pen38-ddl-reversao.sql` (1 461 B, `b0c65599c2ced2fe10d5fcc7bd4a494b`), com as linhas de trilha preservadas de propósito (§7.442). Preflight só-leitura `scripts/p73-pen38-preflight.mjs` (11 911 B, `5aaf656f876faf71e20c5c85bd11cbc7`) → `evidence/p73-pen38-preflight-candidata-20-11e.json` (11 549 B, `ee509bb9afad6d3446efd20c83cd2d88`), **`P73_PEN38_PREFLIGHT_VERDE_CANDIDATA 10/0`**, 7 354 ms, contexto `postgres`/`postgres`, números `concessoes_ativas=4 · municipios=1 · escolas=6 · escolas_com_municipio=0 · pontes_confirmadas=3 · municipios_de_fixture=1`"
+        }
+      ]
+    },
+    {
+      "id": "PEN-39",
+      "linha_do_ledger": 600,
+      "gatilho_do_registo": "polic",
+      "caracteres_da_linha": 7571,
+      "ocorrencias_pelo_corpo": 13,
+      "ocorrencias_por_ramos": 13,
+      "por_classe": {
+        "negacao_ou_zeros": 10,
+        "palavra_solta": 3
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "\\bDDL\\b=palavra_solta",
+        "polic=negacao_ou_zeros",
+        "grant=negacao_ou_zeros",
+        "revoke=negacao_ou_zeros",
+        "create (or replace )?(function|view)=negacao_ou_zeros",
+        "aplicar=palavra_solta",
+        "aplicar=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2858,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " os números que um concedido vê hoje não vêm do agregado, vêm das leituras diretas das mesas sob as policies de cargo da **PEN-41** — o «painel ao contrário» descrito nesta linha é, no ar, uma via que ninguém percorre. O que mantém a linha aberta é a razão do DDL"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2971,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " não existe hoje nenhuma função que responda «e deste município?». Candidata não aplicada `scripts/p73-pen39-ddl-candidata.sql` (6 784 B, `b0c3f3a8600d70078698e7f39a33c741`) — `bfr_municipal_municipio_totais()` com as dez colunas e `e_bucket_sem_municipio` para a classe vazia se imprimir, e `bfr_municipal_distribuicao_por_zona()` com `zona` NULL como categoria visível, ambas sobre a vista, `REVOKE`+`GRANT EXECUTE` nos dois nomes, `bfr_municipal_network_totals()` **intocado** (§11.1/§11.6) — e reversão `scripts/p73-pen39-ddl-reversao.sql` (540 B, `cd73aa70129a7e89a2b7a37df8d9261f`). Preflight só-leitura `scripts/p73-pen39-preflight.mjs` (13 462 B, `9812fbbe5258f3e505e1bad8ee589b2b`) → `evidence/p73-pen39-preflight-candidata-20-11e.json` (13 147 B, `f197c0bdfb2fd8a59bc7b0f401ebc232`) + `.txt` (1 349 B, `e055a85d4e655f0664a3b1c4e365f965`), **`P73_PEN39_PREFLIGHT_VERDE_CANDIDATA 11/0`**, 7 199 ms"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 3388,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " não existe hoje nenhuma função que responda «e deste município?». Candidata não aplicada `scripts/p73-pen39-ddl-candidata.sql` (6 784 B, `b0c3f3a8600d70078698e7f39a33c741`) — `bfr_municipal_municipio_totais()` com as dez colunas e `e_bucket_sem_municipio` para a classe vazia se imprimir, e `bfr_municipal_distribuicao_por_zona()` com `zona` NULL como categoria visível, ambas sobre a vista, `REVOKE`+`GRANT EXECUTE` nos dois nomes, `bfr_municipal_network_totals()` **intocado** (§11.1/§11.6) — e reversão `scripts/p73-pen39-ddl-reversao.sql` (540 B, `cd73aa70129a7e89a2b7a37df8d9261f`). Preflight só-leitura `scripts/p73-pen39-preflight.mjs` (13 462 B, `9812fbbe5258f3e505e1bad8ee589b2b`) → `evidence/p73-pen39-preflight-candidata-20-11e.json` (13 147 B, `f197c0bdfb2fd8a59bc7b0f401ebc232`) + `.txt` (1 349 B, `e055a85d4e655f0664a3b1c4e365f965`), **`P73_PEN39_PREFLIGHT_VERDE_CANDIDATA 11/0`**, 7 199 ms"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4438,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " aplicar o DDL (OK literal) e escrever+publicar o consumo no módulo (OK literal). **[20/11 22"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 6116,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "0 ",
+            "nunca"
+          ],
+          "contexto": " a segunda metade — «escrever e publicar o consumo» — está FEITA no byte, medida por encadeamento e não por agulha de literal.** O consumo escrito para a v138 chegou ao ar pela v140, que o diário declara na `tarefa` («…com o remendo da PEN-40 que já estava no bundle da v138»). A régua é `scripts/p119-agregados-no-ar.mjs` (8 506 B, `95e02a16193c19677f9ec921af450690`) → `evidence/p119-agregados-no-ar-21-11-B.json` (2 240 B, `f41e0ed895ef72f1f6e163a806595e3b`) + `.txt` (728 B, `3f577165afe6b8efe5518b0a7ad1ec5d`), veredicto **`P119_AGREGADOS_PEN39_SAO_CHAMADOS_NO_AR 2/2`**, 548 ms, sobre o byte `0e22e78fe1e0ce929ec4717f86365ad9` / 3 556 664 B, igual ao `htmlMd5` do certificado da v142. Para cada nome — lidos dos `CREATE FUNCTION` do DDL, nunca dactilografados — a cadeia fecha assim"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 2698,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " os números que um concedido vê hoje não vêm do agregado, vêm das leituras diretas das mesas sob as policies de cargo da **PEN-41** — o «painel ao contrário» descrito nesta linha é, no ar, uma via que ninguém percorre. O que mantém a linha aberta é a razão do DDL"
+        }
+      ]
+    },
+    {
+      "id": "PEN-41",
+      "linha_do_ledger": 603,
+      "gatilho_do_registo": "polic",
+      "caracteres_da_linha": 4097,
+      "ocorrencias_pelo_corpo": 6,
+      "ocorrencias_por_ramos": 6,
+      "por_classe": {
+        "negacao_ou_zeros": 6
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "polic=negacao_ou_zeros",
+        "aplicar=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2319,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": "20Z — autorizada, aplicada e conferida, com um abort no meio que é prova e não ruído.]** O escopo escolhido foi **«Só os dois DDL (48 + 41)»** e a frase `APLICAR PEN-41 NO BANCO` foi dita no aplicador. A primeira corrida abortou com `42601"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4092,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "sem ",
+            "0 "
+          ],
+          "contexto": " as duas contas municipais ficam a ver 0/0 e as suas concessões não resolvem escola nenhuma, pelo que «o painel municipal mostra números a estas duas contas» continua sem prova — é o §1 do runbook, não este DDL. |"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 17,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": "| PEN-41 | **As policies de leitura de `students` e `classes` decidem-se só pelo cargo e não pela escola"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 1737,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "sem ",
+            "nada"
+          ],
+          "contexto": "** mexer nestas quatro policies é substituir política de produto (§11.2 proíbe apagá-las por acaso) e precisa de OK literal novo, com etiquetagem das escolas primeiro — sem `municipality_id` preenchido, apertar por escopo deixa de ler tudo para não ler nada. Critério de fecho medido"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 3703,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " as quatro policies alvo passaram a levar a cláusula e o portão do pacote deriva agora o esperado do registo em vez de prometer zero. O que a etiquetagem ainda não responde fica na linha acima"
+        },
+        {
+          "ramo": "aplicar",
+          "casou": "APLICAR",
+          "coluna": 2347,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": "20Z — autorizada, aplicada e conferida, com um abort no meio que é prova e não ruído.]** O escopo escolhido foi **«Só os dois DDL (48 + 41)»** e a frase `APLICAR PEN-41 NO BANCO` foi dita no aplicador. A primeira corrida abortou com `42601"
+        }
+      ]
+    },
+    {
+      "id": "PEN-42",
+      "linha_do_ledger": 604,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 9666,
+      "ocorrencias_pelo_corpo": 6,
+      "ocorrencias_por_ramos": 6,
+      "por_classe": {
+        "negacao_ou_zeros": 5,
+        "palavra_solta": 1
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "so_palavra",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "grant=negacao_ou_zeros",
+        "revoke=negacao_ou_zeros",
+        "create (or replace )?(function|view)=negacao_ou_zeros",
+        "aplicar=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 5944,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não",
+            "0 "
+          ],
+          "contexto": " o nome que sai no fio pelo caminho do módulo é `register_gate_checkin_v2` com o crachá de controlo de 31 caracteres no corpo, e a resposta passou de `404 / PGRST202` (390 B, pré-DDL) para **400** de negócio com 127 B («QR Code não reconhecido»), com as assinaturas de seis argumentos idênticas entre as duas funções"
+        },
+        {
+          "ramo": "grant",
+          "casou": "GRANT",
+          "coluna": 7029,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "nao",
+            "não",
+            "sem ",
+            "0 ",
+            "nunca"
+          ],
+          "contexto": "** os dois SQL aplicados estavam modificados na árvore de trabalho e **não** no índice — o índice tinha a candidata de 3 520 B antes do estreitamento do `GRANT` e sem transacção, e a régua de registo comparava com o disco, donde nunca podia dar esse vermelho. Acrescentou-se a cláusula com a fonte do índice (`os_registos_de_aplicacao_batem_com_os_blobs_do_indice_e_nao_somente_com_o_disco`, com dentes em `a_regua_dos_blobs_do_indice_tem_dentes_e_o_mundo_real_e_o_normal`), o vermelho pré-staging ficou em `evidence/pacote-municipal-pecas-20-11-antes-staging-VERMELHO-o-sql-que-o-banco-recebeu-era-so-da-arvore-de-trabalho-pen42.json` (59 174 B, `e2df3f3d5d6ce6e5fdc14f193624d976`) e os dois SQL entram no commit com os seus registos. Publicação de nova versão do ar, `git push`, o seed do calendário (RM-5.2) e a etiquetagem escola-município continuam cada um com OK literal próprio. **[23/11 — a superficie que este censo usou tinha 2 nomes a menos, medido por peca nova.]** `scripts/p140-superficie-rpc-das-duas-formas.mjs` (20 452 B, emissor md5 `c40c594c6d567d17a8f212e318c29f16`, **11** portoes / **0** falhas, registo `evidence/p140-superficie-rpc-das-duas-formas-sm37g.json`) conta **33** sitios `.rpc(` no bundle registado do ar"
+        },
+        {
+          "ramo": "revoke",
+          "casou": "REVOKE",
+          "coluna": 4521,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " e `-k`, que **continua vermelho e é o achado** — `alargamento_de_papeis = [\"anon\"]`, ou seja, o revestimento trouxe o grau de `anon` pelo privilégio default do esquema, e o `REVOKE … FROM PUBLIC` da peça não o tira. Nota de instrumento sobre este próprio registo"
+        },
+        {
+          "ramo": "create (or replace )?(function|view)",
+          "casou": "CREATE FUNCTION",
+          "coluna": 4698,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "0 ",
+            "nada",
+            "nunca"
+          ],
+          "contexto": " 0` porque a agulha da casa só via `CREATE FUNCTION`, nunca `CREATE OR REPLACE FUNCTION`, pelo que a linha que se lê agora como «nenhuma função criada» descrevia a régua e não o SQL. A classe foi acrescentada (`create_or_replace_function`) em vez de se reescrever o significado duma contagem já versionada, com dois fixtures novos no self-teste do aplicador, que passa de 8 para 10 fixtures e continua `P73_MUNICIPAL_APLICA_SELFTESTE_OK 15/0` (`evidence/p73-municipal-stdout-selfteste-aplicador-agulha-create-or-replace-21-11.txt`, 12 549 B, `8df2a10af697892f0c907f922d67744e`). Corrida a 22/11 às 05"
+        },
+        {
+          "ramo": "create (or replace )?(function|view)",
+          "casou": "CREATE OR REPLACE FUNCTION",
+          "coluna": 4723,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "0 ",
+            "nada",
+            "nunca"
+          ],
+          "contexto": " 0` porque a agulha da casa só via `CREATE FUNCTION`, nunca `CREATE OR REPLACE FUNCTION`, pelo que a linha que se lê agora como «nenhuma função criada» descrevia a régua e não o SQL. A classe foi acrescentada (`create_or_replace_function`) em vez de se reescrever o significado duma contagem já versionada, com dois fixtures novos no self-teste do aplicador, que passa de 8 para 10 fixtures e continua `P73_MUNICIPAL_APLICA_SELFTESTE_OK 15/0` (`evidence/p73-municipal-stdout-selfteste-aplicador-agulha-create-or-replace-21-11.txt`, 12 549 B, `8df2a10af697892f0c907f922d67744e`). Corrida a 22/11 às 05"
+        },
+        {
+          "ramo": "aplicar",
+          "casou": "APLICAR",
+          "coluna": 3014,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": "** o estado C (conteúdo confirmado) também escolhe o v2. **22/11 UTC, madrugada — autorizada, aplicada e conferida, e o achado que sobreviveu à aplicação tem linha própria (PEN-48).** O escopo escolhido foi «Só a PEN-42» e a frase `APLICAR PEN-42 NO BANCO` foi dita"
+        }
+      ]
+    },
+    {
+      "id": "PEN-43",
+      "linha_do_ledger": 605,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 6624,
+      "ocorrencias_pelo_corpo": 15,
+      "ocorrencias_por_ramos": 15,
+      "por_classe": {
+        "palavra_solta": 4,
+        "negacao_ou_zeros": 5,
+        "objeto_em_nome": 6
+      },
+      "particao": {
+        "clausula": "so_objeto_em_nome",
+        "janela_44": "so_objeto_em_nome",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "\\bDDL\\b=negacao_ou_zeros",
+        "polic=objeto_em_nome",
+        "grant=objeto_em_nome",
+        "revoke=negacao_ou_zeros",
+        "revoke=objeto_em_nome",
+        "create (or replace )?(function|view)=negacao_ou_zeros",
+        "aplicar=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2102,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " é peça de DDL com OK literal novo. Critério de fecho medido"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2863,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " os dois substituídos conservados como `scripts/ANTERIOR-p73-pen43-ddl-*-sem-transaccoes-20-11.sql`) e a peça está na tabela `PECAS` do aplicador, com três recusas gravadas e `escrito_no_banco"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 3828,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " o escopo foi escolhido pelo utilizador («PEN-43 + PEN-44 no banco») e o caminho é o do aplicador, `node scripts/p73-municipal-aplica-ddl.mjs --peca PEN-43 --ok \"APLICAR PEN-43 NO BANCO\"` → registo `evidence/p73-municipal-aplicacao-PEN-43-20261121T073148Z.json` (3 065 B, `070319c32f340159fbb45f82b5475aa7`, `em` 07"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 4179,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": "true`, `ok_literal_usado` = `frase_certificada`, e o SQL enviado é byte a byte o que a geradora certificara (`scripts/p73-pen43-ddl-candidata.sql`, 1 494 B, `9d43a22606255c258350ad6fed263630` — a mesma pegada do registo indexado `…-20-11e-20-11tx.json`, conferida pelo aplicador e não pela minha memória). Varredura do SQL pelo aplicador"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 4514,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " 3` e zero em `drop_table`/`truncate`/`delete_from`/`update_fora_de_funcao`/`drop_schema_ou_database`/`drop_policy`/`drop_function`/`create_policy`/`create_function`/`grant_execute`/`credencial`. As cinco baselines antes e depois são as mesmas (`schools` 6, `students` 848, `classes` 27, `profiles` 28, `staff_schools` 6, `inalteradas"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 4546,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " 3` e zero em `drop_table`/`truncate`/`delete_from`/`update_fora_de_funcao`/`drop_schema_ou_database`/`drop_policy`/`drop_function`/`create_policy`/`create_function`/`grant_execute`/`credencial`. As cinco baselines antes e depois são as mesmas (`schools` 6, `students` 848, `classes` 27, `profiles` 28, `staff_schools` 6, `inalteradas"
+        }
+      ]
+    },
+    {
+      "id": "PEN-44",
+      "linha_do_ledger": 606,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 13189,
+      "ocorrencias_pelo_corpo": 26,
+      "ocorrencias_por_ramos": 26,
+      "por_classe": {
+        "palavra_solta": 5,
+        "negacao_ou_zeros": 13,
+        "objeto_em_nome": 8
+      },
+      "particao": {
+        "clausula": "so_objeto_em_nome",
+        "janela_44": "so_objeto_em_nome",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "\\bDDL\\b=negacao_ou_zeros",
+        "grant=negacao_ou_zeros",
+        "grant=objeto_em_nome",
+        "revoke=negacao_ou_zeros",
+        "revoke=objeto_em_nome",
+        "aplicar=palavra_solta",
+        "aplicar=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2408,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " candidata `scripts/p74-pen44-ddl-candidata.sql` 17 835 B `262e22e5a63fadc42204b7d8c5b985c1` (45 `REVOKE … FROM PUBLIC`, 22 `REVOKE … FROM anon`, 45 `GRANT … TO` com os oito papéis) e reversão `scripts/p74-pen44-ddl-reversao.sql` 16 574 B `68c5b2f0e15dbc16bafde3f608f29dbf` (45 `GRANT … TO PUBLIC`, 22 `GRANT … TO anon`, 45 `REVOKE` da preservação). Preflight"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2590,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " candidata `scripts/p74-pen44-ddl-candidata.sql` 17 835 B `262e22e5a63fadc42204b7d8c5b985c1` (45 `REVOKE … FROM PUBLIC`, 22 `REVOKE … FROM anon`, 45 `GRANT … TO` com os oito papéis) e reversão `scripts/p74-pen44-ddl-reversao.sql` 16 574 B `68c5b2f0e15dbc16bafde3f608f29dbf` (45 `GRANT … TO PUBLIC`, 22 `GRANT … TO anon`, 45 `REVOKE` da preservação). Preflight"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 4829,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " a geradora passou a emitir 8 papéis / 360 pares e o vermelho ficou em disco com o defeito no nome (`…candidata-21-11-VERMELHO-a-geradora-perdia-pgbouncer-porque-um-like-sem-escape-trata-o-under-line-como-curinga.json`, 104 824 B, `9ccb4c0db7624eb7236604b80321cfd3`), tal como `…21-11a-VERMELHO-a-contagem-de-grau-contava-o-TO-anon-da-reversao-como-preservacao.json` (46 706 B) e a corrida interrompida `…21-11-c-INTERROMPIDA.json` (1 020 B). Os dois SQL substituídos conservam-se por `git mv` como `scripts/ANTERIOR-p74-pen44-ddl-candidata-so-sete-papeis-preservados-21-11.sql` (17 340 B, `b6019f5a37a67a2437dd1ff2f37842ef`) e `…-reversao-so-sete-papeis-preservados-21-11.sql` (16 079 B, `5735ec1c366f39ce97f5cf71bc1bd068`). **Segundo defeito, meu e de instrumento, apanhado pelo portão de índice"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 6499,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " a prioridade continua M porque o DDL não está aplicado, não porque falte medição"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 7007,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " []`), porque a alavanca deles é `anon=X` e não `PUBLIC`. O remédio é peça de DDL com OK literal novo, ainda não dada"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 7548,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `node scripts/p73-municipal-aplica-ddl.mjs --peca PEN-44 --ok \"APLICAR PEN-44 NO BANCO\"` → `evidence/p73-municipal-aplicacao-PEN-44-20261121T073215Z.json` (2 729 B, `39d936006ec383c3359db2c8978a7d29`, `em` 07"
+        }
+      ]
+    },
+    {
+      "id": "PEN-46",
+      "linha_do_ledger": 608,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 3393,
+      "ocorrencias_pelo_corpo": 1,
+      "ocorrencias_por_ramos": 1,
+      "por_classe": {
+        "negacao_ou_zeros": 1
+      },
+      "particao": {
+        "clausula": "so_negacao",
+        "janela_44": "so_negacao",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 3344,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "0 "
+          ],
+          "contexto": " 0 DDL, 0 deploy, 0 linha de produto, 0 `git push`. |"
+        }
+      ]
+    },
+    {
+      "id": "PEN-47",
+      "linha_do_ledger": 609,
+      "gatilho_do_registo": "polic",
+      "caracteres_da_linha": 2863,
+      "ocorrencias_pelo_corpo": 5,
+      "ocorrencias_por_ramos": 5,
+      "por_classe": {
+        "palavra_solta": 1,
+        "negacao_ou_zeros": 3,
+        "objeto": 1
+      },
+      "particao": {
+        "clausula": "com_objeto",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "polic=negacao_ou_zeros",
+        "polic=objeto",
+        "grant=negacao_ou_zeros"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 2547,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " escrever uma policy por mesa (DDL, OK literal novo, com preflight e conferência como as peças municipais), **ou** registar a decisão de que são mesas de papel com bypass com o teste que o prova — leitura e escrita autenticadas e uma tentativa anónima recusada, gravados em artefacto. Nada foi escrito no banco, publicado ou alterado nesta linha. |"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 47,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": false,
+          "marcas": [
+            "não"
+          ],
+          "contexto": "| PEN-47 | **Seis mesas têm RLS activa e zero policies, e o mesmo censo que autoriza a frase «RLS em todas» lista essas seis como não alcançáveis por papel nenhum"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 355,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " o que as protege não é um filtro, é a ausência de privilégio.** | Segurança/higiene | B | **Criada 21/11 ao subir os KPI do painel para o censo medido — o número novo `183/183` com `177 têm policy` expõe a classe, e a classe não tinha endereço no registro.** Medido em `evidence/bu4-digestao-para-documentacao-20-11.json` (196 313 B, md5 `efd4d58308390d08f6076fef52fd393a`, `em` `2026-11-20T11"
+        },
+        {
+          "ramo": "polic",
+          "casou": "polic",
+          "coluna": 2530,
+          "classe": "objeto",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " escrever uma policy por mesa (DDL, OK literal novo, com preflight e conferência como as peças municipais), **ou** registar a decisão de que são mesas de papel com bypass com o teste que o prova — leitura e escrita autenticadas e uma tentativa anónima recusada, gravados em artefacto. Nada foi escrito no banco, publicado ou alterado nesta linha. |"
+        },
+        {
+          "ramo": "grant",
+          "casou": "GRANT",
+          "coluna": 2378,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não",
+            "sem "
+          ],
+          "contexto": "** não mediu hoje o que `anon` ou `authenticated` recebe por HTTP destas seis (a varredura anónima datada é de 12/11 e conta outro universo), não mediu `GRANT` nominal sobre elas, e não atribui intenção de design sem a frase da decisão. Critério de fecho, dois ramos, cada um com OK próprio"
+        }
+      ]
+    },
+    {
+      "id": "PEN-48",
+      "linha_do_ledger": 610,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 10646,
+      "ocorrencias_pelo_corpo": 24,
+      "ocorrencias_por_ramos": 24,
+      "por_classe": {
+        "negacao_ou_zeros": 12,
+        "palavra_solta": 4,
+        "objeto_em_nome": 6,
+        "objeto": 2
+      },
+      "particao": {
+        "clausula": "com_objeto",
+        "janela_44": "com_objeto",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=negacao_ou_zeros",
+        "\\bDDL\\b=palavra_solta",
+        "grant=objeto_em_nome",
+        "grant=negacao_ou_zeros",
+        "revoke=negacao_ou_zeros",
+        "revoke=objeto_em_nome",
+        "revoke=objeto",
+        "create (or replace )?(function|view)=negacao_ou_zeros",
+        "aplicar=negacao_ou_zeros",
+        "aplicar=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2208,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " candidata `scripts/p73-pen48-ddl-candidata.sql` 2 348 B `a0a83855cb5165fb617e2125753cd44e`, reversão `scripts/p73-pen48-ddl-reversao.sql` 794 B `969fe709bc7d275c62511481d64be1a6`, assinaturas lidas do `CREATE FUNCTION` pela biblioteca partilhada `scripts/p73-assinatura-lib.mjs` e não dactilografadas. Régua `scripts/p73-pen48-preflight.mjs`, 12 → 14 portões (os dois novos são os dois canais acima, cada um com fixtures que disparam em tempo de execução)"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 2299,
+          "classe": "negacao_ou_zeros",
+          "dentro_de_nome": true,
+          "marcas": [
+            "não"
+          ],
+          "contexto": " candidata `scripts/p73-pen48-ddl-candidata.sql` 2 348 B `a0a83855cb5165fb617e2125753cd44e`, reversão `scripts/p73-pen48-ddl-reversao.sql` 794 B `969fe709bc7d275c62511481d64be1a6`, assinaturas lidas do `CREATE FUNCTION` pela biblioteca partilhada `scripts/p73-assinatura-lib.mjs` e não dactilografadas. Régua `scripts/p73-pen48-preflight.mjs`, 12 → 14 portões (os dois novos são os dois canais acima, cada um com fixtures que disparam em tempo de execução)"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 4971,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": "55Z — o OK foi dado por escopo («Só os dois DDL (48 + 41)»), a frase foi dita e a peça está aplicada"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 9531,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " tirar `anon` destes nomes e DDL e pede frase propria. Registos"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 9922,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " o REVOKE dos 15+4 foi aplicado e conferido no banco.]** A candidata `scripts/p143-revoke-anon-e-publico-ddl-candidata.sql` (29 linhas — 15 `FROM anon` + 14 `FROM PUBLIC` sobre os 19 nomes) foi aplicada com a escolha do dono «Aplicar o REVOKE 15+4» e conferida com veredicto `P143_REVOKE_JA_APLICADO_CONFERIDO` (aplicador `scripts/p143-revoke-anon-e-publico-aplica.mjs`, registo `evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json`)"
+        },
+        {
+          "ramo": "grant",
+          "casou": "grant",
+          "coluna": 7827,
+          "classe": "objeto_em_nome",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `evidence/p142-origem-da-entrada-anon-no-acl-sm37a-VERMELHO-ANTERIOR-o-fixture-de-papeis-da-acl-foi-passado-na-ordem-inversa.json` e `evidence/p142-origem-da-entrada-anon-no-acl-sm37b-ANTERIOR-o-predicado-de-publico-testava-so-grantee-is-null-e-a-classe-saiu-vazia.json`. Causa da cegueira, medida nas duas pontas"
+        }
+      ]
+    },
+    {
+      "id": "PEN-50",
+      "linha_do_ledger": 612,
+      "gatilho_do_registo": "DDL",
+      "caracteres_da_linha": 2074,
+      "ocorrencias_pelo_corpo": 4,
+      "ocorrencias_por_ramos": 4,
+      "por_classe": {
+        "palavra_solta": 4
+      },
+      "particao": {
+        "clausula": "so_palavra",
+        "janela_44": "so_palavra",
+        "linha_inteira": "so_negacao"
+      },
+      "ramos_que_casam": [
+        "\\bDDL\\b=palavra_solta",
+        "aplicar=palavra_solta"
+      ],
+      "exemplos": [
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 959,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `scripts/p256-pen50-graus-de-anon-ddl-candidata.sql` e `scripts/p256-pen50-graus-de-anon-ddl-reversao.sql`, escritos por `scripts/p256-graus-de-anon-nas-seis.mjs` → `evidence/p256-geracao-das-duas-paginas-sm118h.json` (emissor `13 554` B / `afb99ba7…`, `escrita_no_banco=false`, `chamadas_de_escrita=0`), e conferidos em pré-voo só-leitura por `scripts/p256-pen50-graus-de-anon-preflight.mjs`"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "ddl",
+          "coluna": 1014,
+          "classe": "palavra_solta",
+          "dentro_de_nome": true,
+          "marcas": [],
+          "contexto": " `scripts/p256-pen50-graus-de-anon-ddl-candidata.sql` e `scripts/p256-pen50-graus-de-anon-ddl-reversao.sql`, escritos por `scripts/p256-graus-de-anon-nas-seis.mjs` → `evidence/p256-geracao-das-duas-paginas-sm118h.json` (emissor `13 554` B / `afb99ba7…`, `escrita_no_banco=false`, `chamadas_de_escrita=0`), e conferidos em pré-voo só-leitura por `scripts/p256-pen50-graus-de-anon-preflight.mjs`"
+        },
+        {
+          "ramo": "\\bDDL\\b",
+          "casou": "DDL",
+          "coluna": 1937,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " a palavra de DDL a nomear esta célula, a aplicação e a conferência depois dela. Nada neste registo autoriza aplicar, publicar, mint, rotação ou push. |"
+        },
+        {
+          "ramo": "aplicar",
+          "casou": "aplicar",
+          "coluna": 2032,
+          "classe": "palavra_solta",
+          "dentro_de_nome": false,
+          "marcas": [],
+          "contexto": " a palavra de DDL a nomear esta célula, a aplicação e a conferência depois dela. Nada neste registo autoriza aplicar, publicar, mint, rotação ou push. |"
+        }
+      ]
+    }
+  ],
+  "particao_por_regua": {
+    "clausula": {
+      "so_negacao": [
+        "PEN-02",
+        "PEN-05",
+        "PEN-13",
+        "PEN-33",
+        "PEN-41",
+        "PEN-46"
+      ],
+      "com_objeto": [
+        "PEN-22",
+        "PEN-37",
+        "PEN-47",
+        "PEN-48"
+      ],
+      "so_objeto_em_nome": [
+        "PEN-17",
+        "PEN-36",
+        "PEN-38",
+        "PEN-43",
+        "PEN-44"
+      ],
+      "so_palavra": [
+        "PEN-08",
+        "PEN-23",
+        "PEN-29",
+        "PEN-39",
+        "PEN-42",
+        "PEN-50"
+      ],
+      "sem_ocorrencia": []
+    },
+    "janela_44": {
+      "so_negacao": [
+        "PEN-02",
+        "PEN-05",
+        "PEN-08",
+        "PEN-33",
+        "PEN-46"
+      ],
+      "com_objeto": [
+        "PEN-22",
+        "PEN-37",
+        "PEN-38",
+        "PEN-39",
+        "PEN-41",
+        "PEN-47",
+        "PEN-48"
+      ],
+      "so_objeto_em_nome": [
+        "PEN-17",
+        "PEN-36",
+        "PEN-43",
+        "PEN-44"
+      ],
+      "so_palavra": [
+        "PEN-13",
+        "PEN-23",
+        "PEN-29",
+        "PEN-42",
+        "PEN-50"
+      ],
+      "sem_ocorrencia": []
+    },
+    "linha_inteira": {
+      "so_negacao": [
+        "PEN-02",
+        "PEN-05",
+        "PEN-08",
+        "PEN-13",
+        "PEN-17",
+        "PEN-22",
+        "PEN-23",
+        "PEN-29",
+        "PEN-33",
+        "PEN-36",
+        "PEN-37",
+        "PEN-38",
+        "PEN-39",
+        "PEN-41",
+        "PEN-42",
+        "PEN-43",
+        "PEN-44",
+        "PEN-46",
+        "PEN-47",
+        "PEN-48",
+        "PEN-50"
+      ],
+      "com_objeto": [],
+      "so_objeto_em_nome": [],
+      "so_palavra": [],
+      "sem_ocorrencia": []
+    }
+  },
+  "divergencias_de_contagem": [],
+  "linhas_inestaveis": [
+    {
+      "id": "PEN-08",
+      "clausula": "so_palavra",
+      "janela_44": "so_negacao",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-13",
+      "clausula": "so_negacao",
+      "janela_44": "so_palavra",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-17",
+      "clausula": "so_objeto_em_nome",
+      "janela_44": "so_objeto_em_nome",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-22",
+      "clausula": "com_objeto",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-23",
+      "clausula": "so_palavra",
+      "janela_44": "so_palavra",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-29",
+      "clausula": "so_palavra",
+      "janela_44": "so_palavra",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-36",
+      "clausula": "so_objeto_em_nome",
+      "janela_44": "so_objeto_em_nome",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-37",
+      "clausula": "com_objeto",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-38",
+      "clausula": "so_objeto_em_nome",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-39",
+      "clausula": "so_palavra",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-41",
+      "clausula": "so_negacao",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-42",
+      "clausula": "so_palavra",
+      "janela_44": "so_palavra",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-43",
+      "clausula": "so_objeto_em_nome",
+      "janela_44": "so_objeto_em_nome",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-44",
+      "clausula": "so_objeto_em_nome",
+      "janela_44": "so_objeto_em_nome",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-47",
+      "clausula": "com_objeto",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-48",
+      "clausula": "com_objeto",
+      "janela_44": "com_objeto",
+      "linha_inteira": "so_negacao"
+    },
+    {
+      "id": "PEN-50",
+      "clausula": "so_palavra",
+      "janela_44": "so_palavra",
+      "linha_inteira": "so_negacao"
+    }
+  ],
+  "controlo_da_regua_de_ramos": {
+    "ramos_retirados": [
+      "aplicar"
+    ],
+    "fixtures_que_diferem": [
+      {
+        "id": "verbo_aplicar_solto",
+        "pelo_corpo": 1,
+        "por_ramos_inteiros": 1,
+        "por_ramos_sem_ultimo": 0
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "afirmativa_de_sigla",
+      "esperadas": [
+        "palavra_solta"
+      ],
+      "obtidas": [
+        "palavra_solta"
+      ],
+      "bate": true
+    },
+    {
+      "id": "negacao_expressa",
+      "esperadas": [
+        "negacao_ou_zeros"
+      ],
+      "obtidas": [
+        "negacao_ou_zeros"
+      ],
+      "bate": true
+    },
+    {
+      "id": "bloco_de_zeros",
+      "esperadas": [
+        "negacao_ou_zeros"
+      ],
+      "obtidas": [
+        "negacao_ou_zeros"
+      ],
+      "bate": true
+    },
+    {
+      "id": "objeto_sem_marca",
+      "esperadas": [
+        "objeto"
+      ],
+      "obtidas": [
+        "objeto"
+      ],
+      "bate": true
+    },
+    {
+      "id": "duas_clausulas_diferentes",
+      "esperadas": [
+        "negacao_ou_zeros",
+        "objeto"
+      ],
+      "obtidas": [
+        "negacao_ou_zeros",
+        "objeto"
+      ],
+      "bate": true
+    },
+    {
+      "id": "verbo_aplicar_solto",
+      "esperadas": [
+        "palavra_solta"
+      ],
+      "obtidas": [
+        "palavra_solta"
+      ],
+      "bate": true
+    },
+    {
+      "id": "objeto_em_clausula_negada",
+      "esperadas": [
+        "negacao_ou_zeros"
+      ],
+      "obtidas": [
+        "negacao_ou_zeros"
+      ],
+      "bate": true
+    },
+    {
+      "id": "objeto_so_dentro_de_nome",
+      "esperadas": [
+        "objeto_em_nome"
+      ],
+      "obtidas": [
+        "objeto_em_nome"
+      ],
+      "bate": true
+    },
+    {
+      "id": "nome_e_prose_na_mesma_linha",
+      "esperadas": [
+        "objeto",
+        "objeto_em_nome"
+      ],
+      "obtidas": [
+        "objeto",
+        "objeto_em_nome"
+      ],
+      "bate": true
+    }
+  ],
+  "portoes": [
+    {
+      "nome": "o_grupo_vem_do_registo_do_produtor",
+      "obtido": [
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "nome": "a_separacao_de_ramos_preserva_as_ocorrencias_do_corpo",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "o_controlo_da_regua_de_ramos_dispara",
+      "obtido": [
+        true
+      ],
+      "esperado": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "nome": "os_fixtures_disparam_classe_por_classe",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "nenhuma_linha_do_grupo_fica_sem_ocorrencia",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "a_particao_declarada_cobre_o_grupo_inteiro",
+      "obtido": [
+        21
+      ],
+      "esperado": [
+        21
+      ],
+      "ok": true
+    },
+    {
+      "nome": "nenhuma_classe_da_particao_sai_do_vocabulario",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "a_regua_da_linha_inteira_e_degenerada_numa_classe_s",
+      "obtido": [
+        1,
+        "so_negacao"
+      ],
+      "esperado": [
+        1,
+        "so_negacao"
+      ],
+      "ok": true
+    },
+    {
+      "nome": "a_peca_nao_tocou_nada_antes_do_seu_registo",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    }
+  ],
+  "escrita_no_banco": 0,
+  "chamadas_de_escrita_no_banco": 0,
+  "o_que_prova": "qual alternativa do corpo da regex do produtor disparou em cada linha do grupo, em que coluna e em que clausula, quantas linhas vivem so de citacao negada ou de bloco de zeros, quantas tem objeto somente dentro dum nome de mesa entre plicas (`so_objeto_em_nome`), e o que muda quando o corte e a janela de 44 caracteres ou a linha inteira",
+  "o_que_NAO_prova": "que a linha precise ou nao precise de DDL no banco: a classe e do texto da celula, nao do catalogo nem do estado do banco. O gatilho do registo e a face medida do texto, nao uma decisao."
+}

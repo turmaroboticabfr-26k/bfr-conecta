@@ -1,0 +1,1052 @@
+{
+ "em": "2026-12-01T06:14:57.617Z",
+ "instrumento": "scripts/p253-colunas-politicas-e-graus-dos-alvos-01-12.mjs",
+ "emissor_bytes": 14853,
+ "emissor_md5": "11367467c9ca852508772a4a0f502ddc",
+ "escrita_no_banco": false,
+ "censos": {
+  "colunas_lidas": 87,
+  "rls_lidas": 12,
+  "politicas_lidas": 38,
+  "graus_lidos": 290,
+  "ajudas_lidas": 3,
+  "ajudas_graus_lidos": 17
+ },
+ "portoes": 9,
+ "vermelhos": [],
+ "linhas": {
+  "PEN-47": [
+   "push_notify_throttle",
+   "student_location_notify_throttle",
+   "student_location_report_throttle",
+   "student_locations",
+   "student_pairing_attempts",
+   "student_pairing_codes"
+  ],
+  "PEN-17": [
+   "student_messages",
+   "grades",
+   "attendance",
+   "gate_checkins",
+   "guardian_students",
+   "route_incidents"
+  ]
+ },
+ "vista_pg_policies": [
+  "schemaname",
+  "tablename",
+  "policyname",
+  "permissive",
+  "roles",
+  "cmd",
+  "qual",
+  "with_check"
+ ],
+ "mesas": [
+  {
+   "linha": "PEN-47",
+   "tabela": "push_notify_throttle",
+   "existe": true,
+   "colunas": [
+    "profile_id:uuid",
+    "last_notified_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "profile_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "student_id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "profile_id"
+   ]
+  },
+  {
+   "linha": "PEN-47",
+   "tabela": "student_location_notify_throttle",
+   "existe": true,
+   "colunas": [
+    "student_id:uuid",
+    "last_notified_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "student_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id"
+   ]
+  },
+  {
+   "linha": "PEN-47",
+   "tabela": "student_location_report_throttle",
+   "existe": true,
+   "colunas": [
+    "profile_id:uuid",
+    "student_id:uuid",
+    "last_report_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "student_id",
+    "profile_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id",
+    "profile_id"
+   ]
+  },
+  {
+   "linha": "PEN-47",
+   "tabela": "student_locations",
+   "existe": true,
+   "colunas": [
+    "student_id:uuid",
+    "latitude:double precision",
+    "longitude:double precision",
+    "accuracy_m:double precision",
+    "reported_by_profile_id:uuid",
+    "source:text",
+    "reported_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "student_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id"
+   ]
+  },
+  {
+   "linha": "PEN-47",
+   "tabela": "student_pairing_attempts",
+   "existe": true,
+   "colunas": [
+    "profile_id:uuid",
+    "window_start:timestamp with time zone",
+    "attempts:integer"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "profile_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "student_id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "profile_id"
+   ]
+  },
+  {
+   "linha": "PEN-47",
+   "tabela": "student_pairing_codes",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "guardian_profile_id:uuid",
+    "code_hash:bytea",
+    "created_at:timestamp with time zone",
+    "expires_at:timestamp with time zone",
+    "used_at:timestamp with time zone",
+    "used_by_profile_id:uuid"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 0,
+   "nomes_de_politica": [],
+   "detalhe_das_politicas": [],
+   "graus_de_anon": [],
+   "graus_de_authenticated": [],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id",
+    "guardian_profile_id",
+    "created_at",
+    "expires_at"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id",
+    "guardian_profile_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "student_messages",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "sender_id:uuid",
+    "recipient_id:uuid",
+    "category:text",
+    "body:text",
+    "created_at:timestamp with time zone",
+    "read_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 4,
+   "nomes_de_politica": [
+    "messages_family_insert",
+    "messages_family_read",
+    "messages_monitor_insert",
+    "student_messages_staff_manage"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "messages_family_insert",
+     "cmd": "INSERT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": null,
+     "with_check": "((sender_id = auth.uid()) AND (NOT is_monitor()) AND (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = student_messages.student_id) AND (gs.profile_id = auth.uid())))))"
+    },
+    {
+     "nome": "messages_family_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR (is_staff() AND bfr_team_can_access_student(student_id)))",
+     "with_check": null
+    },
+    {
+     "nome": "messages_monitor_insert",
+     "cmd": "INSERT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": null,
+     "with_check": "(is_monitor() AND (sender_id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = student_messages.student_id) AND (gs.profile_id = student_messages.recipient_id)))))"
+    },
+    {
+     "nome": "student_messages_staff_manage",
+     "cmd": "ALL",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(is_staff() AND bfr_team_can_access_student(student_id))",
+     "with_check": "(is_staff() AND bfr_team_can_access_student(student_id))"
+    }
+   ],
+   "graus_de_anon": [
+    "MAINTAIN",
+    "SELECT"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id",
+    "created_at"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "grades",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "subject:text",
+    "assessment:text",
+    "score:numeric",
+    "term:smallint",
+    "entered_by:uuid",
+    "created_at:timestamp with time zone",
+    "category:text"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 5,
+   "nomes_de_politica": [
+    "grades_family_read",
+    "grades_staff_delete",
+    "grades_staff_insert",
+    "grades_staff_select",
+    "grades_supervisor_read"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "grades_family_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = grades.student_id) AND (gs.profile_id = auth.uid()))))",
+     "with_check": null
+    },
+    {
+     "nome": "grades_staff_delete",
+     "cmd": "DELETE",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": "(bfr_staff_can_manage_student_scope(student_id, subject) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+     "with_check": null
+    },
+    {
+     "nome": "grades_staff_insert",
+     "cmd": "INSERT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": null,
+     "with_check": "(bfr_staff_can_manage_student_scope(student_id, subject) AND ((bfr_rls_session_role())::text <> 'secretary'::text) AND (((bfr_rls_session_role())::text <> 'pedagogical'::text) OR (entered_by = auth.uid())))"
+    },
+    {
+     "nome": "grades_staff_select",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": "(bfr_staff_can_manage_student_scope(student_id, subject) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+     "with_check": null
+    },
+    {
+     "nome": "grades_supervisor_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "bfr_is_education_supervisor()",
+     "with_check": null
+    }
+   ],
+   "graus_de_anon": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id",
+    "created_at"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "attendance",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "attendance_date:date",
+    "status:text",
+    "entered_by:uuid"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 8,
+   "nomes_de_politica": [
+    "attendance_family_read",
+    "attendance_staff_delete",
+    "attendance_staff_insert",
+    "attendance_staff_select",
+    "attendance_staff_update",
+    "attendance_supervisor_read",
+    "coordinators read attendance",
+    "director_dashboard_read_attendance"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "attendance_family_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = attendance.student_id) AND (gs.profile_id = auth.uid()))))",
+     "with_check": null
+    },
+    {
+     "nome": "attendance_staff_delete",
+     "cmd": "DELETE",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+     "with_check": null
+    },
+    {
+     "nome": "attendance_staff_insert",
+     "cmd": "INSERT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": null,
+     "with_check": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text) AND (((bfr_rls_session_role())::text <> 'pedagogical'::text) OR (entered_by = auth.uid())))"
+    },
+    {
+     "nome": "attendance_staff_select",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+     "with_check": null
+    },
+    {
+     "nome": "attendance_staff_update",
+     "cmd": "UPDATE",
+     "permissive": "PERMISSIVE",
+     "papeis": "{public}",
+     "qual": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+     "with_check": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))"
+    },
+    {
+     "nome": "attendance_supervisor_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "bfr_is_education_supervisor()",
+     "with_check": null
+    },
+    {
+     "nome": "coordinators read attendance",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))",
+     "with_check": null
+    },
+    {
+     "nome": "director_dashboard_read_attendance",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "((\"current_role\"())::text = 'director'::text)",
+     "with_check": null
+    }
+   ],
+   "graus_de_anon": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "gate_checkins",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "class_id:uuid",
+    "gatekeeper_id:uuid",
+    "direction:text",
+    "checked_at:timestamp with time zone",
+    "source:text",
+    "entry_status:text",
+    "restriction_reason:text",
+    "guardian_present:boolean",
+    "guardian_confirmed_by:uuid",
+    "guardian_confirmed_at:timestamp with time zone",
+    "school_date:date",
+    "intake_source:text",
+    "target_shift:text",
+    "exception_reason:text"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 4,
+   "nomes_de_politica": [
+    "coordinators read gate checkins",
+    "gate_checkins_family_read",
+    "gate_checkins_gatekeeper_read",
+    "gate_checkins_staff_read"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "coordinators read gate checkins",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'pedagogical'::account_role, 'developer'::account_role])))))",
+     "with_check": null
+    },
+    {
+     "nome": "gate_checkins_family_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_checkins.student_id) AND (gs.profile_id = auth.uid()))))",
+     "with_check": null
+    },
+    {
+     "nome": "gate_checkins_gatekeeper_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "is_gatekeeper()",
+     "with_check": null
+    },
+    {
+     "nome": "gate_checkins_staff_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "is_staff()",
+     "with_check": null
+    }
+   ],
+   "graus_de_anon": [
+    "MAINTAIN",
+    "SELECT"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id",
+    "class_id"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id",
+    "class_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "guardian_students",
+   "existe": true,
+   "colunas": [
+    "profile_id:uuid",
+    "student_id:uuid",
+    "relationship:text",
+    "linked_by:uuid",
+    "linked_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 5,
+   "nomes_de_politica": [
+    "guardian_students_monitor_read",
+    "guardian_students_read",
+    "guardian_students_staff_delete",
+    "guardian_students_staff_insert",
+    "guardian_students_staff_update"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "guardian_students_monitor_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "is_monitor()",
+     "with_check": null
+    },
+    {
+     "nome": "guardian_students_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "((profile_id = auth.uid()) OR ((\"current_role\"())::text = ANY (ARRAY['aee'::text, 'developer'::text])))",
+     "with_check": null
+    },
+    {
+     "nome": "guardian_students_staff_delete",
+     "cmd": "DELETE",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "((\"current_role\"())::text = 'developer'::text)",
+     "with_check": null
+    },
+    {
+     "nome": "guardian_students_staff_insert",
+     "cmd": "INSERT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": null,
+     "with_check": "((\"current_role\"())::text = 'developer'::text)"
+    },
+    {
+     "nome": "guardian_students_staff_update",
+     "cmd": "UPDATE",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "((\"current_role\"())::text = 'developer'::text)",
+     "with_check": "((\"current_role\"())::text = 'developer'::text)"
+    }
+   ],
+   "graus_de_anon": [
+    "MAINTAIN",
+    "SELECT"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "student_id",
+    "profile_id"
+   ],
+   "predicados_faltam": [
+    "id",
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "user_id",
+    "school_id",
+    "class_id",
+    "created_at",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id",
+    "profile_id"
+   ]
+  },
+  {
+   "linha": "PEN-17",
+   "tabela": "route_incidents",
+   "existe": true,
+   "colunas": [
+    "id:uuid",
+    "student_id:uuid",
+    "class_id:uuid",
+    "monitor_id:uuid",
+    "incident_type:text",
+    "description:text",
+    "occurred_at:timestamp with time zone",
+    "notification_status:text",
+    "notified_at:timestamp with time zone",
+    "created_at:timestamp with time zone"
+   ],
+   "rls": true,
+   "forca": false,
+   "politicas": 3,
+   "nomes_de_politica": [
+    "route_incidents_family_read",
+    "route_incidents_monitor_manage",
+    "route_incidents_staff_read"
+   ],
+   "detalhe_das_politicas": [
+    {
+     "nome": "route_incidents_family_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = route_incidents.student_id) AND (gs.profile_id = auth.uid()))))",
+     "with_check": null
+    },
+    {
+     "nome": "route_incidents_monitor_manage",
+     "cmd": "ALL",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "(is_monitor() AND (monitor_id = auth.uid()))",
+     "with_check": "(is_monitor() AND (monitor_id = auth.uid()))"
+    },
+    {
+     "nome": "route_incidents_staff_read",
+     "cmd": "SELECT",
+     "permissive": "PERMISSIVE",
+     "papeis": "{authenticated}",
+     "qual": "is_staff()",
+     "with_check": null
+    }
+   ],
+   "graus_de_anon": [
+    "MAINTAIN",
+    "SELECT"
+   ],
+   "graus_de_authenticated": [
+    "DELETE",
+    "INSERT",
+    "MAINTAIN",
+    "REFERENCES",
+    "SELECT",
+    "TRIGGER",
+    "TRUNCATE",
+    "UPDATE"
+   ],
+   "graus_de_public": [],
+   "predicados_disponiveis": [
+    "id",
+    "student_id",
+    "class_id",
+    "created_at"
+   ],
+   "predicados_faltam": [
+    "guardian_id",
+    "guardian_profile_id",
+    "parent_id",
+    "profile_id",
+    "user_id",
+    "school_id",
+    "expires_at",
+    "sent_at",
+    "throttle_key"
+   ],
+   "vinculos_disponiveis": [
+    "student_id",
+    "class_id"
+   ]
+  }
+ ],
+ "por_linha": {
+  "PEN-47": {
+   "mesas": 6,
+   "existentes": 6,
+   "com_rls": 6,
+   "com_politica": 0,
+   "zero_politica": 6,
+   "anon_com_grau": 0
+  },
+  "PEN-17": {
+   "mesas": 6,
+   "existentes": 6,
+   "com_rls": 6,
+   "com_politica": 6,
+   "zero_politica": 0,
+   "anon_com_grau": 6
+  }
+ },
+ "predicados_de_escopo": [
+  {
+   "nome": "bfr_is_municipal_authority",
+   "argumentos": "",
+   "definer": true,
+   "dueno": "postgres"
+  },
+  {
+   "nome": "bfr_school_in_municipal_scope",
+   "argumentos": "p_school uuid",
+   "definer": true,
+   "dueno": "postgres"
+  },
+  {
+   "nome": "bfr_school_in_own_school_scope",
+   "argumentos": "p_school uuid",
+   "definer": true,
+   "dueno": "postgres"
+  }
+ ],
+ "graus_dos_predicados": [
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "authenticated",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "dashboard_user",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "pgbouncer",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "postgres",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "service_role",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_auth_admin",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_etl_admin",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_functions_admin",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_privileged_role",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_read_only_user",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_is_municipal_authority",
+   "beneficiario": "supabase_replication_admin",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_municipal_scope",
+   "beneficiario": "authenticated",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_municipal_scope",
+   "beneficiario": "postgres",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_municipal_scope",
+   "beneficiario": "service_role",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_own_school_scope",
+   "beneficiario": "authenticated",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_own_school_scope",
+   "beneficiario": "postgres",
+   "grau": "EXECUTE"
+  },
+  {
+   "nome": "bfr_school_in_own_school_scope",
+   "beneficiario": "service_role",
+   "grau": "EXECUTE"
+  }
+ ],
+ "controlos": {
+  "universo": {
+   "nomes_lidos": 12,
+   "unicos": 12,
+   "fixture_repetido_tam": 2,
+   "fixture_repetido_unicos": 1
+  },
+  "profiles_colunas": 9,
+  "mesa_falsa_colunas": 0,
+  "students_politicas": 9,
+  "papeis_lidos": [
+   "anon",
+   "authenticated",
+   "postgres",
+   "service_role"
+  ],
+  "papel_falso_linhas": 0
+ },
+ "o_que_prova": "no instante da corrida, para as doze mesas nomeadas por PEN-47 (seis) e PEN-17 (seis): a lista de colunas com tipo e nulidade (information_schema.columns), os sinais relrowsecurity/relforcerowsecurity (pg_class), o conjunto de policies com cmd/papeis/qual/with_check (pg_policies) e os graus por beneficiario lidos de aclexplode(relacl), mais a existencia e o EXECUTE a authenticated dos tres predicados de escopo que as policies da casa usam. As quatro rotas tem positivo e negativo provados na propria corrida (profiles, students, mesa falsa, papel falso).",
+ "o_que_NAO_prova": "que a candidata escrita a partir daqui esta certa no produto: o recorte de quem deve ler e decisao dele (§SM.112, linhas de decisao humana). Nem o estado do catalogo de 20/11 e 23/11 -- este registo substitui a fotografia para estas doze mesas, nao para as outras 171. Nem que o PostgREST expoe a mesa (o grant de uso do esquema e outro eixo). Nem a semantica das colunas: o tipo e lido, o significado nao."
+}

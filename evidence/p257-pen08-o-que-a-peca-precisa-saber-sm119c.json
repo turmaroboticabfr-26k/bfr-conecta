@@ -1,0 +1,664 @@
+{
+  "em": "2026-12-01T07:28:10.783Z",
+  "instrumento": "scripts/p257-pen08-o-que-a-peca-precisa-saber.mjs",
+  "emissor_bytes": 26492,
+  "emissor_md5": "8b9c2522d0dcd2a1f8b6cfe28da75200",
+  "escrita_no_banco": false,
+  "chamadas_de_escrita": 0,
+  "bundle": {
+    "nome": "app/index.html",
+    "bytes": 3539737,
+    "md5": "576b73916c57098740a5e0acccda972d"
+  },
+  "premissa": {
+    "funcao": "correct_gate_attendance",
+    "ocorrencias_no_catalogo": 0,
+    "mesa_de_historico": "uniesco_gate_attendance_corrections",
+    "ja_existe": 0
+  },
+  "contrato_lido_do_bundle": {
+    "assinatura": "target_student:form.student_id.value,target_date:form.attendance_date.value,target_status:form.status.value,correction_reason:form.reason.value.trim()",
+    "argumentos_esperados": [
+      "target_student",
+      "target_date",
+      "target_status",
+      "correction_reason"
+    ],
+    "valores_de_estado": [
+      "present",
+      "late",
+      "absent",
+      "justified"
+    ],
+    "minimo_motivo": 8,
+    "maximo_motivo": 500,
+    "promessas": [
+      {
+        "chave": "motivo",
+        "agulha_normalizada": "exige motivo",
+        "presente": true
+      },
+      {
+        "chave": "historico",
+        "agulha_normalizada": "preserva o historico anterior",
+        "presente": true
+      },
+      {
+        "chave": "autor",
+        "agulha_normalizada": "identifica quem autorizou",
+        "presente": true
+      }
+    ]
+  },
+  "attendance": {
+    "colunas": [
+      "id:uuid",
+      "student_id:uuid",
+      "attendance_date:date",
+      "status:text",
+      "entered_by:uuid"
+    ],
+    "policies": [
+      {
+        "nome": "attendance_family_read",
+        "cmd": "SELECT",
+        "cita_escopo": false
+      },
+      {
+        "nome": "attendance_staff_delete",
+        "cmd": "DELETE",
+        "cita_escopo": true
+      },
+      {
+        "nome": "attendance_staff_insert",
+        "cmd": "INSERT",
+        "cita_escopo": true
+      },
+      {
+        "nome": "attendance_staff_select",
+        "cmd": "SELECT",
+        "cita_escopo": true
+      },
+      {
+        "nome": "attendance_staff_update",
+        "cmd": "UPDATE",
+        "cita_escopo": true
+      },
+      {
+        "nome": "attendance_supervisor_read",
+        "cmd": "SELECT",
+        "cita_escopo": false
+      },
+      {
+        "nome": "coordinators read attendance",
+        "cmd": "SELECT",
+        "cita_escopo": false
+      },
+      {
+        "nome": "director_dashboard_read_attendance",
+        "cmd": "SELECT",
+        "cita_escopo": false
+      }
+    ]
+  },
+  "estado_no_dado": [
+    {
+      "status": "present",
+      "n": 19
+    },
+    {
+      "status": "absent",
+      "n": 6
+    }
+  ],
+  "valores_de_estado_fora_do_markup": [],
+  "default_acl": {
+    "linhas": 312,
+    "graus_para_o_anon": [
+      "postgres/undefined/DELETE",
+      "postgres/undefined/EXECUTE",
+      "postgres/undefined/INSERT",
+      "postgres/undefined/MAINTAIN",
+      "postgres/undefined/REFERENCES",
+      "postgres/undefined/SELECT",
+      "postgres/undefined/TRIGGER",
+      "postgres/undefined/TRUNCATE",
+      "postgres/undefined/UPDATE",
+      "postgres/undefined/USAGE",
+      "supabase_admin/undefined/DELETE",
+      "supabase_admin/undefined/EXECUTE",
+      "supabase_admin/undefined/INSERT",
+      "supabase_admin/undefined/MAINTAIN",
+      "supabase_admin/undefined/REFERENCES",
+      "supabase_admin/undefined/SELECT",
+      "supabase_admin/undefined/TRIGGER",
+      "supabase_admin/undefined/TRUNCATE",
+      "supabase_admin/undefined/UPDATE",
+      "supabase_admin/undefined/USAGE"
+    ]
+  },
+  "ajudas": [
+    {
+      "nome": "bfr_rls_session_role",
+      "argumentos": "",
+      "definer": true,
+      "dueno": "postgres",
+      "resultado": "account_role",
+      "esquema": "public"
+    },
+    {
+      "nome": "bfr_staff_can_manage_student_scope",
+      "argumentos": "p_student_id uuid, p_subject text",
+      "definer": true,
+      "dueno": "postgres",
+      "resultado": "boolean",
+      "esquema": "public"
+    },
+    {
+      "nome": "uid",
+      "argumentos": "",
+      "definer": false,
+      "dueno": "supabase_auth_admin",
+      "resultado": "uuid",
+      "esquema": "auth"
+    }
+  ],
+  "volumes": {
+    "attendance": 25,
+    "gate_checkins": 272,
+    "students": 848
+  },
+  "citacoes_no_catalogo": 0,
+  "grau_de_anon_em_funcoes": {
+    "funcoes": 164,
+    "com_execute_anon": 0,
+    "rota_por_linha": 0
+  },
+  "o_que_prova": "a funcao nao tem corpo; a assinatura, o vocabulario de estado, os limites do motivo e as tres promessas do painel estao lidos do bundle; attendance nao tem coluna de auditoria e nao ha mesa de correccoes; o caminho de escrita do UPDATE e o predicado de escopo com a exclusao da secretaria; o default_acl expandido e a regra que a candidata tem de vencer; as quatro ajudas do corpo existem; o volume da mesa e o grau do anon sobre as funcoes do publico ficam medidos por duas rotas.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar; nem o que a equipa de produto quer que aconteca quando nao existe linha de frequencia nesse dia (a candidata tera de escolher e dizer); nem o efeito no browser.",
+  "o_que_este_verde_nao_autoriza": [
+    "criar a mesa",
+    "criar a funcao",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "portoes": [
+    {
+      "nome": "a_funcao_chamada_nao_tem_corpo_no_catalogo",
+      "verde": true,
+      "detalhe": {
+        "nome": "correct_gate_attendance",
+        "ocorrencias": 0,
+        "controlo_positivo": {
+          "nome": "bfr_audit_lesson_attendance_change",
+          "ocorrencias": 1
+        },
+        "controlo_negativo": {
+          "nome": "bfr_p257_controlo_negativo_inexistente",
+          "ocorrencias": 0
+        }
+      }
+    },
+    {
+      "nome": "a_chamada_e_um_sito_com_os_quatro_argumentos_lidos_do_bundle",
+      "verde": true,
+      "detalhe": {
+        "ficheiro": "app/index.html",
+        "bytes": 3539737,
+        "md5": "576b73916c57098740a5e0acccda972d",
+        "sitios": 1,
+        "rpc_gemio": {
+          "nome": "register_gate_checkin",
+          "sitios": 3
+        },
+        "rpcs_no_bundle": 24,
+        "miolo": "target_student:form.student_id.value,target_date:form.attendance_date.value,target_status:form.status.value,correction_reason:form.reason.value.trim()",
+        "argumentos_lidos": [
+          "target_student",
+          "target_date",
+          "target_status",
+          "correction_reason"
+        ],
+        "argumentos_esperados": [
+          "target_student",
+          "target_date",
+          "target_status",
+          "correction_reason"
+        ]
+      }
+    },
+    {
+      "nome": "o_estado_possivel_e_o_comprimento_do_motivo_vem_do_markup_nao_da_memoria",
+      "verde": true,
+      "detalhe": {
+        "valores_de_estado": [
+          "present",
+          "late",
+          "absent",
+          "justified"
+        ],
+        "minimo_motivo": 8,
+        "maximo_motivo": 500,
+        "select_lido": "<option value=\"present\">Presente</option><option value=\"late\">Atrasado</option><option value=\"absent\">Falta</option><option value=\"justified\">Justificada</option>"
+      }
+    },
+    {
+      "nome": "as_tres_promessas_do_painel_estao_no_bundle",
+      "verde": true,
+      "detalhe": {
+        "promessas": [
+          {
+            "chave": "motivo",
+            "agulha_normalizada": "exige motivo",
+            "presente": true
+          },
+          {
+            "chave": "historico",
+            "agulha_normalizada": "preserva o historico anterior",
+            "presente": true
+          },
+          {
+            "chave": "autor",
+            "agulha_normalizada": "identifica quem autorizou",
+            "presente": true
+          }
+        ],
+        "nota": "comparacao sem diacriticos e em minusculas, porque a fonte desta peca e ASCII"
+      }
+    },
+    {
+      "nome": "attendance_nao_tem_onde_guardar_a_correccao_e_a_mesa_de_historico_nao_existe",
+      "verde": true,
+      "detalhe": {
+        "colunas": [
+          "id:uuid",
+          "student_id:uuid",
+          "attendance_date:date",
+          "status:text",
+          "entered_by:uuid"
+        ],
+        "sem_colunas_de_auditoria": true,
+        "mesa_nova_ja_existe": 0,
+        "mesas_parecidas_no_esquema": [
+          "bfr_grade_audit",
+          "bfr_lesson_attendance_audit",
+          "bfr_municipal_audit",
+          "bfr_specialized_audit_log",
+          "sports_audit_log",
+          "staff_security_audit",
+          "student_location_consent_log",
+          "supervision_audit"
+        ]
+      }
+    },
+    {
+      "nome": "o_estado_guardado_cabe_no_estado_que_o_painel_oferece",
+      "verde": true,
+      "detalhe": {
+        "distintos_no_dado": [
+          {
+            "status": "present",
+            "n": 19
+          },
+          {
+            "status": "absent",
+            "n": 6
+          }
+        ],
+        "valores_fora_do_markup": [],
+        "linhas_no_dado": 25,
+        "nota": "se a mesa estiver vazia a assercao e vacua: a cifra de linhas no registo e que o diz"
+      }
+    },
+    {
+      "nome": "a_via_de_escrita_do_update_e_o_predicado_de_escopo_mais_a_exclusao_da_secretaria",
+      "verde": true,
+      "detalhe": {
+        "policies_na_mesa": 8,
+        "citam_o_escopo": [
+          "attendance_staff_delete",
+          "attendance_staff_insert",
+          "attendance_staff_select",
+          "attendance_staff_update"
+        ],
+        "update": [
+          {
+            "nome": "attendance_staff_update",
+            "qual": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))"
+          }
+        ]
+      }
+    },
+    {
+      "nome": "o_default_acl_expandido_so_da_linhas_com_beneficiario_e_codigo_conhecido",
+      "verde": false,
+      "detalhe": {
+        "linhas": 312,
+        "donos": [
+          "postgres",
+          "supabase_admin",
+          "supabase_auth_admin"
+        ],
+        "codigos": [
+          "S",
+          "f",
+          "r"
+        ],
+        "codigos_por_traduzir": [
+          "S"
+        ],
+        "sem_beneficiario": 0,
+        "graus_para_o_anon": [
+          "postgres/S/SELECT",
+          "postgres/S/UPDATE",
+          "postgres/S/USAGE",
+          "postgres/f/EXECUTE",
+          "postgres/r/DELETE",
+          "postgres/r/INSERT",
+          "postgres/r/MAINTAIN",
+          "postgres/r/REFERENCES",
+          "postgres/r/SELECT",
+          "postgres/r/TRIGGER",
+          "postgres/r/TRUNCATE",
+          "postgres/r/UPDATE",
+          "supabase_admin/S/SELECT",
+          "supabase_admin/S/UPDATE",
+          "supabase_admin/S/USAGE",
+          "supabase_admin/f/EXECUTE",
+          "supabase_admin/r/DELETE",
+          "supabase_admin/r/INSERT",
+          "supabase_admin/r/MAINTAIN",
+          "supabase_admin/r/REFERENCES",
+          "supabase_admin/r/SELECT",
+          "supabase_admin/r/TRIGGER",
+          "supabase_admin/r/TRUNCATE",
+          "supabase_admin/r/UPDATE"
+        ],
+        "graus_para_public": [],
+        "tabela_tem_a_coluna_partida": false,
+        "leitura": "o dono que aplica da grau a objectos novos: a candidata tem de revogar no mesmo bloco o que aqui aparece"
+      }
+    },
+    {
+      "nome": "as_quatro_ajudas_do_corpo_existem_e_a_assinatura_fica_registada",
+      "verde": false,
+      "detalhe": {
+        "encontradas": [
+          {
+            "nome": "bfr_rls_session_role",
+            "argumentos": "",
+            "definer": true,
+            "dueno": "postgres",
+            "resultado": "account_role",
+            "esquema": "public"
+          },
+          {
+            "nome": "bfr_staff_can_manage_student_scope",
+            "argumentos": "p_student_id uuid, p_subject text",
+            "definer": true,
+            "dueno": "postgres",
+            "resultado": "boolean",
+            "esquema": "public"
+          },
+          {
+            "nome": "uid",
+            "argumentos": "",
+            "definer": false,
+            "dueno": "supabase_auth_admin",
+            "resultado": "uuid",
+            "esquema": "auth"
+          }
+        ],
+        "faltam": [
+          "gen_random_uuid"
+        ],
+        "esperadas": [
+          "bfr_staff_can_manage_student_scope",
+          "bfr_rls_session_role",
+          "uid",
+          "gen_random_uuid"
+        ]
+      }
+    },
+    {
+      "nome": "as_duas_rotas_de_volume_da_mesa_batem",
+      "verde": true,
+      "detalhe": {
+        "por_agregado": 25,
+        "soma_por_estado": 25,
+        "filtrada_pelos_estados_do_markup": 25,
+        "mesas_procuradas": [
+          "attendance",
+          "gate_checkins",
+          "students",
+          "uniesco_lesson_attendance",
+          "uniesco_gate_attendance_corrections"
+        ],
+        "mesas_no_catalogo": [
+          "attendance",
+          "gate_checkins",
+          "students"
+        ],
+        "ausentes": [
+          "uniesco_lesson_attendance",
+          "uniesco_gate_attendance_corrections"
+        ],
+        "mesa_da_correccao_ausente": true
+      }
+    },
+    {
+      "nome": "as_mesas_que_a_peca_toca_existem_e_tem_volume",
+      "verde": true,
+      "detalhe": {
+        "volumes": {
+          "attendance": 25,
+          "gate_checkins": 272,
+          "students": 848
+        },
+        "faltam_necessarias": [],
+        "funcoes_que_citam_a_peca": 0,
+        "controlo_negativo_de_citacao": 0
+      }
+    },
+    {
+      "nome": "as_duas_rotas_do_grau_de_anon_em_funcoes_batem",
+      "verde": true,
+      "detalhe": {
+        "funcoes": 164,
+        "execute_anon_por_agregado": 0,
+        "execute_anon_por_linha": 0,
+        "linhas_da_rota_por_linha": 164,
+        "sonda_de_nome_inventado": "sql HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  4",
+        "sonda_da_funcao_lida": "bfr_audit_lesson_attendance_change=false"
+      }
+    }
+  ],
+  "vermelhos": [
+    "o_default_acl_expandido_so_da_linhas_com_beneficiario_e_codigo_conhecido",
+    "as_quatro_ajudas_do_corpo_existem_e_a_assinatura_fica_registada"
+  ],
+  "fixtures": [
+    {
+      "nome": "a_pregunta_de_existencia_da_positivo_para_uma_funcao_lida_do_catalogo",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_pregunta_de_existencia_da_zero_para_nome_inventado",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "a_contagem_de_sitios_da_zero_para_nome_inventado",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "a_contagem_de_sitios_da_positivo_para_um_rpc_lido_do_bundle",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_tabela_de_contagem_reproduz_a_contagem_direta_do_alvo",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "o_lector_de_estados_da_duas_opcoes_no_fixture",
+      "esperado": 2,
+      "obtido": 2,
+      "bate": true
+    },
+    {
+      "nome": "o_lector_de_estados_da_zero_no_fixture_sem_opcoes",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_lector_de_estados_da_zero_no_fixture_com_outro_nome",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_lector_de_limites_da_dois_digitos_no_fixture",
+      "esperado": "8|500",
+      "obtido": "8|500",
+      "bate": true
+    },
+    {
+      "nome": "o_lector_de_limites_da_zero_no_fixture_sem_o_campo",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_normalizador_tira_o_diacritico_do_fixture",
+      "esperado": "historia",
+      "obtido": "historia",
+      "bate": true
+    },
+    {
+      "nome": "o_normalizador_nao_devolve_a_forma_acentuada_igual",
+      "esperado": false,
+      "obtido": false,
+      "bate": true
+    },
+    {
+      "nome": "a_rota_de_busca_da_positivo_no_fixture",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_rota_de_busca_da_negativo_no_fixture",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_fora_do_markup_da_positivo_com_valor_inventado",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_fora_do_markup_da_zero_com_um_valor_lido_do_markup",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_escopo_da_positivo_no_fixture",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_escopo_da_negativo_para_nome_com_sufixo",
+      "esperado": false,
+      "obtido": false,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_escopo_da_negativo_para_texto_vazio",
+      "esperado": false,
+      "obtido": false,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_escopo_da_negativo_para_prefixo_ajudado",
+      "esperado": false,
+      "obtido": false,
+      "bate": true
+    },
+    {
+      "nome": "as_colunas_citadas_de_pg_default_acl_existem",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_tradutor_de_codigo_da_positivo_no_codigo_da_casa",
+      "esperado": "relation",
+      "obtido": "relation",
+      "bate": true
+    },
+    {
+      "nome": "o_tradutor_de_codigo_rebate_para_um_codigo_inedito",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "o_filtro_de_nomes_nao_rebate_para_um_lido_na_lista",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_filtro_de_nomes_da_um_para_um_inventado",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "o_filtro_de_intersecao_da_zero_para_nome_fora_da_lista",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_filtro_de_intersecao_da_um_para_nome_da_lista",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "a_predica_de_citacao_dentro_do_codigo_da_zero_para_nome_inventado",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "a_conferencia_de_grau_rebate_em_funcao_inventada",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_conferencia_de_grau_da_booleano_na_funcao_lida_do_catalogo",
+      "esperado": "booleano",
+      "obtido": "booleano",
+      "bate": true
+    }
+  ]
+}

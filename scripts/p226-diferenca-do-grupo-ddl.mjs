@@ -3,15 +3,35 @@
 // que falte DDL — o sinal mais recente da linha pode ser um registo de aplicacao ja escrito no disco.
 // O sinal le-se por lista do directorio de evidence e por mtime, nunca por conjunto lembrado; as classes
 // imprimem-se mesmo quando vazias, porque um verde que proibe nao mede.
-import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+// Registo em disco: o que se imprimiu tambem se grava, para a cifra citada no diario ter uma fonte
+// versionada. O caminho e sempre dentro de evidence/ e a peca recusa sobrescrever — um nome por corrida.
+function gravaRegisto(caminho, objeto) {
+  if (!caminho) return;
+  const norm = caminho.replace(/\\/g, '/');
+  if (!norm.includes('evidence/')) throw new Error('ABORTA: --saida tem de cair dentro de evidence/ — recebido ' + caminho);
+  if (norm.endsWith('-')) throw new Error('ABORTA: --saida parece um prefixo cortado — de o nome completo com sufixo');
+  if (existsSync(caminho)) throw new Error('ABORTA: o registo ja existe, nao sobrescrevo — de um sufixo novo: ' + caminho);
+  const eu = readFileSync(fileURLToPath(import.meta.url));
+  const produto = { ...objeto, emissor_bytes: eu.length, emissor_md5: createHash('md5').update(eu).digest('hex') };
+  writeFileSync(caminho, JSON.stringify(produto, null, 2) + '\n');
+  console.log('P226_REGISTO_ESCRITO ' + caminho + ' bytes=' + statSync(caminho).size);
+}
+const SAIDA = process.argv.includes('--saida') ? process.argv[process.argv.indexOf('--saida') + 1] : null;
+if (process.argv.includes('--saida') && !SAIDA) throw new Error('ABORTA: --saida sem caminho');
+
 
 // Marcadores: nomes de ficheiro que, num registo, dizem que houve escrita no banco. A lista e constante
 // desta peca e o seu positivo prova-se em fixture e no corpus (aborta se nada no corpus casar).
 const MARCADORES = ['aplicacao', 'aplica-', 'aplicado', 'revoke', 'grant'];
 
-const [p133, aplicador] = process.argv.slice(2).filter((a) => a !== '--selfteste');
+const pos = process.argv.slice(2);
+const [p133, aplicador] = pos.filter((a, i) => a !== '--selfteste' && a !== '--saida' && pos[i - 1] !== '--saida');
 if (process.argv.includes('--selfteste')) {
   const tmp = mkdtempSync(join(tmpdir(), 'p226-'));
   writeFileSync(join(tmp, 'p73-municipal-aplicacao-PEN-90-20261130T000000Z.json'), '{}');
@@ -27,9 +47,17 @@ if (process.argv.includes('--selfteste')) {
   if (negativa) falhas.push('uma candidata foi contada como aplicacao');
   if (idAusente) falhas.push('um id sem ficheiro devolveu sinal');
   console.log(falhas.length ? 'P226_SELFTESTE_VERMELHO ' + JSON.stringify(falhas) : 'P226_SELFTESTE 3/0');
+  gravaRegisto(SAIDA, {
+    tipo: 'selfteste',
+    veredito: falhas.length ? 'P226_SELFTESTE_VERMELHO' : 'P226_SELFTESTE 3/0',
+    falhas,
+    fixtures: { positivo, negativa, id_ausente: idAusente },
+    marcadores: MARCADORES,
+    o_que_NAO_prova: 'que o corpus do repo case; os tres nomes vivem num directorio temporario apagado antes desta linha',
+  });
   process.exit(falhas.length ? 1 : 0);
 }
-if (!p133 || !aplicador) throw new Error('ABORTA: uso: node p226-diferenca-do-grupo-ddl.mjs <registo-p133.json> <p73-municipal-aplica-ddl.mjs> [--selfteste]');
+if (!p133 || !aplicador) throw new Error('ABORTA: uso: node p226-diferenca-do-grupo-ddl.mjs <registo-p133.json> <p73-municipal-aplica-ddl.mjs> [--selfteste] [--saida evidence/p226-<sufixo-novo>.json]');
 
 const r = JSON.parse(readFileSync(p133, 'utf8'));
 const linhas = r.linhas || r.abertas || r.pen || r.inventario;
@@ -76,3 +104,30 @@ console.log('sem_sinal_de_aplicacao=' + semSinalDDL.length + ' ' + JSON.stringif
 console.log('armadilha_das_ja_aplicadas_dentro_das_sem_peca=' + armadilha.length + ' ' + JSON.stringify(armadilha));
 console.log('pendente_de_ddl_por_sinal=' + semSinalDDL.length + ' ' + JSON.stringify(semSinalDDL));
 console.log('o_que_NAO_prova=que o sinal no disco descreva o estado do banco; prova so que existe um ficheiro com o nome da linha e um marcador de aplicacao, e o mtime desse ficheiro');
+gravaRegisto(SAIDA, {
+  tipo: 'diferenca',
+  registo_lido: p133,
+  aplicador_lido: aplicador,
+  alvo_da_celula: ALVO,
+  linhas_do_grupo_ddl: nomesDasLinhasDDL,
+  pecas_na_tabela_do_aplicador: pecas,
+  no_grupo_e_com_peca: com,
+  no_grupo_e_sem_peca: sem,
+  peca_fora_do_grupo_ddl: foraDoGrupo,
+  diretorio_de_sinal: DIR_EVIDENCE,
+  ficheiros_de_sinal_lidos: arquivos.length,
+  marcadores: MARCADORES,
+  corpus_que_casa: corpusQueCasam,
+  aplicadas_por_sinal_no_disco: nomesDasLinhasDDL.filter((id) => sinais.get(id)).map((id) => ({ id, ...sinais.get(id) })),
+  sem_sinal_de_aplicacao: semSinalDDL,
+  armadilha_das_ja_aplicadas_dentro_das_sem_peca: armadilha,
+  contagens: {
+    linhas_do_grupo_ddl: nomesDasLinhasDDL.length,
+    pecas_na_tabela_do_aplicador: pecas.length,
+    no_grupo_e_com_peca: com.length,
+    no_grupo_e_sem_peca: sem.length,
+    peca_fora_do_grupo_ddl: foraDoGrupo.length,
+    corpus_que_casa: corpusQueCasam,
+  },
+  o_que_NAO_prova: 'que o sinal no disco descreva o estado do banco; prova so que existe um ficheiro com o nome da linha e um marcador de aplicacao, e o mtime desse ficheiro',
+});

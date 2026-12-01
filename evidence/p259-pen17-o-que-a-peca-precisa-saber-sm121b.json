@@ -1,0 +1,666 @@
+{
+  "em": "2026-12-01T08:49:29.129Z",
+  "instrumento": "scripts/p259-pen17-o-que-a-peca-precisa-saber.mjs",
+  "emissor_bytes": 32074,
+  "emissor_md5": "19cc38ccdbdd6871656724e2b660a2c0",
+  "sufixo": "sm121b",
+  "escrita_no_banco": "nenhuma",
+  "chamadas_de_escrita": 0,
+  "server_version_num": 170006,
+  "canal": {
+    "mesa": "student_messages",
+    "sitios_no_bundle": 17,
+    "sitios_de_notifications": 0,
+    "colunas": [
+      "id/uuid/null=NO",
+      "student_id/uuid/null=NO",
+      "sender_id/uuid/null=NO",
+      "recipient_id/uuid/null=YES",
+      "category/text/null=NO",
+      "body/text/null=NO",
+      "created_at/timestamp with time zone/null=NO",
+      "read_at/timestamp with time zone/null=YES"
+    ],
+    "politicas": [
+      "messages_family_insert/a/{authenticated}",
+      "messages_family_read/r/{authenticated}",
+      "messages_monitor_insert/a/{authenticated}",
+      "student_messages_staff_manage/*/{authenticated}"
+    ],
+    "rls": [
+      "attendance/rls=true/force=false",
+      "grades/rls=true/force=false",
+      "route_incidents/rls=true/force=false",
+      "student_messages/rls=true/force=false"
+    ]
+  },
+  "modelo": {
+    "funcao": "bfr_notify_guardian_on_route_incident",
+    "graus_por_predicado": {
+      "anon": false,
+      "authenticated": false,
+      "service_role": true,
+      "postgres": true
+    },
+    "acl_cru": "postgres=X/postgres,service_role=X/postgres",
+    "caracteres_do_corpo": 1117,
+    "md5_do_corpo": "65d3208a6ed0e4d31bd0ffb890c4f7ce",
+    "exception_when_others": true,
+    "get_diagnostics": true,
+    "auth_uid": false,
+    "destinos": [
+      "public.student_messages"
+    ],
+    "gancho": [
+      "route_incidents::trg_route_incidents_notify_guardian"
+    ]
+  },
+  "ganchos": {
+    "funcoes_distintas": 20,
+    "padroes": {
+      "anon=false aut=true svc=true definer=true": 14,
+      "anon=false aut=false svc=true definer=true": 4,
+      "anon=false aut=true svc=true definer=false": 2
+    },
+    "sem_grau_de_authenticated": [
+      "bfr_notify_guardian_on_route_incident",
+      "bfr_pf_notify_location",
+      "bfr_supervision_audit_log",
+      "bfr_supervision_response_notify"
+    ],
+    "volume_das_suas_mesas": {
+      "route_incidents": 0,
+      "student_locations": 0,
+      "supervision_action_plans": 0,
+      "supervision_requests": 0,
+      "supervision_responses": 0
+    },
+    "com_grau_de_anon": []
+  },
+  "disparo_provado": {
+    "mesas_com_autor_de_perfil": [
+      "bfr_specialized_audit_log.actor_id/linhas=4/perfis=1/ganchos=",
+      "staff_security_audit.actor_id/linhas=180/perfis=2/ganchos="
+    ],
+    "ganchos_disparados_sem_grau_aut": 0,
+    "censo_das_auditorias": [
+      "bfr_grade_audit=0",
+      "bfr_lesson_attendance_audit=0",
+      "bfr_municipal_audit=0",
+      "bfr_specialized_audit_log=4",
+      "sports_audit_log=0",
+      "staff_security_audit=180"
+    ]
+  },
+  "marcador": {
+    "em_route_incidents": [
+      "notification_status/text/null=NO/def='pending_guardian'::text",
+      "notified_at/timestamp with time zone/null=YES/def="
+    ],
+    "check": [
+      "route_incidents_notification_status_check::CHECK ((notification_status = ANY (ARRAY['sent'::text, 'pending_guardian'::text])))"
+    ],
+    "volumes": [
+      "route_incidents=0",
+      "attendance=25",
+      "grades=112"
+    ]
+  },
+  "fan_out": {
+    "guardian_students": {
+      "linhas": 1,
+      "alunos": 1,
+      "responsaveis": 1
+    },
+    "fontes": [
+      {
+        "mesa": "attendance",
+        "coluna_lida": "entered_by",
+        "linhas": 25,
+        "com_autor": 25,
+        "sem_autor": 0
+      },
+      {
+        "mesa": "grades",
+        "coluna_lida": "entered_by",
+        "linhas": 112,
+        "com_autor": 112,
+        "sem_autor": 0
+      }
+    ]
+  },
+  "category": {
+    "rotulos_admitidos": [
+      "food",
+      "general",
+      "medicine",
+      "trip_authorization"
+    ],
+    "valores_no_dado": [
+      "general=1"
+    ]
+  },
+  "default_acl": {
+    "linhas": 27,
+    "com_grau_de_anon": 15,
+    "graus": [
+      "postgres/S => {postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+      "postgres/S => {postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+      "postgres/funcoes => {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "postgres/funcoes => {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "postgres/tabelas => {postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "postgres/tabelas => {postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "supabase_admin/S => {postgres=r*w*U*/supabase_admin}",
+      "supabase_admin/S => {postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}",
+      "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+      "supabase_admin/S => {postgres=r*w*U*/supabase_admin}",
+      "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+      "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X*/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X/supabase_admin,dashboard_user=X/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X*/supabase_admin}",
+      "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=a*r*w*d*D*x*t*m*/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+      "supabase_admin/tabelas => {postgres=a*r*w*d*D*x*t*m*/supabase_admin}",
+      "supabase_auth_admin/S => {postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}",
+      "supabase_auth_admin/funcoes => {postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+      "supabase_auth_admin/tabelas => {postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"
+    ]
+  },
+  "nomes": {
+    "funcao_proposta": "bfr_notify_guardian_on_record_change",
+    "ganchos_propostos": [
+      "trg_attendance_notify_guardian",
+      "trg_grades_notify_guardian"
+    ],
+    "funcoes_lividas": [
+      "bfr_notify_guardian_on_route_incident"
+    ],
+    "ganchos_lividos": []
+  },
+  "paginas_irmas": {
+    "pen50_bytes": 1955,
+    "pen50_mesas": [
+      "attendance",
+      "gate_checkins",
+      "grades",
+      "guardian_students",
+      "route_incidents",
+      "student_messages"
+    ],
+    "pen50_interseccao": [
+      "attendance",
+      "grades"
+    ],
+    "pen47_mesas": [
+      "push_notify_throttle",
+      "student_location_notify_throttle",
+      "student_location_report_throttle",
+      "student_locations",
+      "student_pairing_attempts",
+      "student_pairing_codes"
+    ]
+  },
+  "ajudas_de_predicado": [
+    "bfr_can_access_literacy_student(target_student uuid)",
+    "bfr_can_link_student_account()",
+    "bfr_can_manage_communications()",
+    "bfr_can_manage_lesson_attendance(target_class uuid, target_subject text, target_schedule_entry uuid)",
+    "bfr_can_manage_student_directory()",
+    "bfr_can_view_student_birthdays()",
+    "bfr_rls_director_manages_student(p_student_id uuid)",
+    "bfr_rls_is_developer()",
+    "bfr_rls_session_role()",
+    "bfr_staff_audit_trigger()",
+    "bfr_staff_can_access_channel(target_channel uuid)",
+    "bfr_staff_can_manage_channel(target_channel uuid)",
+    "bfr_staff_can_manage_student_scope(p_student_id uuid, p_subject text)",
+    "bfr_staff_can_message_recipient(target_profile uuid)",
+    "bfr_staff_can_read_message(target_message uuid)",
+    "bfr_staff_is_manager()",
+    "bfr_staff_message_id_from_storage_path(object_name text)",
+    "bfr_staff_role()"
+  ],
+  "o_que_prova": "o bundle consulta student_messages e nunca uma mesa notifications; uma unica funcao do catalogo escreve no canal e e o gancho de route_incidents; essa funcao nao tem grau de authenticated nem de anon e os seus quatro irmaos sem grau estao todos em mesas de zero linhas, logo o servidor nunca exerceu um gancho autenticado sem EXECUTE; as unicas auditorias com autor de perfil vivo vem de ganchos com grau de authenticated; o marcador de envio existe so em route_incidents com dois valores no CHECK e zero linhas dadas; attendance e grades nao tem marcador nem coluna de autor nula no dado; o fan-out actual e de um responsavel; o CHECK de category ja admite o rotulo que o aviso usaria; as politicas do canal sao todas de authenticated e o definer contorna o RLS; o default_acl da grau de anon por nome ao criar objetos, pelo que o REVOKE de PUBLIC nao chega; os nomes propostos estao livres; o corpo da modelo tem exception-when-others e get diagnostics e escreve num unico destino.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar; se o PostgreSQL exige EXECUTE do invoker no disparo (a documentacao do CREATE TRIGGER so o exige no CREATE e o banco nao tem caso vivido); o que o responsavel deve receber como texto e em que lingua; se o marcador deve marcar as 25+112 linhas ja existentes; e o efeito no browser.",
+  "o_que_este_verde_nao_autoriza": [
+    "criar a funcao",
+    "criar os ganchos",
+    "adicionar colunas",
+    "correr DDL",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "portoes": [
+    {
+      "nome": "o_canal_e_o_student_messages_e_nao_uma_mesa_notifications",
+      "verde": true,
+      "detalhe": {
+        "bundle_bytes": 3539737,
+        "bundle_md5": "576b73916c57098740a5e0acccda972d",
+        "sitios_student_messages": 17,
+        "sitios_from_notifications": 0,
+        "sitios_da_palavra_student_messages": 19
+      }
+    },
+    {
+      "nome": "a_unica_escritora_do_canal_e_o_gancho_do_modelo",
+      "verde": true,
+      "detalhe": {
+        "escritoras": [
+          "bfr_notify_guardian_on_route_incident/definer=true/plpgsql"
+        ],
+        "ganchos": [
+          "route_incidents::trg_route_incidents_notify_guardian"
+        ],
+        "controlo_negativo": 0
+      }
+    },
+    {
+      "nome": "a_modelo_nao_tem_grau_de_authenticated_nem_de_anon_e_o_service_role_tem",
+      "verde": true,
+      "detalhe": {
+        "funcao": "bfr_notify_guardian_on_route_incident",
+        "pela_funcao_de_predicado": {
+          "anon": false,
+          "authenticated": false,
+          "service_role": true,
+          "postgres": true
+        },
+        "pelo_acl_cru": {
+          "anon": false,
+          "authenticated": false,
+          "service_role": true,
+          "postgres": true
+        },
+        "acl": "postgres=X/postgres,service_role=X/postgres",
+        "papeis_em_que_as_duas_rotas_divergem": []
+      }
+    },
+    {
+      "nome": "os_ganchos_sem_grau_de_authenticated_nunca_foram_exercitados",
+      "verde": true,
+      "detalhe": {
+        "funcoes_sem_grau": [
+          "bfr_notify_guardian_on_route_incident",
+          "bfr_pf_notify_location",
+          "bfr_supervision_audit_log",
+          "bfr_supervision_response_notify"
+        ],
+        "mesas": [
+          "route_incidents",
+          "student_locations",
+          "supervision_action_plans",
+          "supervision_requests",
+          "supervision_responses"
+        ],
+        "volume_por_mesa": {
+          "route_incidents": 0,
+          "student_locations": 0,
+          "supervision_action_plans": 0,
+          "supervision_requests": 0,
+          "supervision_responses": 0
+        },
+        "leitura": "conjunto vazio em todas => o servidor nao tem caso vivido de um pedido autenticado a disparar um gancho sem EXECUTE"
+      }
+    },
+    {
+      "nome": "nenhum_ganho_do_esquema_da_grau_de_anon_e_a_majoria_da_grau_de_authenticated",
+      "verde": true,
+      "detalhe": {
+        "funcoes_distintas": 20,
+        "padroes": {
+          "anon=false aut=true svc=true definer=true": 14,
+          "anon=false aut=false svc=true definer=true": 4,
+          "anon=false aut=true svc=true definer=false": 2
+        },
+        "com_grau_de_anon": []
+      }
+    },
+    {
+      "nome": "o_unico_disparo_provado_por_dado_e_de_um_gancho_com_grau_de_authenticated",
+      "verde": true,
+      "detalhe": {
+        "mesas_de_auditoria_com_autor_de_perfil": [
+          "bfr_specialized_audit_log.actor_id/linhas=4/autores=1/",
+          "staff_security_audit.actor_id/linhas=180/autores=2/"
+        ],
+        "ganchos_disparados_sem_grau": 0,
+        "linhas_de_todas_as_auditorias": [
+          "bfr_grade_audit=0",
+          "bfr_lesson_attendance_audit=0",
+          "bfr_municipal_audit=0",
+          "bfr_specialized_audit_log=4",
+          "sports_audit_log=0",
+          "staff_security_audit=180"
+        ]
+      }
+    },
+    {
+      "nome": "o_marcador_existe_so_na_mesa_do_modelo_e_o_seu_vocabulario_e_de_dois_valores",
+      "verde": true,
+      "detalhe": {
+        "marcador_em_route_incidents": [
+          {
+            "coluna": "notification_status",
+            "tipo": "text",
+            "nulable": "NO",
+            "padrao": "'pending_guardian'::text"
+          },
+          {
+            "coluna": "notified_at",
+            "tipo": "timestamp with time zone",
+            "nulable": "YES",
+            "padrao": ""
+          }
+        ],
+        "colunas_em_attendance": 5,
+        "colunas_em_grades": 9,
+        "check_lido": [
+          "route_incidents::route_incidents_notification_status_check::CHECK ((notification_status = ANY (ARRAY['sent'::text, 'pending_guardian'::text])))"
+        ]
+      }
+    },
+    {
+      "nome": "a_mesa_do_modelo_nunca_recebeu_um_incidente",
+      "verde": true,
+      "detalhe": {
+        "volumes": [
+          "route_incidents=0",
+          "attendance=25",
+          "grades=112"
+        ],
+        "leitura": "o desenho do modelo esta provado no catalogo, nunca no dado"
+      }
+    },
+    {
+      "nome": "o_autor_do_aviso_lerse_de_uma_coluna_que_no_dado_nunca_nula",
+      "verde": true,
+      "detalhe": {
+        "colunas_obrigatorias_sem_padrao": [
+          "student_id",
+          "sender_id",
+          "category",
+          "body"
+        ],
+        "colunas_do_canal": [
+          "id/uuid/null=NO",
+          "student_id/uuid/null=NO",
+          "sender_id/uuid/null=NO",
+          "recipient_id/uuid/null=YES",
+          "category/text/null=NO",
+          "body/text/null=NO",
+          "created_at/timestamp with time zone/null=NO",
+          "read_at/timestamp with time zone/null=YES"
+        ],
+        "autores_lidos": [
+          {
+            "mesa": "attendance",
+            "coluna_lida": "entered_by",
+            "linhas": 25,
+            "com_autor": 25,
+            "sem_autor": 0
+          },
+          {
+            "mesa": "grades",
+            "coluna_lida": "entered_by",
+            "linhas": 112,
+            "com_autor": 112,
+            "sem_autor": 0
+          }
+        ],
+        "leitura": "o sender_id do canal e obrigatorio e sem padrao; as duas mesas fonte tem coluna de autor e zero linhas sem autor, logo o gancho pode usa-la e ainda assim tem de guardar o caso nulo"
+      }
+    },
+    {
+      "nome": "a_aviso_pode_usar_um_rotulo_que_o_check_ja_admite",
+      "verde": true,
+      "detalhe": {
+        "check_lido": "student_messages_category_check",
+        "rotulos_admitidos": [
+          "food",
+          "general",
+          "medicine",
+          "trip_authorization"
+        ],
+        "valores_no_dado": [
+          "general=1"
+        ]
+      }
+    },
+    {
+      "nome": "ja_existe_politica_de_leitura_para_o_responsavel_e_todas_sao_de_authenticated",
+      "verde": true,
+      "detalhe": {
+        "politicas": [
+          {
+            "nome": "messages_family_insert",
+            "cmd": "a",
+            "permissiva": true,
+            "papeis": "{authenticated}"
+          },
+          {
+            "nome": "messages_family_read",
+            "cmd": "r",
+            "permissiva": true,
+            "papeis": "{authenticated}"
+          },
+          {
+            "nome": "messages_monitor_insert",
+            "cmd": "a",
+            "permissiva": true,
+            "papeis": "{authenticated}"
+          },
+          {
+            "nome": "student_messages_staff_manage",
+            "cmd": "*",
+            "permissiva": true,
+            "papeis": "{authenticated}"
+          }
+        ],
+        "expressoes": [
+          "messages_family_insert USING ",
+          "messages_family_read USING ((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR (is_staff() AND bfr_team_can_access_student(student_id)))",
+          "messages_monitor_insert USING ",
+          "student_messages_staff_manage USING (is_staff() AND bfr_team_can_access_student(student_id))",
+          "messages_family_insert WITH CHECK ((sender_id = auth.uid()) AND (NOT is_monitor()) AND (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = student_messages.student_id) AND (gs.profile_id = aut",
+          "messages_monitor_insert WITH CHECK (is_monitor() AND (sender_id = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = student_messages.student_id) AND (gs.profile_id = student_m",
+          "student_messages_staff_manage WITH CHECK (is_staff() AND bfr_team_can_access_student(student_id))"
+        ]
+      }
+    },
+    {
+      "nome": "a_escrita_do_gancho_nao_precisa_de_politica_nova_por_ser_security_definer",
+      "verde": true,
+      "detalhe": {
+        "rls_por_mesa": [
+          "attendance/rls=true/force=false",
+          "grades/rls=true/force=false",
+          "route_incidents/rls=true/force=false",
+          "student_messages/rls=true/force=false"
+        ],
+        "bypass": [
+          "anon=false",
+          "authenticated=false",
+          "postgres=true",
+          "service_role=true"
+        ]
+      }
+    },
+    {
+      "nome": "o_default_acl_da_casa_da_grau_de_anon_por_nome_ao_criar_objetos",
+      "verde": true,
+      "detalhe": {
+        "linhas": [
+          "postgres/S => {postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+          "postgres/S => {postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+          "postgres/funcoes => {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "postgres/funcoes => {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "postgres/tabelas => {postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "postgres/tabelas => {postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "supabase_admin/S => {postgres=r*w*U*/supabase_admin}",
+          "supabase_admin/S => {postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}",
+          "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+          "supabase_admin/S => {postgres=r*w*U*/supabase_admin}",
+          "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+          "supabase_admin/S => {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X*/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X/supabase_admin,dashboard_user=X/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X*/supabase_admin}",
+          "supabase_admin/funcoes => {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+          "supabase_admin/tabelas => {postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}",
+          "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDx",
+          "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDx",
+          "supabase_admin/tabelas => {postgres=a*r*w*d*D*x*t*m*/supabase_admin}",
+          "supabase_admin/tabelas => {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDx",
+          "supabase_admin/tabelas => {postgres=a*r*w*d*D*x*t*m*/supabase_admin}",
+          "supabase_auth_admin/S => {postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}",
+          "supabase_auth_admin/funcoes => {postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+          "supabase_auth_admin/tabelas => {postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"
+        ],
+        "com_grau_de_anon": 15,
+        "leitura": "REVOKE ... FROM PUBLIC nao chega: a pagina nova tem de nomear anon"
+      }
+    },
+    {
+      "nome": "os_nomos_propostos_estao_livres_no_catalogo",
+      "verde": true,
+      "detalhe": {
+        "funcao_proposta": "bfr_notify_guardian_on_record_change",
+        "funcoes_lividas": [
+          "bfr_notify_guardian_on_route_incident"
+        ],
+        "ganchos_propostos": [
+          "trg_attendance_notify_guardian",
+          "trg_grades_notify_guardian"
+        ],
+        "ganchos_lividos": []
+      }
+    },
+    {
+      "nome": "a_pagina_da_PEN_50_ja_toca_nas_duas_mesas_e_nao_ha_colisao_de_funcao",
+      "verde": true,
+      "detalhe": {
+        "pen50_bytes": 1955,
+        "pen50_mesas": [
+          "attendance",
+          "gate_checkins",
+          "grades",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ],
+        "pen50_interseccao_com_a_pen17": [
+          "attendance",
+          "grades"
+        ],
+        "pen47_mesas": [
+          "push_notify_throttle",
+          "student_location_notify_throttle",
+          "student_location_report_throttle",
+          "student_locations",
+          "student_pairing_attempts",
+          "student_pairing_codes"
+        ],
+        "funcoes_nas_duas_paginas": 6,
+        "funcao_proposta_ja_usada": false
+      }
+    },
+    {
+      "nome": "a_modelo_protege_a_escrita_mae_e_escreve_so_no_canal_declado",
+      "verde": true,
+      "detalhe": {
+        "caracteres": 1117,
+        "md5_do_corpo": "65d3208a6ed0e4d31bd0ffb890c4f7ce",
+        "bloco_exception_when_others": true,
+        "get_diagnostics": true,
+        "auth_uid_no_corpo": false,
+        "destinos_de_insert": [
+          "public.student_messages"
+        ],
+        "regra_lida_da_documentacao": "um gancho corre na mesma transacao da escrita-mae; se rebentar, ambas sao anuladas"
+      }
+    },
+    {
+      "nome": "as_ajudas_de_predicado_existem_e_sao_de_um_esquema_so",
+      "verde": true,
+      "detalhe": {
+        "ajudas": [
+          "bfr_can_access_literacy_student(target_student uuid)",
+          "bfr_can_link_student_account()",
+          "bfr_can_manage_communications()",
+          "bfr_can_manage_lesson_attendance(target_class uuid, target_subject text, target_schedule_entry uuid)",
+          "bfr_can_manage_student_directory()",
+          "bfr_can_view_student_birthdays()",
+          "bfr_rls_director_manages_student(p_student_id uuid)",
+          "bfr_rls_is_developer()",
+          "bfr_rls_session_role()",
+          "bfr_staff_audit_trigger()",
+          "bfr_staff_can_access_channel(target_channel uuid)",
+          "bfr_staff_can_manage_channel(target_channel uuid)",
+          "bfr_staff_can_manage_student_scope(p_student_id uuid, p_subject text)",
+          "bfr_staff_can_message_recipient(target_profile uuid)",
+          "bfr_staff_can_read_message(target_message uuid)",
+          "bfr_staff_is_manager()",
+          "bfr_staff_message_id_from_storage_path(object_name text)",
+          "bfr_staff_role()"
+        ]
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "a_guarda_de_paridade_rebenta_com_aspa_a_mais",
+      "esperado": true,
+      "obtido": true,
+      "bate": true
+    },
+    {
+      "nome": "a_guarda_de_paridade_deixa_passar_texto_par",
+      "esperado": "select 1",
+      "obtido": "select 1",
+      "bate": true
+    },
+    {
+      "nome": "as_duas_rotas_de_contagem_batem_no_canal",
+      "esperado": 17,
+      "obtido": 17,
+      "bate": true
+    },
+    {
+      "nome": "as_duas_rotas_de_contagem_batem_na_mesa_ilegitima",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "a_rota_de_corpo_da_zero_para_nome_inventado",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    },
+    {
+      "nome": "o_extractor_de_alvos_da_pagina_da_positivo_num_texto_de_exemplo",
+      "esperado": 1,
+      "obtido": 1,
+      "bate": true
+    },
+    {
+      "nome": "o_extractor_de_alvos_da_pagina_da_zero_para_o_alvo_sem_esquema",
+      "esperado": 0,
+      "obtido": 0,
+      "bate": true
+    }
+  ]
+}

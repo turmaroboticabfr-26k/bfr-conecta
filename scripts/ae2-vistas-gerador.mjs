@@ -52,10 +52,26 @@ const cabeca = (extra) => `-- AE-2 — fecho das 5 vistas sports_public_* (${ext
 `;
 const frases = pre.vistas.map((v) =>
   `CREATE OR REPLACE VIEW public.${v.relname}\nWITH (security_invoker = true) AS\n${v.def};\n`);
+// A reversao nao pode escrever `WITH (security_invoker = false)`: o estado-antes medido destes nomes e
+// reloptions NULL (evidence/rm14-censo-views.json), e o SET false deixaria a opcao escrita no catalogo.
+// Um CREATE sem clausula WITH conserva as reloptions que ja la estao, por isso o REPLACE sozinho tambem nao
+// devolve o estado-antes — e preciso o ALTER ... RESET. Regra lida de scripts/sm23-ddl-view-funcoes-reversao.sql.
+// O texto abaixo e copiado para a pagina de reversao; as crases da prosa da casa vao escapadas
+// (\`) porque este bloco e um template literal - crase crua fecharia o literal aqui.
+const notaReversao = `-- Reparo de 2026-12-01, lido por scripts/p261-ci-view-nova-com-security-invoker.mjs (PEN-23): o estado-antes
+-- destes 5 nomes \u00e9 reloptions NULL \u2014 modo \`sem-op\u00e7\u00e3o\` em evidence/rm14-censo-views.json e a mesma classe em
+-- evidence/ae1-vistas-preflight-16-11.json \u2014, por isso a op\u00e7\u00e3o devolve-se por ALTER VIEW \u2026 RESET e n\u00e3o por
+-- WITH (security_invoker = false), que deixaria {security_invoker=false} escrito no cat\u00e1logo: semanticamente
+-- o n\u00e3o-invoker, mas j\u00e1 n\u00e3o byte-a-byte o estado encontrado. A regra \u00e9 a que a casa escreveu em
+-- scripts/sm23-ddl-view-funcoes-reversao.sql:3-5. Um CREATE OR REPLACE VIEW sem cl\u00e1usula WITH conserva as
+-- reloptions que j\u00e1 est\u00e3o no cat\u00e1logo, logo o REPLACE sozinho tamb\u00e9m n\u00e3o devolvia o estado-antes: o RESET \u00e9
+-- que limpa. As defini\u00e7\u00f5es de consulta abaixo n\u00e3o foram tocadas.
+`;
+const frasesReversao = pre.vistas.map((v) =>
+  `CREATE OR REPLACE VIEW public.${v.relname} AS\n${v.def};\nALTER VIEW public.${v.relname} RESET (security_invoker);\n`);
 
 writeFileSync(APL, cabeca('APLICAÇÃO — security_invoker=true') + frases.join('\n'));
-writeFileSync(REV, cabeca('REVERSÃO — security_invoker=false') +
-  pre.vistas.map((v) => `CREATE OR REPLACE VIEW public.${v.relname}\nWITH (security_invoker = false) AS\n${v.def};\n`).join('\n'));
+writeFileSync(REV, cabeca('REVERSÃO — devolve o estado-antes por RESET') + notaReversao + frasesReversao.join('\n'));
 
 const statA = { md5: md5(readFileSync(APL, 'utf8')), bytes: readFileSync(APL).length };
 const statR = { md5: md5(readFileSync(REV, 'utf8')), bytes: readFileSync(REV).length };

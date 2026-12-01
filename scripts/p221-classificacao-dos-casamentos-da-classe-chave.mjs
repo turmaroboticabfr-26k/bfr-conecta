@@ -11,7 +11,9 @@
 // compoem-se em tempo de execucao, porque um literal de exemplo escrito aqui seria ele proprio um casamento do
 // padrao que este portao varre (regra ja registada: o instrumento passa a ser o ofensor).
 //
-// Uso: node scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs <caminho-do-registo> --alvo <caminho> [--alvo ...]
+// Uso: node scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs <caminho-do-registo> --alvo <caminho>
+//      [--alvo ...] [--pool-do <produtor>] [--pool-ancora <texto-que-abre-a-lista>]
+// Sem os dois ultimos, a lista de nomes e a do cracha (o array `ch` do injectador), como nas corridas antigas.
 // Env: P221_SUF (rotulo da corrida, obrigatorio)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -25,10 +27,19 @@ const argv = process.argv.slice(2);
 const OUT = argv.shift();
 if (!OUT) throw new Error('ABORTA: falta o caminho do registo');
 if (existsSync(OUT)) throw new Error('ABORTA: ' + OUT + ' existe - correr com outro nome, nao por cima');
-if (argv.length % 2 !== 0 || argv.some((a, i) => i % 2 === 0 && a !== '--alvo')) {
-  throw new Error('ABORTA: os argumentos depois do registo tem de ser pares --alvo <caminho>');
+const CHAVES_CONHECIDAS = ['--alvo', '--pool-do', '--pool-ancora'];
+const alvos = [];
+const dados = new Map();
+if (argv.length % 2 !== 0) throw new Error('ABORTA: os argumentos depois do registo tem de ser pares <chave> <valor>');
+for (let i = 0; i < argv.length; i += 2) {
+  const k = argv[i];
+  if (!CHAVES_CONHECIDAS.includes(k)) throw new Error('ABORTA: argumento que esta peca nao conhece: ' + k);
+  if (k === '--alvo') alvos.push(argv[i + 1]);
+  else {
+    if (dados.has(k)) throw new Error('ABORTA: ' + k + ' dado duas vezes');
+    dados.set(k, argv[i + 1]);
+  }
 }
-const alvos = argv.filter((a, i) => i % 2 === 1);
 if (!alvos.length) throw new Error('ABORTA: falta pelo menos um --alvo');
 const caminha = (a) => (path.isAbsolute(a) ? a : path.join(REPO, a));
 const sha8 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
@@ -43,13 +54,36 @@ const lidaClasse = fonteEmissor.match(/registrar\(f, '([a-z_]+)', \[\.\.\.t\.mat
 if (!lidaClasse) throw new Error('ABORTA: nao li a etiqueta da classe que o emissor usa para este padrao');
 const CLASSE = lidaClasse[1];
 
-// --- o pool de nomes, lido do produtor ---
-const PRODUTOR = 'scripts/p220-prova-no-browser-do-cracha.mjs';
+// --- o pool de nomes, lido duma lista declarada num produtor nomeado ---
+// A ancora e o produtor vem por argumento porque a lista de nomes legitimos pertence a quem escreve o registo: no
+// cracha e o array `ch` do injectador, noutra peca e a linha das suas proprias chaves. O default mantem o caminho
+// historico, pelo que as corridas antigas se reproduzem com esta mesma peca. A extraccao e uma so para os dois:
+// os tokens citados DENTRO da lista que segue a ancora (andar pelo texto com a profundidade dos colchetes, para que
+// as aspas dum blob de JavaScript depois do fecho nao entrem no pool) e, entre esses, os que nao tem espaco -- o
+// nome nao leva espaco, a descricao que o acompanha leva.
+const PRODUTOR = dados.get('--pool-do') || 'scripts/p220-prova-no-browser-do-cracha.mjs';
+const ANCORA = dados.get('--pool-ancora') || 'var ch=[';
+if (!ANCORA.endsWith('[')) throw new Error('ABORTA: a ancora tem de acabar no colchete que abre a lista, veio ' + ANCORA);
 const fonteProdutor = readFileSync(caminha(PRODUTOR), 'utf8');
-const linhaPool = fonteProdutor.match(/var ch=\[([^\]]*)\]/);
-if (!linhaPool) throw new Error('ABORTA: nao li o array dos nomes de meta-tag no produtor ' + PRODUTOR);
-const pool = linhaPool[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
-if (pool.length < 5) throw new Error('ABORTA: o pool lido tem ' + pool.length + ' nomes, esperava pelo menos 5');
+const linhasPool = fonteProdutor.split('\n').filter((l) => l.includes(ANCORA));
+if (linhasPool.length !== 1) {
+  throw new Error('ABORTA: a ancora ' + ANCORA + ' resolve em ' + linhasPool.length + ' linhas no produtor ' + PRODUTOR + ', tem de ser exactamente uma');
+}
+const linhaPool = linhasPool[0];
+let prof = 1;
+let trecho = '';
+for (let i = linhaPool.indexOf(ANCORA) + ANCORA.length; i < linhaPool.length; i++) {
+  const c = linhaPool[i];
+  if (c === '[') prof++;
+  if (c === ']') { prof--; if (prof === 0) break; }
+  trecho += c;
+}
+if (prof !== 0) throw new Error('ABORTA: a lista aberta pela ancora ' + ANCORA + ' nunca fecha no produtor ' + PRODUTOR);
+const quoted = [...trecho.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+const pool = quoted.filter((n) => n.length > 0 && !/\s/.test(n));
+const comEspaco = quoted.filter((n) => /\s/.test(n));
+if (pool.length < 3) throw new Error('ABORTA: o pool lido da linha tem ' + pool.length + ' nomes, esperava pelo menos 3');
+const duplicados = pool.filter((n, i) => pool.indexOf(n) !== i);
 const hashesDoPool = new Set(pool.map(sha8));
 
 // --- as duas classes de alvo, medida pelo sufixo do nome lido ---
@@ -118,7 +152,7 @@ const registos = porAlvo.filter((a) => a.classe_alvo === 'registo');
 const fontes = porAlvo.filter((a) => a.classe_alvo === 'fonte');
 const totalCasamentos = porAlvo.reduce((s, a) => s + a.casamentos, 0);
 gate('o_padrao_e_a_classe_lese_do_emissor', [lidaPadrao[2], lidaPadrao[1].length > 20, CLASSE], ['gi', true, 'senha']);
-gate('o_pool_de_nomes_e_lido_do_produtor', [pool.length, hashesDoPool.size], [10, 10]);
+gate('o_pool_de_nomes_e_lido_do_produtor', [pool.length >= 3, duplicados], [true, []]);
 gate('ha_casamentos_para_classificar', totalCasamentos > 0, true);
 gate('nos_registos_todos_os_casamentos_resolve_na_lista_de_nomes', foraDoPool.filter((x) => x.classe_alvo === 'registo'), []);
 gate('nos_fontes_todos_os_casamentos_sao_trecho_de_expressao', naoExpressao, []);
@@ -147,7 +181,15 @@ const reg = {
   emissor_bytes: Buffer.byteLength(fonte, 'utf8'),
   emissor_md5: createHash('md5').update(fonte).digest('hex'),
   padrao: { origem: EMISSOR, flags: lidaPadrao[2], corpo_chars: lidaPadrao[1].length, classe_no_portao: CLASSE },
-  pool: { origem: PRODUTOR, nomes: pool.length, comprimentos: pool.map((n) => n.length).sort((a, b) => a - b).join(',') },
+  pool: {
+    origem: PRODUTOR,
+    ancora: ANCORA,
+    nomes: pool.length,
+    tokens_na_lista: quoted.length,
+    com_espaco_fora_do_pool: comEspaco.length,
+    duplicados,
+    comprimentos: pool.map((n) => n.length).sort((a, b) => a - b).join(','),
+  },
   alvos: porAlvo,
   contagens: {
     total_casamentos: totalCasamentos,
@@ -164,13 +206,13 @@ const reg = {
     nome_nao_marca_como_expressao: nomeNaoResolveComoExpressao,
   },
   excecoes_sugeridas: [...agrupado.values()],
-  o_que_prova: 'nos registos JSON cada casamento do padrao resolve, por hash, num dos nomes de meta-tag lidos do produtor; nos fontes de codigo cada casamento e trecho duma expressao, marcado por caracteres fora do alfabeto dum nome; o rotulo casado e sempre a palavra que nomeia o campo; e cada clausula tem o seu fixture nos dois sentidos.',
+  o_que_prova: 'nos registos JSON cada casamento do padrao resolve, por hash, num dos nomes da lista declarada pelo produtor - o caminho e a ancora dessa lista vao gravados no campo pool deste registo; nos fontes de codigo cada casamento e trecho duma expressao, marcado por caracteres fora do alfabeto dum nome; o rotulo casado e sempre a palavra que nomeia o campo; e cada clausula tem o seu fixture nos dois sentidos.',
   o_que_NAO_prova: 'nada sobre o conteudo das strings dos valores: a peca prova a CLASSE do casamento (nome de campo, trecho de codigo), nao a inocencia de cada string gravada, e nao le banco nem ar.',
   vereditos,
 };
 writeFileSync(OUT, JSON.stringify(reg, null, 1), 'utf8');
 for (const a of porAlvo) console.log('alvo=' + a.alvo + ' classe_alvo=' + a.classe_alvo + ' casamentos=' + a.casamentos + ' comprimentos=' + a.comprimentos_em_ordem + ' distintos=' + JSON.stringify(a.distintos));
-console.log('classe_no_portao=' + CLASSE + ' pool=' + pool.length + ' nomes total_casamentos=' + totalCasamentos + ' rotulos=' + JSON.stringify([...rotulos].sort()));
+console.log('classe_no_portao=' + CLASSE + ' pool=' + pool.length + ' nomes pool_de=' + PRODUTOR + ' ancora_com_espaco=' + comEspaco.length + ' tokens_na_lista=' + quoted.length + ' total_casamentos=' + totalCasamentos + ' rotulos=' + JSON.stringify([...rotulos].sort()));
 for (const v of vereditos) console.log('portao_' + v.portao + '=' + (v.passou ? 'OK' : 'VERMELHO') + ' obtido=' + JSON.stringify(v.obtido).slice(0, 300));
 console.log('emissor_bytes=' + reg.emissor_bytes + ' emissor_md5=' + reg.emissor_md5);
 console.log((falhas.length ? 'P221_CLASSE_CHAVE_VERMELHO ' : 'P221_CLASSE_CHAVE_OK ') + (vereditos.length - falhas.length) + '/' + falhas.length + ' | sufixo=' + SUF + ' | vermes=' + JSON.stringify(falhas));

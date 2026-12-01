@@ -63,6 +63,14 @@ const DECLARADOS = [
   { arquivo: 'evidence/p220-cracha-no-browser-cracha6-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'evidence/p220-cracha-no-browser-cracha7-VERMELHO.json', a_prosa_diz: 'os oito registos do crachá gravam nomes de meta-tag e estão assinados no portão do índice' },
   { arquivo: 'scripts/p218-deriva-v146-cracha.mjs', a_prosa_diz: 'o casamento do gerador é trecho de programa da linha do aborto' },
+  // Os tres da familia PEN-08 (01/12, §SM.117): a classe de cada casamento provou-se em
+  // scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs, que le o padrao e a etiqueta do portao e o
+  // array de nomes da linha declarada do produtor. As duas frases vivem no item 13 do runbook; cair uma frase
+  // devolve o nome a contar como esquecimento. A assinatura em EXCECOES do emissor e a segunda cobertura: a
+  // peneira ve o nome antes do add, o portao do indice ve-o depois.
+  { arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119c.json', a_prosa_diz: 'os casamentos dos dois registos do PEN-08 resolvem, por hash, nos nomes da lista que o produtor declara' },
+  { arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json', a_prosa_diz: 'os casamentos dos dois registos do PEN-08 resolvem, por hash, nos nomes da lista que o produtor declara' },
+  { arquivo: 'scripts/p254-exposicao-anonima-das-doze-01-12.mjs', a_prosa_diz: 'o casamento do fonte da exposição anónima é trecho de programa da linha do auto-teste' },
   // O script de mint do SM.103 saiu desta lista no §SM.107: a varredura `sm107e` mediu-lhe zero casamentos depois
   // de a chave dactilografada ter passado a ler-se dos bytes servidos, e um nome sem casamento no sweep nao e um
   // portador declarado — e um ficheiro comum, que entrou no indice. A frase correspondente do runbook (item 11)

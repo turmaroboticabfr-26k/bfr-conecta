@@ -1,0 +1,1919 @@
+{
+  "sufixo": "sm124u",
+  "em": "2026-12-01T18:24:33.777Z",
+  "peca": "scripts/p263-estado-das-pecas-de-ddl-ja-aplicadas.mjs",
+  "emissor_bytes": 34362,
+  "emissor_md5": "93596281a5aa6921ee80671cb1a97167",
+  "produtores_lidos": {
+    "p226": {
+      "caminho": "scripts/p226-diferenca-do-grupo-ddl.mjs",
+      "bytes": 8559,
+      "md5": "52dc7e84d18b05ff213ab91ff1626a71"
+    },
+    "aplicador": {
+      "caminho": "scripts/p73-municipal-aplica-ddl.mjs",
+      "bytes": 38617,
+      "md5": "4d96454807f38efa9e8f626f729540e4"
+    },
+    "p262": {
+      "caminho": "evidence/p262-gatilhos-do-grupo-ddl-sm124i.json",
+      "bytes": 71060,
+      "md5": "4d357fb7ac358296e4890bf4ad039dfd"
+    },
+    "pacote": {
+      "caminho": "scripts/pacote-municipal-confere-pecas.mjs",
+      "bytes": 49861,
+      "md5": "d09c6eca9543e64543027ae2154b7016"
+    },
+    "p133": {
+      "caminho": "evidence/p133-inventario-das-pendencias-abertas-22-11-sm124c.json",
+      "bytes": 64793,
+      "md5": "1183baf2e5d34f631d754c49ad8968ab"
+    },
+    "ledger": {
+      "caminho": "docs/roadmap-master.md",
+      "bytes": 367077,
+      "md5": "cfd1568f9204bde828a85851d059c71a"
+    }
+  },
+  "regua_de_nomes_lida_do_portao": {
+    "literal": ".filter((n) => /^p7\\d-pen\\d+-ddl-candidata\\.sql$/.test(n))",
+    "corpo": "^p7\\d-pen\\d+-ddl-candidata\\.sql$"
+  },
+  "linha_do_p226_com_match_all": "const chaves = [...fonte.matchAll(/'(PEN-\\d+)':\\s*\\{/g)].map((m) => m[1]);",
+  "regex_da_tabela_lida_do_p226": {
+    "corpo": "'(PEN-\\d+)':\\s*\\{",
+    "flags_declaradas": "g",
+    "flags_usadas": "g"
+  },
+  "pecas_da_tabela": [
+    "PEN-38",
+    "PEN-39",
+    "PEN-41",
+    "PEN-42",
+    "PEN-43",
+    "PEN-44",
+    "PEN-48"
+  ],
+  "ids_com_registo": [
+    "PEN-38",
+    "PEN-39",
+    "PEN-41",
+    "PEN-42",
+    "PEN-43",
+    "PEN-44",
+    "PEN-48"
+  ],
+  "na_tabela_sem_registo": [],
+  "com_registo_sem_tabela": [],
+  "grupo_ddl_do_p262": {
+    "total": 21,
+    "com_registo_de_aplicacao": [
+      "PEN-38",
+      "PEN-39",
+      "PEN-41",
+      "PEN-42",
+      "PEN-43",
+      "PEN-44",
+      "PEN-48"
+    ],
+    "sem_registo": [
+      "PEN-02",
+      "PEN-05",
+      "PEN-08",
+      "PEN-13",
+      "PEN-17",
+      "PEN-22",
+      "PEN-23",
+      "PEN-29",
+      "PEN-33",
+      "PEN-36",
+      "PEN-37",
+      "PEN-46",
+      "PEN-47",
+      "PEN-50"
+    ]
+  },
+  "aplicadas_fora_do_grupo_ddl": [],
+  "pecas_de_sql_por_linha": [
+    {
+      "id": "PEN-02",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-05",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-08",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 2,
+      "candidatas": [
+        "p258-pen08-correccao-de-portaria-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [
+        "p258-pen08-correccao-de-portaria-ddl-candidata.sql"
+      ],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": [
+        "p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+        "p258-pen08-correccao-de-portaria-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-13",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-17",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 2,
+      "candidatas": [
+        "p260-pen17-aviso-ao-responsavel-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [
+        "p260-pen17-aviso-ao-responsavel-ddl-candidata.sql"
+      ],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": [
+        "p260-pen17-aviso-ao-responsavel-ddl-candidata.sql",
+        "p260-pen17-aviso-ao-responsavel-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-22",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-23",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-29",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-33",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-36",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-37",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-38",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 2,
+      "candidatas": [
+        "p73-pen38-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen38-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen38-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "p73-pen38-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-39",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 2,
+      "candidatas": [
+        "p73-pen39-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen39-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen39-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "p73-pen39-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-41",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 2,
+      "candidatas": [
+        "p73-pen41-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen41-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen41-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "p73-pen41-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-42",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 2,
+      "candidatas": [
+        "p73-pen42-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen42-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen42-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "p73-pen42-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-43",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 4,
+      "candidatas": [
+        "p73-pen43-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen43-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen43-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "ANTERIOR-p73-pen43-ddl-candidata-sem-transaccoes-20-11.sql",
+        "ANTERIOR-p73-pen43-ddl-reversao-sem-transaccoes-20-11.sql",
+        "p73-pen43-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-44",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 4,
+      "candidatas": [
+        "p74-pen44-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p74-pen44-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p74-pen44-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "ANTERIOR-p74-pen44-ddl-candidata-so-sete-papeis-preservados-21-11.sql",
+        "ANTERIOR-p74-pen44-ddl-reversao-so-sete-papeis-preservados-21-11.sql",
+        "p74-pen44-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-46",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 0,
+      "candidatas": [],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": []
+    },
+    {
+      "id": "PEN-47",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 2,
+      "candidatas": [
+        "p255-pen47-politicas-de-negacao-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [
+        "p255-pen47-politicas-de-negacao-ddl-candidata.sql"
+      ],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": [
+        "p255-pen47-politicas-de-negacao-ddl-candidata.sql",
+        "p255-pen47-politicas-de-negacao-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-48",
+      "com_registo_de_aplicacao": true,
+      "total_sql": 2,
+      "candidatas": [
+        "p73-pen48-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [
+        "p73-pen48-ddl-candidata.sql"
+      ],
+      "candidatas_fora_da_regua_do_portao": [],
+      "na_regua_do_portao": [
+        "p73-pen48-ddl-candidata.sql"
+      ],
+      "fora_da_regua_do_portao": [
+        "p73-pen48-ddl-reversao.sql"
+      ]
+    },
+    {
+      "id": "PEN-50",
+      "com_registo_de_aplicacao": false,
+      "total_sql": 2,
+      "candidatas": [
+        "p256-pen50-graus-de-anon-ddl-candidata.sql"
+      ],
+      "candidatas_na_regua_do_portao": [],
+      "candidatas_fora_da_regua_do_portao": [
+        "p256-pen50-graus-de-anon-ddl-candidata.sql"
+      ],
+      "na_regua_do_portao": [],
+      "fora_da_regua_do_portao": [
+        "p256-pen50-graus-de-anon-ddl-candidata.sql",
+        "p256-pen50-graus-de-anon-ddl-reversao.sql"
+      ]
+    }
+  ],
+  "censo_de_sql": {
+    "nomes_sql_no_scripts": 55,
+    "nomes_com_marca_de_linha": 26,
+    "soma_pelas_linhas": 26,
+    "soma_pelo_glob": 26,
+    "nomes_com_marca_fora_do_grupo": [],
+    "sufixo_lido_do_portao": "-ddl-candidata.sql"
+  },
+  "linhas_sem_nenhum_sql": [
+    "PEN-02",
+    "PEN-05",
+    "PEN-13",
+    "PEN-22",
+    "PEN-23",
+    "PEN-29",
+    "PEN-33",
+    "PEN-36",
+    "PEN-37",
+    "PEN-46"
+  ],
+  "linhas_sem_nenhuma_candidata": [
+    "PEN-02",
+    "PEN-05",
+    "PEN-13",
+    "PEN-22",
+    "PEN-23",
+    "PEN-29",
+    "PEN-33",
+    "PEN-36",
+    "PEN-37",
+    "PEN-46"
+  ],
+  "linhas_com_candidata_fora_da_regua_do_portao": [
+    "PEN-08",
+    "PEN-17",
+    "PEN-47",
+    "PEN-50"
+  ],
+  "candidatas_fora_da_regua_do_portao": [
+    "PEN-08/p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+    "PEN-17/p260-pen17-aviso-ao-responsavel-ddl-candidata.sql",
+    "PEN-47/p255-pen47-politicas-de-negacao-ddl-candidata.sql",
+    "PEN-50/p256-pen50-graus-de-anon-ddl-candidata.sql"
+  ],
+  "caminhos_de_candidata_fora_da_linha": [],
+  "rota_da_celula": {
+    "registo_do_p133_lido": "evidence/p133-inventario-das-pendencias-abertas-22-11-sm124c.json",
+    "ledger_lido": "docs/roadmap-master.md",
+    "regex_citada": "\\b(?:scripts|evidence|docs|sql|tests)\\/[\\w.\\-\\/]+\\.\\w+",
+    "linhas_na_rota": 21,
+    "soma_sql_citado": 17,
+    "soma_dentro_da_rota_do_nome": 12,
+    "soma_fora_da_rota_do_nome": 5,
+    "rotas_que_batem_por_linha": [
+      "PEN-02",
+      "PEN-05",
+      "PEN-08",
+      "PEN-13",
+      "PEN-17",
+      "PEN-33",
+      "PEN-36",
+      "PEN-37",
+      "PEN-38",
+      "PEN-39",
+      "PEN-41",
+      "PEN-42",
+      "PEN-43",
+      "PEN-44",
+      "PEN-46",
+      "PEN-47",
+      "PEN-50"
+    ],
+    "por_linha": [
+      {
+        "id": "PEN-02",
+        "total_citado": 1,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 1,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json"
+        ]
+      },
+      {
+        "id": "PEN-05",
+        "total_citado": 1,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 1,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json"
+        ]
+      },
+      {
+        "id": "PEN-08",
+        "total_citado": 10,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 9,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+          "evidence/p178-portao-da-portaria-sm67d.json",
+          "evidence/p178-portao-da-portaria-sm67e.json",
+          "evidence/p178-portao-da-portaria-sm67f.json",
+          "evidence/p178-portao-da-portaria-sm67g.json",
+          "evidence/p178-portao-da-portaria-selfteste-sm67b.json",
+          "evidence/p178-portao-da-portaria-sm67h.json",
+          "evidence/p178-portao-da-portaria-sm67k.json",
+          "evidence/p178-portao-da-portaria-sm67p.json"
+        ]
+      },
+      {
+        "id": "PEN-13",
+        "total_citado": 11,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 8,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm22-varre-formas-pen-18-11.json",
+          "evidence/sm22-varre-gatilho-pending-18-11.json",
+          "evidence/sm22-varre-causa-fk-rpc-pending-18-11.json",
+          "evidence/sm22-conferencia-cifras-18-11d.json",
+          "evidence/p138-censo-de-perfis-por-papel-sm36.json",
+          "evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+          "evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json",
+          "evidence/p140-superficie-rpc-das-duas-formas-sm37g.json"
+        ]
+      },
+      {
+        "id": "PEN-17",
+        "total_citado": 4,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 2,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+          "evidence/bu2-censo-catalogo-20-11-23-11-aud.json"
+        ]
+      },
+      {
+        "id": "PEN-22",
+        "total_citado": 9,
+        "sql_citado": [
+          "scripts/p143-revoke-anon-e-publico-ddl-candidata.sql"
+        ],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [
+          "scripts/p143-revoke-anon-e-publico-ddl-candidata.sql"
+        ],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 6,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/fin2-higiene-rm62.json",
+          "evidence/sm22-higiene-catalogo-18-11.json",
+          "evidence/sm23-censo-pos-aplicacao-para-o-ledger-18-11.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71c.json",
+          "evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71b.json"
+        ]
+      },
+      {
+        "id": "PEN-23",
+        "total_citado": 11,
+        "sql_citado": [
+          "scripts/ae2-vistas-reversao-16-11.sql",
+          "scripts/sm23-ddl-view-funcoes-reversao.sql"
+        ],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [
+          "scripts/ae2-vistas-reversao-16-11.sql",
+          "scripts/sm23-ddl-view-funcoes-reversao.sql"
+        ],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 6,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm22-higiene-catalogo-18-11.json",
+          "evidence/sm22-varre-view-municipal-18-11.json",
+          "evidence/sm23-censo-pos-aplicacao-para-o-ledger-18-11.json",
+          "evidence/sm23-aplicacao-view-funcoes-18-11.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71c.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71b.json"
+        ]
+      },
+      {
+        "id": "PEN-29",
+        "total_citado": 8,
+        "sql_citado": [
+          "scripts/ah2-ddl-calendario-candidata.sql"
+        ],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [
+          "scripts/ah2-ddl-calendario-candidata.sql"
+        ],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 7,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm22-nomes-tabelas-pen29-18-11.json",
+          "evidence/sm23-preflight-ddl-18-11.json",
+          "evidence/sm23-aplicacao-calendario-18-11-VERMELHO.json",
+          "evidence/sm23-conferencia-calendario-18-11.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71c.json",
+          "evidence/fin2b-ruins-catalogo.json",
+          "evidence/fin2-higiene-rm62-25-11-sm71b.json"
+        ]
+      },
+      {
+        "id": "PEN-33",
+        "total_citado": 3,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 2,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/h45-medicao-diary.json",
+          "evidence/sm22-delta-setrole-e-formato-labels-18-11b.json"
+        ]
+      },
+      {
+        "id": "PEN-36",
+        "total_citado": 19,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 11,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/ah1-rotulos-secretaria-17-11.json",
+          "evidence/ah1-secretaria-navegador-17-11.json",
+          "evidence/ah1-rotulos-secretaria-17-11-ANTERIOR-portoes-do-diario-lidos-como-objeto.json",
+          "evidence/p36-browser-supervisao-education_supervisor-390-1280px-19-11.json",
+          "evidence/p36-browser-supervisao-director-390-1280px-19-11.json",
+          "evidence/v136-pos-deploy-19-11.json",
+          "evidence/p36-browser-supervisao-ANTERIOR-runtime-nao-exposto-e-gaveta-fechada-390px.json",
+          "evidence/p75-aba-municipal-developer-21-11a-INTERROMPIDA-localstorage-em-about-blank.json",
+          "evidence/p134-rotulos-da-secretaria-no-ar-sm34b.json",
+          "evidence/p104-pos-deploy-v142-b.json",
+          "evidence/p134-rotulos-da-secretaria-no-ar-sm34-INTERMEDIARIA-sem_o_hash_do_emissor_no_artefacto.json"
+        ]
+      },
+      {
+        "id": "PEN-37",
+        "total_citado": 6,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 5,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm22-motivo-do-grant-anon-18-11b.json",
+          "evidence/sm22-cifras-das-linhas-do-ledger-18-11b.json",
+          "evidence/roadmap-censo-db.json",
+          "evidence/sm23-aplicacao-view-funcoes-18-11.json",
+          "evidence/sm23-sonda-com-sessao-antes-18-11.json"
+        ]
+      },
+      {
+        "id": "PEN-38",
+        "total_citado": 15,
+        "sql_citado": [
+          "scripts/p73-pen38-ddl-candidata.sql",
+          "scripts/p73-pen38-ddl-reversao.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p73-pen38-ddl-candidata.sql",
+          "scripts/p73-pen38-ddl-reversao.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 7,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm23-escopo-aplicado-por-leitura-18-11.json",
+          "evidence/sm23-causa-vista-18-11.json",
+          "evidence/p73-politicas-municipais-20-11e.json",
+          "evidence/p73-pen38-alcance-por-concessao-20-11e.json",
+          "evidence/p73-pen38-preflight-candidata-20-11e.json",
+          "evidence/p73-sonda-uso-quatro-na-v136-20-11.json"
+        ]
+      },
+      {
+        "id": "PEN-39",
+        "total_citado": 14,
+        "sql_citado": [
+          "scripts/p73-pen39-ddl-candidata.sql",
+          "scripts/p73-pen39-ddl-reversao.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p73-pen39-ddl-candidata.sql",
+          "scripts/p73-pen39-ddl-reversao.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 9,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/sm23-causa-vista-18-11.json",
+          "evidence/sm23-sonda-com-sessao-depois-18-11.json",
+          "evidence/sm23-censo-municipios-18-11.json",
+          "evidence/p73-pen39-sonda-uso-agregados-20-11e.json",
+          "evidence/p73-pen39-preflight-candidata-20-11e.json",
+          "evidence/p119-agregados-no-ar-21-11-B.json",
+          "evidence/p119-agregados-no-ar-21-11-ANTES-VERDE-FALSO-minha-agulha-era-o-literal-do-rpc-e-o-ar-passa-uma-constante.json",
+          "evidence/p92-dados-municipais-c.json"
+        ]
+      },
+      {
+        "id": "PEN-41",
+        "total_citado": 3,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 3,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p73-politicas-municipais-20-11e.json",
+          "evidence/p73-pen38-alcance-por-concessao-20-11e.json"
+        ]
+      },
+      {
+        "id": "PEN-42",
+        "total_citado": 10,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 5,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p126-censo-rpc-21-11-v142-apos42.json",
+          "evidence/p127-prova-browser-p4-checkin-22-11-h.json",
+          "evidence/pacote-municipal-pecas-20-11-antes-staging-VERMELHO-o-sql-que-o-banco-recebeu-era-so-da-arvore-de-trabalho-pen42.json",
+          "evidence/p140-superficie-rpc-das-duas-formas-sm37g.json"
+        ]
+      },
+      {
+        "id": "PEN-43",
+        "total_citado": 8,
+        "sql_citado": [
+          "scripts/p73-pen43-ddl-candidata.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p73-pen43-ddl-candidata.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 4,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p73-sonda-exposicao-anonima-20-11-pos-pen39.json",
+          "evidence/p73-pen43-gera-candidata-20-11e-20-11tx.json",
+          "evidence/p73-sonda-exposicao-anonima-20-11-21-11-pos.json"
+        ]
+      },
+      {
+        "id": "PEN-44",
+        "total_citado": 21,
+        "sql_citado": [
+          "scripts/p74-pen44-ddl-candidata.sql",
+          "scripts/p74-pen44-ddl-reversao.sql",
+          "scripts/ANTERIOR-p74-pen44-ddl-candidata-so-sete-papeis-preservados-21-11.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p74-pen44-ddl-candidata.sql",
+          "scripts/p74-pen44-ddl-reversao.sql",
+          "scripts/ANTERIOR-p74-pen44-ddl-candidata-so-sete-papeis-preservados-21-11.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 9,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p74-pen44-gera-candidata-21-11-c.json",
+          "evidence/p74-pen44-preflight-candidata-21-11-e.json",
+          "evidence/p73-municipal-reversao-recusa-PEN-44-1795233672431.json",
+          "evidence/p74-pen44-sonda-anonima-21-11.json",
+          "evidence/p74-pen44-preflight-reversao-21-11-21-11-pos-pen44.json",
+          "evidence/p74-pen44-sonda-anonima-21-11-21-11-pos.json",
+          "evidence/p74-pen44-diff-antes-depois-21-11b.json",
+          "evidence/p74-pen44-diff-antes-depois-21-11a.json"
+        ]
+      },
+      {
+        "id": "PEN-46",
+        "total_citado": 3,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 1,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p76-censo-acesso-seccoes-21-11c.json"
+        ]
+      },
+      {
+        "id": "PEN-47",
+        "total_citado": 4,
+        "sql_citado": [],
+        "sql_no_censo_por_marca": [],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 2,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/bu4-digestao-para-documentacao-20-11.json",
+          "evidence/bu5-unidades-do-roadmap-20-11.json"
+        ]
+      },
+      {
+        "id": "PEN-48",
+        "total_citado": 20,
+        "sql_citado": [
+          "scripts/p73-pen48-ddl-candidata.sql",
+          "scripts/p73-pen48-ddl-reversao.sql",
+          "scripts/p143-revoke-anon-e-publico-ddl-candidata.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p73-pen48-ddl-candidata.sql",
+          "scripts/p73-pen48-ddl-reversao.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [
+          "scripts/p143-revoke-anon-e-publico-ddl-candidata.sql"
+        ],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 13,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p73-pen48-preflight-candidata-21-11-e.json",
+          "evidence/p73-pen48-preflight-reversao-21-11-f-VERMELHO-falsificacao-legitima-a-peca-ainda-nao-foi-aplicada-e-o-ar-tambem-o-diz.json",
+          "evidence/p73-pen48-preflight-candidata-21-11-a-VERMELHO-tres-defeitos-do-instrumento-flag-dentro-do-padrao-contagem-por-booleano-e-prefixo-sem-sufixo.json",
+          "evidence/p73-pen48-preflight-reversao-21-11-c-VERMELHO-falsificacao-legitima-a-peca-ainda-nao-foi-aplicada.json",
+          "evidence/ANTERIOR-p73-pen48-preflight-candidata-d-data-duplicada-na-invocacao-21-11.json",
+          "evidence/p73-pen48-preflight-reversao-21-11-apl20261122T060246Zr.json",
+          "evidence/p73-pen48-preflight-reversao-21-11-22-11-pen48pos.json",
+          "evidence/p142-origem-da-entrada-anon-no-acl-sm37a-VERMELHO-ANTERIOR-o-fixture-de-papeis-da-acl-foi-passado-na-ordem-inversa.json",
+          "evidence/p142-origem-da-entrada-anon-no-acl-sm37b-ANTERIOR-o-predicado-de-publico-testava-so-grantee-is-null-e-a-classe-saiu-vazia.json",
+          "evidence/p142-origem-da-entrada-anon-no-acl-sm37g.json",
+          "evidence/p139-acls-dos-nomes-do-ar-contra-o-alvo-sm37g.json",
+          "evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json"
+        ]
+      },
+      {
+        "id": "PEN-50",
+        "total_citado": 10,
+        "sql_citado": [
+          "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+          "scripts/p256-pen50-graus-de-anon-ddl-reversao.sql"
+        ],
+        "sql_no_censo_por_marca": [
+          "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+          "scripts/p256-pen50-graus-de-anon-ddl-reversao.sql"
+        ],
+        "sql_fora_do_censo_por_marca": [],
+        "sql_citado_que_nao_existe": [],
+        "registos_json_citados": 5,
+        "registos_fora_do_glob_dos_registos_de_aplicacao": [
+          "evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+          "evidence/p253-colunas-politicas-e-graus-dos-alvos-01-12-sm117c.json",
+          "evidence/p256-geracao-das-duas-paginas-sm118h.json",
+          "evidence/p256-pen50-preflight-candidata-sm118i.json",
+          "evidence/p256-pen50-preflight-reversao-sm118j.json"
+        ]
+      }
+    ]
+  },
+  "sql_citado_fora_da_rota_do_nome": [
+    "PEN-22/scripts/p143-revoke-anon-e-publico-ddl-candidata.sql",
+    "PEN-23/scripts/ae2-vistas-reversao-16-11.sql",
+    "PEN-23/scripts/sm23-ddl-view-funcoes-reversao.sql",
+    "PEN-29/scripts/ah2-ddl-calendario-candidata.sql",
+    "PEN-48/scripts/p143-revoke-anon-e-publico-ddl-candidata.sql"
+  ],
+  "registos_citados_fora_do_glob_dos_registos": [
+    "PEN-02/evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json",
+    "PEN-05/evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json",
+    "PEN-08/evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67d.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67e.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67f.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67g.json",
+    "PEN-08/evidence/p178-portao-da-portaria-selfteste-sm67b.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67h.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67k.json",
+    "PEN-08/evidence/p178-portao-da-portaria-sm67p.json",
+    "PEN-13/evidence/sm22-varre-formas-pen-18-11.json",
+    "PEN-13/evidence/sm22-varre-gatilho-pending-18-11.json",
+    "PEN-13/evidence/sm22-varre-causa-fk-rpc-pending-18-11.json",
+    "PEN-13/evidence/sm22-conferencia-cifras-18-11d.json",
+    "PEN-13/evidence/p138-censo-de-perfis-por-papel-sm36.json",
+    "PEN-13/evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+    "PEN-13/evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json",
+    "PEN-13/evidence/p140-superficie-rpc-das-duas-formas-sm37g.json",
+    "PEN-17/evidence/p165-censo-em-leitura-das-pen-de-catalogo-sm54h.json",
+    "PEN-17/evidence/bu2-censo-catalogo-20-11-23-11-aud.json",
+    "PEN-22/evidence/fin2-higiene-rm62.json",
+    "PEN-22/evidence/sm22-higiene-catalogo-18-11.json",
+    "PEN-22/evidence/sm23-censo-pos-aplicacao-para-o-ledger-18-11.json",
+    "PEN-22/evidence/fin2-higiene-rm62-25-11-sm71c.json",
+    "PEN-22/evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json",
+    "PEN-22/evidence/fin2-higiene-rm62-25-11-sm71b.json",
+    "PEN-23/evidence/sm22-higiene-catalogo-18-11.json",
+    "PEN-23/evidence/sm22-varre-view-municipal-18-11.json",
+    "PEN-23/evidence/sm23-censo-pos-aplicacao-para-o-ledger-18-11.json",
+    "PEN-23/evidence/sm23-aplicacao-view-funcoes-18-11.json",
+    "PEN-23/evidence/fin2-higiene-rm62-25-11-sm71c.json",
+    "PEN-23/evidence/fin2-higiene-rm62-25-11-sm71b.json",
+    "PEN-29/evidence/sm22-nomes-tabelas-pen29-18-11.json",
+    "PEN-29/evidence/sm23-preflight-ddl-18-11.json",
+    "PEN-29/evidence/sm23-aplicacao-calendario-18-11-VERMELHO.json",
+    "PEN-29/evidence/sm23-conferencia-calendario-18-11.json",
+    "PEN-29/evidence/fin2-higiene-rm62-25-11-sm71c.json",
+    "PEN-29/evidence/fin2b-ruins-catalogo.json",
+    "PEN-29/evidence/fin2-higiene-rm62-25-11-sm71b.json",
+    "PEN-33/evidence/h45-medicao-diary.json",
+    "PEN-33/evidence/sm22-delta-setrole-e-formato-labels-18-11b.json",
+    "PEN-36/evidence/ah1-rotulos-secretaria-17-11.json",
+    "PEN-36/evidence/ah1-secretaria-navegador-17-11.json",
+    "PEN-36/evidence/ah1-rotulos-secretaria-17-11-ANTERIOR-portoes-do-diario-lidos-como-objeto.json",
+    "PEN-36/evidence/p36-browser-supervisao-education_supervisor-390-1280px-19-11.json",
+    "PEN-36/evidence/p36-browser-supervisao-director-390-1280px-19-11.json",
+    "PEN-36/evidence/v136-pos-deploy-19-11.json",
+    "PEN-36/evidence/p36-browser-supervisao-ANTERIOR-runtime-nao-exposto-e-gaveta-fechada-390px.json",
+    "PEN-36/evidence/p75-aba-municipal-developer-21-11a-INTERROMPIDA-localstorage-em-about-blank.json",
+    "PEN-36/evidence/p134-rotulos-da-secretaria-no-ar-sm34b.json",
+    "PEN-36/evidence/p104-pos-deploy-v142-b.json",
+    "PEN-36/evidence/p134-rotulos-da-secretaria-no-ar-sm34-INTERMEDIARIA-sem_o_hash_do_emissor_no_artefacto.json",
+    "PEN-37/evidence/sm22-motivo-do-grant-anon-18-11b.json",
+    "PEN-37/evidence/sm22-cifras-das-linhas-do-ledger-18-11b.json",
+    "PEN-37/evidence/roadmap-censo-db.json",
+    "PEN-37/evidence/sm23-aplicacao-view-funcoes-18-11.json",
+    "PEN-37/evidence/sm23-sonda-com-sessao-antes-18-11.json",
+    "PEN-38/evidence/sm23-escopo-aplicado-por-leitura-18-11.json",
+    "PEN-38/evidence/sm23-causa-vista-18-11.json",
+    "PEN-38/evidence/p73-politicas-municipais-20-11e.json",
+    "PEN-38/evidence/p73-pen38-alcance-por-concessao-20-11e.json",
+    "PEN-38/evidence/p73-pen38-preflight-candidata-20-11e.json",
+    "PEN-38/evidence/p73-sonda-uso-quatro-na-v136-20-11.json",
+    "PEN-39/evidence/sm23-causa-vista-18-11.json",
+    "PEN-39/evidence/sm23-sonda-com-sessao-depois-18-11.json",
+    "PEN-39/evidence/sm23-censo-municipios-18-11.json",
+    "PEN-39/evidence/p73-pen39-sonda-uso-agregados-20-11e.json",
+    "PEN-39/evidence/p73-pen39-preflight-candidata-20-11e.json",
+    "PEN-39/evidence/p119-agregados-no-ar-21-11-B.json",
+    "PEN-39/evidence/p119-agregados-no-ar-21-11-ANTES-VERDE-FALSO-minha-agulha-era-o-literal-do-rpc-e-o-ar-passa-uma-constante.json",
+    "PEN-39/evidence/p92-dados-municipais-c.json",
+    "PEN-41/evidence/p73-politicas-municipais-20-11e.json",
+    "PEN-41/evidence/p73-pen38-alcance-por-concessao-20-11e.json",
+    "PEN-42/evidence/p126-censo-rpc-21-11-v142-apos42.json",
+    "PEN-42/evidence/p127-prova-browser-p4-checkin-22-11-h.json",
+    "PEN-42/evidence/pacote-municipal-pecas-20-11-antes-staging-VERMELHO-o-sql-que-o-banco-recebeu-era-so-da-arvore-de-trabalho-pen42.json",
+    "PEN-42/evidence/p140-superficie-rpc-das-duas-formas-sm37g.json",
+    "PEN-43/evidence/p73-sonda-exposicao-anonima-20-11-pos-pen39.json",
+    "PEN-43/evidence/p73-pen43-gera-candidata-20-11e-20-11tx.json",
+    "PEN-43/evidence/p73-sonda-exposicao-anonima-20-11-21-11-pos.json",
+    "PEN-44/evidence/p74-pen44-gera-candidata-21-11-c.json",
+    "PEN-44/evidence/p74-pen44-preflight-candidata-21-11-e.json",
+    "PEN-44/evidence/p73-municipal-reversao-recusa-PEN-44-1795233672431.json",
+    "PEN-44/evidence/p74-pen44-sonda-anonima-21-11.json",
+    "PEN-44/evidence/p74-pen44-preflight-reversao-21-11-21-11-pos-pen44.json",
+    "PEN-44/evidence/p74-pen44-sonda-anonima-21-11-21-11-pos.json",
+    "PEN-44/evidence/p74-pen44-diff-antes-depois-21-11b.json",
+    "PEN-44/evidence/p74-pen44-diff-antes-depois-21-11a.json",
+    "PEN-46/evidence/p76-censo-acesso-seccoes-21-11c.json",
+    "PEN-47/evidence/bu4-digestao-para-documentacao-20-11.json",
+    "PEN-47/evidence/bu5-unidades-do-roadmap-20-11.json",
+    "PEN-48/evidence/p73-pen48-preflight-candidata-21-11-e.json",
+    "PEN-48/evidence/p73-pen48-preflight-reversao-21-11-f-VERMELHO-falsificacao-legitima-a-peca-ainda-nao-foi-aplicada-e-o-ar-tambem-o-diz.json",
+    "PEN-48/evidence/p73-pen48-preflight-candidata-21-11-a-VERMELHO-tres-defeitos-do-instrumento-flag-dentro-do-padrao-contagem-por-booleano-e-prefixo-sem-sufixo.json",
+    "PEN-48/evidence/p73-pen48-preflight-reversao-21-11-c-VERMELHO-falsificacao-legitima-a-peca-ainda-nao-foi-aplicada.json",
+    "PEN-48/evidence/ANTERIOR-p73-pen48-preflight-candidata-d-data-duplicada-na-invocacao-21-11.json",
+    "PEN-48/evidence/p73-pen48-preflight-reversao-21-11-apl20261122T060246Zr.json",
+    "PEN-48/evidence/p73-pen48-preflight-reversao-21-11-22-11-pen48pos.json",
+    "PEN-48/evidence/p142-origem-da-entrada-anon-no-acl-sm37a-VERMELHO-ANTERIOR-o-fixture-de-papeis-da-acl-foi-passado-na-ordem-inversa.json",
+    "PEN-48/evidence/p142-origem-da-entrada-anon-no-acl-sm37b-ANTERIOR-o-predicado-de-publico-testava-so-grantee-is-null-e-a-classe-saiu-vazia.json",
+    "PEN-48/evidence/p142-origem-da-entrada-anon-no-acl-sm37g.json",
+    "PEN-48/evidence/p139-acls-dos-nomes-do-ar-contra-o-alvo-sm37g.json",
+    "PEN-48/evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json",
+    "PEN-50/evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+    "PEN-50/evidence/p253-colunas-politicas-e-graus-dos-alvos-01-12-sm117c.json",
+    "PEN-50/evidence/p256-geracao-das-duas-paginas-sm118h.json",
+    "PEN-50/evidence/p256-pen50-preflight-candidata-sm118i.json",
+    "PEN-50/evidence/p256-pen50-preflight-reversao-sm118j.json"
+  ],
+  "sql_citado_em_falta_no_disco": [],
+  "por_linha": [
+    {
+      "id": "PEN-38",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-38-20261120T224555Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-38"
+      ],
+      "rastreados": [
+        true
+      ]
+    },
+    {
+      "id": "PEN-39",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-39-20261120T225656Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-39"
+      ],
+      "rastreados": [
+        true
+      ]
+    },
+    {
+      "id": "PEN-41",
+      "registos": 2,
+      "final": [
+        "p73-municipal-aplicacao-PEN-41-20261122T062605Z.json"
+      ],
+      "abortadas": [
+        "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json"
+      ],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICACAO_ABORTADA PEN-41",
+        "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-41"
+      ],
+      "rastreados": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "PEN-42",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-42-20261122T014151Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-42"
+      ],
+      "rastreados": [
+        true
+      ]
+    },
+    {
+      "id": "PEN-43",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-43-20261121T073148Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-43"
+      ],
+      "rastreados": [
+        true
+      ]
+    },
+    {
+      "id": "PEN-44",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-44-20261121T073215Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-44"
+      ],
+      "rastreados": [
+        true
+      ]
+    },
+    {
+      "id": "PEN-48",
+      "registos": 1,
+      "final": [
+        "p73-municipal-aplicacao-PEN-48-20261122T060246Z.json"
+      ],
+      "abortadas": [],
+      "vereditos": [
+        "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-48"
+      ],
+      "rastreados": [
+        true
+      ]
+    }
+  ],
+  "detalhe": {
+    "PEN-38": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-38-20261120T224555Z.json",
+        "rastreado": true,
+        "bytes": 3031,
+        "mtime": "2026-11-20T22:46:15.738Z",
+        "em": "2026-11-20T22:46:05.047Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-38",
+        "ok_literal_usado": "APLICAR PEN-38 NO BANCO",
+        "frase_certificada": "APLICAR PEN-38 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-38 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 1,
+          "drop_function": 0,
+          "create_policy": 2,
+          "create_function": 2
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN38_PREFLIGHT_VERDE_CANDIDATA 10/0",
+          "2:reversao:1:P73_PEN38_PREFLIGHT_VERMELHO_1"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen38-ddl-candidata.sql",
+          "bytes_declarados": 9148,
+          "md5_declarado": "ee98c291",
+          "no_disco": "9148:ee98c291",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen38-ddl-reversao.sql",
+          "bytes_declarados": 1461,
+          "md5_declarado": "b0c65599",
+          "no_disco": "1461:b0c65599",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen38-ddl-candidata.sql",
+          "bytes_declarados": 9148,
+          "md5_declarado": "ee98c291",
+          "no_disco": "9148:ee98c291",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-39": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-39-20261120T225656Z.json",
+        "rastreado": true,
+        "bytes": 3017,
+        "mtime": "2026-11-20T22:57:14.787Z",
+        "em": "2026-11-20T22:57:04.508Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-39",
+        "ok_literal_usado": "APLICAR PEN-39 NO BANCO",
+        "frase_certificada": "APLICAR PEN-39 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-39 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 0,
+          "drop_function": 0,
+          "create_policy": 0,
+          "create_function": 2
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN39_PREFLIGHT_VERDE_CANDIDATA 11/0",
+          "2:reversao:0:P73_PEN39_PREFLIGHT_VERDE_REVERSAO 11/0"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen39-ddl-candidata.sql",
+          "bytes_declarados": 6784,
+          "md5_declarado": "b0c3f3a8",
+          "no_disco": "6784:b0c3f3a8",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen39-ddl-reversao.sql",
+          "bytes_declarados": 540,
+          "md5_declarado": "cd73aa70",
+          "no_disco": "540:cd73aa70",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen39-ddl-candidata.sql",
+          "bytes_declarados": 6784,
+          "md5_declarado": "b0c3f3a8",
+          "no_disco": "6784:b0c3f3a8",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-41": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+        "rastreado": true,
+        "bytes": 2970,
+        "mtime": "2026-11-22T06:20:51.915Z",
+        "em": "2026-11-22T06:20:49.504Z",
+        "modo": "aplicacao",
+        "aplicado": false,
+        "escrito_no_banco": false,
+        "veredito": "P73_MUNICIPAL_APLICACAO_ABORTADA PEN-41",
+        "ok_literal_usado": "APLICAR PEN-41 NO BANCO",
+        "frase_certificada": "APLICAR PEN-41 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-41 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 4,
+          "drop_function": 0,
+          "create_policy": 4,
+          "create_function": 0,
+          "create_or_replace_function": 0,
+          "grant_execute": 0,
+          "revoke_execute": 0
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN41_PREFLIGHT_VERDE_CANDIDATA 13/0",
+          "2:reversao:ABORTADO:null"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-candidata.sql",
+          "bytes_declarados": 4930,
+          "md5_declarado": "6259a3fc",
+          "no_disco": "4934:b3f928fe",
+          "bate": false,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-reversao.sql",
+          "bytes_declarados": 1454,
+          "md5_declarado": "d4ea4c16",
+          "no_disco": "1458:b16b4dc4",
+          "bate": false,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-candidata.sql",
+          "bytes_declarados": 4930,
+          "md5_declarado": "6259a3fc",
+          "no_disco": "4934:b3f928fe",
+          "bate": false,
+          "existe_em_disco": true
+        }
+      },
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062605Z.json",
+        "rastreado": true,
+        "bytes": 3104,
+        "mtime": "2026-11-22T06:26:35.725Z",
+        "em": "2026-11-22T06:26:20.138Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-41",
+        "ok_literal_usado": "APLICAR PEN-41 NO BANCO",
+        "frase_certificada": "APLICAR PEN-41 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-41 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 4,
+          "drop_function": 0,
+          "create_policy": 4,
+          "create_function": 0,
+          "create_or_replace_function": 0,
+          "grant_execute": 0,
+          "revoke_execute": 0
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN41_PREFLIGHT_VERDE_CANDIDATA 14/0",
+          "2:reversao:0:P73_PEN41_PREFLIGHT_VERDE_REVERSAO 14/0"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-candidata.sql",
+          "bytes_declarados": 4934,
+          "md5_declarado": "b3f928fe",
+          "no_disco": "4934:b3f928fe",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-reversao.sql",
+          "bytes_declarados": 1458,
+          "md5_declarado": "b16b4dc4",
+          "no_disco": "1458:b16b4dc4",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen41-ddl-candidata.sql",
+          "bytes_declarados": 4934,
+          "md5_declarado": "b3f928fe",
+          "no_disco": "4934:b3f928fe",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-42": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-42-20261122T014151Z.json",
+        "rastreado": true,
+        "bytes": 3061,
+        "mtime": "2026-11-22T01:42:03.356Z",
+        "em": "2026-11-22T01:41:56.784Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-42",
+        "ok_literal_usado": "APLICAR PEN-42 NO BANCO",
+        "frase_certificada": "APLICAR PEN-42 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-42 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 0,
+          "drop_function": 0,
+          "create_policy": 0,
+          "create_function": 0,
+          "grant_execute": 1,
+          "revoke_execute": 0
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN42_PREFLIGHT_VERDE_CANDIDATA 15/0",
+          "2:reversao:0:P73_PEN42_PREFLIGHT_VERDE_REVERSAO 15/0"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen42-ddl-candidata.sql",
+          "bytes_declarados": 4841,
+          "md5_declarado": "3d2a3860",
+          "no_disco": "4841:3d2a3860",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen42-ddl-reversao.sql",
+          "bytes_declarados": 795,
+          "md5_declarado": "a9ca26a2",
+          "no_disco": "795:a9ca26a2",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen42-ddl-candidata.sql",
+          "bytes_declarados": 4841,
+          "md5_declarado": "3d2a3860",
+          "no_disco": "4841:3d2a3860",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-43": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-43-20261121T073148Z.json",
+        "rastreado": true,
+        "bytes": 3065,
+        "mtime": "2026-11-21T07:32:06.774Z",
+        "em": "2026-11-21T07:31:57.606Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-43",
+        "ok_literal_usado": "APLICAR PEN-43 NO BANCO",
+        "frase_certificada": "APLICAR PEN-43 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-43 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 0,
+          "drop_function": 0,
+          "create_policy": 0,
+          "create_function": 0,
+          "grant_execute": 0,
+          "revoke_execute": 3
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN43_PREFLIGHT_VERDE_CANDIDATA 13/0",
+          "2:reversao:0:P73_PEN43_PREFLIGHT_VERDE_REVERSAO 13/0"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen43-ddl-candidata.sql",
+          "bytes_declarados": 1494,
+          "md5_declarado": "9d43a226",
+          "no_disco": "1494:9d43a226",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen43-ddl-reversao.sql",
+          "bytes_declarados": 543,
+          "md5_declarado": "ee4f50ee",
+          "no_disco": "543:ee4f50ee",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen43-ddl-candidata.sql",
+          "bytes_declarados": 1494,
+          "md5_declarado": "9d43a226",
+          "no_disco": "1494:9d43a226",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-44": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-44-20261121T073215Z.json",
+        "rastreado": true,
+        "bytes": 2729,
+        "mtime": "2026-11-21T07:32:35.265Z",
+        "em": "2026-11-21T07:32:24.801Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-44",
+        "ok_literal_usado": "APLICAR PEN-44 NO BANCO",
+        "frase_certificada": "APLICAR PEN-44 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-44 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 0,
+          "drop_function": 0,
+          "create_policy": 0,
+          "create_function": 0,
+          "grant_execute": 45,
+          "revoke_execute": 67
+        },
+        "sequencia": [
+          "1:candidata:0:P74_PEN44_PREFLIGHT_VERDE_CANDIDATA 18/0",
+          "2:reversao:1:null"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p74-pen44-ddl-candidata.sql",
+          "bytes_declarados": 17835,
+          "md5_declarado": "262e22e5",
+          "no_disco": "17835:262e22e5",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p74-pen44-ddl-reversao.sql",
+          "bytes_declarados": 16574,
+          "md5_declarado": "68c5b2f0",
+          "no_disco": "16574:68c5b2f0",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p74-pen44-ddl-candidata.sql",
+          "bytes_declarados": 17835,
+          "md5_declarado": "262e22e5",
+          "no_disco": "17835:262e22e5",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ],
+    "PEN-48": [
+      {
+        "ficheiro": "p73-municipal-aplicacao-PEN-48-20261122T060246Z.json",
+        "rastreado": true,
+        "bytes": 3139,
+        "mtime": "2026-11-22T06:03:03.023Z",
+        "em": "2026-11-22T06:02:55.117Z",
+        "modo": "aplicacao",
+        "aplicado": true,
+        "escrito_no_banco": true,
+        "veredito": "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-48",
+        "ok_literal_usado": "APLICAR PEN-48 NO BANCO",
+        "frase_certificada": "APLICAR PEN-48 NO BANCO",
+        "frase_do_outro_modo_nao_autoriza": "REVERTER PEN-48 NO BANCO",
+        "baselines_inalteradas": true,
+        "varredura_do_sql": {
+          "drop_table": 0,
+          "truncate": 0,
+          "delete_from": 0,
+          "update_fora_de_funcao": 0,
+          "drop_schema_ou_database": 0,
+          "credencial": 0,
+          "drop_policy": 0,
+          "drop_function": 0,
+          "create_policy": 0,
+          "create_function": 0,
+          "create_or_replace_function": 0,
+          "grant_execute": 0,
+          "revoke_execute": 1
+        },
+        "sequencia": [
+          "1:candidata:0:P73_PEN48_PREFLIGHT_VERDE_CANDIDATA 14/0",
+          "2:reversao:1:P73_PEN48_PREFLIGHT_VERMELHO_REVERSAO 1 de 14 portoes"
+        ],
+        "candidata": {
+          "presente": true,
+          "caminho": "scripts/p73-pen48-ddl-candidata.sql",
+          "bytes_declarados": 2348,
+          "md5_declarado": "a0a83855",
+          "no_disco": "2348:a0a83855",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "reversao": {
+          "presente": true,
+          "caminho": "scripts/p73-pen48-ddl-reversao.sql",
+          "bytes_declarados": 794,
+          "md5_declarado": "969fe709",
+          "no_disco": "794:969fe709",
+          "bate": true,
+          "existe_em_disco": true
+        },
+        "sql_enviado": {
+          "presente": true,
+          "caminho": "scripts/p73-pen48-ddl-candidata.sql",
+          "bytes_declarados": 2348,
+          "md5_declarado": "a0a83855",
+          "no_disco": "2348:a0a83855",
+          "bate": true,
+          "existe_em_disco": true
+        }
+      }
+    ]
+  },
+  "histograma_aplicado": {
+    "true": 7,
+    "false": 1
+  },
+  "histograma_veredito": {
+    "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-38": 1,
+    "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-39": 1,
+    "P73_MUNICIPAL_APLICACAO_ABORTADA PEN-41": 1,
+    "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-41": 1,
+    "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-42": 1,
+    "P73_MUNICIPAL_APLICADO_E_CONFERIDO PEN-43": 1,
+    "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-44": 1,
+    "P73_MUNICIPAL_APLICADO_COM_CONFERENCIA_VERMELHA PEN-48": 1
+  },
+  "contraditos_de_polaridade": [],
+  "divergencias_de_pegada": [
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "candidata",
+      "aplicado": false,
+      "declarado": "4930:6259a3fc",
+      "disco": "4934:b3f928fe"
+    },
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "reversao",
+      "aplicado": false,
+      "declarado": "1454:d4ea4c16",
+      "disco": "1458:b16b4dc4"
+    },
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "sql_enviado",
+      "aplicado": false,
+      "declarado": "4930:6259a3fc",
+      "disco": "4934:b3f928fe"
+    }
+  ],
+  "pegadas_fora_de_registos_finais": [],
+  "derivas_de_registos_abortados": [
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "candidata",
+      "declarado": "4930:6259a3fc",
+      "disco": "4934:b3f928fe",
+      "explicada_por": [
+        "p73-municipal-aplicacao-PEN-41-20261122T062605Z.json"
+      ]
+    },
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "reversao",
+      "declarado": "1454:d4ea4c16",
+      "disco": "1458:b16b4dc4",
+      "explicada_por": [
+        "p73-municipal-aplicacao-PEN-41-20261122T062605Z.json"
+      ]
+    },
+    {
+      "id": "PEN-41",
+      "ficheiro": "p73-municipal-aplicacao-PEN-41-20261122T062032Z-ABORTADA-42601-current_role-sem-aspas.json",
+      "campo": "sql_enviado",
+      "declarado": "4930:6259a3fc",
+      "disco": "4934:b3f928fe",
+      "explicada_por": [
+        "p73-municipal-aplicacao-PEN-41-20261122T062605Z.json"
+      ]
+    }
+  ],
+  "derivas_sem_explicacao": [],
+  "linhas_com_mais_de_um_final": [],
+  "fixtures": [
+    {
+      "id": "aplicada_coerente_passa",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "abortada_coerente_passa",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "aplicada_sem_escrita_e_denunciada",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "pegada_declarada_igual_bate",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "pegada_um_byte_a_mais_e_denunciada",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "caminho_inexistente_e_denunciado",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "a_regex_lida_do_p226_casa_a_tabela_de_exemplo",
+      "obtido": [
+        "PEN-99"
+      ],
+      "esperado": [
+        "PEN-99"
+      ]
+    },
+    {
+      "id": "a_mesma_regex_descasa_a_forma_sem_plicas",
+      "obtido": [],
+      "esperado": []
+    },
+    {
+      "id": "a_derivacao_explicada_por_registo_posterior_passa",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "a_derivacao_sem_registo_que_a_explica_e_denunciada",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "o_numero_da_linha_le-se_do_nome_da_peca",
+      "obtido": 8,
+      "esperado": 8
+    },
+    {
+      "id": "um_nome_sem_marca_de_linha_da_nada",
+      "obtido": null,
+      "esperado": null
+    },
+    {
+      "id": "a_regua_do_portao_ve_a_familia_que_ele_declara",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "a_regua_do_portao_nao_ve_a_familia_nova",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "o_sufixo_lido_do_portao_reconhece_a_candidata",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "id": "o_sufixo_lido_do_portao_recusa_a_reversao",
+      "obtido": false,
+      "esperado": false
+    },
+    {
+      "id": "a_rota_da_celula_le_o_caminho_com_directorio",
+      "obtido": [
+        "scripts/zz-sem-marca-candidata.sql"
+      ],
+      "esperado": [
+        "scripts/zz-sem-marca-candidata.sql"
+      ]
+    },
+    {
+      "id": "a_rota_da_celula_recusa_o_nome_solto",
+      "obtido": null,
+      "esperado": null
+    },
+    {
+      "id": "a_rota_da_celula_ve_a_candidata_e_a_reversao_juntas",
+      "obtido": 2,
+      "esperado": 2
+    },
+    {
+      "id": "a_rota_do_nome_ve_a_peca_marcada_e_na_ve_a_de_calendario",
+      "obtido": [
+        true,
+        false
+      ],
+      "esperado": [
+        true,
+        false
+      ]
+    }
+  ],
+  "portoes": [
+    {
+      "nome": "a_regex_da_tabela_e_lida_do_fonte_do_p226",
+      "obtido": [
+        true,
+        "g"
+      ],
+      "esperado": [
+        true,
+        "g"
+      ],
+      "ok": true
+    },
+    {
+      "nome": "o_grupo_vem_do_registo_do_p262",
+      "obtido": [
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "nome": "os_fixtures_disparam",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "o_agrupamento_por_id_nao_perde_registo",
+      "obtido": [
+        8
+      ],
+      "esperado": [
+        8
+      ],
+      "ok": true
+    },
+    {
+      "nome": "nenhum_registo_fica_sem_id_legivel",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "cada_linha_aplicada_tem_um_so_registo_final",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "nenhuma_pola_de_escrita_contradiz_o_aplicado",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "a_pegada_do_sql_de_cada_registo_final_bate_com_o_disco",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "a_derivacao_dum_sql_abortado_tem_registo_final_que_a_explica",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "o_aplicador_nao_tem_peca_aplicada_fora_da_sua_tabela",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "os_registos_apontados_vivem_no_indice",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "toda_a_aplicacao_declarada_tem_baseline_inalterada",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "o_censo_do_sql_parte_sem_sobra",
+      "obtido": [
+        26,
+        26
+      ],
+      "esperado": [
+        26,
+        26
+      ],
+      "ok": true
+    },
+    {
+      "nome": "o_caminho_de_candidata_de_cada_registo_final_pertence_a_linha_que_o_declara",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "toda_a_linha_com_registo_de_aplicacao_e_vista_pelo_portao_do_pacote",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "a_peca_nao_tocou_nada_antes_do_seu_registo",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "todo_o_sql_citado_por_uma_celula_existe_no_disco",
+      "obtido": [],
+      "esperado": [],
+      "ok": true
+    },
+    {
+      "nome": "o_sql_citado_parte_entre_a_rota_do_nome_e_a_cegueira_dele",
+      "obtido": [
+        17,
+        17
+      ],
+      "esperado": [
+        17,
+        17
+      ],
+      "ok": true
+    }
+  ],
+  "consulta_ao_banco": 0,
+  "escrita_no_banco": 0,
+  "chamadas_de_escrita_no_banco": 0,
+  "o_que_prova": "que cada registo de aplicacao existe no disco e esta no indice, qual o id que ele declara, se cada linha tem um so registo final, se o campo de escrita bate com o campo de aplicacao, se os bytes e o digesto do SQL nomeados pelo registo FINAL sao os do ficheiro actual, e se a divergencia dum registo abortado tem um registo posterior da mesma linha que nomeia os bytes actuais. A tabela de pecas vem do regex lido da linha do p226, nao duma copia digitada aqui. Nomeia ainda, por enumeração do disco e pela regua de nomes lida do fonte do portao do pacote, quantas pecas de SQL cada linha do grupo tem, quais o portao nao ve e se o caminho de candidata de cada registo final pertence a linha que o declara. A segunda rota, lida da celula do ledger, diz que caminhos de SQL e de registo cada linha pronuncia por si, quais existem no disco e quais a rota do nome nao ve -- e a cifra do censo por batismo fica assim confrontada com a palavra da celula.",
+  "o_que_NAO_prova": "o estado do banco: um registo com `aplicado: true` prova que o aplicador escreveu e conferiu no instante em que correu, nao que o objecto ainda la esteja. Tampouco prova que a linha esta fechada nem que o DDL era o que a celula pedia. A enumeração de nomes prova que a peca existe no disco e se o portao do pacote a ve, nao que ela seja o objecto que a celula exige. A rota da celula le caminhos PRONUNCIADOS na linha: uma peca aplicada sem que a celula a nomeie fica fora dela, e um registo de aplicacao fora da familia `p73-municipal-aplicacao-*` nao entra em `ids_com_registo` -- e por isso que as duas rotas podem divergir sem que nenhuma minta."
+}

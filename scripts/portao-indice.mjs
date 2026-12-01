@@ -182,6 +182,23 @@ const EXCECOES = [
     arquivo: 'scripts/p218-deriva-v146-cracha.mjs', classe: 'senha', n: 1, comprimentos: '23',
     motivo: 'o casado e trecho de programa da linha 377: a aspa que fecha a frase do aborto e a que abre o literal seguinte deixam a expressao de concatenacao entre elas, pelo que os 23 caracteres medidos sao codigo e nao dado. Marca da classe por caracteres fora do alfabeto dum nome (medida p221, clausula dos fontes, com fixture nos dois sentidos).',
   },
+  // A familia PEN-08 (01/12, §SM.117): dois registos e um fonte casam no padrao pelo rotulo do campo, nao pelo
+  // segredo. Classificados por peca versionada, e nao por leitura minha: o pool de nomes le-se da linha declarada
+  // do produtor nomeado, o padrao e a etiqueta leem-se daqui, e a corrida aborta se nao ler algum. O registo e
+  // evidence/p221-classificacao-dos-casamentos-da-classe-chave-sm124s.json (11 portoes, 9 casamentos, 0 por
+  // classificar, nenhum valor impresso). As cinco corridas intermediarias substituidas nao entraram no indice.
+  {
+    arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119c.json', classe: 'senha', n: 4, comprimentos: '6,9,6,9',
+    motivo: 'os 4 valores sao os NOMES do array lido em scripts/p257-pen08-o-que-a-peca-precisa-saber.mjs:115, gravados no campo que nomeia cada promessa: tres nomes distintos e um deles com cinco caracteres, fora da janela 6..24 do padrao, pelo que o agregado e 4 casamentos e nao 6 (medido). Dois hashes distintos, cada um duas vezes, os dois resolvem na lista do produtor (medida p221, clausula dos registos). Este e o registo da corrida VERMELHA que os comentarios da propria peca nomeiam nas linhas 181 e 202 — re-gera-la apagaria o vermelho, por isso fica assinada e nao se renomeia.',
+  },
+  {
+    arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json', classe: 'senha', n: 4, comprimentos: '6,9,6,9',
+    motivo: 'mesma classe e mesmo agregado da entrada anterior, na corrida final que o diario nomeia: os mesmos dois hashes, cada um duas vezes, ambos na lista do produtor (medida p221).',
+  },
+  {
+    arquivo: 'scripts/p254-exposicao-anonima-das-doze-01-12.mjs', classe: 'senha', n: 1, comprimentos: '19',
+    motivo: 'o casado e trecho de programa da linha 133: a aspa do rotulo do campo e a que abre o literal seguinte deixam a expressao de concatenacao do auto-teste entre elas, pelo que os 19 caracteres medidos sao codigo e nao dado. Marca da classe por caracteres fora do alfabeto dum nome (medida p221, clausula dos fontes, com fixture nos dois sentidos). Editar a linha mudaria a identidade da peca que o diario e o registo filho carimbam, por isso se assina a classe em vez de re-escrever o fonte.',
+  },
 ];
 
 const lista = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);

@@ -1657,6 +1657,26 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     rejeitado ou revertido, os sete voltam ao sweep e o guard dá vermelho **por nome** até as frases da lista 9
     voltarem a valer como cobertura — envelhecimento honesto, não surpresa.
 
+13. **Os três portadores da família PEN-08 (01/12, §SM.117): dois registos e um fonte, com a classe provada por
+    peça versionada.** A varredura do `01/12` (`evidence/p125-portadores-fora-do-indice-21-11-sm124v.json`,
+    vermelho preservado: 364 candidatos, 233 lidos, 9 casamentos em 3 ficheiros) deixou três nomes sem
+    declaração: `evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119c.json`,
+    `evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json` e
+    `scripts/p254-exposicao-anonima-das-doze-01-12.mjs`. A classe não vem de eu reler a linha: vem de
+    `scripts/p221-classificacao-dos-casamentos-da-classe-chave.mjs`, que lê o padrão e a etiqueta do portão, lê o
+    array de nomes da linha declarada do produtor `scripts/p257-pen08-o-que-a-peca-precisa-saber.mjs` e aborta se
+    não ler algum dos dois. Nos registos, **os casamentos dos dois registos do PEN-08 resolvem, por hash, nos nomes
+    da lista que o produtor declara** — quatro casamentos por ficheiro, comprimentos medidos `6,9,6,9`, dois
+    valores distintos cada um duas vezes, e o que o padrão casa é o rótulo do campo que *nomeia* a promessa, nunca
+    uma palavra-passe de conta. No fonte, **o casamento do fonte da exposição anónima é trecho de programa da linha
+    do auto-teste**: a aspa que fecha o literal do rótulo e a que abre o literal seguinte deixam a expressão de
+    concatenação entre elas, e os 19 caracteres medidos são código. O registo `evidence/p221-classificacao-dos-casamentos-da-classe-chave-sm124s.json`
+    imprime 11 portões verdes e nenhum valor; as cinco corridas intermédias substituídas ficaram fora do índice, no
+    diretório de sessão. As assinaturas correspondentes vivem em `EXCECOES` de `scripts/portao-indice.mjs` e é por
+    isso que os três nomes podem entrar no índice: cai a frase desta lista, ou muda um comprimento medido, e o
+    guard volta a dar vermelho por nome — as duas coberturas, declaração aqui e assinatura no emissor, porque a
+    peneira vê o nome antes do `add` e o portão do índice vê-o depois.
+
 
 ## 6 · Índice das peças nomeadas
 

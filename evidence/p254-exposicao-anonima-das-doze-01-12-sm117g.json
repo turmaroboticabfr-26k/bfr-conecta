@@ -1,0 +1,567 @@
+{
+ "em": "2026-12-01T06:36:45.331Z",
+ "instrumento": "scripts/p254-exposicao-anonima-das-doze-01-12.mjs",
+ "emissor_bytes": 25388,
+ "emissor_md5": "1db19fa6b5a2480b32ec2ad07ca2c9a5",
+ "origem_dos_nomes": "evidence/p253-colunas-politicas-e-graus-dos-alvos-01-12-sm117c.json",
+ "p253_em": "2026-12-01T06:14:57.617Z",
+ "p253_emissor_md5": "11367467c9ca852508772a4a0f502ddc",
+ "host": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+ "escrita_no_banco": false,
+ "chamadas_de_escrita": 0,
+ "fonte_da_chave": "bfr-candidata-v148-produto-uniesco/index.html",
+ "chave_impressa_no_registo": 0,
+ "portoes": 15,
+ "vermelhos": [],
+ "catalogo": [
+  {
+   "mesa": "attendance",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "true",
+   "auth_le": "true",
+   "politicas_total": 8,
+   "politicas_p_anon": 4
+  },
+  {
+   "mesa": "gate_checkins",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=rm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "false",
+   "auth_le": "true",
+   "politicas_total": 4,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "grades",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "true",
+   "auth_le": "true",
+   "politicas_total": 5,
+   "politicas_p_anon": 3
+  },
+  {
+   "mesa": "guardian_students",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=rm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "false",
+   "auth_le": "true",
+   "politicas_total": 5,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "push_notify_throttle",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "route_incidents",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=rm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "false",
+   "auth_le": "true",
+   "politicas_total": 3,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_location_notify_throttle",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_location_report_throttle",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_locations",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_messages",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,anon=rm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "true",
+   "anon_escreve": "false",
+   "auth_le": "true",
+   "politicas_total": 4,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_pairing_attempts",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  },
+  {
+   "mesa": "student_pairing_codes",
+   "dono": "postgres",
+   "acl_texto": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "rls_on": "true",
+   "rls_forca": "false",
+   "anon_le": "false",
+   "anon_escreve": "false",
+   "auth_le": "false",
+   "politicas_total": 0,
+   "politicas_p_anon": 0
+  }
+ ],
+ "chamadas": [
+  {
+   "mesa": "push_notify_throttle",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 210,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table push_notify_throttle",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.push_notify_throttle TO anon;"
+   }
+  },
+  {
+   "mesa": "student_location_notify_throttle",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 234,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table student_location_notify_throttle",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.student_location_notify_throttle TO anon;"
+   }
+  },
+  {
+   "mesa": "student_location_report_throttle",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 234,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table student_location_report_throttle",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.student_location_report_throttle TO anon;"
+   }
+  },
+  {
+   "mesa": "student_locations",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 204,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table student_locations",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.student_locations TO anon;"
+   }
+  },
+  {
+   "mesa": "student_pairing_attempts",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 218,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table student_pairing_attempts",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.student_pairing_attempts TO anon;"
+   }
+  },
+  {
+   "mesa": "student_pairing_codes",
+   "linha": "PEN-47",
+   "status": 401,
+   "bytes": 212,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "false",
+    "anon_escreve": "false",
+    "auth_le": "false",
+    "politicas_p_anon": 0
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for table student_pairing_codes",
+    "code": "42501",
+    "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.student_pairing_codes TO anon;"
+   }
+  },
+  {
+   "mesa": "student_messages",
+   "linha": "PEN-17",
+   "status": 200,
+   "bytes": 2,
+   "linhas": 0,
+   "corpo_vazio": true,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "false",
+    "auth_le": "true",
+    "politicas_p_anon": 0
+   },
+   "recusa": false,
+   "causa": null
+  },
+  {
+   "mesa": "grades",
+   "linha": "PEN-17",
+   "status": 401,
+   "bytes": 121,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "true",
+    "auth_le": "true",
+    "politicas_p_anon": 3
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for function bfr_staff_can_manage_student_scope",
+    "code": "42501",
+    "hint": null
+   }
+  },
+  {
+   "mesa": "attendance",
+   "linha": "PEN-17",
+   "status": 401,
+   "bytes": 121,
+   "linhas": null,
+   "corpo_vazio": false,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "true",
+    "auth_le": "true",
+    "politicas_p_anon": 4
+   },
+   "recusa": true,
+   "causa": {
+    "mensagem": "permission denied for function bfr_staff_can_manage_student_scope",
+    "code": "42501",
+    "hint": null
+   }
+  },
+  {
+   "mesa": "gate_checkins",
+   "linha": "PEN-17",
+   "status": 200,
+   "bytes": 2,
+   "linhas": 0,
+   "corpo_vazio": true,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "false",
+    "auth_le": "true",
+    "politicas_p_anon": 0
+   },
+   "recusa": false,
+   "causa": null
+  },
+  {
+   "mesa": "guardian_students",
+   "linha": "PEN-17",
+   "status": 200,
+   "bytes": 2,
+   "linhas": 0,
+   "corpo_vazio": true,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "false",
+    "auth_le": "true",
+    "politicas_p_anon": 0
+   },
+   "recusa": false,
+   "causa": null
+  },
+  {
+   "mesa": "route_incidents",
+   "linha": "PEN-17",
+   "status": 200,
+   "bytes": 2,
+   "linhas": 0,
+   "corpo_vazio": true,
+   "tem_uuid": false,
+   "tem_coluna_id": false,
+   "grau": {
+    "anon_le": "true",
+    "anon_escreve": "false",
+    "auth_le": "true",
+    "politicas_p_anon": 0
+   },
+   "recusa": false,
+   "causa": null
+  }
+ ],
+ "por_rotas": [
+  {
+   "mesa": "attendance",
+   "pelo_catalogo": 4,
+   "pelo_registo": 4,
+   "total_no_registo": 8
+  },
+  {
+   "mesa": "gate_checkins",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 4
+  },
+  {
+   "mesa": "grades",
+   "pelo_catalogo": 3,
+   "pelo_registo": 3,
+   "total_no_registo": 5
+  },
+  {
+   "mesa": "guardian_students",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 5
+  },
+  {
+   "mesa": "push_notify_throttle",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  },
+  {
+   "mesa": "route_incidents",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 3
+  },
+  {
+   "mesa": "student_location_notify_throttle",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  },
+  {
+   "mesa": "student_location_report_throttle",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  },
+  {
+   "mesa": "student_locations",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  },
+  {
+   "mesa": "student_messages",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 4
+  },
+  {
+   "mesa": "student_pairing_attempts",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  },
+  {
+   "mesa": "student_pairing_codes",
+   "pelo_catalogo": 0,
+   "pelo_registo": 0,
+   "total_no_registo": 0
+  }
+ ],
+ "familias_de_recusa": {
+  "42501": [
+   "push_notify_throttle",
+   "student_location_notify_throttle",
+   "student_location_report_throttle",
+   "student_locations",
+   "student_pairing_attempts",
+   "student_pairing_codes",
+   "grades",
+   "attendance"
+  ]
+ },
+ "papeis": [
+  {
+   "rolname": "anon",
+   "super": "false",
+   "bypass": "false"
+  },
+  {
+   "rolname": "authenticated",
+   "super": "false",
+   "bypass": "false"
+  },
+  {
+   "rolname": "postgres",
+   "super": "false",
+   "bypass": "true"
+  },
+  {
+   "rolname": "service_role",
+   "super": "false",
+   "bypass": "true"
+  }
+ ],
+ "zero_politicas_por_duas_rotas": [
+  "push_notify_throttle",
+  "student_location_notify_throttle",
+  "student_location_report_throttle",
+  "student_locations",
+  "student_pairing_attempts",
+  "student_pairing_codes"
+ ],
+ "rls_sem_activar": [],
+ "rls_com_forca": [],
+ "contagens": {
+  "mesas": 12,
+  "com_grau_anon": 6,
+  "sem_grau_anon": 6,
+  "recusadas": 8,
+  "corpo_vazio": 4,
+  "com_identificador": [],
+  "com_grau_mas_recusadas": [
+   "attendance",
+   "grades"
+  ],
+  "sem_grau_mas_com_resposta_ok": [],
+  "classe_zero_politicas": [
+   "push_notify_throttle",
+   "student_location_notify_throttle",
+   "student_location_report_throttle",
+   "student_locations",
+   "student_pairing_attempts",
+   "student_pairing_codes"
+  ],
+  "classe_politicas_que_valem_ao_anon": [
+   "attendance",
+   "grades"
+  ],
+  "grau_sem_policy_responde_vazia": [
+   "gate_checkins",
+   "guardian_students",
+   "route_incidents",
+   "student_messages"
+  ],
+  "grau_com_policy_bloqueado_por_funcao": [
+   "attendance:4",
+   "grades:3"
+  ]
+ },
+ "o_que_prova": "no instante da corrida, para as doze mesas lidas do registo do p253: o grau declarado a anon e a authenticated (has_table_privilege), o numero de policies cujo polroles nomeia PUBLIC ou anon - contado por duas rotas, o catalogo vivo e a lista de papeis gravada no registo - e o resultado HTTP real duma chamada sem sessao ao PostgREST do ar (estatuto, comprimento do corpo, numero de linhas, se o corpo e a lista vazia, se contem uuid ou coluna de identificador, e a mensagem que o ar devolve em cada recusa). junta-lhe o texto cru do ACL de cada mesa confrontado com a rota booleana do privilegio, o estado de relrowsecurity e relforcerowsecurity e o par super/bypass de cada papel, porque sao esses tres que dao materia prima a reversao duma candidata e a quem a policy binda. cada classe tem portao proprio, e os fixtures (identificador, ocorrencia da chave, boleano do grau e papeis da policy) dao o positivo e o negativo na mesma corrida. O numero de portoes nao se cita aqui: vive no campo portoes deste registo, e a frase que o contasse muda-lo.",
+ "o_que_NAO_prova": "que uma sessao autenticada recebe as mesmas linhas que o anonimo - isso e outro eixo e exige cadeia viva. Nem que o LIMIT 3 bastasse para provar volume: a predica e \"recebe alguma linha\", e uma lista vazia com limite baixo e uma lista vazia com limite alto sao o mesmo veredicto. Nem que a recusa HTTP prove ausencia de acesso: o grau pode existir no ACL e o ar recusar a chamada na mesma, e isso e o que a chave com_grau_mas_recusadas das contagens regista por nome, corrida a corrida; o grau vive no banco e a recusa pode vir do que fica a frente dele. As funcoes SECURITY DEFINER do catalogo continuam a ser o caminho por onde linhas dessas mesas se movem. O que esta peca fecha e o resultado duma chamada anonima pelo HTTP, nao o que qualquer outra via pode fazer com o mesmo grau."
+}
