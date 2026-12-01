@@ -235,6 +235,18 @@ const DECISOES = [
         tocam: ['nada_fora_dos_meus_ficheiros'],
         custo: 'a propria celula declara que a linha pede escolha sua antes de qualquer instrumento; zero escrita enquanto essa escolha nao vier' },
     ] },
+  { id: 'PEN-19', pergunta: 'A prova de browser do rótulo do crachá é feita com cadeia do dono, a linha fica aberta com a causa medida, ou ataca-se o escritor periódico no produto?',
+    opcoes: [
+      { rotulo: 'falta a prova de browser de que o rótulo só se escreve com a barra pronta', ancora: { tipo: 'celula' },
+        tocam: ['auth_mint_ou_rotacao'],
+        custo: 'a celula diz que esta prova começa no mint do dono: sem essa palavra nenhuma cadeia nova, e o eixo da barra pronta fica por medir' },
+      { rotulo: 'a candidata foi publicada e o ar de hoje é o feixe que ela produziu', ancora: { tipo: 'celula' },
+        tocam: ['nada_fora_dos_meus_ficheiros'],
+        custo: 'manter ABERTA com a causa escrita: os bytes servidos ja foram conferidos por HTTP nesta casa, e aliviar a frase seria mover a régua' },
+      { rotulo: 'continua no feixe', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'o remendo escolhido mexeu só no momento da atribuição; suprimir o escritor de raiz é escrita no fonte do pacote e publicação, com as bandas re-medidas depois' },
+    ] },
   { id: 'PEN-21', pergunta: 'Autorizo escrever o instrumento de carga e correr-lhe o perfil contra o ar?',
     opcoes: [
       { rotulo: 'escrever o instrumento de carga', ancora: { tipo: 'celula' },

@@ -1,0 +1,117 @@
+{
+  "tipo": "selfteste",
+  "veredito": "P264_SELFTESTE 14/0",
+  "falhas": [],
+  "casos": [
+    {
+      "id": "positivo_familia_de_escrita",
+      "obtido": true,
+      "esperado": true,
+      "passa": true
+    },
+    {
+      "id": "negativo_decisao_humana",
+      "obtido": false,
+      "esperado": false,
+      "passa": true
+    },
+    {
+      "id": "negativo_sem_familia",
+      "obtido": false,
+      "esperado": false,
+      "passa": true
+    },
+    {
+      "id": "classes_do_bucket_escrita",
+      "obtido": "com_escrita",
+      "esperado": "com_escrita",
+      "passa": true
+    },
+    {
+      "id": "classes_do_bucket_resposta",
+      "obtido": "sem_escrita",
+      "esperado": "sem_escrita",
+      "passa": true
+    },
+    {
+      "id": "classes_do_bucket_cega",
+      "obtido": "sem_familia_lida",
+      "esperado": "sem_familia_lida",
+      "passa": true
+    },
+    {
+      "id": "bucket_de_resposta_e_marcador",
+      "obtido": "sem_escrita",
+      "esperado": "sem_escrita",
+      "passa": true
+    },
+    {
+      "id": "familia_case_two_tokens",
+      "obtido": [
+        "p900-pen90-ddl-candidata.sql",
+        "p901-x1-y2-ddl-candidata.sql"
+      ],
+      "esperado": [
+        "p900-pen90-ddl-candidata.sql",
+        "p901-x1-y2-ddl-candidata.sql"
+      ],
+      "passa": true
+    },
+    {
+      "id": "familia_rejeita_sufixo_e_prefixo",
+      "obtido": 2,
+      "esperado": 2,
+      "passa": true
+    },
+    {
+      "id": "id_lido_do_token",
+      "obtido": [
+        "PEN-90"
+      ],
+      "esperado": [
+        "PEN-90"
+      ],
+      "passa": true
+    },
+    {
+      "id": "nome_sem_id_vai_para_classe_propria",
+      "obtido": [
+        "p901-x1-y2-ddl-candidata.sql"
+      ],
+      "esperado": [
+        "p901-x1-y2-ddl-candidata.sql"
+      ],
+      "passa": true
+    },
+    {
+      "id": "fuga_dispara",
+      "obtido": 1,
+      "esperado": 1,
+      "passa": true
+    },
+    {
+      "id": "fuga_nao_dispara_no_legitimo",
+      "obtido": 0,
+      "esperado": 0,
+      "passa": true
+    },
+    {
+      "id": "aritmetica_tem_negativo",
+      "obtido": false,
+      "esperado": false,
+      "passa": true
+    }
+  ],
+  "vocabulario": {
+    "nomes": [
+      "OK de publicacao",
+      "OK de aplicacao de DDL",
+      "OK de mint ou rotacao de senha",
+      "decisao humana (produto ou aparelho)"
+    ],
+    "semFamilia": "nenhum_familia_de_ok_lida"
+  },
+  "em": "2026-12-01T22:21:14.691Z",
+  "emissor_bytes": 16971,
+  "emissor_md5": "b464a3386af80eaf97fe19463aca81ec"
+}
