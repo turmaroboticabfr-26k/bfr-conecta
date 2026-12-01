@@ -1,0 +1,174 @@
+{
+  "peca": "scripts/p251-estado-pos-do-apagar-sm115.mjs",
+  "em": "2026-12-01T02:29:40.090Z",
+  "modo": "leitura",
+  "emissor": {
+    "bytes": 19886,
+    "md5": "1f063bfa80eb0f843f150d8979d2a542"
+  },
+  "peca_alvo": {
+    "caminho": "scripts/p250-apagar-a-familia-de-residuo-sm103.mjs",
+    "bytes_no_registo": 17780,
+    "md5_no_registo": "04943ff1d5c71d66c28e085798a31e76",
+    "bytes_agora": 19060,
+    "md5_agora": "72562577a0988ff3f253347598eed93f"
+  },
+  "registo": {
+    "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p250-apagar-familia-de-residuo-sm115j.json",
+    "em": "2026-12-01T02:12:11.553Z",
+    "veredicto": "P250_APAGAR_VERMELHO",
+    "modo": "aplicacao",
+    "vermelhos": [
+      "nada_resta_da_familia_depois"
+    ],
+    "emissor_md5": "04943ff1d5c71d66c28e085798a31e76",
+    "pos_classe_registada": 10
+  },
+  "agulhas": {
+    "fonte_classe": "scripts/p201-fks-por-conta-de-teste.mjs",
+    "fonte_familia": "scripts/sm103-mint-edsup-30-11.mjs",
+    "agulha": "/\\\\.test$/",
+    "sufixo": ".test",
+    "prefixo": "sm103-edsup-",
+    "dominio": "bfr-conecta.test",
+    "rota": "/auth/v1/admin/users?page="
+  },
+  "sql": {
+    "contagem": "select count(*)::int as total, count(*) filter (where split_part(email,'@',2) like '%.test')::int as classe, count(*) filter (where email like 'sm103-edsup-%')::int as familia, count(*) filter (where split_part(email,'@',2) not like '%.test')::int as real from auth.users",
+    "ids": "select count(*)::int as n from auth.users where id::text like '5485fd13%' or id::text like '202d5393%' or id::text like '176249b3%' or id::text like 'c8a41b5a%' or id::text like 'f5cec380%' or id::text like '56a8aab8%' or id::text like '4a871a9a%' or id::text like '44f98ce0%'",
+    "perfis": "select count(*)::int as n from public.profiles where id::text like '5485fd13%' or id::text like '202d5393%' or id::text like '176249b3%' or id::text like 'c8a41b5a%' or id::text like 'f5cec380%' or id::text like '56a8aab8%' or id::text like '4a871a9a%' or id::text like '44f98ce0%'",
+    "emails": "select count(*)::int as n from auth.users where md5(lower(email)) like 'b32c1b22286c%' or md5(lower(email)) like '93060930e4c3%' or md5(lower(email)) like '0d7e7893ecef%' or md5(lower(email)) like '810206859ea2%' or md5(lower(email)) like 'edea940b3648%' or md5(lower(email)) like '9e03b95787f7%' or md5(lower(email)) like '501a1609cfa2%' or md5(lower(email)) like '2d0638470907%'"
+  },
+  "antes": {
+    "total": 18,
+    "classe": 8,
+    "familia": 8,
+    "real": 10
+  },
+  "agora": {
+    "total": 10,
+    "classe": 0,
+    "familia": 0,
+    "real": 10,
+    "admin_classe": 0,
+    "admin_familia": 0,
+    "ids_sql": 0,
+    "ids_admin": 0,
+    "perfis": 0,
+    "emails_sql": 0,
+    "emails_admin": 0
+  },
+  "backup": {
+    "caminho": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/fase15-sm115/p250-backup-sm115j.json",
+    "fora_do_repo": true,
+    "caminho_bate": true,
+    "existe": true,
+    "bytes_confere": true,
+    "md5_confere": true,
+    "contas": 8,
+    "ids_batem": true
+  },
+  "portoes": [
+    {
+      "nome": "o_registo_do_apagar_preserva_o_vermelho",
+      "grupo": "origem",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "a_peca_mudou_de_regra_depois_do_vermelho",
+      "grupo": "origem",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "as_fontes_registradas_sao_as_do_fonte_da_peca",
+      "grupo": "origem",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "a_invariante_classe_mais_real_bate_nos_dois_instantes",
+      "grupo": "predicado",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "o_apagar_deu_200_em_todas_as_nomeadas",
+      "grupo": "apagar",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "o_total_cai_exatamente_das_nomeadas",
+      "grupo": "apagar",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "a_classe_esta_em_zero_por_duas_rotas",
+      "grupo": "pos",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "a_familia_esta_em_zero_por_duas_rotas",
+      "grupo": "pos",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "os_ids_nomeados_nao_vivem",
+      "grupo": "pos",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "os_emails_nomeados_nao_vivem",
+      "grupo": "pos",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "as_contas_reais_estao_intactas",
+      "grupo": "pos",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "o_backup_fora_do_repo_confere",
+      "grupo": "backup",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "a_familia_cabe_na_classe",
+      "grupo": "agulhas",
+      "veredicto": "OK",
+      "obtido": true,
+      "esperado": true
+    },
+    {
+      "nome": "nenhuma_credencial_no_registo",
+      "grupo": "higiene",
+      "veredicto": "VERMELHO",
+      "obtido": true,
+      "esperado": false
+    }
+  ],
+  "o_que_prova": "que no instante desta corrida a classe e a familia medem zero pelas duas rotas, que nenhum dos oito ids e dos oito hashes nomeados no registo do apagar vive em auth.users ou em public.profiles, que o universo caiu exatamente do numero nomeado, que as contas reais estao no mesmo numero de antes e que o backup fora do repo e legivel e byte-a-byte igual ao que o registo declara.",
+  "o_que_NAO_prova": "nao prova o efeito no ar nem re-cria nada: os id apagados nao voltam. Nao prova que nenhuma linha de produto apontava para estas contas por FK sem cascata: le auth.users e public.profiles, nao pg_trigger. Nao re-corre o apagar - o registo vermelho fica como nasceu.",
+  "veredicto": "P251_POS_VERMELHO"
+}
