@@ -1,0 +1,397 @@
+{
+  "tipo": "candidata_area_do_email",
+  "peca": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+  "veredito": "P277_V149_DERIVADA 13/0",
+  "pedido_do_dono": "colocar no aplicativo a opcao de marcar que um email e de uma area, igual ao seletor de cargo",
+  "base": {
+    "ficheiro": "bfr-candidata-v148-produto-uniesco\\index.html",
+    "md5": "901119c038e8aaba6f1220a5ba2bec04",
+    "bytes": 3604277,
+    "linhas": 29433,
+    "diario": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json"
+  },
+  "produto": {
+    "ficheiro": "bfr-candidata-v149-area-do-email\\index.html",
+    "md5": "2bbd7cefc82424b971186983f0ff1696",
+    "bytes": 3611053,
+    "linhas": 29520
+  },
+  "operacoes": [
+    {
+      "nome": "vetor_de_areas_ao_lado_do_vetor_de_cargos",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9017
+    },
+    {
+      "nome": "estado_novo_para_a_lista_e_para_as_concessoes",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9056
+    },
+    {
+      "nome": "seletor_de_area_no_formulario_de_pre_cadastro",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9059
+    },
+    {
+      "nome": "seletor_de_area_em_cada_linha_da_lista",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9073
+    },
+    {
+      "nome": "leitura_da_lista_e_das_concessoes_no_carregamento",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9127
+    },
+    {
+      "nome": "area_marcada_junto_com_o_cargo_no_pre_cadastro",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9102
+    },
+    {
+      "nome": "a_opcao_nao_pede_o_que_o_banco_nao_aplica",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9109
+    },
+    {
+      "nome": "o_ouvinte_de_mudanca_tambem_trata_a_area",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9258
+    },
+    {
+      "nome": "o_bloco_de_funcoes_da_area_antes_de_setupRoleManagement",
+      "ocorrencias_da_ancoragem_na_base": 1,
+      "linha_no_produto": 9177
+    }
+  ],
+  "contagens_no_produto": {
+    "bfr_municipal_access_grants": 5,
+    "bfr_municipalities": 1,
+    "municipal_role": 4,
+    "municipality_id": 4,
+    "granted_by": 1,
+    "data-profile-municipal": 2,
+    "data-municipal-area": 2,
+    "areaOptions": 2,
+    "updateProfileMunicipal": 2,
+    "gravaConcessaoMunicipal": 3,
+    "carregaConcessoesMunicipais": 4,
+    "municipalRoleOptions": 2,
+    "AREA-BLOCO-INICIO": 1
+  },
+  "molde_preservado": {
+    "const profileRoleOptions = [": [
+      1,
+      1
+    ],
+    "id=\"roleManagementPanel\"": [
+      1,
+      1
+    ],
+    "data-profile-role": [
+      2,
+      2
+    ],
+    "rpc('set_profile_role'": [
+      2,
+      2
+    ],
+    "data-role-management-list": [
+      2,
+      2
+    ]
+  },
+  "o_que_prova": "a candidata existe em disco com o seletor de area no formulario de pre-cadastro e em cada linha da lista de contas, com um insert, dois updates e um select na mesa das concessoes, e que nada mais no feixe mudou: desfazer as nove operacoes restaura byte a byte a base que tem o md5 do ar",
+  "o_que_NAO_prova": "que a pagina renderiza (nenhum browser correu contra a candidata), que a concessao escreve mesmo no banco (esta peca nao faz nenhuma chamada de leitura nem de escrita), que o painel aparece para quem nao e administrador de plataforma, que um email sem conta pode ser marcado - o banco nao tem gatilho em profiles para isso, e a tela diz",
+  "o_que_este_verde_nao_autoriza": [
+    "publicar",
+    "deploy",
+    "aplicar DDL",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+    "emissor_bytes": 27218,
+    "emissor_md5": "ecae3d6afd3959ddf29d83db93043583"
+  },
+  "sufixo": "sm156a",
+  "consultas_de_leitura": 0,
+  "chamadas_de_escrita": 0,
+  "portoes": [
+    {
+      "nome": "a_base_e_o_feixe_servido",
+      "verde": true,
+      "obtido": [
+        1,
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "esperado": [
+        1,
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "detalhe": {
+        "base": "bfr-candidata-v148-produto-uniesco\\index.html",
+        "diario": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json"
+      }
+    },
+    {
+      "nome": "as_nove_operacoes_foram_aplicadas",
+      "verde": true,
+      "obtido": 9,
+      "esperado": 9,
+      "detalhe": {
+        "operacoes": [
+          "vetor_de_areas_ao_lado_do_vetor_de_cargos",
+          "estado_novo_para_a_lista_e_para_as_concessoes",
+          "seletor_de_area_no_formulario_de_pre_cadastro",
+          "seletor_de_area_em_cada_linha_da_lista",
+          "leitura_da_lista_e_das_concessoes_no_carregamento",
+          "area_marcada_junto_com_o_cargo_no_pre_cadastro",
+          "a_opcao_nao_pede_o_que_o_banco_nao_aplica",
+          "o_ouvinte_de_mudanca_tambem_trata_a_area",
+          "o_bloco_de_funcoes_da_area_antes_de_setupRoleManagement"
+        ]
+      }
+    },
+    {
+      "nome": "a_inversao_restaurou_a_base_antes_de_escrever",
+      "verde": true,
+      "obtido": [
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "esperado": [
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "detalhe": {
+        "bytes_base": 3604277,
+        "bytes_produto": 3611053
+      }
+    },
+    {
+      "nome": "o_produto_no_disco_e_o_mesmo_buffer",
+      "verde": true,
+      "obtido": [
+        "2bbd7cefc82424b971186983f0ff1696"
+      ],
+      "esperado": [
+        "2bbd7cefc82424b971186983f0ff1696"
+      ],
+      "detalhe": {
+        "ficheiro": "bfr-candidata-v149-area-do-email\\index.html"
+      }
+    },
+    {
+      "nome": "as_nove_sondas_tem_linha_no_produto",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "linhas": {
+          "vetor_de_areas_ao_lado_do_vetor_de_cargos": 9017,
+          "estado_novo_para_a_lista_e_para_as_concessoes": 9056,
+          "seletor_de_area_no_formulario_de_pre_cadastro": 9059,
+          "seletor_de_area_em_cada_linha_da_lista": 9073,
+          "leitura_da_lista_e_das_concessoes_no_carregamento": 9127,
+          "area_marcada_junto_com_o_cargo_no_pre_cadastro": 9102,
+          "a_opcao_nao_pede_o_que_o_banco_nao_aplica": 9109,
+          "o_ouvinte_de_mudanca_tambem_trata_a_area": 9258,
+          "o_bloco_de_funcoes_da_area_antes_de_setupRoleManagement": 9177
+        }
+      }
+    },
+    {
+      "nome": "os_quatro_caminhos_da_mesa_de_concessoes_aparecem_no_produto",
+      "verde": true,
+      "obtido": 3,
+      "esperado": 3,
+      "detalhe": {
+        "nota": "insert de concessao, update de alteracao, update de revogacao",
+        "no_feixe_anterior": 0
+      }
+    },
+    {
+      "nome": "a_lista_de_municipios_e_lida_uma_vez",
+      "verde": true,
+      "obtido": 1,
+      "esperado": 1,
+      "detalhe": {
+        "linha": 9180
+      }
+    },
+    {
+      "nome": "os_dois_seletores_novos_existem",
+      "verde": true,
+      "obtido": [
+        2,
+        true
+      ],
+      "esperado": [
+        2,
+        true
+      ],
+      "detalhe": {
+        "no_formulario_e_na_funcao": 9059,
+        "por_linha": 9198
+      }
+    },
+    {
+      "nome": "as_palavras_novas_sao_contadas_no_produto_e_impressas",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "por_palavra": {
+          "bfr_municipal_access_grants": 5,
+          "bfr_municipalities": 1,
+          "municipal_role": 4,
+          "municipality_id": 4,
+          "granted_by": 1,
+          "data-profile-municipal": 2,
+          "data-municipal-area": 2,
+          "areaOptions": 2,
+          "updateProfileMunicipal": 2,
+          "gravaConcessaoMunicipal": 3,
+          "carregaConcessoesMunicipais": 4,
+          "municipalRoleOptions": 2,
+          "AREA-BLOCO-INICIO": 1
+        }
+      }
+    },
+    {
+      "nome": "o_molde_de_cargo_continha_inteiro_no_produto",
+      "verde": true,
+      "obtido": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "esperado": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "detalhe": {
+        "por_ancoragem": {
+          "const profileRoleOptions = [": [
+            1,
+            1
+          ],
+          "id=\"roleManagementPanel\"": [
+            1,
+            1
+          ],
+          "data-profile-role": [
+            2,
+            2
+          ],
+          "rpc('set_profile_role'": [
+            2,
+            2
+          ],
+          "data-role-management-list": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "nome": "nenhum_fragmento_injectado_tem_crase",
+      "verde": true,
+      "obtido": [
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true
+      ],
+      "detalhe": {
+        "motivo": "o produto das linhas 9053 e 9067 vive dentro dum template literal, uma crase fecha o literal"
+      }
+    },
+    {
+      "nome": "o_bloco_de_funcoes_compila",
+      "verde": true,
+      "obtido": "ok",
+      "esperado": "ok",
+      "detalhe": {
+        "nota": "declarações e corpos de função compilados, nunca executados"
+      }
+    },
+    {
+      "nome": "o_produto_ganhou_linhas_sem_perder_a_estrutura",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "linhas_base": 29433,
+        "linhas_produto": 29520,
+        "ganho": 87
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-02T14:03:43.211Z"
+}

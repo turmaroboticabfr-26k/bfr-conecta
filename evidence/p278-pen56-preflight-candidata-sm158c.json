@@ -1,0 +1,1107 @@
+{
+ "tipo": "preflight",
+ "peca": "p278",
+ "modo": "candidata",
+ "veredito": "P278_PREFLIGHT_CANDIDATA 15/0",
+ "em": "2026-12-02T14:50:37.025Z",
+ "msd": 14663,
+ "requisito_do_contrato": "historico_a_prova_de_adulteracao",
+ "fichas": {
+  "candidata": {
+   "caminho": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql",
+   "bytes": 8476,
+   "md5": "68c8689c908fe2cb7a5f82d5bcf00751"
+  },
+  "reversao": {
+   "caminho": "scripts/p278-pen56-historico-de-concessoes-ddl-reversao.sql",
+   "bytes": 3236,
+   "md5": "1ac0db174beb7084923480c30e79c03f"
+  },
+  "preflight": {
+   "caminho": "scripts/p278-pen56-historico-preflight.mjs",
+   "bytes": 60634,
+   "md5": "3fe8be3ad7c30cb1332287d4b0b60b9b"
+  },
+  "aplicador": {
+   "caminho": "scripts/p275-quatro-ddl-aplica.mjs",
+   "bytes": 30463,
+   "md5": "7bc555cf5e43d7d46245e488c8d92317"
+  },
+  "procedencia": {
+   "caminho": "evidence/p272-contrato-do-painel-sm150b.json",
+   "bytes": 12299,
+   "md5": "96cf6a0f03bfb6f919d9b217fda25872"
+  },
+  "produtor": {
+   "caminho": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+   "bytes": 15718,
+   "md5": "c94ce1c4f98e5477d7ed1f0cdf0518f7"
+  }
+ },
+ "censo_varrido": {
+  "candidata": {
+   "create_or_replace_function": 2,
+   "create_function": 0,
+   "alter_table": 1,
+   "create_index": 2,
+   "create_policy": 2,
+   "drop_index": 0,
+   "drop_constraint": 0,
+   "drop_column": 0,
+   "drop_policy": 0,
+   "drop_table": 0,
+   "drop_function": 0,
+   "drop_schema_ou_database": 0,
+   "grant": 1,
+   "revoke": 0,
+   "grant_execute": 0,
+   "revoke_execute": 0,
+   "comment": 2,
+   "notify": 1,
+   "set_local": 2,
+   "insert_into": 0,
+   "update_fora_de_funcao": 0,
+   "delete_from": 0,
+   "truncate": 0,
+   "create_table": 1,
+   "create_trigger": 1,
+   "drop_trigger": 0,
+   "credencial": 0
+  },
+  "reversao": {
+   "create_or_replace_function": 0,
+   "create_function": 0,
+   "alter_table": 0,
+   "create_index": 0,
+   "create_policy": 0,
+   "drop_index": 0,
+   "drop_constraint": 0,
+   "drop_column": 0,
+   "drop_policy": 0,
+   "drop_table": 1,
+   "drop_function": 2,
+   "drop_schema_ou_database": 0,
+   "grant": 0,
+   "revoke": 0,
+   "grant_execute": 0,
+   "revoke_execute": 0,
+   "comment": 0,
+   "notify": 1,
+   "set_local": 2,
+   "insert_into": 0,
+   "update_fora_de_funcao": 0,
+   "delete_from": 0,
+   "truncate": 0,
+   "create_table": 0,
+   "create_trigger": 0,
+   "drop_trigger": 1,
+   "credencial": 0
+  }
+ },
+ "regua_da_varredura": {
+  "origem_do_comum": "scripts/p275-quatro-ddl-aplica.mjs",
+  "comum_lida_do_produtor": [
+   "create_or_replace_function",
+   "create_function",
+   "alter_table",
+   "create_index",
+   "create_policy",
+   "drop_index",
+   "drop_constraint",
+   "drop_column",
+   "drop_policy",
+   "drop_table",
+   "drop_function",
+   "drop_schema_ou_database",
+   "grant",
+   "revoke",
+   "grant_execute",
+   "revoke_execute",
+   "comment",
+   "notify",
+   "set_local",
+   "insert_into",
+   "update_fora_de_funcao",
+   "delete_from",
+   "truncate"
+  ],
+  "declaradas_aqui": [
+   "create_table",
+   "create_trigger",
+   "drop_trigger"
+  ],
+  "contidas_no_drop_table": [
+   "alter_table",
+   "comment",
+   "create_index",
+   "create_policy",
+   "grant"
+  ],
+  "alvos_das_contidas": {
+   "alter_table": {
+    "lidas": 1,
+    "na_mesa_nova": 1,
+    "fora_da_mesa_nova": []
+   },
+   "comment": {
+    "lidas": 2,
+    "na_mesa_nova": 2,
+    "fora_da_mesa_nova": []
+   },
+   "create_index": {
+    "lidas": 2,
+    "na_mesa_nova": 2,
+    "fora_da_mesa_nova": []
+   },
+   "create_policy": {
+    "lidas": 2,
+    "na_mesa_nova": 2,
+    "fora_da_mesa_nova": []
+   },
+   "grant": {
+    "lidas": 1,
+    "na_mesa_nova": 1,
+    "fora_da_mesa_nova": []
+   }
+  },
+  "proprias": {
+   "credencial": "(password|senha|api_key|apikey)\\s*[:=]\\s*'[^']{6,}'"
+  },
+  "nota": "as 23 classes comuns usam a regex extraida linha a linha do bloco `perigos` do aplicador, pelo que o censo julgado aqui e o mesmo censo que ele refaz no instante da escrita; `grant` e `grant_execute` sobrepoe-se por definicao do produtor, tal como `revoke` e `revoke_execute`"
+ },
+ "gramatura_do_aplicador": {
+  "licitas_lidas_do_ficheiro": [
+   "alter_table",
+   "comment",
+   "create_index",
+   "create_or_replace_function",
+   "drop_column",
+   "drop_constraint",
+   "drop_index",
+   "grant",
+   "notify",
+   "revoke",
+   "update_fora_de_funcao"
+  ],
+  "zeros_lidos_do_ficheiro": [
+   "create_function",
+   "create_policy",
+   "credencial",
+   "delete_from",
+   "drop_function",
+   "drop_policy",
+   "drop_schema_ou_database",
+   "drop_table",
+   "grant_execute",
+   "insert_into",
+   "revoke_execute",
+   "truncate"
+  ],
+  "candidata": {
+   "dentro": [
+    "alter_table",
+    "comment",
+    "create_index",
+    "create_or_replace_function",
+    "grant",
+    "notify"
+   ],
+   "fora": [
+    "create_table",
+    "create_trigger",
+    "set_local"
+   ],
+   "proibidas": [
+    "create_policy"
+   ]
+  },
+  "reversao": {
+   "dentro": [
+    "notify"
+   ],
+   "fora": [
+    "drop_trigger",
+    "set_local"
+   ],
+   "proibidas": [
+    "drop_function",
+    "drop_table"
+   ]
+  }
+ },
+ "tipos_herdados": {
+  "declarados_na_ficha": [
+   "anterior_hash:text",
+   "grant_id:uuid",
+   "granted_at:timestamptz",
+   "granted_by:uuid",
+   "mudou_em:timestamptz",
+   "mudou_papel:text",
+   "municipal_role:text",
+   "municipality_id:uuid",
+   "operacao:text",
+   "profile_id:uuid",
+   "registro_hash:text",
+   "revoked_at:timestamptz",
+   "revoked_by:uuid",
+   "seq:bigint",
+   "status:text"
+  ],
+  "apelidos_lidos": [
+   "bigint",
+   "text",
+   "timestamptz",
+   "uuid"
+  ],
+  "normalizacao_lida_do_servidor": {
+   "bigint": "bigint",
+   "text": "text",
+   "timestamptz": "timestamp with time zone",
+   "uuid": "uuid"
+  },
+  "erro_de_normalizacao": null,
+  "consulta_da_normalizacao": "select t as declarado, cast(t as regtype)::text as canonico from unnest(array['bigint','text','timestamptz','uuid']) t",
+  "catalogo": [
+   "granted_at:timestamp with time zone",
+   "granted_by:uuid",
+   "municipal_role:text",
+   "municipality_id:uuid",
+   "profile_id:uuid",
+   "revoked_at:timestamp with time zone",
+   "revoked_by:uuid",
+   "status:text"
+  ],
+  "fora_da_pagina": [],
+  "fora_do_catalogo": [],
+  "nota": "a pagina escreve o apelido e o catalogo devolve a forma longa; o que as iguala e o cast de regtype lido do servidor nesta corrida, nao uma tabela de apelidos escrita a mao nesta peca"
+ },
+ "catalogo": {
+  "linhas_da_mesa": 0,
+  "concessoes_vivas": 0,
+  "colunas_da_mesa": 9,
+  "gatilhos_da_mesa": 0,
+  "politicas_da_mesa": 3,
+  "politicas_da_mesa_nova": [],
+  "mesas_de_auditoria_no_esquema": 14,
+  "citacoes_de_concessoes_em_terceiros": 0,
+  "mesa_nova_existe": 0,
+  "funcoes_novas_existem": 0,
+  "saltadores_de_rls": [
+   "postgres",
+   "service_role"
+  ],
+  "graus_na_mesa_nova": 0,
+  "colunas": [
+   "id:uuid",
+   "profile_id:uuid",
+   "municipality_id:uuid",
+   "municipal_role:text",
+   "granted_by:uuid",
+   "granted_at:timestamp with time zone",
+   "revoked_by:uuid",
+   "revoked_at:timestamp with time zone",
+   "status:text"
+  ],
+  "politicas": [
+   "bfr_municipal_grants_grant",
+   "bfr_municipal_grants_revoke",
+   "bfr_municipal_grants_self_read"
+  ],
+  "graus_da_mesa_nova": [],
+  "acl_crua": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+  "rls_ligado": true,
+  "forcar_rls": false,
+  "hash_disponivel": "sha256",
+  "servidor": "17.6",
+  "versao_num": 170006,
+  "gatilhos": [],
+  "auditoria_no_esquema": [
+   "aee_game_catalog",
+   "bfr_grade_audit",
+   "bfr_lesson_attendance_audit",
+   "bfr_municipal_audit",
+   "bfr_specialized_audit_log",
+   "psychology_articulations",
+   "psychology_meetings",
+   "psychology_preventive_actions",
+   "psychology_referrals",
+   "psychology_returns",
+   "sports_audit_log",
+   "staff_security_audit",
+   "student_location_consent_log",
+   "supervision_audit"
+  ],
+  "citam_concessoes": []
+ },
+ "medida_da_ficha": {
+  "candidata": {
+   "mesas_alvo": 2,
+   "colunas_herdadas": 8,
+   "colunas_novas": 15,
+   "linhas_da_mesa": 0,
+   "concessoes_vivas": 0,
+   "gatilhos_da_mesa_antes": 0,
+   "gatilhos_da_mesa_apos": 1,
+   "politicas_da_mesa": 3,
+   "politicas_novas": 2,
+   "funcoes_novas": 2,
+   "mesas_de_auditoria_no_esquema": 14,
+   "citacoes_de_concessoes_em_terceiros": 0
+  },
+  "reversao": {
+   "mesas_alvo": 2,
+   "linhas_da_mesa": 0,
+   "gatilhos_da_mesa_apos": 0,
+   "colunas_novas": 15,
+   "politicas_novas": 2,
+   "funcoes_novas": 2
+  }
+ },
+ "censo_da_ficha": {
+  "candidata": {
+   "alter_table": 1,
+   "comment": 2,
+   "create_function": 0,
+   "create_index": 2,
+   "create_or_replace_function": 2,
+   "create_policy": 2,
+   "create_table": 1,
+   "create_trigger": 1,
+   "credencial": 0,
+   "delete_from": 0,
+   "drop_column": 0,
+   "drop_constraint": 0,
+   "drop_function": 0,
+   "drop_index": 0,
+   "drop_policy": 0,
+   "drop_schema_ou_database": 0,
+   "drop_table": 0,
+   "drop_trigger": 0,
+   "grant": 1,
+   "grant_execute": 0,
+   "insert_into": 0,
+   "notify": 1,
+   "revoke": 0,
+   "revoke_execute": 0,
+   "set_local": 2,
+   "truncate": 0,
+   "update_fora_de_funcao": 0
+  },
+  "reversao": {
+   "alter_table": 0,
+   "comment": 0,
+   "create_function": 0,
+   "create_index": 0,
+   "create_or_replace_function": 0,
+   "create_policy": 0,
+   "create_table": 0,
+   "create_trigger": 0,
+   "credencial": 0,
+   "delete_from": 0,
+   "drop_column": 0,
+   "drop_constraint": 0,
+   "drop_function": 2,
+   "drop_index": 0,
+   "drop_policy": 0,
+   "drop_schema_ou_database": 0,
+   "drop_table": 1,
+   "drop_trigger": 1,
+   "grant": 0,
+   "grant_execute": 0,
+   "insert_into": 0,
+   "notify": 1,
+   "revoke": 0,
+   "revoke_execute": 0,
+   "set_local": 2,
+   "truncate": 0,
+   "update_fora_de_funcao": 0
+  }
+ },
+ "nomes_da_ficha": {
+  "candidata": {
+   "mesa_nova": [
+    "bfr_municipal_grant_history"
+   ],
+   "gatilho": [
+    "bfr_trg_municipal_grant_history"
+   ],
+   "funcoes": [
+    "bfr_grant_history_integrity",
+    "bfr_log_municipal_grant_change"
+   ],
+   "funcao_de_hash": [
+    "sha256"
+   ],
+   "politicas_da_mesa": [
+    "bfr_municipal_grants_grant",
+    "bfr_municipal_grants_revoke",
+    "bfr_municipal_grants_self_read"
+   ],
+   "politicas_novas": [
+    "bfr_grant_history_append",
+    "bfr_grant_history_read"
+   ],
+   "colunas_herdadas": [
+    "granted_at",
+    "granted_by",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "colunas_novas": [
+    "anterior_hash",
+    "grant_id",
+    "granted_at",
+    "granted_by",
+    "mudou_em",
+    "mudou_papel",
+    "municipal_role",
+    "municipality_id",
+    "operacao",
+    "profile_id",
+    "registro_hash",
+    "revoked_at",
+    "revoked_by",
+    "seq",
+    "status"
+   ],
+   "tipos_novos": [
+    "anterior_hash:text",
+    "grant_id:uuid",
+    "granted_at:timestamptz",
+    "granted_by:uuid",
+    "mudou_em:timestamptz",
+    "mudou_papel:text",
+    "municipal_role:text",
+    "municipality_id:uuid",
+    "operacao:text",
+    "profile_id:uuid",
+    "registro_hash:text",
+    "revoked_at:timestamptz",
+    "revoked_by:uuid",
+    "seq:bigint",
+    "status:text"
+   ],
+   "classes_fora_da_gramatura": [
+    "create_table",
+    "create_trigger",
+    "drop_trigger",
+    "set_local"
+   ],
+   "classes_zeradas_pelo_aplicador": [
+    "create_policy",
+    "drop_function",
+    "drop_table"
+   ]
+  },
+  "reversao": {
+   "mesa_nova": [
+    "bfr_municipal_grant_history"
+   ],
+   "gatilho": [
+    "bfr_trg_municipal_grant_history"
+   ],
+   "funcoes": [
+    "bfr_grant_history_integrity",
+    "bfr_log_municipal_grant_change"
+   ],
+   "politicas_novas": [
+    "bfr_grant_history_append",
+    "bfr_grant_history_read"
+   ],
+   "colunas_novas": [
+    "anterior_hash",
+    "grant_id",
+    "granted_at",
+    "granted_by",
+    "mudou_em",
+    "mudou_papel",
+    "municipal_role",
+    "municipality_id",
+    "operacao",
+    "profile_id",
+    "registro_hash",
+    "revoked_at",
+    "revoked_by",
+    "seq",
+    "status"
+   ],
+   "classes_fora_da_gramatura": [
+    "create_table",
+    "create_trigger",
+    "drop_trigger",
+    "set_local"
+   ],
+   "classes_zeradas_pelo_aplicador": [
+    "create_policy",
+    "drop_function",
+    "drop_table"
+   ]
+  }
+ },
+ "procedencia": {
+  "registo": "evidence/p272-contrato-do-painel-sm150b.json",
+  "veredito": "P272_CONTRATO_MEDIDO 7/0",
+  "emissor_md5": "c94ce1c4f98e5477d7ed1f0cdf0518f7",
+  "emissor_bytes_no_registo": 15718,
+  "ficheiro_declado_no_registo": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+  "requisito": "historico_a_prova_de_adulteracao",
+  "em_falta_sem_peca": [
+   "historico_a_prova_de_adulteracao"
+  ]
+ },
+ "o_que_prova": "que o catalogo vivo de agora tem 9 colunas na mesa das concessoes e cada coluna herdada da ficha existe la com o tipo igual depois da normalizacao que o proprio servidor faz do apelido escrito na pagina (o cast de regtype lido nesta corrida, nao uma tabela de apelidos desta peca), que a primitiva de hash sha256 existe no servidor 17.6 que a candidata nomeia, que o censo de statements das duas paginas bate com a varredura classe a classe, que a reversao devolve por classe o que a candidata poe (mesa, gatilho, politicas e funcoes), que a candidata toca a mesa das concessoes uma frase só e é o gatilho, que as 3 politicas vivas da mesa ficam de fora e as duas novas sao as declaradas, que a mesa esta com 0 linhas pelo que nao ha backfill a fazer, que nenhuma das 14 mesas de auditoria do esquema cita as concessoes por coluna e que as classes fora da gramatura do aplicador sao exactamente as que a ficha declara",
+ "o_que_NAO_prova": "que a candidata funciona depois de aplicada - a cadeia de hash so se confere na conferencia, e o portao do modo em --reversao e o que julga o estado de depois; que nenhum cliente fora do repo ja escreva na mesa das concessoes por outra via; que a mesa nova resista a quem e superusuario ou tem BYPASSRLS (medido: postgres,service_role saltam o RLS, logo a garantia e contra os dois papeis de navegador e nao contra a administracao); e que o painel da candidata v149 chame alguma vez estas paginas",
+ "o_que_este_verde_nao_autoriza": "aplicar a candidata, publicar feixe, mintar contas, rodar rotacao ou enviar nada. A pagina de DDL so corre com o OK literal do dono nomeando o caminho dela e depois de existir um aplicador que declare as classes que o p275 nao contem.",
+ "acoplamento_nomeado": "o aplicador da familia (scripts/p275-quatro-ddl-aplica.mjs, emissor 7bc555cf5e43d7d46245e488c8d92317) trata como trabalho licito 11 classes e poe a zero 12; neste par ficam fora das duas listas create_table,create_trigger,drop_trigger,set_local e dentro da lista de zero create_policy,drop_function,drop_table - nenhuma das duas paginas passa por esse aplicador enquanto um aplicador proprio nao declarar essas 7 classes",
+ "precisa_de_aplicador_proprio": [
+  "create_policy",
+  "create_table",
+  "create_trigger",
+  "drop_function",
+  "drop_table",
+  "drop_trigger",
+  "set_local"
+ ],
+ "portoes": [
+  {
+   "nome": "o_pino_da_procedencia_bate_e_a_fila_nomeia_o_requisito",
+   "verde": true,
+   "detalhe": {
+    "veredito_do_registo": "P272_CONTRATO_MEDIDO 7/0",
+    "esperado": "P272_CONTRATO_MEDIDO 7/0",
+    "emissor_do_registo": "c94ce1c4f98e5477d7ed1f0cdf0518f7",
+    "emissor_no_disco": "c94ce1c4f98e5477d7ed1f0cdf0518f7",
+    "bytes_do_registo": 15718,
+    "ficheiro_declado_no_registo": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+    "ficheiro_lido": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+    "em_falta_sem_peca": [
+     "historico_a_prova_de_adulteracao"
+    ],
+    "requisito": "historico_a_prova_de_adulteracao"
+   }
+  },
+  {
+   "nome": "as_colunas_herdadas_da_ficha_existem_no_catalogo",
+   "verde": true,
+   "detalhe": {
+    "da_ficha": [
+     "granted_at",
+     "granted_by",
+     "municipal_role",
+     "municipality_id",
+     "profile_id",
+     "revoked_at",
+     "revoked_by",
+     "status"
+    ],
+    "tipos_do_catalogo": [
+     "granted_at:timestamp with time zone",
+     "granted_by:uuid",
+     "municipal_role:text",
+     "municipality_id:uuid",
+     "profile_id:uuid",
+     "revoked_at:timestamp with time zone",
+     "revoked_by:uuid",
+     "status:text"
+    ],
+    "fora_do_catalogo": [],
+    "do_registo_p272": [
+     "granted_at",
+     "granted_by",
+     "municipal_role",
+     "municipality_id",
+     "revoked_at",
+     "revoked_by"
+    ]
+   }
+  },
+  {
+   "nome": "as_colunas_novas_batem_com_a_cifra_e_herdam_os_tipos",
+   "verde": true,
+   "detalhe": {
+    "declaradas": 15,
+    "cifra_da_ficha": 15,
+    "tipos": [
+     "anterior_hash:text",
+     "grant_id:uuid",
+     "granted_at:timestamptz",
+     "granted_by:uuid",
+     "mudou_em:timestamptz",
+     "mudou_papel:text",
+     "municipal_role:text",
+     "municipality_id:uuid",
+     "operacao:text",
+     "profile_id:uuid",
+     "registro_hash:text",
+     "revoked_at:timestamptz",
+     "revoked_by:uuid",
+     "seq:bigint",
+     "status:text"
+    ],
+    "sem_tipo": [],
+    "herdadas_fora_da_lista": [],
+    "cifra_de_herdadas": [
+     8,
+     8
+    ],
+    "frase_da_mesa_lida": "CREATE TABLE public.bfr_municipal_grant_history ( seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, grant_id uuid, pr",
+    "tipos_fora_da_pagina": [],
+    "apelidos_lidos": [
+     "bigint",
+     "text",
+     "timestamptz",
+     "uuid"
+    ],
+    "normalizacao_do_servidor": {
+     "bigint": "bigint",
+     "text": "text",
+     "timestamptz": "timestamp with time zone",
+     "uuid": "uuid"
+    },
+    "erro_de_normalizacao": null,
+    "tipos_do_catalogo": [
+     "granted_at: pagina=timestamptz normalizado=timestamp with time zone catalogo=timestamp with time zone",
+     "granted_by: pagina=uuid normalizado=uuid catalogo=uuid",
+     "municipal_role: pagina=text normalizado=text catalogo=text",
+     "municipality_id: pagina=uuid normalizado=uuid catalogo=uuid",
+     "profile_id: pagina=uuid normalizado=uuid catalogo=uuid",
+     "revoked_at: pagina=timestamptz normalizado=timestamp with time zone catalogo=timestamp with time zone",
+     "revoked_by: pagina=uuid normalizado=uuid catalogo=uuid",
+     "status: pagina=text normalizado=text catalogo=text"
+    ],
+    "herdadas_fora_do_catalogo": []
+   }
+  },
+  {
+   "nome": "o_hash_nomeado_na_candidata_e_o_que_o_servidor_tem",
+   "verde": true,
+   "detalhe": {
+    "da_ficha": [
+     "sha256"
+    ],
+    "do_servidor": "sha256",
+    "sha256_no_catalogo": 1,
+    "pgcrypto": 1,
+    "versao": "17.6",
+    "versao_num": 170006,
+    "ocorrencias_na_pagina": 2
+   }
+  },
+  {
+   "nome": "o_censo_da_ficha_bate_com_a_varredura_nas_duas_paginas",
+   "verde": true,
+   "detalhe": {
+    "candidata": [],
+    "reversao": [],
+    "classes_fora_da_lista": []
+   }
+  },
+  {
+   "nome": "nenhuma_classe_destrutiva_do_aplicador_entra_nas_duas_paginas",
+   "verde": true,
+   "detalhe": {
+    "zeros_na_candidata": [
+     "credencial",
+     "delete_from",
+     "drop_schema_ou_database",
+     "drop_table",
+     "insert_into",
+     "truncate"
+    ],
+    "zeros_na_reversao": [
+     "credencial",
+     "delete_from",
+     "drop_schema_ou_database",
+     "insert_into",
+     "truncate"
+    ],
+    "zeros_lidos_do_aplicador": [
+     "create_function",
+     "create_policy",
+     "credencial",
+     "delete_from",
+     "drop_function",
+     "drop_policy",
+     "drop_schema_ou_database",
+     "drop_table",
+     "grant_execute",
+     "insert_into",
+     "revoke_execute",
+     "truncate"
+    ],
+    "candidata": {
+     "credencial": 0,
+     "delete_from": 0,
+     "drop_schema_ou_database": 0,
+     "drop_table": 0,
+     "insert_into": 0,
+     "truncate": 0
+    },
+    "reversao": {
+     "credencial": 0,
+     "delete_from": 0,
+     "drop_schema_ou_database": 0,
+     "drop_table": 1,
+     "insert_into": 0,
+     "truncate": 0
+    },
+    "dentro_da_gramatura_na_candidata": [
+     "alter_table",
+     "comment",
+     "create_index",
+     "create_or_replace_function",
+     "grant",
+     "notify"
+    ],
+    "nota": "drop_table sai da lista da reversao porque desfazer uma mesa criada e o que a reversao faz; o alvo desse DROP TABLE julga-se no par, nunca aqui"
+   }
+  },
+  {
+   "nome": "as_classes_fora_da_gramatura_sao_as_que_as_fichas_declaram",
+   "verde": true,
+   "detalhe": {
+    "aplicador_md5": "7bc555cf5e43d7d46245e488c8d92317",
+    "licitas_lidas": [
+     "alter_table",
+     "comment",
+     "create_index",
+     "create_or_replace_function",
+     "drop_column",
+     "drop_constraint",
+     "drop_index",
+     "grant",
+     "notify",
+     "revoke",
+     "update_fora_de_funcao"
+    ],
+    "proibidas_lidas": [
+     "create_function",
+     "create_policy",
+     "credencial",
+     "delete_from",
+     "drop_function",
+     "drop_policy",
+     "drop_schema_ou_database",
+     "drop_table",
+     "grant_execute",
+     "insert_into",
+     "revoke_execute",
+     "truncate"
+    ],
+    "candidata_fora": [
+     "create_table",
+     "create_trigger",
+     "set_local"
+    ],
+    "reversao_fora": [
+     "drop_trigger",
+     "set_local"
+    ],
+    "declarada_fora": [
+     "create_table",
+     "create_trigger",
+     "drop_trigger",
+     "set_local"
+    ],
+    "declarada_fora_na_reversao": [
+     "create_table",
+     "create_trigger",
+     "drop_trigger",
+     "set_local"
+    ],
+    "candidata_zeradas": [
+     "create_policy"
+    ],
+    "reversao_zeradas": [
+     "drop_function",
+     "drop_table"
+    ],
+    "declarada_zeradas": [
+     "create_policy",
+     "drop_function",
+     "drop_table"
+    ],
+    "declarada_zeradas_na_reversao": [
+     "create_policy",
+     "drop_function",
+     "drop_table"
+    ]
+   }
+  },
+  {
+   "nome": "a_reversao_devolve_por_classe_o_que_a_candidata_poe",
+   "verde": true,
+   "detalhe": {
+    "pares": [
+     {
+      "classe": "create_table",
+      "candidata": 1,
+      "reversao": 1
+     },
+     {
+      "classe": "create_trigger",
+      "candidata": 1,
+      "reversao": 1
+     },
+     {
+      "classe": "create_or_replace_function",
+      "candidata": 2,
+      "reversao": 2
+     }
+    ],
+    "contidas_no_drop": {
+     "alter_table": {
+      "lidas": 1,
+      "na_mesa_nova": 1,
+      "fora_da_mesa_nova": []
+     },
+     "comment": {
+      "lidas": 2,
+      "na_mesa_nova": 2,
+      "fora_da_mesa_nova": []
+     },
+     "create_index": {
+      "lidas": 2,
+      "na_mesa_nova": 2,
+      "fora_da_mesa_nova": []
+     },
+     "create_policy": {
+      "lidas": 2,
+      "na_mesa_nova": 2,
+      "fora_da_mesa_nova": []
+     },
+     "grant": {
+      "lidas": 1,
+      "na_mesa_nova": 1,
+      "fora_da_mesa_nova": []
+     }
+    },
+    "alvos_da_reversao": {
+     "drop_table": [
+      "DROP TABLE public.bfr_municipal_grant_history"
+     ],
+     "drop_function": [
+      "DROP FUNCTION public.bfr_log_municipal_grant_change()",
+      "DROP FUNCTION public.bfr_grant_history_integrity(p_anterior_hash text, p_estado text)"
+     ],
+     "drop_trigger": [
+      "DROP TRIGGER bfr_trg_municipal_grant_history ON public.bfr_municipal_access_grants"
+     ]
+    },
+    "classes_fora_do_par_que_divergem": [],
+    "zeradas_na_reversao": {
+     "alter_table": 0,
+     "comment": 0,
+     "create_index": 0,
+     "create_policy": 0,
+     "grant": 0
+    },
+    "notify": [
+     1,
+     1
+    ],
+    "comentario": [
+     2,
+     0
+    ],
+    "set_local": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "nome": "a_candidata_so_toca_a_mesa_das_concessoes_pelo_gatilho",
+   "verde": true,
+   "detalhe": {
+    "frases_na_mesa_das_concessoes": [
+     "CREATE TRIGGER bfr_trg_municipal_grant_history AFTER INSERT OR UPDATE OR DELETE ON public.bfr_municipal_access_grants FOR EACH ROW EXECUTE FUNCTION public.bfr_l"
+    ],
+    "cauda_sem_escrita": [
+     true
+    ],
+    "mesas_lidas_por_frase": [
+     "bfr_municipal_access_grants",
+     "bfr_municipal_grant_history"
+    ],
+    "declarado": 2,
+    "politicas_lidas": {
+     "nomes": [
+      "bfr_grant_history_append",
+      "bfr_grant_history_read"
+     ],
+     "alvos": [
+      "public.bfr_municipal_grant_history"
+     ],
+     "frases": 2
+    },
+    "gatilho_novo": "bfr_trg_municipal_grant_history"
+   }
+  },
+  {
+   "nome": "as_politicas_vivas_da_mesa_ficam_de_fora_e_as_novas_sao_as_declaradas",
+   "verde": true,
+   "detalhe": {
+    "vivas": [
+     "bfr_municipal_grants_grant",
+     "bfr_municipal_grants_revoke",
+     "bfr_municipal_grants_self_read"
+    ],
+    "por_letra": [
+     "a:bfr_municipal_grants_grant:authenticated",
+     "r:bfr_municipal_grants_self_read:authenticated",
+     "w:bfr_municipal_grants_revoke:authenticated"
+    ],
+    "da_ficha": [
+     "bfr_municipal_grants_grant",
+     "bfr_municipal_grants_revoke",
+     "bfr_municipal_grants_self_read"
+    ],
+    "novas_da_ficha": [
+     "bfr_grant_history_append",
+     "bfr_grant_history_read"
+    ],
+    "nomes_lidos_na_pagina": [
+     "bfr_grant_history_append",
+     "bfr_grant_history_read"
+    ],
+    "alvos_lidos": [
+     "public.bfr_municipal_grant_history"
+    ],
+    "frases_na_pagina": 2,
+    "create_policy_no_censo": 2
+   }
+  },
+  {
+   "nome": "o_backfill_e_desnecessario_porque_a_mesa_esta_vazia",
+   "verde": true,
+   "detalhe": {
+    "modo": "candidata",
+    "declarado_na_ficha": 0,
+    "linhas_vivas_agora": 0,
+    "vivas_agora": 0,
+    "insert_into_na_candidata": 0,
+    "update_fora_de_funcao": 0,
+    "linhas_da_mesa_nova": 0
+   }
+  },
+  {
+   "nome": "nenhuma_mesa_de_auditoria_do_esquema_cita_as_concessoes",
+   "verde": true,
+   "detalhe": {
+    "lidas_agora": [
+     "aee_game_catalog",
+     "bfr_grade_audit",
+     "bfr_lesson_attendance_audit",
+     "bfr_municipal_audit",
+     "bfr_specialized_audit_log",
+     "psychology_articulations",
+     "psychology_meetings",
+     "psychology_preventive_actions",
+     "psychology_referrals",
+     "psychology_returns",
+     "sports_audit_log",
+     "staff_security_audit",
+     "student_location_consent_log",
+     "supervision_audit"
+    ],
+    "declaradas": 14,
+    "no_registo_p272": [
+     "bfr_grade_audit",
+     "bfr_lesson_attendance_audit",
+     "bfr_municipal_audit",
+     "bfr_specialized_audit_log",
+     "sports_audit_log",
+     "staff_security_audit",
+     "supervision_audit"
+    ],
+    "citacoes_lidas": [],
+    "declaradas_citacoes": 0
+   }
+  },
+  {
+   "nome": "as_duas_paginas_tem_transacao_unica_e_a_reversao_nao_recria",
+   "verde": true,
+   "detalhe": {
+    "transacao_candidata": true,
+    "transacao_reversao": true,
+    "set_local": [
+     2,
+     2
+    ],
+    "create_table_na_reversao": 0,
+    "mesas_da_candidata": [
+     "bfr_municipal_access_grants",
+     "bfr_municipal_grant_history"
+    ],
+    "mesas_da_reversao": [
+     "bfr_municipal_access_grants",
+     "bfr_municipal_grant_history"
+    ],
+    "mesas_alvo_decladas": [
+     2,
+     2
+    ],
+    "fichas": {
+     "candidata": "8476/68c8689c",
+     "reversao": "3236/1ac0db17"
+    }
+   }
+  },
+  {
+   "nome": "o_estado_do_banco_e_o_do_modo_pedido",
+   "verde": true,
+   "detalhe": {
+    "modo": "candidata",
+    "mesa_nova_da_ficha": [
+     "bfr_municipal_grant_history"
+    ],
+    "funcoes_da_ficha": [
+     "bfr_grant_history_integrity",
+     "bfr_log_municipal_grant_change"
+    ],
+    "gatilho_da_ficha": [
+     "bfr_trg_municipal_grant_history"
+    ],
+    "mesa_nova_existe": 0,
+    "funcoes_lidas": [],
+    "gatilhos_lidos": [],
+    "politicas_da_mesa_nova": [],
+    "graus_na_mesa_nova": []
+   }
+  },
+  {
+   "nome": "nenhuma_cifra_ou_nome_da_ficha_fica_sem_portao",
+   "verde": true,
+   "detalhe": {
+    "cifras_fora_do_mapa": [],
+    "nomes_fora_do_mapa": [],
+    "mapa_fora_das_cifras": [],
+    "mapa_fora_dos_nomes": [],
+    "portoes_nao_corridos": []
+   }
+  }
+ ],
+ "vermelhos": [],
+ "fixtures": {
+  "total": 18,
+  "rota": []
+ },
+ "leituras_de_catalogo": 12,
+ "chamadas_de_escrita": 0,
+ "emissor_bytes": 60634,
+ "emissor_md5": "3fe8be3ad7c30cb1332287d4b0b60b9b",
+ "zeros": {
+  "ddl_aplicada": 0,
+  "publicacao": 0,
+  "mint": 0,
+  "rotacao": 0,
+  "push": 0,
+  "delete": 0,
+  "bytes_do_ar_alterados": 0
+ }
+}

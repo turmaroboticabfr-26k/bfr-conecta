@@ -1,0 +1,683 @@
+{
+  "tipo": "opcao_de_area_molde_do_feixe_e_o_que_falta",
+  "peca": "scripts/p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs",
+  "veredito": "P276_OPCAO_DE_AREA_MEDIDO 12/0",
+  "pergunta_do_dono": "colocar no aplicativo a opcao de marcar que um email e de uma area, igual ao seletor de cargo",
+  "ar": {
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "shell_md5_esperado": "901119c038e8aaba6f1220a5ba2bec04",
+    "shell_md5_medido": "901119c038e8aaba6f1220a5ba2bec04",
+    "shell_bytes": 3604277,
+    "versao_no_registo": "962316e8-d06c-4065-821f-3e974e66f313",
+    "fonte": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json",
+    "ficheiro_no_disco": "bfr-candidata-v148-produto-uniesco/index.html"
+  },
+  "molde_no_feixe": {
+    "contagens": {
+      "const profileRoleOptions = [": {
+        "total": 1,
+        "linhas": [
+          9017
+        ]
+      },
+      "id=\"roleManagementPanel\"": {
+        "total": 1,
+        "linhas": [
+          9053
+        ]
+      },
+      "roleAccountRegistrationForm": {
+        "total": 2,
+        "linhas": [
+          9053,
+          9167
+        ]
+      },
+      "data-profile-role": {
+        "total": 2,
+        "linhas": [
+          9067,
+          9171
+        ]
+      },
+      "rpc('set_profile_role'": {
+        "total": 2,
+        "linhas": [
+          9094,
+          9133
+        ]
+      },
+      "name=\"role\" required": {
+        "total": 1,
+        "linhas": [
+          9053
+        ]
+      },
+      "data-role-management-list": {
+        "total": 2,
+        "linhas": [
+          9053,
+          9059
+        ]
+      }
+    },
+    "linhas_totais": 29433
+  },
+  "area_no_feixe": {
+    "bfr_municipal_access_grants": {
+      "total": 1,
+      "linhas": [
+        28807
+      ]
+    },
+    "municipality_id": {
+      "total": 0,
+      "linhas": []
+    },
+    "municipal_role": {
+      "total": 0,
+      "linhas": []
+    },
+    "bfr_municipalities": {
+      "total": 0,
+      "linhas": []
+    },
+    "bfr_municipal_municipalities": {
+      "total": 0,
+      "linhas": []
+    },
+    "bfr_municipal_scope_diagnostico": {
+      "total": 0,
+      "linhas": []
+    },
+    "granted_by": {
+      "total": 0,
+      "linhas": []
+    }
+  },
+  "caminhos_de_escrita_da_mesa_no_feixe": [],
+  "caminhos_de_leitura_da_mesa_no_feixe": 0,
+  "banco": {
+    "mesa": {
+      "nome": "bfr_municipal_access_grants",
+      "colunas": [
+        "id",
+        "profile_id",
+        "municipality_id",
+        "municipal_role",
+        "granted_by",
+        "granted_at",
+        "revoked_by",
+        "revoked_at",
+        "status"
+      ],
+      "coluna_estado": "status",
+      "coluna_concedido_por": "granted_by",
+      "rls_ligado": true,
+      "forcar_rls": false,
+      "gatilhos": [],
+      "politicas": [
+        {
+          "nome": "bfr_municipal_grants_grant",
+          "comando": "a",
+          "papeis": "authenticated",
+          "qual": "",
+          "verificacao": "(bfr_is_platform_admin() AND (granted_by = auth.uid()))"
+        },
+        {
+          "nome": "bfr_municipal_grants_revoke",
+          "comando": "w",
+          "papeis": "authenticated",
+          "qual": "bfr_is_platform_admin()",
+          "verificacao": "bfr_is_platform_admin()"
+        },
+        {
+          "nome": "bfr_municipal_grants_self_read",
+          "comando": "r",
+          "papeis": "authenticated",
+          "qual": "((profile_id = auth.uid()) OR bfr_is_platform_admin() OR bfr_is_municipal_authority())",
+          "verificacao": ""
+        }
+      ],
+      "linhas": 0,
+      "por_estado": [],
+      "restricoes": [
+        "bfr_municipal_access_grants_estado_coerente",
+        "bfr_municipal_access_grants_granted_by_fkey",
+        "bfr_municipal_access_grants_municipal_role_check",
+        "bfr_municipal_access_grants_municipality_id_fkey",
+        "bfr_municipal_access_grants_pkey",
+        "bfr_municipal_access_grants_profile_id_fkey",
+        "bfr_municipal_access_grants_revoked_by_fkey",
+        "bfr_municipal_access_grants_status_check"
+      ]
+    },
+    "dominio_da_area": {
+      "catalogo": [
+        "equipe_administrativa",
+        "gestor_autorizado",
+        "secretario_adjunto",
+        "secretario_municipal"
+      ],
+      "ddl_versionado": [
+        "equipe_administrativa",
+        "gestor_autorizado",
+        "secretario_adjunto",
+        "secretario_municipal"
+      ],
+      "restricao": "bfr_municipal_access_grants_municipal_role_check",
+      "lido_no_ddl": "sim"
+    },
+    "valores_de_estado": [
+      "ativo",
+      "revogado",
+      "suspenso"
+    ],
+    "municipios": {
+      "nome": "bfr_municipalities",
+      "colunas": [
+        "id",
+        "name",
+        "uf",
+        "code_ibge",
+        "created_at",
+        "updated_at"
+      ],
+      "total": 2,
+      "rls_ligado": true,
+      "politicas": [
+        {
+          "nome": "bfr_municipalities_insert",
+          "comando": "a",
+          "papeis": "authenticated",
+          "qual": "",
+          "verificacao": "bfr_is_platform_admin()"
+        },
+        {
+          "nome": "bfr_municipalities_read",
+          "comando": "r",
+          "papeis": "authenticated",
+          "qual": "bfr_municipalities_visible(id)",
+          "verificacao": ""
+        },
+        {
+          "nome": "bfr_municipalities_update",
+          "comando": "w",
+          "papeis": "authenticated",
+          "qual": "bfr_is_platform_admin()",
+          "verificacao": "bfr_is_platform_admin()"
+        }
+      ],
+      "select_para_authenticated": true
+    },
+    "contas": {
+      "nome": "profiles",
+      "tem_email": true,
+      "total": 11,
+      "gatilhos": [],
+      "politicas": 6,
+      "por_papel": [
+        {
+          "papel": "developer",
+          "n": 2
+        },
+        {
+          "papel": "parent",
+          "n": 1
+        },
+        {
+          "papel": "student",
+          "n": 1
+        },
+        {
+          "papel": "pedagogical",
+          "n": 1
+        },
+        {
+          "papel": "monitor",
+          "n": 1
+        },
+        {
+          "papel": "gatekeeper",
+          "n": 1
+        },
+        {
+          "papel": "coordinator",
+          "n": 1
+        },
+        {
+          "papel": "secretary",
+          "n": 1
+        },
+        {
+          "papel": "aee",
+          "n": 1
+        },
+        {
+          "papel": "director",
+          "n": 1
+        }
+      ]
+    },
+    "concessoes": {
+      "perfis_com_concessao": 0,
+      "municipios_com_concessao": 0,
+      "contas_sem_concessao": 11
+    },
+    "funcoes": {
+      "municipios_do_chamador": {
+        "pode": false,
+        "causa": null
+      },
+      "diagnostico": {
+        "pode": true,
+        "causa": null
+      }
+    },
+    "mundo": {
+      "feixe_escreve_concessoes": false,
+      "feixe_tem_seletor_de_area": false,
+      "banco_aceita_insercao_de_concessao": true,
+      "banco_aceita_revogacao": true,
+      "admin_ve_lista_de_municipios": true,
+      "municipio_legivel_existe": true,
+      "estado_de_tres_valores_vivo": true,
+      "conta_resolvivel_por_email": true,
+      "historico_a_prova_de_adulteracao": false,
+      "concessao_diferida_para_conta_que_ainda_nao_entrou": false
+    }
+  },
+  "requisitos": [
+    {
+      "id": "marcar_um_email_para_a_area_na_tela_de_contas",
+      "classe": "PRECISA_FEIXE",
+      "teste": "feixe_tem_seletor_de_area",
+      "valor": false,
+      "peca": null
+    },
+    {
+      "id": "o_feixe_escreve_na_mesa_das_concessoes",
+      "classe": "PRECISA_FEIXE",
+      "teste": "feixe_escreve_concessoes",
+      "valor": false,
+      "peca": null
+    },
+    {
+      "id": "quem_pode_conceder_ja_pode",
+      "classe": "PODE_HOJE",
+      "teste": "banco_aceita_insercao_de_concessao",
+      "valor": true,
+      "peca": null
+    },
+    {
+      "id": "quem_pode_revogar_ja_pode",
+      "classe": "PODE_HOJE",
+      "teste": "banco_aceita_revogacao",
+      "valor": true,
+      "peca": null
+    },
+    {
+      "id": "a_lista_de_municipios_para_escolher",
+      "classe": "PODE_HOJE",
+      "teste": "admin_ve_lista_de_municipios",
+      "valor": true,
+      "peca": null
+    },
+    {
+      "id": "o_nome_legivel_do_municipio",
+      "classe": "PODE_HOJE",
+      "teste": "municipio_legivel_existe",
+      "valor": true,
+      "peca": null
+    },
+    {
+      "id": "o_estado_ativo_suspenso_revogado",
+      "classe": "PODE_HOJE",
+      "teste": "estado_de_tres_valores_vivo",
+      "valor": true,
+      "peca": "p267-pen52-estado-da-concessao-ddl-candidata.sql"
+    },
+    {
+      "id": "resolver_a_conta_a_partir_do_email",
+      "classe": "PODE_HOJE",
+      "teste": "conta_resolvivel_por_email",
+      "valor": true,
+      "peca": null
+    },
+    {
+      "id": "historico_a_prova_de_adulteracao",
+      "classe": "PRECISA_FEIXE",
+      "teste": "historico_a_prova_de_adulteracao",
+      "valor": false,
+      "peca": null
+    },
+    {
+      "id": "concessao_diferida_para_quem_ainda_nao_entrou",
+      "classe": "PRECISA_FEIXE",
+      "teste": "concessao_diferida_para_conta_que_ainda_nao_entrou",
+      "valor": false,
+      "peca": null
+    }
+  ],
+  "por_classe": {
+    "PODE_HOJE": [
+      "quem_pode_conceder_ja_pode",
+      "quem_pode_revogar_ja_pode",
+      "a_lista_de_municipios_para_escolher",
+      "o_nome_legivel_do_municipio",
+      "o_estado_ativo_suspenso_revogado",
+      "resolver_a_conta_a_partir_do_email"
+    ],
+    "PRECISA_FEIXE": [
+      "marcar_um_email_para_a_area_na_tela_de_contas",
+      "o_feixe_escreve_na_mesa_das_concessoes",
+      "historico_a_prova_de_adulteracao",
+      "concessao_diferida_para_quem_ainda_nao_entrou"
+    ],
+    "PRECISA_DDL_COM_PECA": [],
+    "PRECISA_DDL_SEM_PECA": []
+  },
+  "o_que_prova": "no instante da corrida: o feixe servido tem o molde do seletor de cargo em linhas nomeadas e tem zero caminhos que escrevam na mesa das concessoes, e o banco de hoje ja aceita insercao e revogacao de concessao por quem pode conceder",
+  "o_que_NAO_prova": "que a opcao de area funciona depois de escrita (o feixe nao a tem), que o fluxo autenticado de sete contas foi corrido contra o backend, que o historico das concessoes e a prova de adulteracao (gatilhos medidos na mesa: 0), que uma concessao possa ser marcada para um email que ainda nao tem conta",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever o feixe",
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push",
+    "escrever no banco"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs",
+    "emissor_bytes": 23483,
+    "emissor_md5": "0dfd9fdf2014a437238b41df24d61a14"
+  },
+  "sufixo": "sm155b",
+  "consultas_de_leitura": 21,
+  "chamadas_de_escrita": 0,
+  "fixtures": {
+    "classes": [
+      "PODE_HOJE",
+      "PRECISA_FEIXE",
+      "PRECISA_DDL_COM_PECA",
+      "PRECISA_DDL_SEM_PECA",
+      "PODE_HOJE"
+    ],
+    "escrita_dispara": 1,
+    "leitura_dispara": 1
+  },
+  "portoes": [
+    {
+      "nome": "a_identidade_do_ar_confere_antes_de_contar",
+      "verde": true,
+      "obtido": [
+        "901119c038e8aaba6f1220a5ba2bec04",
+        true
+      ],
+      "esperado": [
+        "901119c038e8aaba6f1220a5ba2bec04",
+        true
+      ],
+      "detalhe": {
+        "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+        "bytes": 3604277,
+        "versao_no_registo": "962316e8-d06c-4065-821f-3e974e66f313",
+        "fonte": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json"
+      }
+    },
+    {
+      "nome": "o_ficheiro_citado_e_o_mesmo_md5_do_ar",
+      "verde": true,
+      "obtido": [
+        1,
+        [
+          "bfr-candidata-v148-produto-uniesco/index.html"
+        ]
+      ],
+      "esperado": [
+        1,
+        [
+          "bfr-candidata-v148-produto-uniesco/index.html"
+        ]
+      ],
+      "detalhe": {
+        "fix": "bfr-candidata-v148-produto-uniesco/index.html",
+        "varridos": 28
+      }
+    },
+    {
+      "nome": "a_regua_de_escrita_dispara_no_fixture_e_da_zero_no_ar",
+      "verde": true,
+      "obtido": [
+        0,
+        1
+      ],
+      "esperado": [
+        0,
+        1
+      ],
+      "detalhe": {
+        "leituras_da_mesa_no_feixe": 0,
+        "fixture_leitura": 1
+      }
+    },
+    {
+      "nome": "as_ancoragens_do_molde_sao_lidas_do_feixe",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "por_agulha": {
+          "const profileRoleOptions = [": 1,
+          "id=\"roleManagementPanel\"": 1,
+          "roleAccountRegistrationForm": 2,
+          "data-profile-role": 2,
+          "rpc('set_profile_role'": 2,
+          "name=\"role\" required": 1,
+          "data-role-management-list": 2
+        }
+      }
+    },
+    {
+      "nome": "as_palavras_da_area_sao_contadas_e_impressas_mesmo_a_zero",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "por_palavra": {
+          "bfr_municipal_access_grants": 1,
+          "municipality_id": 0,
+          "municipal_role": 0,
+          "bfr_municipalities": 0,
+          "bfr_municipal_municipalities": 0,
+          "bfr_municipal_scope_diagnostico": 0,
+          "granted_by": 0
+        }
+      }
+    },
+    {
+      "nome": "o_dominio_da_area_bate_entre_catalogo_e_DDL_versionado",
+      "verde": true,
+      "obtido": [
+        true,
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ]
+      ],
+      "esperado": [
+        true,
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ]
+      ],
+      "detalhe": {
+        "catalogo": [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "ddl": [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "restricao": "bfr_municipal_access_grants_municipal_role_check"
+      }
+    },
+    {
+      "nome": "o_estado_existe_com_tres_valores_na_restricao",
+      "verde": true,
+      "obtido": [
+        true,
+        3,
+        true
+      ],
+      "esperado": [
+        true,
+        3,
+        true
+      ],
+      "detalhe": {
+        "coluna": "status",
+        "valores": [
+          "ativo",
+          "revogado",
+          "suspenso"
+        ],
+        "restricoes_lidas": 8
+      }
+    },
+    {
+      "nome": "a_contagem_por_estado_bate_com_as_linhas",
+      "verde": true,
+      "obtido": [
+        0,
+        0
+      ],
+      "esperado": [
+        0,
+        0
+      ],
+      "detalhe": {
+        "por_estado": [],
+        "nota": "imprime-se vazia se a coluna nao existe"
+      }
+    },
+    {
+      "nome": "as_concessoes_cabem_nas_contas",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "contas": 11,
+        "municipios": 2,
+        "perfis_com_concessao": 0,
+        "municipios_com_concessao": 0,
+        "contas_sem_concessao": 11
+      }
+    },
+    {
+      "nome": "a_aritmetica_das_quatro_classes_fecha",
+      "verde": true,
+      "obtido": [
+        10,
+        true
+      ],
+      "esperado": [
+        10,
+        true
+      ],
+      "detalhe": {
+        "por_classe": {
+          "PODE_HOJE": 6,
+          "PRECISA_FEIXE": 4,
+          "PRECISA_DDL_COM_PECA": 0,
+          "PRECISA_DDL_SEM_PECA": 0
+        },
+        "nota": "imprime-se mesmo quando uma classe fica vazia"
+      }
+    },
+    {
+      "nome": "o_classificador_dispara_nos_dois_sentidos_do_fixture",
+      "verde": true,
+      "obtido": [
+        "PODE_HOJE",
+        "PRECISA_FEIXE",
+        "PRECISA_DDL_COM_PECA",
+        "PRECISA_DDL_SEM_PECA",
+        "PODE_HOJE"
+      ],
+      "esperado": [
+        "PODE_HOJE",
+        "PRECISA_FEIXE",
+        "PRECISA_DDL_COM_PECA",
+        "PRECISA_DDL_SEM_PECA",
+        "PODE_HOJE"
+      ],
+      "detalhe": {
+        "primeiras_quatro": "uma por classe",
+        "quinta": "o teste verdadeiro vence a peca"
+      }
+    },
+    {
+      "nome": "zero_escrita_nesta_peca",
+      "verde": true,
+      "obtido": 0,
+      "esperado": 0,
+      "detalhe": {
+        "consultas_de_leitura": 21,
+        "chamadas_http": 1
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-02T13:52:17.566Z"
+}

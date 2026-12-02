@@ -1,0 +1,127 @@
+{
+ "tipo": "sonda",
+ "peca": "p278",
+ "modo": "sonda",
+ "veredito": "P278_SONDA 11/0",
+ "em": "2026-12-02T14:50:05.972Z",
+ "msd": 13953,
+ "requisito_do_contrato": "historico_a_prova_de_adulteracao",
+ "o_que_prova": "o censo vivo em que a candidata se escreve: 9 colunas lidas na mesa das concessoes com os tipos ao lado, 0 linhas (0 com estado ativo), 0 gatilhos e 3 politicas na mesa, 14 mesas de auditoria no esquema fora da mesa nova, 0 colunas de terceiros que citam concessoes, a mesa nova existe 0 vez e as 0 funcoes novas existem; servidor 17.6 com primitiva de hash sha256",
+ "o_que_NAO_prova": "nada sobre as duas paginas SQL: a sonda corre antes de elas existirem e nao as le; o que cada pagina faz julga-se na corrida --candidata",
+ "colunas_da_mesa": [
+  "id:uuid",
+  "profile_id:uuid",
+  "municipality_id:uuid",
+  "municipal_role:text",
+  "granted_by:uuid",
+  "granted_at:timestamp with time zone",
+  "revoked_by:uuid",
+  "revoked_at:timestamp with time zone",
+  "status:text"
+ ],
+ "acl_crua": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+ "rls": {
+  "rls": true,
+  "forca": false
+ },
+ "politicas_da_mesa": [
+  "a:bfr_municipal_grants_grant:authenticated",
+  "r:bfr_municipal_grants_self_read:authenticated",
+  "w:bfr_municipal_grants_revoke:authenticated"
+ ],
+ "gatilhos_da_mesa": [],
+ "papeis": [
+  {
+   "papel": "anon",
+   "salta": false,
+   "super": false
+  },
+  {
+   "papel": "authenticated",
+   "salta": false,
+   "super": false
+  },
+  {
+   "papel": "postgres",
+   "salta": true,
+   "super": false
+  },
+  {
+   "papel": "service_role",
+   "salta": true,
+   "super": false
+  }
+ ],
+ "servidor": {
+  "versao_num": 170006,
+  "versao": "17.6",
+  "sha256": 1,
+  "pgcrypto": 1
+ },
+ "hash_disponivel": "sha256",
+ "auditoria_no_esquema": [
+  "aee_game_catalog",
+  "bfr_grade_audit",
+  "bfr_lesson_attendance_audit",
+  "bfr_municipal_audit",
+  "bfr_specialized_audit_log",
+  "psychology_articulations",
+  "psychology_meetings",
+  "psychology_preventive_actions",
+  "psychology_referrals",
+  "psychology_returns",
+  "sports_audit_log",
+  "staff_security_audit",
+  "student_location_consent_log",
+  "supervision_audit"
+ ],
+ "citam_concessoes": [],
+ "censo": {
+  "linhas_da_mesa": 0,
+  "concessoes_vivas": 0,
+  "colunas_da_mesa": 9,
+  "gatilhos_da_mesa": 0,
+  "politicas_da_mesa": 3,
+  "politicas_da_mesa_nova": 0,
+  "mesas_de_auditoria_no_esquema": 14,
+  "citacoes_de_concessoes_em_terceiros": 0,
+  "mesa_nova_existe": 0,
+  "funcoes_novas_existem": 0,
+  "saltadores_de_rls": [
+   "postgres",
+   "service_role"
+  ],
+  "graus_na_mesa_nova": 0
+ },
+ "procedencia": {
+  "registo": "evidence/p272-contrato-do-painel-sm150b.json",
+  "veredito": "P272_CONTRATO_MEDIDO 7/0",
+  "emissor_md5": "c94ce1c4f98e5477d7ed1f0cdf0518f7",
+  "emissor_bytes_no_registo": 15718,
+  "ficheiro_declado_no_registo": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+  "requisito": "historico_a_prova_de_adulteracao",
+  "em_falta_sem_peca": [
+   "historico_a_prova_de_adulteracao"
+  ],
+  "colunas_herdadas_do_registo": [
+   "granted_at",
+   "granted_by",
+   "municipal_role",
+   "municipality_id",
+   "revoked_at",
+   "revoked_by"
+  ]
+ },
+ "emissor_bytes": 60634,
+ "emissor_md5": "3fe8be3ad7c30cb1332287d4b0b60b9b",
+ "leituras_de_catalogo": 11,
+ "chamadas_de_escrita": 0,
+ "zeros": {
+  "ddl_aplicada": 0,
+  "publicacao": 0,
+  "mint": 0,
+  "rotacao": 0,
+  "push": 0,
+  "bytes_do_ar_alterados": 0
+ }
+}
