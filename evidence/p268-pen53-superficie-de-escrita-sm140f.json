@@ -1,0 +1,693 @@
+{
+  "tipo": "medida",
+  "veredito": "P268_ESCRITA_MEDIDA 8/0",
+  "porta_da_publicacao": {
+    "painel_de_autorizacoes_no_feixe_lido_por_p268": "esta peca nao le o feixe, so o catalogo; a ausencia de painel vem do censo das candidatas",
+    "objecto_built_por_publicar": "nenhum acima da v148 (medido pelo p211 nos ciclos §SM.115 e §SM.116)",
+    "custo_se_publicar_sem_ddl": "o painel publicado escreve: authenticated:INSERT,authenticated:UPDATE"
+  },
+  "superficie_de_escrita": [
+    {
+      "papel": "anon",
+      "comando": "INSERT",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": false,
+      "pode_escrever": false
+    },
+    {
+      "papel": "anon",
+      "comando": "UPDATE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": false,
+      "pode_escrever": false
+    },
+    {
+      "papel": "anon",
+      "comando": "DELETE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": false,
+      "pode_escrever": false
+    },
+    {
+      "papel": "authenticated",
+      "comando": "INSERT",
+      "grau_nominal": true,
+      "politica_coberta": true,
+      "ignora_rls": false,
+      "pode_escrever": true
+    },
+    {
+      "papel": "authenticated",
+      "comando": "UPDATE",
+      "grau_nominal": true,
+      "politica_coberta": true,
+      "ignora_rls": false,
+      "pode_escrever": true
+    },
+    {
+      "papel": "authenticated",
+      "comando": "DELETE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": false,
+      "pode_escrever": false
+    },
+    {
+      "papel": "service_role",
+      "comando": "INSERT",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    },
+    {
+      "papel": "service_role",
+      "comando": "UPDATE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    },
+    {
+      "papel": "service_role",
+      "comando": "DELETE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    },
+    {
+      "papel": "postgres",
+      "comando": "INSERT",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    },
+    {
+      "papel": "postgres",
+      "comando": "UPDATE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    },
+    {
+      "papel": "postgres",
+      "comando": "DELETE",
+      "grau_nominal": true,
+      "politica_coberta": false,
+      "ignora_rls": true,
+      "pode_escrever": true
+    }
+  ],
+  "escrevem": [
+    "authenticated:INSERT",
+    "authenticated:UPDATE",
+    "service_role:INSERT",
+    "service_role:UPDATE",
+    "service_role:DELETE",
+    "postgres:INSERT",
+    "postgres:UPDATE",
+    "postgres:DELETE"
+  ],
+  "navegadores_que_escrevem": [
+    "authenticated:INSERT",
+    "authenticated:UPDATE"
+  ],
+  "rls": {
+    "ligado": true,
+    "forcar": false,
+    "acl_crua": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+  },
+  "politicas": [
+    {
+      "nome": "bfr_municipal_grants_grant",
+      "comando": "a",
+      "papeis": "authenticated",
+      "qual": "",
+      "verificacao": "(bfr_is_platform_admin() AND (granted_by = auth.uid()))"
+    },
+    {
+      "nome": "bfr_municipal_grants_revoke",
+      "comando": "w",
+      "papeis": "authenticated",
+      "qual": "bfr_is_platform_admin()",
+      "verificacao": "bfr_is_platform_admin()"
+    },
+    {
+      "nome": "bfr_municipal_grants_self_read",
+      "comando": "r",
+      "papeis": "authenticated",
+      "qual": "((profile_id = auth.uid()) OR bfr_is_platform_admin() OR bfr_is_municipal_authority())",
+      "verificacao": ""
+    }
+  ],
+  "graus": [
+    {
+      "papel": "anon",
+      "grau": "DELETE"
+    },
+    {
+      "papel": "anon",
+      "grau": "INSERT"
+    },
+    {
+      "papel": "anon",
+      "grau": "MAINTAIN"
+    },
+    {
+      "papel": "anon",
+      "grau": "REFERENCES"
+    },
+    {
+      "papel": "anon",
+      "grau": "SELECT"
+    },
+    {
+      "papel": "anon",
+      "grau": "TRIGGER"
+    },
+    {
+      "papel": "anon",
+      "grau": "TRUNCATE"
+    },
+    {
+      "papel": "anon",
+      "grau": "UPDATE"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "DELETE"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "INSERT"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "MAINTAIN"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "REFERENCES"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "SELECT"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "TRIGGER"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "TRUNCATE"
+    },
+    {
+      "papel": "authenticated",
+      "grau": "UPDATE"
+    },
+    {
+      "papel": "postgres",
+      "grau": "DELETE"
+    },
+    {
+      "papel": "postgres",
+      "grau": "INSERT"
+    },
+    {
+      "papel": "postgres",
+      "grau": "MAINTAIN"
+    },
+    {
+      "papel": "postgres",
+      "grau": "REFERENCES"
+    },
+    {
+      "papel": "postgres",
+      "grau": "SELECT"
+    },
+    {
+      "papel": "postgres",
+      "grau": "TRIGGER"
+    },
+    {
+      "papel": "postgres",
+      "grau": "TRUNCATE"
+    },
+    {
+      "papel": "postgres",
+      "grau": "UPDATE"
+    },
+    {
+      "papel": "service_role",
+      "grau": "DELETE"
+    },
+    {
+      "papel": "service_role",
+      "grau": "INSERT"
+    },
+    {
+      "papel": "service_role",
+      "grau": "MAINTAIN"
+    },
+    {
+      "papel": "service_role",
+      "grau": "REFERENCES"
+    },
+    {
+      "papel": "service_role",
+      "grau": "SELECT"
+    },
+    {
+      "papel": "service_role",
+      "grau": "TRIGGER"
+    },
+    {
+      "papel": "service_role",
+      "grau": "TRUNCATE"
+    },
+    {
+      "papel": "service_role",
+      "grau": "UPDATE"
+    }
+  ],
+  "fugas": [
+    {
+      "papel": "anon",
+      "ignorar_rls": false,
+      "super": false
+    },
+    {
+      "papel": "authenticated",
+      "ignorar_rls": false,
+      "super": false
+    },
+    {
+      "papel": "postgres",
+      "ignorar_rls": true,
+      "super": false
+    },
+    {
+      "papel": "service_role",
+      "ignorar_rls": true,
+      "super": false
+    }
+  ],
+  "funcoes": [
+    {
+      "nome": "bfr_has_municipal_grant",
+      "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "argumentos": "p_municipality uuid"
+    },
+    {
+      "nome": "bfr_is_municipal_authority",
+      "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+      "argumentos": ""
+    },
+    {
+      "nome": "bfr_is_platform_admin",
+      "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+      "argumentos": ""
+    },
+    {
+      "nome": "bfr_municipal_municipalities",
+      "graus": "{postgres=X/postgres,service_role=X/postgres}",
+      "argumentos": ""
+    },
+    {
+      "nome": "bfr_municipal_scope_diagnostico",
+      "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "argumentos": ""
+    }
+  ],
+  "papeis_do_enum": [
+    "pending",
+    "parent",
+    "student",
+    "pedagogical",
+    "developer",
+    "monitor",
+    "gatekeeper",
+    "coordinator",
+    "secretary",
+    "aee",
+    "director",
+    "psychology",
+    "social_work",
+    "sports_operator",
+    "education_supervisor"
+  ],
+  "contas_por_papel": [
+    {
+      "papel": "parent",
+      "contas": 1
+    },
+    {
+      "papel": "student",
+      "contas": 1
+    },
+    {
+      "papel": "pedagogical",
+      "contas": 1
+    },
+    {
+      "papel": "developer",
+      "contas": 2
+    },
+    {
+      "papel": "monitor",
+      "contas": 1
+    },
+    {
+      "papel": "gatekeeper",
+      "contas": 1
+    },
+    {
+      "papel": "coordinator",
+      "contas": 1
+    },
+    {
+      "papel": "secretary",
+      "contas": 1
+    },
+    {
+      "papel": "aee",
+      "contas": 1
+    },
+    {
+      "papel": "director",
+      "contas": 1
+    }
+  ],
+  "linhas_da_mesa": 0,
+  "o_que_prova": "que o RLS da mesa esta ligado (ou nao) neste instante, quantas politicas existem e por que comando e papel, que graus nominais cada papel tem na mesa, quais dos quatro papeis mirados ignoram RLS, e por isso exactamente quais pares papel x comando podem hoje escrever uma concessao; prova tambem que as cinco funcoes miradas existem e com que graus de execucao, quantos valores tem o enum de papel e quantas contas caem em cada um.",
+  "o_que_NAO_prova": "que o painel de autorizacoes exista em algum feixe (esta peca nao le feixe nem HTTP do sitio); que a escrita medida funcione de um navegador de facto - so le o catalogo; o efeito da PEN-51 ou da PEN-52, porque nenhuma das duas foi aplicada; nem pede politica, funcao ou grau novos.",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever no banco",
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "instrumento": "scripts/p268-pen53-quem-pode-escrever-concessoes.mjs",
+  "emissor_bytes": 18238,
+  "emissor_md5": "eb4f58adc8d368f8a7f2700c90bf03cf",
+  "sufixo": "sm140f",
+  "consultas_de_leitura": 8,
+  "chamadas_de_escrita": 0,
+  "portoes": 8,
+  "portoes_lidos": [
+    {
+      "nome": "a_mesa_viva_resolve_e_o_rls_lido_como_verdade_das_quatro_formas",
+      "verde": true,
+      "detalhe": {
+        "mesa_resolvida": "bfr_municipal_access_grants",
+        "rls_ligado": true,
+        "forcar_rls": false,
+        "valores_fora_das_formas": [],
+        "acl_crua": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+      }
+    },
+    {
+      "nome": "as_politicas_da_mesa_tem_nome_e_letra_de_comando_legitima_e_imprimem_se_mesmo_zeradas",
+      "verde": true,
+      "detalhe": {
+        "politicas_lidas": 3,
+        "por_comando": [
+          {
+            "comando": "INSERT",
+            "n": 1
+          },
+          {
+            "comando": "UPDATE",
+            "n": 1
+          },
+          {
+            "comando": "DELETE",
+            "n": 0
+          }
+        ],
+        "letras_lidas": [
+          "a",
+          "r",
+          "w"
+        ],
+        "nomes": [
+          "bfr_municipal_grants_grant",
+          "bfr_municipal_grants_revoke",
+          "bfr_municipal_grants_self_read"
+        ],
+        "linhas_da_mesa": 0
+      }
+    },
+    {
+      "nome": "os_graus_nominais_classificam_se_por_papel_so_com_nomes_de_grau_conhecidos",
+      "verde": true,
+      "detalhe": {
+        "papeis_com_graus": [
+          "anon",
+          "authenticated",
+          "postgres",
+          "service_role"
+        ],
+        "graus_de_anon": [
+          "DELETE",
+          "INSERT",
+          "MAINTAIN",
+          "REFERENCES",
+          "SELECT",
+          "TRIGGER",
+          "TRUNCATE",
+          "UPDATE"
+        ],
+        "linhas_de_grau": 32,
+        "nomes_desconhecidos": []
+      }
+    },
+    {
+      "nome": "a_superficie_de_escrita_julga_os_dois_eixos_por_separado_e_nomeia_quem_escreve",
+      "verde": true,
+      "detalhe": {
+        "espacos_medidos": 12,
+        "escrevem": [
+          "authenticated:INSERT",
+          "authenticated:UPDATE",
+          "service_role:INSERT",
+          "service_role:UPDATE",
+          "service_role:DELETE",
+          "postgres:INSERT",
+          "postgres:UPDATE",
+          "postgres:DELETE"
+        ],
+        "navegadores_que_escrevem": [
+          "authenticated:INSERT",
+          "authenticated:UPDATE"
+        ],
+        "tabela": [
+          {
+            "papel": "anon",
+            "comando": "INSERT",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": false,
+            "pode_escrever": false
+          },
+          {
+            "papel": "anon",
+            "comando": "UPDATE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": false,
+            "pode_escrever": false
+          },
+          {
+            "papel": "anon",
+            "comando": "DELETE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": false,
+            "pode_escrever": false
+          },
+          {
+            "papel": "authenticated",
+            "comando": "INSERT",
+            "grau_nominal": true,
+            "politica_coberta": true,
+            "ignora_rls": false,
+            "pode_escrever": true
+          },
+          {
+            "papel": "authenticated",
+            "comando": "UPDATE",
+            "grau_nominal": true,
+            "politica_coberta": true,
+            "ignora_rls": false,
+            "pode_escrever": true
+          },
+          {
+            "papel": "authenticated",
+            "comando": "DELETE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": false,
+            "pode_escrever": false
+          },
+          {
+            "papel": "service_role",
+            "comando": "INSERT",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          },
+          {
+            "papel": "service_role",
+            "comando": "UPDATE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          },
+          {
+            "papel": "service_role",
+            "comando": "DELETE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          },
+          {
+            "papel": "postgres",
+            "comando": "INSERT",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          },
+          {
+            "papel": "postgres",
+            "comando": "UPDATE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          },
+          {
+            "papel": "postgres",
+            "comando": "DELETE",
+            "grau_nominal": true,
+            "politica_coberta": false,
+            "ignora_rls": true,
+            "pode_escrever": true
+          }
+        ]
+      }
+    },
+    {
+      "nome": "as_funcoes_miradas_existem_e_a_de_plataforma_tem_nome_lido",
+      "verde": true,
+      "detalhe": {
+        "pedidas": 5,
+        "lidas": 5,
+        "ausentes": [],
+        "graus_por_funcao": [
+          {
+            "nome": "bfr_has_municipal_grant",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+            "argumentos": "p_municipality uuid"
+          },
+          {
+            "nome": "bfr_is_municipal_authority",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+            "argumentos": ""
+          },
+          {
+            "nome": "bfr_is_platform_admin",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+            "argumentos": ""
+          },
+          {
+            "nome": "bfr_municipal_municipalities",
+            "graus": "{postgres=X/postgres,service_role=X/postgres}",
+            "argumentos": ""
+          },
+          {
+            "nome": "bfr_municipal_scope_diagnostico",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+            "argumentos": ""
+          }
+        ]
+      }
+    },
+    {
+      "nome": "os_papeis_do_enum_sao_lidos_por_ordem_e_as_contas_por_papel_sao_numericas",
+      "verde": true,
+      "detalhe": {
+        "papeis_do_enum": 15,
+        "nomes": [
+          "pending",
+          "parent",
+          "student",
+          "pedagogical",
+          "developer",
+          "monitor",
+          "gatekeeper",
+          "coordinator",
+          "secretary",
+          "aee",
+          "director",
+          "psychology",
+          "social_work",
+          "sports_operator",
+          "education_supervisor"
+        ],
+        "contas_por_papel": [
+          "parent=1",
+          "student=1",
+          "pedagogical=1",
+          "developer=2",
+          "monitor=1",
+          "gatekeeper=1",
+          "coordinator=1",
+          "secretary=1",
+          "aee=1",
+          "director=1"
+        ],
+        "total_contas": 11
+      }
+    },
+    {
+      "nome": "os_papeis_mirados_tem_fuga_de_rls_lida_e_service_role_nomeado",
+      "verde": true,
+      "detalhe": {
+        "esperados": 4,
+        "lidos": 4,
+        "por_papel": [
+          "anon:bypass=false:super=false",
+          "authenticated:bypass=false:super=false",
+          "postgres:bypass=true:super=false",
+          "service_role:bypass=true:super=false"
+        ],
+        "ausentes": []
+      }
+    },
+    {
+      "nome": "nenhuma_escrita_tentada_e_nenhum_dado_pessoal_na_peca",
+      "verde": true,
+      "detalhe": {
+        "consultas_de_leitura": 8,
+        "chamadas_de_escrita": 0,
+        "padroes_contados": 4,
+        "achados_na_peca": 0
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": 8,
+  "em": "2026-12-02T01:12:38.934Z"
+}

@@ -1,0 +1,297 @@
+{
+  "tipo": "medida",
+  "veredito": "P269_CADEIA_MEDIDA 7/0",
+  "superficie_de_escrita_vinda_do_p268": {
+    "registo": "evidence/p268-pen53-superficie-de-escrita-sm140f.json",
+    "veredito": "P268_ESCRITA_MEDIDA 8/0",
+    "emissor_md5": "eb4f58adc8d368f8a7f2700c90bf03cf",
+    "navegadores_que_escrevem": [
+      "authenticated:INSERT",
+      "authenticated:UPDATE"
+    ],
+    "rls": {
+      "ligado": true,
+      "forcar": false,
+      "acl_crua": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    }
+  },
+  "painel_precisa_de_ddl_novo": {
+    "resposta": "nao",
+    "porque": "o registo do p268 mediu 2 caminhos de escrita por navegador na mesa das concessoes e os dois predicados tem EXECUTE a authenticated",
+    "lido_de": "evidence/p268-pen53-superficie-de-escrita-sm140f.json"
+  },
+  "forma_da_lista_de_autorizacao": [
+    {
+      "nome": "bfr_is_municipal_authority",
+      "enderecos_contados": 0,
+      "usa_lista_exata": false,
+      "usa_parte_do_dominio": false,
+      "compara_papel": true,
+      "bytes": 541,
+      "md5": "73b8b8e2855d88ce86448174b750b26c"
+    },
+    {
+      "nome": "bfr_is_platform_admin",
+      "enderecos_contados": 0,
+      "usa_lista_exata": false,
+      "usa_parte_do_dominio": false,
+      "compara_papel": true,
+      "bytes": 141,
+      "md5": "69b83072b7c79ff99798cd0fac855db1"
+    }
+  ],
+  "escalada_por_papel_de_conta": {
+    "authenticated_escreve_a_coluna_role": true,
+    "updates_com_verificacao_sobre_o_papel": [],
+    "updates_de_perfil": [
+      {
+        "nome": "profiles_staff_update",
+        "papeis": "authenticated",
+        "casa_auth_uid": false,
+        "menciona_o_papel": false,
+        "sem_verificacao": false
+      },
+      {
+        "nome": "profiles_update_self",
+        "papeis": "authenticated",
+        "casa_auth_uid": true,
+        "menciona_o_papel": false,
+        "sem_verificacao": false
+      }
+    ]
+  },
+  "execucao_dos_predicados": [
+    {
+      "nome": "bfr_is_municipal_authority",
+      "definidor": true,
+      "authenticated_tem_execute": true,
+      "anon_tem_execute": false
+    },
+    {
+      "nome": "bfr_is_platform_admin",
+      "definidor": true,
+      "authenticated_tem_execute": true,
+      "anon_tem_execute": false
+    }
+  ],
+  "rls_das_contas": {
+    "ligado": true,
+    "forcar": false
+  },
+  "o_que_prova": "que os dois predicados de autoridade existem, sao ou nao SECURITY DEFINER, quantos enderecos completos ou dominios o corpo deles cita (contados, nunca copiados) e se comparam papel de conta; que a mesa das contas tem N politicas de UPDATE e que cada uma cita ou nao a coluna do papel; se o papel authenticated tem grau de coluna para escrever o proprio papel ou o proprio email; se os dois predicados dao EXECUTE a authenticated e negam-na a anon; e que a superficie de escrita citada aqui foi lida do registo do p268 com o emissor dele conferido contra o disco.",
+  "o_que_NAO_prova": "que uma conta de teste consiga de facto escalar - nada foi tentado por HTTP nem por navegador nesta peca, so se leu o catalogo; que o painel exista; o que a PEN-51 ou a PEN-52 mudariam, porque nenhuma foi aplicada.",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever no banco",
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "tentar escalar em navegacao"
+  ],
+  "instrumento": "scripts/p269-pen53-cadeia-de-administracao.mjs",
+  "emissor_bytes": 21426,
+  "emissor_md5": "1bbee774affd63818657341365e7ad72",
+  "sufixo": "sm140h",
+  "consultas_de_leitura": 5,
+  "chamadas_de_escrita": 0,
+  "portoes": 7,
+  "portoes_lidos": [
+    {
+      "nome": "os_dois_predicados_miramados_existem_e_o_corpo_lido_com_bytes_e_pegada",
+      "verde": true,
+      "detalhe": {
+        "pedidos": 2,
+        "lidos": 2,
+        "ausentes": [],
+        "formas": [
+          {
+            "nome": "bfr_is_municipal_authority",
+            "definidor": true,
+            "argumentos": 0,
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+            "forma": {
+              "bytes": 541,
+              "md5": "73b8b8e2855d88ce86448174b750b26c",
+              "enderecos_contados": 0,
+              "usa_ilike": false,
+              "usa_parte_do_dominio": false,
+              "usa_lista_exata": false,
+              "compara_papel": true,
+              "compara_uid": true,
+              "le_a_mesa_das_contas": true
+            }
+          },
+          {
+            "nome": "bfr_is_platform_admin",
+            "definidor": true,
+            "argumentos": 0,
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+            "forma": {
+              "bytes": 141,
+              "md5": "69b83072b7c79ff99798cd0fac855db1",
+              "enderecos_contados": 0,
+              "usa_ilike": false,
+              "usa_parte_do_dominio": false,
+              "usa_lista_exata": false,
+              "compara_papel": true,
+              "compara_uid": true,
+              "le_a_mesa_das_contas": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nome": "a_forma_da_lista_de_autorizacao_e_contada_sem_se_copiar_o_corpo",
+      "verde": true,
+      "detalhe": {
+        "campos_declarados": [
+          "bytes",
+          "md5",
+          "enderecos_contados",
+          "usa_ilike",
+          "usa_parte_do_dominio",
+          "usa_lista_exata",
+          "compara_papel",
+          "compara_uid",
+          "le_a_mesa_das_contas"
+        ],
+        "por_predicado": [
+          {
+            "nome": "bfr_is_municipal_authority",
+            "enderecos_contados": 0,
+            "usa_lista_exata": false,
+            "usa_parte_do_dominio": false,
+            "usa_ilike": false,
+            "compara_papel": true,
+            "compara_uid": true,
+            "le_a_mesa_das_contas": true
+          },
+          {
+            "nome": "bfr_is_platform_admin",
+            "enderecos_contados": 0,
+            "usa_lista_exata": false,
+            "usa_parte_do_dominio": false,
+            "usa_ilike": false,
+            "compara_papel": true,
+            "compara_uid": true,
+            "le_a_mesa_das_contas": true
+          }
+        ],
+        "corpo_copiado_no_registo": false
+      }
+    },
+    {
+      "nome": "as_politicas_de_update_das_contas_sao_nomeadas_e_a_letra_de_comando_e_das_cinco_legitimas",
+      "verde": true,
+      "detalhe": {
+        "letras_legitimas": [
+          "*",
+          "a",
+          "d",
+          "r",
+          "w"
+        ],
+        "politicas_lidas": 6,
+        "letras_lidas": [
+          "r",
+          "w"
+        ],
+        "updates_de_perfil": [
+          {
+            "nome": "profiles_staff_update",
+            "papeis": "authenticated",
+            "casa_auth_uid": false,
+            "menciona_o_papel": false,
+            "sem_verificacao": false
+          },
+          {
+            "nome": "profiles_update_self",
+            "papeis": "authenticated",
+            "casa_auth_uid": true,
+            "menciona_o_papel": false,
+            "sem_verificacao": false
+          }
+        ],
+        "rls_ligado": true,
+        "forcar_rls": false
+      }
+    },
+    {
+      "nome": "os_graus_de_coluna_das_contas_sao_lidos_por_nome_e_a_lista_de_grau_imprime_se",
+      "verde": true,
+      "detalhe": {
+        "authenticated_pode_escrever_role": true,
+        "authenticated_pode_escrever_email": true,
+        "anon_pode_escrever_a_mesa": false,
+        "graus_de_authenticado_na_mesa_das_contas": [
+          "DELETE",
+          "INSERT",
+          "MAINTAIN",
+          "REFERENCES",
+          "SELECT",
+          "TRIGGER",
+          "TRUNCATE",
+          "UPDATE"
+        ]
+      }
+    },
+    {
+      "nome": "os_graus_de_execucao_dos_predicados_dao_o_painel_sem_darem_a_rota_ao_anonimo",
+      "verde": true,
+      "detalhe": {
+        "papeis_procurados": [
+          "anon",
+          "authenticated"
+        ],
+        "execucao_por_predicado": [
+          {
+            "nome": "bfr_is_municipal_authority",
+            "authenticated_tem_execute": true,
+            "anon_tem_execute": false,
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}"
+          },
+          {
+            "nome": "bfr_is_platform_admin",
+            "authenticated_tem_execute": true,
+            "anon_tem_execute": false,
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}"
+          }
+        ]
+      }
+    },
+    {
+      "nome": "a_superficie_de_escrita_que_o_painel_usa_vem_dum_registo_lido_do_disco_e_nao_da_memoria",
+      "verde": true,
+      "detalhe": {
+        "registo_lido": "evidence/p268-pen53-superficie-de-escrita-sm140f.json",
+        "veredito_lido": "P268_ESCRITA_MEDIDA 8/0",
+        "emissor_md5_lido": "eb4f58adc8d368f8a7f2700c90bf03cf",
+        "emissor_md5_disco": "eb4f58adc8d368f8a7f2700c90bf03cf",
+        "emissor_bytes_lido": 18238,
+        "emissor_bytes_disco": 18238,
+        "navegadores_que_escrevem": [
+          "authenticated:INSERT",
+          "authenticated:UPDATE"
+        ],
+        "rls_lido_no_p268": {
+          "ligado": true,
+          "forcar": false,
+          "acl_crua": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+        },
+        "linhas_da_mesa_lidas_no_p268": 0
+      }
+    },
+    {
+      "nome": "nenhuma_escrita_tentada_e_nenhuma_credencial_na_peca",
+      "verde": true,
+      "detalhe": {
+        "consultas_de_leitura": 5,
+        "chamadas_de_escrita": 0,
+        "padroes_contados": 4
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": 7,
+  "em": "2026-12-02T01:21:49.237Z"
+}

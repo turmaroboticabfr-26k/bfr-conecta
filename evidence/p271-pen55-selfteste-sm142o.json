@@ -1,0 +1,68 @@
+{
+ "tipo": "selfteste",
+ "veredito": "P271_SELFTESTE 11/0",
+ "em": "2026-12-02T01:56:39.034Z",
+ "msd": 3,
+ "emissor_bytes": 30381,
+ "emissor_md5": "428b3f7cbfbe402423f791ffb7ecd898",
+ "o_que_prova": "que cada leitor da ficha (MEDIDA, NOMES, corte de frases por aspa, verbos licitos e proibidos, ordem dos graus, digesto e numero de ocorrencias da janela, contagem de escritas e de chamadas no feixe, particao das nove colunas) tem cara positiva e negativa na mesma corrida",
+ "o_que_NAO_prova": "nada sobre o catalogo vivo nem sobre o feixe: o selfteste nao corre consultas, e o portao que julga o banco e o modo esta na corrida de medida",
+ "fixtures": [
+  {
+   "nome": "a_ficha_le_as_cifras_e_recusa_valor_que_nao_e_inteiro",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "os_nomes_partem_se_mantem_as_listas_ordenadas",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_frase_de_comentario_com_ponto_dentro_de_aspas_nao_separte_em_duas",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "os_verbos_proibidos_pegam_um_alter_table_e_nao_um_revoke_de_coluna",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_lista_de_licitos_recusa_um_create_function_que_nao_e_desta_ficha",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_ordem_dos_graus_chumba_a_pagina_que_da_o_grau_antes_de_o_retirar",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_janela_do_feixe_pinase_por_digesto_e_muda_com_um_byte",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_contagem_de_escritas_do_feixe_chuma_a_mesa_errada_e_apanha_a_certa",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_contagem_de_chamadas_da_rota_da_uma_posicao_por_ocorrencia",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_janela_do_feixe_declara_quantas_vezes_a_agulha_aparece",
+   "dispara": true,
+   "nao_dispara": true
+  },
+  {
+   "nome": "a_particao_das_nove_colunas_soma_e_nao_sobrepoe",
+   "dispara": true,
+   "nao_dispara": true
+  }
+ ],
+ "rota": []
+}

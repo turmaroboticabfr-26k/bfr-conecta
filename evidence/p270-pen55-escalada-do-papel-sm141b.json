@@ -1,0 +1,286 @@
+{
+  "tipo": "medida",
+  "veredito": "P270_ESCALADA_MEDIDA 7/0",
+  "escalada_lida_do_p269": {
+    "registo": "evidence/p269-pen53-cadeia-de-administracao-sm140h.json",
+    "veredito": "P269_CADEIA_MEDIDA 7/0",
+    "emissor_md5": "1bbee774affd63818657341365e7ad72",
+    "authenticated_escreve_a_coluna_role": true,
+    "atualizacoes_sem_verificacao_do_papel": [
+      "profiles_staff_update",
+      "profiles_update_self"
+    ]
+  },
+  "gatilhos_na_mesa_das_contas": [],
+  "restricoes_classificadas": [
+    {
+      "nome": "profiles_photo_path_owner",
+      "tipo": "c",
+      "classe": "nada_a_ver_com_o_papel",
+      "bytes": 83,
+      "md5": "8085c2b4f2884915eac6c3990dacb36a"
+    },
+    {
+      "nome": "profiles_role_allowed",
+      "tipo": "c",
+      "classe": "so_limita_valores",
+      "bytes": 442,
+      "md5": "82d7eeef1bc25ed4f2e1971fbc443d60"
+    },
+    {
+      "nome": "profiles_id_fkey",
+      "tipo": "f",
+      "classe": "nada_a_ver_com_o_papel",
+      "bytes": 60,
+      "md5": "0061c9fb3a9abcf2edbcd4a42467a9c3"
+    },
+    {
+      "nome": "profiles_pkey",
+      "tipo": "p",
+      "classe": "nada_a_ver_com_o_papel",
+      "bytes": 16,
+      "md5": "4c6419b3704337bbfe50f018842a9ad3"
+    },
+    {
+      "nome": "profiles_email_key",
+      "tipo": "u",
+      "classe": "nada_a_ver_com_o_papel",
+      "bytes": 14,
+      "md5": "cb128631a72269d9e93b234b2814eb06"
+    }
+  ],
+  "graus_de_escrita_por_coluna": {
+    "total": 9,
+    "podem_escrever_authenticado": [
+      "birth_date",
+      "created_at",
+      "display_name_custom",
+      "email",
+      "full_name",
+      "id",
+      "phone",
+      "photo_path",
+      "role"
+    ],
+    "nao_podem_escrever": [],
+    "anon_escreve_alguma": []
+  },
+  "rotinas_que_escrevem_o_papel": [
+    {
+      "nome": "choose_initial_role",
+      "bytes": 552,
+      "md5": "5ea8cae9d842af1f452dd93361202021",
+      "definidor": true,
+      "dono": "postgres",
+      "graus": [
+        "authenticated",
+        "postgres",
+        "service_role"
+      ],
+      "confere_autoridade": false,
+      "confere_propriedade": true,
+      "cita_a_mesa_das_concessoes": false,
+      "enderecos_no_corpo": 0
+    },
+    {
+      "nome": "complete_family_registration",
+      "bytes": 8423,
+      "md5": "d1c3ae068ded814b71f5a5569ead2d6d",
+      "definidor": true,
+      "dono": "postgres",
+      "graus": [
+        "authenticated",
+        "postgres",
+        "service_role"
+      ],
+      "confere_autoridade": true,
+      "confere_propriedade": true,
+      "cita_a_mesa_das_concessoes": false,
+      "enderecos_no_corpo": 0
+    },
+    {
+      "nome": "set_profile_role",
+      "bytes": 396,
+      "md5": "65ab6afef5a974380b978a93cb5cc3da",
+      "definidor": true,
+      "dono": "postgres",
+      "graus": [
+        "authenticated",
+        "postgres",
+        "service_role",
+        "supabase_admin"
+      ],
+      "confere_autoridade": true,
+      "confere_propriedade": false,
+      "cita_a_mesa_das_concessoes": false,
+      "enderecos_no_corpo": 0
+    }
+  ],
+  "rotinas_que_escrevem_a_mesa_sem_o_papel": [
+    "bfr_set_staff_birthday:292B",
+    "complete_guardian_registration:1090B"
+  ],
+  "o_que_prova": "que a mesa das contas tem N gatilhos nao internos (a lista imprime-se mesmo vazia), que cada restricao cai numa das tres classes e quantas apenas limitam o conjunto de valores, que colunas o papel authenticated pode escrever por nome, e que as rotinas que escrevem a coluna do papel conferem ou nao a autoridade de quem chama - tudo por corpo lido e resumido em bytes e pegada, sem copiar o corpo nem os enderecos que ele cita.",
+  "o_que_NAO_prova": "que uma conta consiga de facto escrever o proprio papel pela API: isso exige uma tentativa autenticada, que e uma escrita no banco e nao foi feita nem autorizada; que a RLS deixe ou nao passe - as politicas de UPDATE foram lidas pelo p269, aqui so se leu o que poderia travar alem delas; o efeito da PEN-51, da PEN-52 ou da PEN-53, porque nenhuma foi aplicada nem publicada.",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever no banco",
+    "tentar escalar em navegacao ou por HTTP",
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "push"
+  ],
+  "instrumento": "scripts/p270-pen55-escalada-do-papel.mjs",
+  "emissor_bytes": 20190,
+  "emissor_md5": "0ec3d75436e4b979839177a30e02c3e3",
+  "sufixo": "sm141b",
+  "consultas_de_leitura": 6,
+  "chamadas_de_escrita": 0,
+  "portoes": 7,
+  "portoes_lidos": [
+    {
+      "nome": "a_alegacao_que_esta_peca_confirma_vem_dum_registo_lido_do_disco_com_emissor_conferido",
+      "verde": true,
+      "detalhe": {
+        "registo_lido": "evidence/p269-pen53-cadeia-de-administracao-sm140h.json",
+        "veredito_lido": "P269_CADEIA_MEDIDA 7/0",
+        "emissor_md5_lido": "1bbee774affd63818657341365e7ad72",
+        "emissor_md5_disco": "1bbee774affd63818657341365e7ad72",
+        "emissor_bytes_lido": 21426,
+        "emissor_bytes_disco": 21426,
+        "campo_lido": true,
+        "atualizacoes_lidas": 2
+      }
+    },
+    {
+      "nome": "os_gatilhos_da_mesa_das_contas_sao_lidos_por_nome_e_a_letra_de_estado_e_das_quatro",
+      "verde": true,
+      "detalhe": {
+        "letras_legitimas": [
+          "O",
+          "D",
+          "A",
+          "R"
+        ],
+        "lidos": 0,
+        "lista": []
+      }
+    },
+    {
+      "nome": "toda_restricao_cai_numa_das_tres_classes_e_a_classe_morta_imprime_se",
+      "verde": true,
+      "detalhe": {
+        "lidas": 5,
+        "por_classe": {
+          "nada_a_ver_com_o_papel": 4,
+          "so_limita_valores": 1
+        },
+        "lista": [
+          {
+            "nome": "profiles_photo_path_owner",
+            "tipo": "c",
+            "classe": "nada_a_ver_com_o_papel",
+            "bytes": 83,
+            "md5": "8085c2b4f2884915eac6c3990dacb36a"
+          },
+          {
+            "nome": "profiles_role_allowed",
+            "tipo": "c",
+            "classe": "so_limita_valores",
+            "bytes": 442,
+            "md5": "82d7eeef1bc25ed4f2e1971fbc443d60"
+          },
+          {
+            "nome": "profiles_id_fkey",
+            "tipo": "f",
+            "classe": "nada_a_ver_com_o_papel",
+            "bytes": 60,
+            "md5": "0061c9fb3a9abcf2edbcd4a42467a9c3"
+          },
+          {
+            "nome": "profiles_pkey",
+            "tipo": "p",
+            "classe": "nada_a_ver_com_o_papel",
+            "bytes": 16,
+            "md5": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "nome": "profiles_email_key",
+            "tipo": "u",
+            "classe": "nada_a_ver_com_o_papel",
+            "bytes": 14,
+            "md5": "cb128631a72269d9e93b234b2814eb06"
+          }
+        ],
+        "sem_classe": []
+      }
+    },
+    {
+      "nome": "o_grau_de_escrita_e_lido_coluna_a_coluna_e_o_vigilado_tem_nome_na_lista",
+      "verde": true,
+      "detalhe": {
+        "colunas_na_mesa": 9,
+        "vigiladas_por_nome": [
+          "id",
+          "role",
+          "email",
+          "created_at"
+        ],
+        "podem_escrever_authenticado": [
+          "birth_date",
+          "created_at",
+          "display_name_custom",
+          "email",
+          "full_name",
+          "id",
+          "phone",
+          "photo_path",
+          "role"
+        ],
+        "contam": {
+          "podem": 9,
+          "nao_podem": 0
+        },
+        "anon_escreve_alguma": []
+      }
+    },
+    {
+      "nome": "as_rotinas_que_escrevem_o_papel_sao_contadas_por_corpo_lido_e_o_corpo_nao_vai_para_o_registo",
+      "verde": true,
+      "detalhe": {
+        "rotinas_que_escrevem_a_mesa": 5,
+        "que_escrevem_o_papel": [
+          "choose_initial_role:so_confere_propriedade:552B",
+          "complete_family_registration:confere_autoridade:8423B",
+          "set_profile_role:confere_autoridade:396B"
+        ],
+        "sem_predicado_de_autoridade": [
+          "choose_initial_role"
+        ],
+        "corpo_copiado_no_registo": false,
+        "enderecos_contados_em_todos_os_corpos": 0
+      }
+    },
+    {
+      "nome": "nenhum_dado_pessoal_entraria_no_registo",
+      "verde": true,
+      "detalhe": {
+        "padroes_contados": 4,
+        "varrido": "os cinco blocos que vao para o registo, mais o corpo das rotinas nunca copiado"
+      }
+    },
+    {
+      "nome": "nenhuma_escrita_tentada_e_o_enum_do_papel_tem_valores_no_catalogo",
+      "verde": true,
+      "detalhe": {
+        "consultas_de_leitura": 6,
+        "chamadas_de_escrita": 0,
+        "valores_de_account_role": 15,
+        "emissor_bytes_disco": 20190
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": 6,
+  "em": "2026-12-02T01:30:10.527Z"
+}

@@ -1834,8 +1834,11 @@ trazem ficam numa classe própria, impressa por caminho, porque os registos de a
 à família `p73-municipal-aplicacao-PEN-` — são `evidence/p143-revoke-anon-e-publico-aplica-24-11-r4.json` e
 `evidence/p144-rm52-conteudo-aplicacao-20261124T041524Z.json`, lidos do disco nesta volta.
 
-As quatro peças novas entram portanto em `pecas_sem_registo_de_aplicacao`, e a marca que o portão exige para
-cada uma é esta, dita no corpus e não num literal do script:
+As sete peças sem registo de aplicação — as quatro deste bloco e as três escritas no ciclo §SM.120, a saber
+`PEN-08`, `PEN-17`, `PEN-47`, `PEN-50`, `PEN-51`, `PEN-52` e `PEN-55` — são as entradas do campo
+`pecas_sem_registo_de_aplicacao` da chave `aplicacao` do registo do portão, lidas pelo `peca` de cada uma, e a
+marca que o portão exige para cada uma é esta,
+dita no corpus e não num literal do script:
 
 MOTIVO-SEM-REGISTO · PEN-47 — a candidata `scripts/p255-pen47-politicas-de-negacao-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
 
@@ -1845,6 +1848,20 @@ MOTIVO-SEM-REGISTO · PEN-08 — a candidata `scripts/p258-pen08-correccao-de-po
 
 MOTIVO-SEM-REGISTO · PEN-17 — a candidata `scripts/p260-pen17-aviso-ao-responsavel-ddl-candidata.sql` existe e tem pré-voo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
 
-O que estas quatro linhas provam é a ausência de registo, e nada mais: nenhuma delas é OK de aplicação, e o
+MOTIVO-SEM-REGISTO · PEN-51 — a candidata `scripts/p266-pen51-fim-do-bypass-de-papel-ddl-candidata.sql` existe, tem pré-voo verde de candidata e reversão vermelha de modo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+MOTIVO-SEM-REGISTO · PEN-52 — a candidata `scripts/p267-pen52-estado-da-concessao-ddl-candidata.sql` existe, tem pré-voo verde de candidata e reversão vermelha de modo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+MOTIVO-SEM-REGISTO · PEN-55 — a candidata `scripts/p271-pen55-graus-de-escrita-de-papel-ddl-candidata.sql` existe, tem pré-voo verde de candidata e reversão vermelha de modo, mas nunca correu contra o banco: aplicar exige a frase literal do dono a nomear esta peça, linha a linha.
+
+O que estas sete linhas provam é a ausência de registo, e nada mais: nenhuma delas é OK de aplicação, e o
 cruzamento vivo continua a ser lido pelo portão `o_banco_tem_as_funcoes_das_pecas_com_registo_e_somente_essas`,
-que é justamente a régua que dirá, em verde ou em vermelho, se alguma das quatro declara um nome já vivo.
+que é justamente a régua que dirá, em verde ou em vermelho, se alguma das sete declara um nome já vivo.
+As três linhas de §SM.120 acrescentam a este portão um facto que a régua actual não sabe classificar: os nomes
+`bfr_has_municipal_grant`, `bfr_is_municipal_authority` e `bfr_municipal_municipalities` estão vivos no catálogo
+porque o `sm4` os criou, e as duas candidatas novas reescrevem dois deles com `CREATE OR REPLACE` em vez de criar
+nomes novos. O portão não distingue criar de reescrever, por isso conta os três como sobra e chumba; a volta
+deste ciclo guarda no seu registo de `evidence/` os dois portões vermelhos com essa única causa nomeada, e o
+desdobramento da régua em duas classes — criações, que têm de ser novas, e reescritas, que têm de pinar o
+digesto da definição viva lida pelo próprio pré-voo — é peça nova, com fixtures nos dois sentidos, e portanto
+emissor novo: não se faz afrouxando a cláusula.

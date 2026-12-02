@@ -1,0 +1,126 @@
+{
+  "tipo": "preflight_de_impacto",
+  "peca": "scripts/p265-preflight-impacto-do-bypass.mjs",
+  "alvo": "o ramo do papel em bfr_is_municipal_authority() e a ausencia de coluna de estado na mesa de concessoes",
+  "rede_usada": "so SELECT via c2-lib (information_schema, pg_proc, pg_namespace e as tres mesas do modulo)",
+  "predicados_no_catalogo": [
+    {
+      "nome": "bfr_has_municipal_grant",
+      "security_definer": true,
+      "volatilidade": "s",
+      "ramo_do_papel_detectado": null,
+      "bytes_da_definicao": 436,
+      "citam_a_mesa_de_concessoes": true,
+      "definicao_md5": "7ae41d3bbc5c4710d9d93427158ad917"
+    },
+    {
+      "nome": "bfr_is_municipal_authority",
+      "security_definer": true,
+      "volatilidade": "s",
+      "ramo_do_papel_detectado": "education_supervisor",
+      "bytes_da_definicao": 713,
+      "citam_a_mesa_de_concessoes": false,
+      "definicao_md5": "c0010a623c52523b632aa6d2ea5820cc"
+    },
+    {
+      "nome": "bfr_is_platform_admin",
+      "security_definer": true,
+      "volatilidade": "s",
+      "ramo_do_papel_detectado": "developer",
+      "bytes_da_definicao": 308,
+      "citam_a_mesa_de_concessoes": false,
+      "definicao_md5": "ea90ead182ac2ff946d2b246522b71df"
+    }
+  ],
+  "papel_do_ramo_na_autoridade": "education_supervisor",
+  "papel_do_ramo_na_plataforma": "developer",
+  "papeis_que_entram_sem_concessao_lidos_das_definicoes": [
+    "education_supervisor",
+    "developer"
+  ],
+  "colunas_da_mesa_de_concessoes": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by"
+  ],
+  "tem_coluna_de_estado": false,
+  "colunas_da_mesa_de_auditoria": [
+    "action",
+    "actor",
+    "at",
+    "detail",
+    "entity",
+    "entity_id",
+    "id"
+  ],
+  "populacao": {
+    "perfis": 11,
+    "por_papel": {
+      "aee": 1,
+      "coordinator": 1,
+      "developer": 2,
+      "director": 1,
+      "gatekeeper": 1,
+      "monitor": 1,
+      "parent": 1,
+      "pedagogical": 1,
+      "secretary": 1,
+      "student": 1
+    },
+    "perfis_com_o_papel_do_ramo": 0,
+    "entrariam_so_pelo_papel": 0,
+    "ids_dos_que_entrariam_so_pelo_papel": []
+  },
+  "concessoes": {
+    "linhas": 0,
+    "vivas": 0,
+    "revogadas": 0,
+    "perfis_distintos_com_concessao_viva": 0,
+    "concessionarios_cujo_papel_de_conta_nao_e_municipal": [],
+    "por_municipio": []
+  },
+  "municipios": [
+    {
+      "id": "cde2740e",
+      "nome": "São Paulo",
+      "uf": "SP",
+      "escolas_no_escopo": 4,
+      "concessoes_vivas": 0
+    },
+    {
+      "id": "ef4647c2",
+      "nome": "Sao Paulo (SM8 fixture — apagar)",
+      "uf": "SP",
+      "escolas_no_escopo": 0,
+      "concessoes_vivas": 0
+    }
+  ],
+  "auditoria": {
+    "mesa_existe": true,
+    "coluna_de_tempo_lida": "at",
+    "linhas": 0,
+    "mais_recente": null,
+    "autores_distintos": 0
+  },
+  "o_que_prova": [
+    "que a definicao viva do predicado contem (ou nao) um ramo que compara o papel da conta a um literal, e qual o literal",
+    "quantos perfis existem por papel e quantos entrariam no modulo municipal exclusivamente por esse ramo, sem concessao viva",
+    "que a mesa de concessoes tem (ou nao) coluna que expresse estado para alem de revoked_at",
+    "a que municipio aponta cada concessao e quantas escolas esse municipio tem ligadas no instante",
+    "o conteudo medido da mesa de auditoria no instante da corrida"
+  ],
+  "o_que_NAO_prova": [
+    "que a remocao do ramo e segura para o futuro: prova o instante medido, nao o que o dono pretende criar (mint de servidores esta por vir)",
+    "que abrir o painel escreve auditoria: conta linhas existentes, nao reproduz um acesso",
+    "nada do feixe publicado: o filtro de navegacao do frontend e medido por outras pecas (p243, p250, p251)",
+    "que o papel do ramo seja o unico caminho de entrada: `bfr_is_platform_admin` (`developer`) e outra porta e continua intacta"
+  ],
+  "em": "2026-12-02T00:35:53.968Z",
+  "emissor_bytes": 15135,
+  "emissor_md5": "86117a37c7a64245ac366f0eecdde203"
+}
