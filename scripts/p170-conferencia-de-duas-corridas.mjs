@@ -266,6 +266,22 @@ function lePegadasDoRegisto(reg, caminhoDoEmissor) {
         caminho_lido: ou(reg[k].caminho, ou(reg[k].arquivo, caminhoDoEmissor)) };
     }
   }
+  // Um mapa de pegadas tambem pode viver dentro dum objecto de topo: uma peca que registra as fichas que le escreve
+  // `fichas: {candidata: {caminho,bytes,md5}, preflight: {…}}`, e a copia do emissor nesse mapa e o mesmo metadado
+  // da regua que o par de topo ja isenta -- medida a 02/12 na comparacao das duas voltas do p271, em que o portao 7
+  // pedia causa para os bytes da propria pieza. A descoberta e por forma (o filho tem bytes numerico e md5 string),
+  // nunca por nome lembrado; um objecto de topo que ja e pegada nao e explorado, para a medida do mundo que mora
+  // dentro dele continuar a pedir declaracao, e um filho sem essa forma tambem fica medida.
+  for (const k of chaves) {
+    const v = reg[k];
+    if (!v || typeof v !== 'object' || (typeof v.bytes === 'number' && typeof v.md5 === 'string')) continue;
+    for (const sub of Object.keys(v)) {
+      const s = v[sub];
+      if (s && typeof s === 'object' && typeof s.bytes === 'number' && typeof s.md5 === 'string') {
+        saida[k + '.' + sub] = { bytes: s.bytes, md5: s.md5, grafia: 'objecto', caminho_lido: ou(s.caminho, s.arquivo) };
+      }
+    }
+  }
   return saida;
 }
 function serializaPegadas(map) {
@@ -687,6 +703,27 @@ function fixtures() {
     ((v14.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).valor || []).join('+'));
   ok('negativo_o_portao_nove_ve_a_mesma_folha_como_grandeza', 'p14=emissor_igual:g1:p0',
     ((v14.find((p) => p.portao === NOME9) || {}).valor.lista || []).join('+'));
+  // O mapa de pegadas dentro dum objecto de topo, medido nos dois sentidos. A face existe por causa da ronda das duas
+  // voltas do p271 (r20261202062447 contra r20261202052727): a peca grava a propria pegada duas vezes -- no par de
+  // topo e dentro de `fichas.preflight` -- e so uma delas era isenta, pelo que o portao 7 pedia causa para os bytes
+  // da pieza que emite, o que nao tem positivo nenhum no predicado dele (modelo: o indice a crescer). Um filho sem a
+  // forma de pegada, aqui `fichas.contagens.lidos`, tem de continuar medida do mundo a pedir declaracao e causa.
+  const FICHA_A = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', emissor_bytes: 100, emissor_md5: 'aa',
+    fichas: { preflight: { caminho: 'scripts/p9-x.mjs', bytes: 100, md5: 'aa' }, candidata: { caminho: 'scripts/p9-y.mjs', bytes: 50, md5: 'bb' }, contagens: { lidos: 7 } } };
+  const FICHA_B = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', emissor_bytes: 140, emissor_md5: 'cc',
+    fichas: { preflight: { caminho: 'scripts/p9-x.mjs', bytes: 140, md5: 'cc' }, candidata: { caminho: 'scripts/p9-y.mjs', bytes: 50, md5: 'bb' }, contagens: { lidos: 9 } } };
+  const OP15 = { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null };
+  const p15 = compararPar(15, 'evidence/p15-r-xa.json', FICHA_A, 'evidence/p15-r-xb.json', FICHA_B, OP15, carimbos, selos);
+  const v15 = portoes({ pares: [p15], causa: null }, OP15);
+  const nome5 = 'portao_5_nenhuma_grandeza_diverge_sem_declaracao';
+  const nome7 = 'portao_7_a_causa_declarada_bate_ou_nao_ha_causa_declaravel';
+  ok('positivo_as_folhas_do_mapa_de_pegadas_nao_sao_grandezas', '4|1', p15.por_classe.pegada_do_emissor + '|' + p15.por_classe.grandeza_medida);
+  ok('positivo_o_mapa_de_pegadas_e_nomeado_na_lista_do_nove', 'p15=emissor_diverge:g1:p4(emissor_bytes+emissor_md5+fichas.preflight.bytes+fichas.preflight.md5)',
+    ((v15.find((p) => p.portao === NOME9) || {}).valor.lista || []).join('+'));
+  ok('negativo_a_folha_do_mundo_dentro_do_mesmo_mapa_chumba_o_cinco', 'p15/fichas.contagens.lidos',
+    ((v15.find((p) => p.portao === nome5) || {}).valor || []).join('+'));
+  ok('negativo_a_folha_do_mundo_dentro_do_mesmo_mapa_pede_causa_no_sete', 'p15/fichas.contagens.lidos',
+    ((((v15.find((p) => p.portao === nome7) || {}).valor) || {}).lista || []).join('+'));
   const v9zero = portoes({ pares: [p1], causa: null }, { sufixoA: 'xa', sufixoB: 'xb', toleradas: [], causa: null });
   ok('positivo_a_classe_de_zero_folhas_e_impressa_com_a_contagem', '0|0',
     (v9zero.find((p) => p.portao === NOME9) || {}).valor.pares_com_grandezas_divergentes + '|' + (v9zero.find((p) => p.portao === NOME9) || {}).valor.folhas_de_grandeza_no_total);

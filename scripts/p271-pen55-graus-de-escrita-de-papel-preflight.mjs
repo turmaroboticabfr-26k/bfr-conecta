@@ -17,6 +17,10 @@ const SUF = process.env.P271_SUF;
 if (!SUF) throw new Error('ABORTA: P271_SUF e obrigatorio, o registo nao se escreve por cima');
 if (!/^[a-z0-9]+$/.test(String(SUF))) throw new Error('ABORTA: P271_SUF fora da gramatica de sufixo: ' + String(SUF).slice(0, 24));
 const MODO = process.argv.includes('--reversao') ? 'reversao' : 'candidata';
+// um modo escrito errado nao pode cair no modo por omissao: na corrida de 02/12 passei «--modo reversao», a peca
+// correu a face candidata sem dizer nada e o registo saiu com nome de reversao. Os argumentos aceites sao dois.
+const ARG_FORA = process.argv.slice(2).filter((a) => a !== '--reversao');
+if (ARG_FORA.length > 0) throw new Error('ABORTA: argumento fora dos aceites (nada ou --reversao): ' + ARG_FORA.join(' '));
 const SELF = process.env.P271_SELFTESTE === '1';
 // `em` e `msd` sao os campos de carimbo e de duracao da corrida: o comparador versionado (p170) le os nomes da
 // fonte do produtor e aborta se a peca nao declara nenhum, porque um zero sem carimbo nao e distinguivel duma
@@ -103,6 +107,31 @@ const frases = (texto) => {
 };
 const foraDosLicitos = (texto) => frases(texto).filter((s) => !LICITOS.test(s));
 const verbosProibidos = (texto) => frases(texto).filter((s) => PROIBIDOS.test(s));
+// os nomes que a propria pagina declara escritos: leem-se das frases executaveis (o cortador ja tirou as
+// linhas de prosa da ficha), porque uma busca sobre o texto inteiro contaria a frase de comentario que a
+// documentacao da candidata nomeia sem a executar. O nome da coluna e o ultimo segmento do caminho
+// esquema-mesa-coluna, por isso as partes com ponto tem de ser consumidas antes de ele se capturar.
+const nomesComentadosDaPagina = (texto) => frases(texto)
+  .filter((s) => /^COMMENT ON COLUMN\b/i.test(s))
+  .map((s) => (s.match(/COMMENT ON COLUMN\s+(?:[\w"]+\.)*"?([A-Za-z_][\w"]*)"?\s+IS\b/i) || [])[1])
+  .filter(Boolean)
+  .map((n) => n.replace(/"/g, ''));
+// A régua dos comentarios tinha de ser por modo: a pagina escreve exactamente os comentarios das colunas
+// travadas, pelo que «ha pelo menos N colunas sem comentario» e verdadeira antes de aplicar e falsa depois
+// de a propria pagina a ter cumprido - nenhum positivo possivel no modo de saida. As duas faces: na de
+// entrada as travadas ainda nao tem comentario nenhum; na de saida os quatro tem e nenhuma coluna fora da
+// lista concedida ficou sem o seu (o que apanha coluna nova ou comentario destruido alem do declarado).
+const julgaComentariosDoModo = (modo, c) => {
+  const semCom = unicos(c.colunas.filter((x) => Number(x.bytes_de_comentario) === 0).map((x) => String(x.nome)));
+  const comCom = unicos(c.colunas.filter((x) => Number(x.bytes_de_comentario) > 0).map((x) => String(x.nome)));
+  const nomeados = unicos(c.nomComentados);
+  const travadas = unicos(c.travadas);
+  const concedidas = unicos(c.concedidas);
+  if (nomeados.join('|') !== travadas.join('|')) return false;
+  if (modo === 'candidata') return nomeados.every((n) => semCom.includes(n));
+  if (nomeados.some((n) => comCom.includes(n) === false)) return false;
+  return semCom.every((n) => concedidas.includes(n));
+};
 const ordemDosGraus = (texto) => {
   const re = /^\s*(REVOKE|GRANT)\b/gim;
   const vistos = [];
@@ -207,6 +236,23 @@ fx('a_janela_do_feixe_declara_quantas_vezes_a_agulha_aparece',
 fx('a_particao_das_nove_colunas_soma_e_nao_sobrepoe',
   unicos(TRAVADAS.concat(CONCEDIDAS)).length === TRAVADAS.length + CONCEDIDAS.length && TRAVADAS.length + CONCEDIDAS.length === 9,
   unicos(TRAVADAS.concat(CONCEDIDAS).concat(['role'])).length < TRAVADAS.length + CONCEDIDAS.length + 1);
+fx('o_portao_dos_comentarios_chumba_as_quatro_caras_falsas_e_bate_nos_dous_modos', (() => {
+  const COL = (n, b) => ({ nome: n, bytes_de_comentario: b });
+  const antes = [COL('id', 0), COL('email', 0), COL('role', 0), COL('created_at', 0), COL('full_name', 0),
+    COL('phone', 0), COL('birth_date', 0), COL('display_name_custom', 92), COL('photo_path', 121)];
+  const depois = antes.map((c) => (TRAVADAS.includes(c.nome) ? COL(c.nome, 100) : c));
+  const certas = [
+    ['candidata', antes, TRAVADAS.slice()],
+    ['reversao', depois, TRAVADAS.slice()],
+  ].every((c) => julgaComentariosDoModo(c[0], { colunas: c[1], travadas: TRAVADAS, concedidas: CONCEDIDAS, nomComentados: c[2] }));
+  const falsas = [
+    ['candidata', antes, ['id', 'email', 'role']],
+    ['candidata', antes, TRAVADAS.slice(0, 3).concat(['phone'])],
+    ['reversao', antes, TRAVADAS.slice()],
+    ['reversao', depois.concat([COL('notas', 0)]), TRAVADAS.slice()],
+  ].map((c) => julgaComentariosDoModo(c[0], { colunas: c[1], travadas: TRAVADAS, concedidas: CONCEDIDAS, nomComentados: c[2] }));
+  return certas && falsas.every((x) => x === false);
+})(), nomesComentadosDaPagina(AMOSTRA).join('|') === 'role' && nomesComentadosDaPagina('-- COMMENT ON COLUMN public.profiles.created_at IS ' + lit('prosa') + ';\n' + AMOSTRA).join('|') === 'role');
 
 // o selfteste e a cara dos leitores: corre sem banco e sem catalogo, por isso rebate antes das consultas.
 if (SELF) {
@@ -219,7 +265,7 @@ if (SELF) {
     msd: Date.now() - t0,
     emissor_bytes: aqui.length,
     emissor_md5: md5(aqui),
-    o_que_prova: 'que cada leitor da ficha (MEDIDA, NOMES, corte de frases por aspa, verbos licitos e proibidos, ordem dos graus, digesto e numero de ocorrencias da janela, contagem de escritas e de chamadas no feixe, particao das nove colunas) tem cara positiva e negativa na mesma corrida',
+    o_que_prova: 'que cada leitor da ficha (MEDIDA, NOMES, corte de frases por aspa, verbos licitos e proibidos, ordem dos graus, digesto e numero de ocorrencias da janela, contagem de escritas e de chamadas no feixe, particao das nove colunas, nomes dos comentarios lidos da frase executavel) e que o julgador de comentarios tem positivo nos dois modos e chumba as quatro caras falsas - tudo na mesma corrida',
     o_que_NAO_prova: 'nada sobre o catalogo vivo nem sobre o feixe: o selfteste nao corre consultas, e o portao que julga o banco e o modo esta na corrida de medida',
     fixtures,
     rota: rotaFx,
@@ -316,10 +362,13 @@ g('o_papel_que_escreve_nao_salta_o_rls_e_a_lista_de_saltadores_e_a_da_ficha',
   saltos.length === m.papeis_que_saltam_o_rls && unicos(saltos.map((s) => s.papel)).join(',') === n.saltadores.join(',') &&
   mesa[0].rls === true && mesa[0].forca === false && !saltos.some((s) => s.papel === PAPEL_DE_ESCRITA),
   { saltadores_medidos: unicos(saltos.map((s) => s.papel)), saltadores_da_ficha: n.saltadores, cifra_da_ficha: m.papeis_que_saltam_o_rls, rls: mesa[0].rls, forca: mesa[0].forca, papeis_consultados: 4 });
+const nomesComentadosNaPagina = nomesComentadosDaPagina(ler(FICHAS.candidata).texto);
+const semComentarioAgora = unicos(colunas.filter((c) => Number(c.bytes_de_comentario) === 0).map((c) => nomeDaColuna(c)));
+const comComentarioAgora = unicos(colunas.filter((c) => Number(c.bytes_de_comentario) > 0).map((c) => nomeDaColuna(c)));
 g('nenhuma_escrita_tentada_e_as_cifras_de_conta_batem',
   escritasTentadas === 0 && leituras >= 8 && Number(m.papeis_com_graus_na_mesa) === papeisNaMesa.length &&
-  enumVals[0].n >= 15 && colunas.filter((c) => c.bytes_de_comentario === 0).length >= TRAVADAS.length,
-  { leituras: leituras, escritas_tentadas: escritasTentadas, papeis_na_mesa_medidos: papeisNaMesa.length, graus_na_mesa: grausNaMesa.length, cifra_da_ficha: m.papeis_com_graus_na_mesa, valores_do_enum: enumVals[0].n });
+  enumVals[0].n >= 15 && julgaComentariosDoModo(MODO, { colunas, travadas: TRAVADAS, concedidas: CONCEDIDAS, nomComentados: nomesComentadosNaPagina }),
+  { leituras: leituras, escritas_tentadas: escritasTentadas, papeis_na_mesa_medidos: papeisNaMesa.length, graus_na_mesa: grausNaMesa.length, cifra_da_ficha: m.papeis_com_graus_na_mesa, valores_do_enum: enumVals[0].n, modo: MODO, colunas_sem_comentario: semComentarioAgora, colunas_com_comentario: comComentarioAgora, nomes_comentados_na_pagina: nomesComentadosNaPagina, colunas_travadas: unicos(TRAVADAS), colunas_concedidas: unicos(CONCEDIDAS) });
 g('nenhum_dado_pessoal_entra_no_registo',
   contaPessoal(JSON.stringify({ portoes: portoes.map((p) => ({ nome: p.nome, verde: p.verde })) })) === 0,
   { padroes_variados: PADROES_DE_PESSOAL.length });
@@ -364,7 +413,7 @@ const registo = {
   veredito,
   em: new Date().toISOString(),
   msd: Date.now() - t0,
-  o_que_prova: 'que o catalogo vivo de agora tem ' + colunas.length + ' colunas na mesa das contas com estes graus, que a particao travadas/concedidas as cobre sem se sobreporem e e a mesma da ficha, que as duas politicas de escrita existem por nome e nenhuma prende o valor do cargo, que a rota ' + ROTA + ' e SECURITY DEFINER com tres argumentos e executavel por ' + PAPEL_DE_ESCRITA + ', que as janelas do feixe citadas na ficha se leem la por digesto, e que as contas de escrita e de chamada do feixe saidas desta peca (' + escritasDoFeixe.length + ' e ' + chamadasDaRota.length + ') batem com as da ficha',
+  o_que_prova: 'que o catalogo vivo de agora tem ' + colunas.length + ' colunas na mesa das contas com estes graus, que a particao travadas/concedidas as cobre sem se sobreporem e e a mesma da ficha, que as duas politicas de escrita existem por nome e nenhuma prende o valor do cargo, que a rota ' + ROTA + ' e SECURITY DEFINER com tres argumentos e executavel por ' + PAPEL_DE_ESCRITA + ', que as janelas do feixe citadas na ficha se leem la por digesto, que as contas de escrita e de chamada do feixe saidas desta peca (' + escritasDoFeixe.length + ' e ' + chamadasDaRota.length + ') batem com as da ficha e que a cara dos comentarios das colunas e a do proprio modo: ' + (MODO === 'candidata' ? 'as ' + TRAVADAS.length + ' colunas travadas ainda nao tem comentario no catalogo e os ' + nomesComentadosNaPagina.length + ' nomes que a pagina de reversao declara se leem das frases executaveis dela' : 'as ' + TRAVADAS.length + ' colunas travadas ja tem comentario no catalogo, as unicas ' + semComentarioAgora.length + ' ainda sem comentario pertencem as ' + CONCEDIDAS.length + ' concedidas e os ' + nomesComentadosNaPagina.length + ' nomes comentados na pagina a baterem com as travadas'),
   o_que_NAO_prova: 'que a candidata nao quebra nada que nao esteja nos quatro sitios de escrita lidos do feixe - outras paginas, extensoes ou chamadas feitas fora do bundle nao sao varridas aqui; que o fluxo do porteiro continue a funcionar depois de aplicada: isso so se mede com a sucessora publicada a chamar a rota',
   o_que_este_verde_nao_autoriza: 'aplicar a candidata, publicar feixe, mintar contas, rodar rotacao ou enviar nada - a pagina de DDL so corre com o OK literal do dono nomeando o caminho dela',
   emissor_bytes: ler(FICHAS.preflight).bytes,

@@ -1,0 +1,209 @@
+{
+  "programa": "scripts/p275-quatro-ddl-aplica.mjs",
+  "peca": "PEN-52",
+  "modo": "aplicacao",
+  "emissor_bytes": 30463,
+  "emissor_md5": "7bc555cf5e43d7d46245e488c8d92317",
+  "em": "2026-12-02T05:10:12.091Z",
+  "ok_literal_usado": "aplicar PEN-52",
+  "frase_certificada": "aplicar PEN-52",
+  "frase_do_outro_modo_nao_autoriza": "reverter PEN-52",
+  "ok_origem": "folha de 02/12 respondida com «ok para todos»; as frases por objeto sao as declaradas em PECAS",
+  "ficheiros": {
+    "candidata": {
+      "caminho": "scripts/p267-pen52-estado-da-concessao-ddl-candidata.sql",
+      "bytes": 6854,
+      "md5": "c241ff3c7e6bc5f090b7af29531292d1"
+    },
+    "reversao": {
+      "caminho": "scripts/p267-pen52-estado-da-concessao-ddl-reversao.sql",
+      "bytes": 3533,
+      "md5": "a78a12384174eb82121dd59037e2bc24"
+    }
+  },
+  "varredura": {
+    "candidata": {
+      "drop_table": 0,
+      "truncate": 0,
+      "insert_into": 0,
+      "delete_from": 0,
+      "update_fora_de_funcao": 1,
+      "drop_schema_ou_database": 0,
+      "drop_function": 0,
+      "create_function": 0,
+      "create_or_replace_function": 3,
+      "alter_table": 3,
+      "create_index": 1,
+      "drop_index": 1,
+      "drop_constraint": 0,
+      "drop_column": 0,
+      "drop_policy": 0,
+      "create_policy": 0,
+      "grant": 0,
+      "revoke": 0,
+      "grant_execute": 0,
+      "revoke_execute": 0,
+      "comment": 1,
+      "notify": 1,
+      "set_local": 2,
+      "begin": 1,
+      "commit": 1,
+      "credencial": 0
+    },
+    "reversao": {
+      "drop_table": 0,
+      "truncate": 0,
+      "insert_into": 0,
+      "delete_from": 0,
+      "update_fora_de_funcao": 0,
+      "drop_schema_ou_database": 0,
+      "drop_function": 0,
+      "create_function": 0,
+      "create_or_replace_function": 3,
+      "alter_table": 3,
+      "create_index": 1,
+      "drop_index": 1,
+      "drop_constraint": 2,
+      "drop_column": 1,
+      "drop_policy": 0,
+      "create_policy": 0,
+      "grant": 0,
+      "revoke": 0,
+      "grant_execute": 0,
+      "revoke_execute": 0,
+      "comment": 0,
+      "notify": 1,
+      "set_local": 2,
+      "begin": 1,
+      "commit": 1,
+      "credencial": 0
+    },
+    "trabalho_exigido": {
+      "candidata": {
+        "create_or_replace_function": 3,
+        "alter_table": 3,
+        "create_index": 1,
+        "drop_index": 1,
+        "drop_constraint": 0,
+        "drop_column": 0,
+        "grant": 0,
+        "revoke": 0,
+        "comment": 1,
+        "notify": 1,
+        "update_fora_de_funcao": 1
+      },
+      "reversao": {
+        "create_or_replace_function": 3,
+        "alter_table": 3,
+        "create_index": 1,
+        "drop_index": 1,
+        "drop_constraint": 2,
+        "drop_column": 1,
+        "grant": 0,
+        "revoke": 0,
+        "comment": 0,
+        "notify": 1,
+        "update_fora_de_funcao": 0
+      }
+    },
+    "zeros_universais": [
+      "drop_table",
+      "truncate",
+      "insert_into",
+      "delete_from",
+      "drop_schema_ou_database",
+      "drop_function",
+      "create_function",
+      "drop_policy",
+      "create_policy",
+      "grant_execute",
+      "revoke_execute",
+      "credencial"
+    ]
+  },
+  "preflight_antes": {
+    "modo": "candidata",
+    "veredito": "P267_PEN52_PREFLIGHT_CANDIDATA 11/0 portoes=11 fixtures=15 leitura=8 escrita=0 registo=evidence/p267-pen52-preflight-candidata-a20261202t051012z.json",
+    "portoes": 11,
+    "nao_verdes": 0,
+    "vermelhos_lidos": [],
+    "verde": true,
+    "registo": "evidence/p267-pen52-preflight-candidata-a20261202t051012z.json",
+    "tempo_esgotado": false,
+    "fichas": {
+      "candidata": {
+        "bytes": 6854,
+        "md5": "c241ff3c7e6bc5f090b7af29531292d1"
+      },
+      "reversao": {
+        "bytes": 3533,
+        "md5": "a78a12384174eb82121dd59037e2bc24"
+      }
+    }
+  },
+  "baselines_antes": {
+    "schools": 6,
+    "students": 848,
+    "classes": 27,
+    "profiles": 11,
+    "staff_schools": 2,
+    "bfr_municipal_access_grants": 0
+  },
+  "baselines_depois": {
+    "schools": 6,
+    "students": 848,
+    "classes": 27,
+    "profiles": 11,
+    "staff_schools": 2,
+    "bfr_municipal_access_grants": 0
+  },
+  "preflight_depois": {
+    "modo": "reversao",
+    "veredito": "P267_PEN52_PREFLIGHT_VERMELHO_2_REVERSAO registo=evidence/p267-pen52-preflight-reversao-a20261202t051012z.json",
+    "portoes": null,
+    "nao_verdes": 2,
+    "vermelhos_lidos": [
+      "as_nove_cifras_da_ficha_sao_o_catalogo_vivo_campo_a_campo",
+      "os_dois_check_sao_acrescentados_por_nome_e_os_seis_vivos_ao_ficam_tocados"
+    ],
+    "verde": false,
+    "registo": "evidence/p267-pen52-preflight-reversao-a20261202t051012z.json",
+    "fichas": {
+      "candidata": {
+        "bytes": 6854,
+        "md5": "c241ff3c7e6bc5f090b7af29531292d1"
+      },
+      "reversao": {
+        "bytes": 3533,
+        "md5": "a78a12384174eb82121dd59037e2bc24"
+      }
+    }
+  },
+  "fichas_batem_depois": true,
+  "gates": [
+    {
+      "id": "preflight_antes_verde",
+      "ok": true
+    },
+    {
+      "id": "fichas_do_preflight_batem_com_o_disco_nas_duas_voltas",
+      "ok": true
+    },
+    {
+      "id": "preflight_depois_verde",
+      "ok": false
+    },
+    {
+      "id": "baselines_iguais",
+      "ok": true
+    }
+  ],
+  "tempo_ms": 24080,
+  "escreveu_banco": true,
+  "erro_de_escrita": null,
+  "erro_de_runtime": null,
+  "veredito": "P275_DDL_APLICADA_COM_CONFERENCIA_VERMELHA PEN-52",
+  "o_que_prova": "Com a frase literal do modo: os dois ficheiros SQL estao integros (bytes/md5 contra as fichas do preflight fresco, nas duas voltas), o censo de statements por classe e o declarado na tabela TRABALHO para esta peca e este lado, a varredura nao encontrou nenhuma classe dos zeros universais, o preflight fresco no modo candidata passou antes da escrita, o preflight fresco no modo reversao passou depois, e as contagens de baseline (seis mesas, incluindo a das concessoes) ficaram identicas.",
+  "o_que_NAO_prova": "Nao prova o efeito em RLS nem em sessoes reais (nenhuma sessao de utilizador correu); nao prova o feixe publicado (app/index.html) — a troca da chamada direta pela rota e da candidata de publicacao; nao executa nem autoriza a reversao, a publicacao, o push, o mint ou a rotacao — cada um tem a sua frase propria.",
+  "node_exit_esperado": 1
+}

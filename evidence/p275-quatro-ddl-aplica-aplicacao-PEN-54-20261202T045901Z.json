@@ -1,0 +1,202 @@
+{
+  "programa": "scripts/p275-quatro-ddl-aplica.mjs",
+  "peca": "PEN-54",
+  "modo": "aplicacao",
+  "emissor_bytes": 27953,
+  "emissor_md5": "c735ee356e06af07c3daf4daf2664bab",
+  "em": "2026-12-02T04:59:01.884Z",
+  "ok_literal_usado": "aplicar PEN-54",
+  "frase_certificada": "aplicar PEN-54",
+  "frase_do_outro_modo_nao_autoriza": "reverter PEN-54",
+  "ok_origem": "folha de 02/12 respondida com «ok para todos»; as frases por objeto sao as declaradas em PECAS",
+  "ficheiros": {
+    "candidata": {
+      "caminho": "scripts/p274-pen54-graus-de-anon-ddl-candidata.sql",
+      "bytes": 5244,
+      "md5": "e45dd97feaf4cfb9fa7ca3b72bf73425"
+    },
+    "reversao": {
+      "caminho": "scripts/p274-pen54-graus-de-anon-ddl-reversao.sql",
+      "bytes": 1619,
+      "md5": "3a7d57fdc2599b7d3a1af3e7a4cee38c"
+    }
+  },
+  "varredura": {
+    "candidata": {
+      "drop_table": 0,
+      "truncate": 0,
+      "insert_into": 0,
+      "delete_from": 0,
+      "update_fora_de_funcao": 0,
+      "drop_schema_ou_database": 0,
+      "drop_function": 0,
+      "create_function": 0,
+      "create_or_replace_function": 0,
+      "alter_table": 0,
+      "create_index": 0,
+      "drop_index": 0,
+      "drop_constraint": 0,
+      "drop_column": 0,
+      "drop_policy": 0,
+      "create_policy": 0,
+      "grant": 0,
+      "revoke": 1,
+      "grant_execute": 0,
+      "revoke_execute": 0,
+      "comment": 0,
+      "notify": 1,
+      "set_local": 2,
+      "begin": 1,
+      "commit": 1,
+      "credencial": 0
+    },
+    "reversao": {
+      "drop_table": 0,
+      "truncate": 0,
+      "insert_into": 0,
+      "delete_from": 0,
+      "update_fora_de_funcao": 0,
+      "drop_schema_ou_database": 0,
+      "drop_function": 0,
+      "create_function": 0,
+      "create_or_replace_function": 0,
+      "alter_table": 0,
+      "create_index": 0,
+      "drop_index": 0,
+      "drop_constraint": 0,
+      "drop_column": 0,
+      "drop_policy": 0,
+      "create_policy": 0,
+      "grant": 1,
+      "revoke": 0,
+      "grant_execute": 0,
+      "revoke_execute": 0,
+      "comment": 0,
+      "notify": 1,
+      "set_local": 2,
+      "begin": 1,
+      "commit": 1,
+      "credencial": 0
+    },
+    "trabalho_exigido": {
+      "candidata": {
+        "create_or_replace_function": 0,
+        "alter_table": 0,
+        "create_index": 0,
+        "drop_index": 0,
+        "drop_constraint": 0,
+        "drop_column": 0,
+        "grant": 0,
+        "revoke": 1,
+        "comment": 0,
+        "notify": 1,
+        "update_fora_de_funcao": 0
+      },
+      "reversao": {
+        "create_or_replace_function": 0,
+        "alter_table": 0,
+        "create_index": 0,
+        "drop_index": 0,
+        "drop_constraint": 0,
+        "drop_column": 0,
+        "grant": 1,
+        "revoke": 0,
+        "comment": 0,
+        "notify": 1,
+        "update_fora_de_funcao": 0
+      }
+    },
+    "zeros_universais": [
+      "drop_table",
+      "truncate",
+      "insert_into",
+      "delete_from",
+      "drop_schema_ou_database",
+      "drop_function",
+      "create_function",
+      "drop_policy",
+      "create_policy",
+      "grant_execute",
+      "revoke_execute",
+      "credencial"
+    ]
+  },
+  "preflight_antes": {
+    "modo": "candidata",
+    "veredito": "P274_PREFLIGHT_CANDIDATA 11/0 · leituras=6 escritas=0 · fixtures=7/0",
+    "portoes": 11,
+    "verde": true,
+    "registo": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p274-pen54-preflight-candidata-a20261202t045901z.json",
+    "tempo_esgotado": false,
+    "fichas": {
+      "candidata": {
+        "bytes": 5244,
+        "md5": "e45dd97feaf4cfb9fa7ca3b72bf73425"
+      },
+      "reversao": {
+        "bytes": 1619,
+        "md5": "3a7d57fdc2599b7d3a1af3e7a4cee38c"
+      }
+    }
+  },
+  "baselines_antes": {
+    "schools": 6,
+    "students": 848,
+    "classes": 27,
+    "profiles": 11,
+    "staff_schools": 2,
+    "bfr_municipal_access_grants": 0
+  },
+  "baselines_depois": {
+    "schools": 6,
+    "students": 848,
+    "classes": 27,
+    "profiles": 11,
+    "staff_schools": 2,
+    "bfr_municipal_access_grants": 0
+  },
+  "preflight_depois": {
+    "modo": "reversao",
+    "veredito": "P274_PREFLIGHT_REVERSAO 11/0 · leituras=6 escritas=0 · fixtures=7/0",
+    "portoes": 11,
+    "verde": true,
+    "registo": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p274-pen54-preflight-reversao-a20261202t045901z.json",
+    "fichas": {
+      "candidata": {
+        "bytes": 5244,
+        "md5": "e45dd97feaf4cfb9fa7ca3b72bf73425"
+      },
+      "reversao": {
+        "bytes": 1619,
+        "md5": "3a7d57fdc2599b7d3a1af3e7a4cee38c"
+      }
+    }
+  },
+  "fichas_batem_depois": true,
+  "gates": [
+    {
+      "id": "preflight_antes_verde",
+      "ok": true
+    },
+    {
+      "id": "fichas_do_preflight_batem_com_o_disco_nas_duas_voltas",
+      "ok": true
+    },
+    {
+      "id": "preflight_depois_verde",
+      "ok": true
+    },
+    {
+      "id": "baselines_iguais",
+      "ok": true
+    }
+  ],
+  "tempo_ms": 18915,
+  "escreveu_banco": true,
+  "erro_de_escrita": null,
+  "erro_de_runtime": null,
+  "veredito": "P275_DDL_APLICADA_E_CONFERIDA PEN-54",
+  "o_que_prova": "Com a frase literal do modo: os dois ficheiros SQL estao integros (bytes/md5 contra as fichas do preflight fresco, nas duas voltas), o censo de statements por classe e o declarado na tabela TRABALHO para esta peca e este lado, a varredura nao encontrou nenhuma classe dos zeros universais, o preflight fresco no modo candidata passou antes da escrita, o preflight fresco no modo reversao passou depois, e as contagens de baseline (seis mesas, incluindo a das concessoes) ficaram identicas.",
+  "o_que_NAO_prova": "Nao prova o efeito em RLS nem em sessoes reais (nenhuma sessao de utilizador correu); nao prova o feixe publicado (app/index.html) — a troca da chamada direta pela rota e da candidata de publicacao; nao executa nem autoriza a reversao, a publicacao, o push, o mint ou a rotacao — cada um tem a sua frase propria.",
+  "node_exit_esperado": 0
+}

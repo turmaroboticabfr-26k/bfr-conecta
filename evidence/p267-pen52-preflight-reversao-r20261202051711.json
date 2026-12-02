@@ -1,0 +1,499 @@
+{
+  "em": "2026-12-02T05:17:21.323Z",
+  "instrumento": "scripts/p267-pen52-estado-da-concessao-preflight.mjs",
+  "emissor_bytes": 36320,
+  "emissor_md5": "999bf044a024f009e9f3eeb3db7f06af",
+  "modo": "reversao",
+  "sufixo": "r20261202051711",
+  "host_prefixo": "https://",
+  "escrita_no_banco": "nenhuma",
+  "chamadas_de_escrita": 0,
+  "consultas_de_leitura": 8,
+  "ficheiros": {
+    "candidata": "6854/c241ff3c7e6bc5f090b7af29531292d1",
+    "reversao": "3533/a78a12384174eb82121dd59037e2bc24",
+    "preflight": "36320/999bf044a024f009e9f3eeb3db7f06af"
+  },
+  "catalogo_vivo": {
+    "colunas": [
+      "granted_at",
+      "granted_by",
+      "id",
+      "municipal_role",
+      "municipality_id",
+      "profile_id",
+      "revoked_at",
+      "revoked_by",
+      "status"
+    ],
+    "restricoes": [
+      "bfr_municipal_access_grants_estado_coerente",
+      "bfr_municipal_access_grants_granted_by_fkey",
+      "bfr_municipal_access_grants_municipal_role_check",
+      "bfr_municipal_access_grants_municipality_id_fkey",
+      "bfr_municipal_access_grants_pkey",
+      "bfr_municipal_access_grants_profile_id_fkey",
+      "bfr_municipal_access_grants_revoked_by_fkey",
+      "bfr_municipal_access_grants_status_check"
+    ],
+    "definicoes_de_restricao": [
+      "bfr_municipal_access_grants_estado_coerente :: CHECK (((status = 'revogado'::text) = (revoked_at IS NOT NULL)))",
+      "bfr_municipal_access_grants_granted_by_fkey :: FOREIGN KEY (granted_by) REFERENCES profiles(id)",
+      "bfr_municipal_access_grants_municipal_role_check :: CHECK ((municipal_role = ANY (ARRAY['secretario_municipal'::text, 'secretario_adjunto'::text, 'gestor_autorizado'::text, 'equipe_administrativa'::text])))",
+      "bfr_municipal_access_grants_municipality_id_fkey :: FOREIGN KEY (municipality_id) REFERENCES bfr_municipalities(id) ON DELETE CASCADE",
+      "bfr_municipal_access_grants_pkey :: PRIMARY KEY (id)",
+      "bfr_municipal_access_grants_profile_id_fkey :: FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE",
+      "bfr_municipal_access_grants_revoked_by_fkey :: FOREIGN KEY (revoked_by) REFERENCES profiles(id)",
+      "bfr_municipal_access_grants_status_check :: CHECK ((status = ANY (ARRAY['ativo'::text, 'suspenso'::text, 'revogado'::text])))"
+    ],
+    "indices": [
+      "bfr_municipal_access_grants_pkey",
+      "bfr_municipal_grants_one_active_per_profile"
+    ],
+    "indice_de_unicidade": "CREATE UNIQUE INDEX bfr_municipal_grants_one_active_per_profile ON public.bfr_municipal_access_grants USING btree (profile_id, municipality_id) WHERE (status = 'ativo'::text)",
+    "gatilhos": [],
+    "funcoes_leitoras": [
+      {
+        "nome": "bfr_has_municipal_grant",
+        "bytes": 459,
+        "digesto": "51a1c24645490a94972325139dba330f"
+      },
+      {
+        "nome": "bfr_municipal_municipalities",
+        "bytes": 320,
+        "digesto": "f3e50bc47a46f628d5e43d165391768b"
+      },
+      {
+        "nome": "bfr_municipal_scope_diagnostico",
+        "bytes": 979,
+        "digesto": "7280983f9a1c268ac121620716f4b5fd"
+      }
+    ]
+  },
+  "ficha": {
+    "medida": {
+      "colunas_da_mesa": 8,
+      "restricoes_da_mesa": 6,
+      "indices_da_mesa": 2,
+      "gatilhos_da_mesa": 0,
+      "linhas_da_mesa": 0,
+      "linhas_revogadas": 0,
+      "funcoes_que_leem_a_coluna": 3,
+      "politicas_que_leem_a_coluna": 0,
+      "vistas_que_leem_a_coluna": 0
+    },
+    "nomes": {
+      "funcoes": [
+        "bfr_has_municipal_grant",
+        "bfr_municipal_municipalities",
+        "bfr_municipal_scope_diagnostico"
+      ],
+      "indices": [
+        "bfr_municipal_access_grants_pkey",
+        "bfr_municipal_grants_one_active_per_profile"
+      ]
+    }
+  },
+  "mundo": {
+    "linhas": 0,
+    "revogadas": 0,
+    "nao_ativos": 0,
+    "politicas_leitoras": 0,
+    "vistas_leitoras": 0
+  },
+  "portoes": 11,
+  "portoes_lidos": [
+    {
+      "nome": "o_nome_da_candidata_fica_na_familia_do_portao_e_nomeia_a_pen",
+      "verde": true,
+      "detalhe": {
+        "nome": "scripts/p267-pen52-estado-da-concessao-ddl-candidata.sql",
+        "bytes": 6854,
+        "md5": "c241ff3c7e6bc5f090b7af29531292d1",
+        "familia": "^p\\d+(?:-[a-z0-9]+)*-ddl-candidata\\.sql$",
+        "id": "pen52"
+      }
+    },
+    {
+      "nome": "as_cifras_da_ficha_mais_o_delta_declarado_sao_o_catalogo_vivo_por_modo",
+      "verde": true,
+      "detalhe": {
+        "modo": "reversao",
+        "ficha": {
+          "colunas_da_mesa": 8,
+          "restricoes_da_mesa": 6,
+          "indices_da_mesa": 2,
+          "gatilhos_da_mesa": 0,
+          "linhas_da_mesa": 0,
+          "linhas_revogadas": 0,
+          "funcoes_que_leem_a_coluna": 3,
+          "politicas_que_leem_a_coluna": 0,
+          "vistas_que_leem_a_coluna": 0
+        },
+        "esperado_no_modo": {
+          "colunas_da_mesa": 9,
+          "restricoes_da_mesa": 8,
+          "indices_da_mesa": 2,
+          "gatilhos_da_mesa": 0,
+          "linhas_da_mesa": 0,
+          "linhas_revogadas": 0,
+          "funcoes_que_leem_a_coluna": 3,
+          "politicas_que_leem_a_coluna": 0,
+          "vistas_que_leem_a_coluna": 0
+        },
+        "vivo": {
+          "colunas_da_mesa": 9,
+          "restricoes_da_mesa": 8,
+          "indices_da_mesa": 2,
+          "gatilhos_da_mesa": 0,
+          "linhas_da_mesa": 0,
+          "linhas_revogadas": 0,
+          "funcoes_que_leem_a_coluna": 3,
+          "politicas_que_leem_a_coluna": 0,
+          "vistas_que_leem_a_coluna": 0
+        },
+        "desvios": [],
+        "delta_contado_na_pagina": {
+          "colunas_da_mesa": 1,
+          "restricoes_da_mesa": 2
+        }
+      }
+    },
+    {
+      "nome": "os_nomes_de_funcoes_e_indices_da_ficha_sao_os_do_catalogo_por_conjunto",
+      "verde": true,
+      "detalhe": {
+        "ficha_funcoes": [
+          "bfr_has_municipal_grant",
+          "bfr_municipal_municipalities",
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "vivo_funcoes": [
+          "bfr_has_municipal_grant",
+          "bfr_municipal_municipalities",
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "ficha_indices": [
+          "bfr_municipal_access_grants_pkey",
+          "bfr_municipal_grants_one_active_per_profile"
+        ],
+        "vivo_indices": [
+          "bfr_municipal_access_grants_pkey",
+          "bfr_municipal_grants_one_active_per_profile"
+        ],
+        "pegada_das_funcoes": [
+          "bfr_has_municipal_grant=459/51a1c246",
+          "bfr_municipal_municipalities=320/f3e50bc4",
+          "bfr_municipal_scope_diagnostico=979/7280983f"
+        ]
+      }
+    },
+    {
+      "nome": "a_coluna_de_estado_nao_existe_hoje_e_a_candidata_acrescenta_uma_sola",
+      "verde": true,
+      "detalhe": {
+        "coluna_no_catalogo": "status nula=NO default='ativo'::text",
+        "colunas_lidas": [
+          "granted_at",
+          "granted_by",
+          "id",
+          "municipal_role",
+          "municipality_id",
+          "profile_id",
+          "revoked_at",
+          "revoked_by",
+          "status"
+        ],
+        "frases_add_column": [
+          "ALTER TABLE public.bfr_municipal_access_grants ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'ativo'"
+        ]
+      }
+    },
+    {
+      "nome": "os_dois_check_sao_acrescentados_por_nome_e_nenhuma_restricao_viva_alheira_fica_tocada_por_modo",
+      "verde": true,
+      "detalhe": {
+        "modo": "reversao",
+        "restricoes_vivas": [
+          "bfr_municipal_access_grants_estado_coerente",
+          "bfr_municipal_access_grants_granted_by_fkey",
+          "bfr_municipal_access_grants_municipal_role_check",
+          "bfr_municipal_access_grants_municipality_id_fkey",
+          "bfr_municipal_access_grants_pkey",
+          "bfr_municipal_access_grants_profile_id_fkey",
+          "bfr_municipal_access_grants_revoked_by_fkey",
+          "bfr_municipal_access_grants_status_check"
+        ],
+        "definicoes_vivas": [
+          "bfr_municipal_access_grants_estado_coerente :: CHECK (((status = 'revogado'::text) = (revoked_at IS NOT NULL)))",
+          "bfr_municipal_access_grants_granted_by_fkey :: FOREIGN KEY (granted_by) REFERENCES profiles(id)",
+          "bfr_municipal_access_grants_municipal_role_check :: CHECK ((municipal_role = ANY (ARRAY['secretario_municipal'::text, 'secretario_adjunto'::text, 'gestor_autorizado'::text, 'equipe_administrativa'::text])))",
+          "bfr_municipal_access_grants_municipality_id_fkey :: FOREIGN KEY (municipality_id) REFERENCES bfr_municipalities(id) ON DELETE CASCADE",
+          "bfr_municipal_access_grants_pkey :: PRIMARY KEY (id)",
+          "bfr_municipal_access_grants_profile_id_fkey :: FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE",
+          "bfr_municipal_access_grants_revoked_by_fkey :: FOREIGN KEY (revoked_by) REFERENCES profiles(id)",
+          "bfr_municipal_access_grants_status_check :: CHECK ((status = ANY (ARRAY['ativo'::text, 'suspenso'::text, 'revogado'::text])))"
+        ],
+        "frases_add_constraint": [
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAINT bfr_municipal_access_grants_status_check CHECK (status IN ('ativo', 'suspenso', 'revogado'))",
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAINT bfr_municipal_access_grants_estado_coerente CHECK ((status = 'revogado') = (revoked_at IS NOT NULL))"
+        ],
+        "nomes_declarados_na_pagina": [
+          "bfr_municipal_access_grants_status_check",
+          "bfr_municipal_access_grants_estado_coerente"
+        ],
+        "frases_que_nomeiam_uma_restricao_viva": [
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAINT bfr_municipal_access_grants_status_check CHECK (status IN ('ativo', 'suspenso', 'revogado'))",
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAINT bfr_municipal_access_grants_estado_coerente CHECK ((status = 'revogado') = (revoked_at IS NOT NULL))"
+        ]
+      }
+    },
+    {
+      "nome": "o_indice_unico_troca_so_de_predicado_e_a_reversao_repoe_o_de_ontem",
+      "verde": true,
+      "detalhe": {
+        "indice_vivo": "CREATE UNIQUE INDEX bfr_municipal_grants_one_active_per_profile ON public.bfr_municipal_access_grants USING btree (profile_id, municipality_id) WHERE (status = 'ativo'::text)",
+        "indices_lidos": [
+          "bfr_municipal_access_grants_pkey",
+          "bfr_municipal_grants_one_active_per_profile"
+        ],
+        "frase_na_candidata": [
+          "CREATE UNIQUE INDEX bfr_municipal_grants_one_active_per_profile ON public.bfr_municipal_access_grants USING btree (profile_id, municipality_id) WHERE (status = 'ativo')"
+        ]
+      }
+    },
+    {
+      "nome": "as_tres_funcoes_reescritas_sao_as_tres_leitoras_e_a_reversao_repoe_o_texto_vivo",
+      "verde": true,
+      "detalhe": {
+        "fichas_reescrevem": [
+          "bfr_has_municipal_grant",
+          "bfr_municipal_municipalities",
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "catalogo_le": [
+          "bfr_has_municipal_grant",
+          "bfr_municipal_municipalities",
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "modo": "reversao",
+        "corpos": [
+          {
+            "nome": "bfr_has_municipal_grant",
+            "candidata_len": 227,
+            "reversao_len": 204,
+            "vivo_len": 227,
+            "igual_vivo_reversao": false,
+            "igual_vivo_candidata": true
+          },
+          {
+            "nome": "bfr_municipal_municipalities",
+            "candidata_len": 137,
+            "reversao_len": 116,
+            "vivo_len": 137,
+            "igual_vivo_reversao": false,
+            "igual_vivo_candidata": true
+          },
+          {
+            "nome": "bfr_municipal_scope_diagnostico",
+            "candidata_len": 524,
+            "reversao_len": 503,
+            "vivo_len": 524,
+            "igual_vivo_reversao": false,
+            "igual_vivo_candidata": true
+          }
+        ]
+      }
+    },
+    {
+      "nome": "um_solo_backfill_na_mesa_com_filtro_e_nenhum_verbo_destrutivo_na_pagina",
+      "verde": true,
+      "detalhe": {
+        "frases_update": [
+          "UPDATE public.bfr_municipal_access_grants SET status = 'revogado' WHERE revoked_at IS NOT NULL AND status = 'ativo'"
+        ],
+        "backfill_conforme_o_predicado": true,
+        "verbos_proibidos_da_candidata": [],
+        "verbos_proibidos_da_reversao": [],
+        "fora_dos_licitos": {
+          "candidata": [],
+          "reversao": []
+        },
+        "frases_da_candidata": [
+          "BEGIN",
+          "SET LOCAL statement_timeout = '120s'",
+          "SET LOCAL lock_timeout = '10s'",
+          "ALTER TABLE public.bfr_municipal_access_grants ADD COLUMN IF",
+          "UPDATE public.bfr_municipal_access_grants SET status = 'revo",
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAIN",
+          "ALTER TABLE public.bfr_municipal_access_grants ADD CONSTRAIN",
+          "DROP INDEX IF EXISTS public.bfr_municipal_grants_one_active_",
+          "CREATE UNIQUE INDEX bfr_municipal_grants_one_active_per_prof",
+          "CREATE OR REPLACE FUNCTION public.bfr_has_municipal_grant(p_",
+          "CREATE OR REPLACE FUNCTION public.bfr_municipal_municipaliti",
+          "CREATE OR REPLACE FUNCTION public.bfr_municipal_scope_diagno",
+          "COMMENT ON COLUMN public.bfr_municipal_access_grants.status ",
+          "NOTIFY pgrst, 'reload schema'",
+          "COMMIT"
+        ]
+      }
+    },
+    {
+      "nome": "o_custo_de_aplicar_agora_e_medido_e_zero_em_tres_eixos",
+      "verde": true,
+      "detalhe": {
+        "linhas_da_mesa": 0,
+        "linhas_revogadas": 0,
+        "coluna_de_estado_no_catalogo": true,
+        "linhas_com_estado_nao_ativo": 0,
+        "politicas_leitoras": 0,
+        "vistas_leitoras": 0,
+        "natureza": "medido no instante: zero linhas a backfillar e zero politicas a reescrever; com dados, o mesmo pre-voo dira o contrario e a pagina deixa de ser segura sem nova leitura"
+      }
+    },
+    {
+      "nome": "os_graus_vivos_das_tres_funcoes_nao_tem_anon_e_as_duas_paginas_nao_dao_nem_tiram_grau",
+      "verde": true,
+      "detalhe": {
+        "graus": [
+          {
+            "nome": "bfr_has_municipal_grant",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "nome": "bfr_municipal_municipalities",
+            "graus": "{postgres=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "nome": "bfr_municipal_scope_diagnostico",
+            "graus": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          }
+        ],
+        "frases_de_grau": [],
+        "nomes_com_a_palavra_grant": [
+          "bfr_municipal_access_grants",
+          "bfr_municipal_grants_one_active_per_profile",
+          "bfr_municipal_access_grants_estado_coerente",
+          "bfr_municipal_access_grants_granted_by_fkey",
+          "bfr_municipal_access_grants_municipal_role_check",
+          "bfr_municipal_access_grants_municipality_id_fkey",
+          "bfr_municipal_access_grants_pkey",
+          "bfr_municipal_access_grants_profile_id_fkey",
+          "bfr_municipal_access_grants_revoked_by_fkey",
+          "bfr_municipal_access_grants_status_check"
+        ]
+      }
+    },
+    {
+      "nome": "nenhuma_escrita_tentada_e_nenhum_dado_pessoal_em_tres_fichas",
+      "verde": true,
+      "detalhe": {
+        "consultas_de_leitura": 8,
+        "chamadas_de_escrita": 0,
+        "por_documento": {
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0
+        },
+        "padroes_contados": 4
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "medida_le_os_dois_pares_e_recusa_valor_que_nao_e_inteiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "nomes_le_as_duas_listas_por_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_gramatica_da_pen52_aceita_alter_update_e_drop_index",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "os_verbos_proibidos_veem_grant_e_delete_e_recusam_so_a_reversao_dos_dois_check",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cortador_nao_corte_no_ponto_e_virgula_de_aspa_nem_de_tag",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cortador_rebenta_alto_na_aspa_par",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_corpo_vivo_se_recorta_entre_as_tags_de_dolar",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_corpo_da_pagina_le_a_funcao_nomeada_e_devolve_nulo_se_nao_esta",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_lista_de_funcoes_e_a_reescrita_e_nao_a_mencao_em_comentario",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_backfill_de_um_solo_update_na_mesa_com_o_filtro_exigido_e_recusado_o_que_nao_filtra",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_de_leitura_passa_um_select_e_recusa_um_alter",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_email_e_nao_num_nome_de_mesa",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "ler_rebate_alto_so_com_a_ficha_ausente",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_custo_zero_le_um_numero_com_a_coluna_e_o_null_nomeado_sem_a_coluna",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "as_cifras_batem_com_a_ficha_antes_e_com_a_ficha_mais_o_delta_depois",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "os_dois_check_tem_positivo_antes_de_existirem_e_depois_de_acrescentados",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_grau_ve_a_palavra_anon_como_entrada_e_o_nome_da_mesa_nao_e_grau",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "que as nove cifras da linha MEDIDA, acrescidas do delta que a propria pagina declara nos dois modos, batem com o catalogo vivo deste instante e que as duas listas da linha NOMES batem por conjunto, campo a campo; que a mesa nao tem hoje coluna de estado e a candidata lhe acrescenta exatamente uma, chamada status, NOT NULL com default ativo; que a pagina acrescenta dois CHECK pelos nomes que ela mesma declara e nao toca em restricao viva alheia (no modo de entrada os dois nomes ainda nao estao no catalogo, no de saida estao la com definicao CHECK); que o indice unico de (profile_id, municipality_id) troca so de predicado; que as tres funcoes reescritas sao exatamente as tres que hoje leem revoked_at, que nenhum politica e nenhuma vista a leem, e que a reversao repoe, texto por texto, os corpos que vivem no banco; que ha um so UPDATE, na mesa, filtrado por revoked_at is not null e status = ativo; que nenhum verbo destrutivo sai das duas paginas e que os graus vivos das tres funcoes nao tem anon.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar (a premissa e desta corrida); que a coluna seja escrita por alguem - o painel que a escreve e a PEN-53 e continua por publicar; que a revogacao feche sessoes abertas, que e linha propria do ledger; o que o dono pretende criar amanha; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P267_PEN52_PREFLIGHT_REVERSAO 11/0"
+}

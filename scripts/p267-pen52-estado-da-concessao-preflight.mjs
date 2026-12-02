@@ -196,7 +196,64 @@ fx('o_custo_zero_le_um_numero_com_a_coluna_e_o_null_nomeado_sem_a_coluna',
   custoZero(true, { total: 0, revogadas: 0, nao_ativos: 3 }) === false && custoZero(false, { total: 0, revogadas: 2, nao_ativos: null }) === false &&
     custoZero(false, { total: 0, revogadas: 0, nao_ativos: 0 }) === false);
 
-// `anon` e uma entrada de acl, nao uma letra dum nome: a mesa chama-se bfr_municipal_access_grants e o indice
+// As duas clausulas de catalogo leem-se por modo, a face dos portoes 1 e 4 do p267 nesta pagina: o positivo da
+// igualdade das cifras e o estado ANTES de aplicar, o do modo de saida e a ficha mais o delta que a propria
+// pagina declara. Contado nas frases dela, nao lembrado — se a pagina passasse a declarar tres constraints, o
+// esperado passa a ser outro e a conferencia do dia seguinte dira o contrario.
+const deltaDeclarado = (campo, frasesDaPagina) =>
+  campo === 'colunas_da_mesa' ? frasesDaPagina.filter((s) => /ADD COLUMN\b/i.test(s)).length
+    : campo === 'restricoes_da_mesa' ? frasesDaPagina.filter((s) => /ADD CONSTRAINT\b/i.test(s)).length : 0;
+const julgaCifrasDoModo = (modo, ficha, vivo, frasesDaPagina) => {
+  const esperado = {}; const desvios = [];
+  for (const k of Object.keys(ficha)) {
+    if (!(k in vivo)) { desvios.push(k + ':sem_par'); continue; }
+    esperado[k] = Number(ficha[k]) + (modo === 'reversao' ? deltaDeclarado(k, frasesDaPagina) : 0);
+    if (Number(vivo[k]) !== esperado[k]) desvios.push(k + ' ficha=' + ficha[k] + ' esperado=' + esperado[k] + ' vivo=' + vivo[k]);
+  }
+  for (const k of Object.keys(vivo)) if (!(k in ficha)) desvios.push(k + ':sem_par');
+  return { esperado, desvios };
+};
+// A mencao que o portao julga e a da frase executavel, nao a do texto inteiro: a linha NOMES da pagina cita o
+// indice da chave primaria, que partilha o prefixo do nome duma restricao viva, e uma busca sobre a pagina toda
+// contava essa prosa como se a pagina tocasse a restricao: as frases leem-se do texto limpo pelo cortador da peca.
+const julgaChecksDaPagina = (modo, c) => {
+  if (c.declara.length !== 2 || new Set(c.declara).size !== 2) return false;
+  if (c.add.length !== 2) return false;
+  if (c.declara.some((n) => c.add.some((s) => /ADD CONSTRAINT\b/i.test(s) && s.includes(n)) === false)) return false;
+  if (c.exec.some((s) => c.vivas.some((n) => c.declara.includes(n) === false && s.includes(n))) === true) return false;
+  const vivasDeclaradas = c.declara.filter((n) => c.vivas.includes(n));
+  if (modo === 'candidata') return vivasDeclaradas.length === 0;
+  if (vivasDeclaradas.length !== 2) return false;
+  return c.declara.every((n) => /^CHECK\b/i.test(String(c.defs[n] || '')));
+};
+const CHECK_A = MESA + '_status_check';
+const CHECK_B = MESA + '_estado_coerente';
+const FRASES_AMOSTRA = ['ALTER TABLE public.' + MESA + ' ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT ' + ASPA + 'ativo' + ASPA,
+  'ALTER TABLE public.' + MESA + ' ADD CONSTRAINT ' + CHECK_A + ' CHECK (status IN (3))',
+  'ALTER TABLE public.' + MESA + ' ADD CONSTRAINT ' + CHECK_B + ' CHECK (x)'];
+const ADD_AMOSTRA = FRASES_AMOSTRA.slice(1);
+const FICH_AMOSTRA = { colunas_da_mesa: 8, restricoes_da_mesa: 6, indices_da_mesa: 2 };
+fx('as_cifras_batem_com_a_ficha_antes_e_com_a_ficha_mais_o_delta_depois',
+  julgaCifrasDoModo('candidata', FICH_AMOSTRA, { colunas_da_mesa: 8, restricoes_da_mesa: 6, indices_da_mesa: 2 }, FRASES_AMOSTRA).desvios.length === 0 &&
+    julgaCifrasDoModo('reversao', FICH_AMOSTRA, { colunas_da_mesa: 9, restricoes_da_mesa: 8, indices_da_mesa: 2 }, FRASES_AMOSTRA).desvios.length === 0,
+  julgaCifrasDoModo('candidata', FICH_AMOSTRA, { colunas_da_mesa: 9, restricoes_da_mesa: 8, indices_da_mesa: 2 }, FRASES_AMOSTRA).desvios.length === 2 &&
+    julgaCifrasDoModo('reversao', FICH_AMOSTRA, { colunas_da_mesa: 8, restricoes_da_mesa: 6, indices_da_mesa: 2 }, FRASES_AMOSTRA).desvios.length === 2 &&
+    julgaCifrasDoModo('reversao', FICH_AMOSTRA, { colunas_da_mesa: 10, restricoes_da_mesa: 8, indices_da_mesa: 2 }, FRASES_AMOSTRA).desvios.length === 1 &&
+    julgaCifrasDoModo('candidata', FICH_AMOSTRA, { colunas_da_mesa: 8, restricoes_da_mesa: 6 }, FRASES_AMOSTRA).desvios.length === 1);
+fx('os_dois_check_tem_positivo_antes_de_existirem_e_depois_de_acrescentados',
+  julgaChecksDaPagina('candidata', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey'], defs: {} }) === true &&
+    julgaChecksDaPagina('reversao', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey', CHECK_A, CHECK_B],
+      defs: { [CHECK_A]: 'CHECK ((status = ANY (ARRAY[]))', [CHECK_B]: 'CHECK ((x = 1))' } }) === true,
+  julgaChecksDaPagina('candidata', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey', CHECK_A, CHECK_B], defs: {} }) === false &&
+    julgaChecksDaPagina('reversao', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey'], defs: {} }) === false &&
+    julgaChecksDaPagina('reversao', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [CHECK_A, CHECK_B], defs: { [CHECK_A]: 'CHECK ((a = 1))', [CHECK_B]: 'PRIMARY KEY (id)' } }) === false &&
+    julgaChecksDaPagina('candidata', { declara: [CHECK_A], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey'], defs: {} }) === false &&
+    julgaChecksDaPagina('candidata', { declara: [CHECK_A, CHECK_B], add: FRASES_AMOSTRA, exec: FRASES_AMOSTRA, vivas: [MESA + '_pkey'], defs: {} }) === false &&
+    julgaChecksDaPagina('candidata', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA.concat(['ALTER TABLE public.' + MESA + ' DROP CONSTRAINT ' + MESA + '_pkey;']), vivas: [MESA + '_pkey'], defs: {} }) === false &&
+    julgaChecksDaPagina('reversao', { declara: [CHECK_A, CHECK_B], add: ADD_AMOSTRA, exec: FRASES_AMOSTRA.concat(['DROP INDEX public.' + MESA + '_pkey;']), vivas: [MESA + '_pkey', CHECK_A, CHECK_B],
+      defs: { [CHECK_A]: 'CHECK ((a = 1))', [CHECK_B]: 'CHECK ((b = 2))' } }) === false);
+
+// anon e uma entrada de acl, nao uma letra dum nome: a mesa chama-se bfr_municipal_access_grants e o indice
 // bfr_municipal_grants_one_active_per_profile, logo uma regex sem fronteira contava os proprios nomes como grau.
 const tem_anon = (acl) => /(^|[{,])anon\s*=/i.test(String(acl));
 const frasesDeGrau = (textos) => textos.flatMap((t) => frases(t)).filter((s) => /^(GRANT|REVOKE)\b/i.test(s));
@@ -266,10 +323,10 @@ g('o_nome_da_candidata_fica_na_familia_do_portao_e_nomeia_a_pen',
   { nome: FICHAS.candidata.slice(REPO.length + 1), bytes: cand.bytes, md5: cand.md5, familia: '^p\\d+(?:-[a-z0-9]+)*-ddl-candidata\\.sql$', id: 'pen52' });
 
 const med = medidaDaFicha(cand.texto);
-const divergentes = Object.keys(med).filter((k) => !(k in lidos)).concat(Object.keys(lidos).filter((k) => !(k in med))).map((k) => k + ':sem_par');
-for (const k of Object.keys(med)) if (k in lidos && lidos[k] !== med[k]) divergentes.push(k + ' ficha=' + med[k] + ' vivo=' + lidos[k]);
-g('as_nove_cifras_da_ficha_sao_o_catalogo_vivo_campo_a_campo', Object.keys(med).length === Object.keys(lidos).length && divergentes.length === 0,
-  { ficha: med, vivo: lidos, divergentes: divergentes });
+const cifras = julgaCifrasDoModo(MODO, med, lidos, frases(cand.texto));
+g('as_cifras_da_ficha_mais_o_delta_declarado_sao_o_catalogo_vivo_por_modo', Object.keys(med).length === Object.keys(lidos).length && cifras.desvios.length === 0,
+  { modo: MODO, ficha: med, esperado_no_modo: cifras.esperado, vivo: lidos, desvios: cifras.desvios,
+    delta_contado_na_pagina: { colunas_da_mesa: deltaDeclarado('colunas_da_mesa', frases(cand.texto)), restricoes_da_mesa: deltaDeclarado('restricoes_da_mesa', frases(cand.texto)) } });
 const nm = nomesDaFicha(cand.texto);
 g('os_nomes_de_funcoes_e_indices_da_ficha_sao_os_do_catalogo_por_conjunto',
   unicos(nm.funcoes).join(',') === nomesDasFuncoes.join(',') && unicos(nm.indices).join(',') === nomesDosIndices.join(','),
@@ -284,14 +341,16 @@ g('a_coluna_de_estado_nao_existe_hoje_e_a_candidata_acrescenta_uma_sola',
   { coluna_no_catalogo: colunaViva ? colunaViva.nome + ' nula=' + colunaViva.nula + ' default=' + colunaViva.default : '<ausente>',
     colunas_lidas: nomesDasColunas, frases_add_column: frases(cand.texto).filter((s) => /ADD COLUMN/i.test(s)) });
 
-const checkDaFicha = ['bfr_municipal_access_grants_status_check', 'bfr_municipal_access_grants_estado_coerente'];
-g('os_dois_check_sao_acrescentados_por_nome_e_os_seis_vivos_ao_ficam_tocados',
-  checkDaFicha.every((n) => frases(cand.texto).some((s) => /ADD CONSTRAINT\b/i.test(s) && s.includes(n))) &&
-    checkDaFicha.every((n) => nomesDasRestricoes.indexOf(n) === -1) &&
-    frases(cand.texto).filter((s) => /ADD CONSTRAINT\b/i.test(s)).length === 2 &&
-    nomesDasRestricoes.every((n) => frases(cand.texto).some((s) => s.includes(n)) === false),
-  { restricoes_vivas: nomesDasRestricoes, definicoes_vivas: restricoesVivas.map((r) => String(r.nome) + ' :: ' + String(r.definicao)),
-    frases_add_constraint: frases(cand.texto).filter((s) => /ADD CONSTRAINT\b/i.test(s)) });
+const frasesExecutaveis = frases(semComentarios(cand.texto));
+const addDaPagina = frasesExecutaveis.filter((s) => /ADD CONSTRAINT\b/i.test(s));
+const declaraDaPagina = addDaPagina.map((s) => (s.match(/ADD CONSTRAINT\s+([a-z0-9_]+)/i) || [])[1]).filter(Boolean);
+const defsVivas = {};
+for (const r of restricoesVivas) defsVivas[String(r.nome)] = String(r.definicao);
+g('os_dois_check_sao_acrescentados_por_nome_e_nenhuma_restricao_viva_alheira_fica_tocada_por_modo',
+  julgaChecksDaPagina(MODO, { declara: declaraDaPagina, add: addDaPagina, exec: frasesExecutaveis, vivas: nomesDasRestricoes, defs: defsVivas }),
+  { modo: MODO, restricoes_vivas: nomesDasRestricoes, definicoes_vivas: Object.keys(defsVivas).map((n) => n + ' :: ' + defsVivas[n]),
+    frases_add_constraint: addDaPagina, nomes_declarados_na_pagina: declaraDaPagina,
+    frases_que_nomeiam_uma_restricao_viva: frasesExecutaveis.filter((s) => nomesDasRestricoes.some((n) => s.includes(n))) });
 
 const defDoIndice = (indicesVivos.find((r) => String(r.nome) === NOME_DO_INDICE) || {}).definicao || '';
 g('o_indice_unico_troca_so_de_predicado_e_a_reversao_repoe_o_de_ontem',
@@ -355,7 +414,7 @@ const saida = {
   mundo: { linhas: Number(contagem[0].total), revogadas: Number(contagem[0].revogadas), nao_ativos: Number(contagem[0].nao_ativos),
     politicas_leitoras: Number(politicasLeitoras[0].n), vistas_leitoras: Number(vistasLeitoras[0].n) },
   portoes: portoes.length, portoes_lidos: portoes, vermelhos, fixtures,
-  o_que_prova: 'que as nove cifras da linha MEDIDA e as duas listas da linha NOMES sao o catalogo vivo deste instante, conferidos campo a campo e por conjunto; que a mesa nao tem hoje coluna de estado e a candidata lhe acrescenta exatamente uma, chamada status, NOT NULL com default ativo; que os dois CHECK da candidata acrescentam os dois nomes que hoje nao existem e nao tocam nos seis que existem; que o indice unico de (profile_id, municipality_id) troca so de predicado; que as tres funcoes reescritas sao exatamente as tres que hoje leem revoked_at, que nenhum politica e nenhuma vista a leem, e que a reversao repoe, texto por texto, os corpos que vivem no banco; que ha um so UPDATE, na mesa, filtrado por revoked_at is not null e status = ativo; que nenhum verbo destrutivo sai das duas paginas e que os graus vivos das tres funcoes nao tem anon.',
+  o_que_prova: 'que as nove cifras da linha MEDIDA, acrescidas do delta que a propria pagina declara nos dois modos, batem com o catalogo vivo deste instante e que as duas listas da linha NOMES batem por conjunto, campo a campo; que a mesa nao tem hoje coluna de estado e a candidata lhe acrescenta exatamente uma, chamada status, NOT NULL com default ativo; que a pagina acrescenta dois CHECK pelos nomes que ela mesma declara e nao toca em restricao viva alheia (no modo de entrada os dois nomes ainda nao estao no catalogo, no de saida estao la com definicao CHECK); que o indice unico de (profile_id, municipality_id) troca so de predicado; que as tres funcoes reescritas sao exatamente as tres que hoje leem revoked_at, que nenhum politica e nenhuma vista a leem, e que a reversao repoe, texto por texto, os corpos que vivem no banco; que ha um so UPDATE, na mesa, filtrado por revoked_at is not null e status = ativo; que nenhum verbo destrutivo sai das duas paginas e que os graus vivos das tres funcoes nao tem anon.',
   o_que_NAO_prova: 'que o banco esteja assim no instante de aplicar (a premissa e desta corrida); que a coluna seja escrita por alguem - o painel que a escreve e a PEN-53 e continua por publicar; que a revogacao feche sessoes abertas, que e linha propria do ledger; o que o dono pretende criar amanha; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P267_PEN52_PREFLIGHT_' + MODO.toUpperCase() + ' ' + portoes.length + '/0' : 'P267_PEN52_PREFLIGHT_VERMELHO_' + vermelhos.length + '_' + MODO.toUpperCase(),

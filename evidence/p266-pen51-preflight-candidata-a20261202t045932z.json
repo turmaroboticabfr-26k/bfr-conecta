@@ -1,0 +1,289 @@
+{
+  "em": "2026-12-02T04:59:39.952Z",
+  "instrumento": "scripts/p266-pen51-fim-do-bypass-de-papel-preflight.mjs",
+  "emissor_bytes": 25030,
+  "emissor_md5": "3ff59b0175dde08eb6a72bb2ea6793d5",
+  "modo": "candidata",
+  "sufixo": "a20261202t045932z",
+  "host_prefixo": "https://",
+  "escrita_no_banco": "nenhuma",
+  "chamadas_de_escrita": 0,
+  "consultas_de_leitura": 6,
+  "ficheiros": {
+    "candidata": "4245/a24d785063ed67bed4081de7fdbcca5f",
+    "reversao": "1972/86913a55e93a2b2d2f1a7b3e4561a94e",
+    "preflight": "25030/3ff59b0175dde08eb6a72bb2ea6793d5",
+    "procedencia": "4047/3151e2f0f31349d2f6d5e1a3a1a09363"
+  },
+  "catalogo_vivo": {
+    "politicas_que_usam_o_predicado": 4,
+    "nomes_das_politicas": [
+      "bfr_municipal_audit_read",
+      "bfr_municipal_audit_write",
+      "bfr_municipal_grants_self_read",
+      "bfr_school_key_map_read"
+    ],
+    "funcoes_que_chamam_o_predicado": 1,
+    "nomes_das_funcoes": [
+      "bfr_municipal_scope_diagnostico"
+    ],
+    "bytes_da_definicao": 721,
+    "md5_da_definicao": "c0010a623c52523b632aa6d2ea5820cc",
+    "graus_vivos": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}"
+  },
+  "ficha": {
+    "medida": {
+      "politicas_que_usam_o_predicado": 4,
+      "funcoes_que_chamam_o_predicado": 1,
+      "perfis_com_o_papel_do_ramo": 0,
+      "concessoes_vivas": 0,
+      "linhas_de_auditoria": 0
+    },
+    "nomes": {
+      "politicas": [
+        "bfr_municipal_grants_self_read",
+        "bfr_municipal_audit_read",
+        "bfr_municipal_audit_write",
+        "bfr_school_key_map_read"
+      ],
+      "funcoes": [
+        "bfr_municipal_scope_diagnostico"
+      ]
+    }
+  },
+  "mundo": {
+    "perfis_com_o_papel": 0,
+    "concessoes_vivas": 0,
+    "linhas_de_auditoria": 0
+  },
+  "portoes": 10,
+  "portoes_lidos": [
+    {
+      "nome": "a_ficha_da_candidata_fica_na_familia_do_portao_e_nomeia_a_pen",
+      "verde": true,
+      "detalhe": {
+        "nome": "scripts/p266-pen51-fim-do-bypass-de-papel-ddl-candidata.sql",
+        "bytes": 4245,
+        "md5": "a24d785063ed67bed4081de7fdbcca5f",
+        "familia": "^p\\d+(?:-[a-z0-9]+)*-ddl-candidata\\.sql$",
+        "id": "pen51"
+      }
+    },
+    {
+      "nome": "a_procedencia_resolve_no_disco_com_a_pegada_do_produtor",
+      "verde": true,
+      "detalhe": {
+        "registo": "evidence/p265-preflight-impacto-do-bypass-sm137b.json",
+        "emissor_declarado": "15135/86117a37",
+        "emissor_no_disco": "15135/86117a37",
+        "perfis_no_registo": 11,
+        "entrariam_so_pelo_papel_no_registo": 0
+      }
+    },
+    {
+      "nome": "as_cifras_da_ficha_sao_o_catalogo_vivo_campo_a_campo",
+      "verde": true,
+      "detalhe": {
+        "ficha": {
+          "politicas_que_usam_o_predicado": 4,
+          "funcoes_que_chamam_o_predicado": 1,
+          "perfis_com_o_papel_do_ramo": 0,
+          "concessoes_vivas": 0,
+          "linhas_de_auditoria": 0
+        },
+        "vivo": {
+          "politicas_que_usam_o_predicado": 4,
+          "funcoes_que_chamam_o_predicado": 1,
+          "perfis_com_o_papel_do_ramo": 0,
+          "concessoes_vivas": 0,
+          "linhas_de_auditoria": 0
+        },
+        "divergentes": []
+      }
+    },
+    {
+      "nome": "os_nomes_da_ficha_sao_os_do_catalogo_por_conjunto_e_nao_por_contagem",
+      "verde": true,
+      "detalhe": {
+        "ficha_politicas": [
+          "bfr_municipal_audit_read",
+          "bfr_municipal_audit_write",
+          "bfr_municipal_grants_self_read",
+          "bfr_school_key_map_read"
+        ],
+        "vivo_politicas": [
+          "bfr_municipal_audit_read",
+          "bfr_municipal_audit_write",
+          "bfr_municipal_grants_self_read",
+          "bfr_school_key_map_read"
+        ],
+        "ficha_funcoes": [
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "vivo_funcoes": [
+          "bfr_municipal_scope_diagnostico"
+        ],
+        "mesas_das_politicas": [
+          "bfr_municipal_audit::bfr_municipal_audit_read",
+          "bfr_municipal_audit::bfr_municipal_audit_write",
+          "bfr_municipal_access_grants::bfr_municipal_grants_self_read",
+          "bfr_school_key_map::bfr_school_key_map_read"
+        ]
+      }
+    },
+    {
+      "nome": "a_reversao_repoe_o_corpo_que_vive_no_banco_por_texto_normalizado",
+      "verde": true,
+      "detalhe": {
+        "reversao_bytes": 1972,
+        "reversao_md5": "86913a55e93a2b2d2f1a7b3e4561a94e",
+        "corpo_da_reversao": "SELECT public.bfr_has_municipal_grant(NULL) -- Retro-compatibilidade medida: o cargo `education_supervisor` já tinha políticas de rede inteira -- em `schools` e `supervision_requests`; retirá-las em silêncio deixaria de funcionar o que hoje -- funciona (contra §11.1/§11.6). Com a concessão nova, passa a ser possível ser municipal SEM -- ser supervisor do enum. OR COALESCE((SELECT true FROM public.profiles WHERE id = auth.uid() AND role = 'education_supervisor'::account_role), false);",
+        "corpo_vivo": "SELECT public.bfr_has_municipal_grant(NULL) -- Retro-compatibilidade medida: o cargo `education_supervisor` já tinha políticas de rede inteira -- em `schools` e `supervision_requests`; retirá-las em silêncio deixaria de funcionar o que hoje -- funciona (contra §11.1/§11.6). Com a concessão nova, passa a ser possível ser municipal SEM -- ser supervisor do enum. OR COALESCE((SELECT true FROM public.profiles WHERE id = auth.uid() AND role = 'education_supervisor'::account_role), false);",
+        "bytes_da_definicao_viva": 721,
+        "md5_da_definicao_viva": "c0010a623c52523b632aa6d2ea5820cc",
+        "bytes_no_corpo_vivo": 496
+      }
+    },
+    {
+      "nome": "a_candidata_reescreve_um_solo_nome_sem_perna_de_cargo_e_sem_graus",
+      "verde": true,
+      "detalhe": {
+        "funcoes_na_candidata": [
+          "bfr_is_municipal_authority"
+        ],
+        "frases_fora_da_candidata": [],
+        "verbos_proibidos_da_candidata": [],
+        "verbos_proibidos_da_reversao": [],
+        "corpo_da_candidata": "SELECT public.bfr_has_municipal_grant(NULL);",
+        "cabecalho_lido": "() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS"
+      }
+    },
+    {
+      "nome": "o_estado_vivo_e_o_do_modo_pedido",
+      "verde": true,
+      "detalhe": {
+        "modo": "candidata",
+        "definer": true,
+        "volatilidade": "s",
+        "corpo_vivo_tem_perna_de_cargo": true
+      }
+    },
+    {
+      "nome": "os_graus_vivos_da_funcao_nao_tem_anon_e_a_candidata_nao_lhes_mexe",
+      "verde": true,
+      "detalhe": {
+        "graus_lidos": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres}",
+        "frases_de_grau_na_candidata": []
+      }
+    },
+    {
+      "nome": "nenhum_perfil_vivo_entraria_so_pelo_papel_e_nada_tem_concessao_a_preservar",
+      "verde": true,
+      "detalhe": {
+        "perfis_com_o_papel": 0,
+        "concessoes_vivas": 0,
+        "concessoes_linhas": 0,
+        "auditoria_linhas": 0,
+        "procedencia_entrariam_so_pelo_papel": 0,
+        "natureza": "medido no instante: nao prova que o dono nao crie amanha um perfil deste papel - e por isso que a ordem segura e aplicar antes do mint"
+      }
+    },
+    {
+      "nome": "nenhuma_escrita_tentada_e_nenhum_dado_pessoal_em_quatro_fichas",
+      "verde": true,
+      "detalhe": {
+        "consultas_de_leitura": 6,
+        "chamadas_de_escrita": 0,
+        "por_documento": {
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0,
+          "procedencia": 0
+        },
+        "padroes_contados": 4
+      }
+    }
+  ],
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "medida_le_dois_pares_e_recusa_valor_que_nao_e_inteiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "medida_rebenta_alto_sem_a_linha",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "nomes_le_as_duas_listas_por_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "corpo_da_pagina_separa_cabecalho_de_corpo",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_perna_do_cargo_se_detectada_na_reversao_e_ausente_na_candidata",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "fora_dos_licitos_ve_um_vacuum_e_nao_um_comment",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cortador_nao_corte_num_ponto_e_virgula_de_aspa_nem_de_tag_de_dolar",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cortador_rebenta_alto_na_aspa_par_e_na_tag_nao_fechada",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "verbos_proibidos_ve_um_grau_novo_e_nao_a_reescrita",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "funcoes_da_pagina_sao_as_reescritas_por_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_da_gramatica_recusa_nome_com_ponto_e_virgula",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_de_leitura_passa_um_select_e_recusa_um_update",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_email_e_nao_num_nome_de_ficha",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "ler_rebate_alto_so_com_a_ficha_ausente",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "que as cinco cifras da linha MEDIDA e os nomes das duas listas da linha NOMES (as policies e a funcao, ambos os conjuntos impressos em portoes_lidos) sao o catalogo vivo deste instante, conferidos campo a campo e por conjunto de nomes; que a reversao repoe, texto por texto, o corpo que hoje vive no banco; que a candidata reescreve um so nome, sem perna de cargo, sem graus e sem verbos proibidos; que o proacl vivo nao tem anon e a candidata nao o toca; que nenhum perfil existente perde a entrada porque nenhum existente entra por essa perna, logo o custo de preservacao do paragrafo 14 e medido em zero; que nenhuma escrita sai desta peca.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar (a premissa e desta corrida); que a aba desapareca no navegador - essa e a porta da publicacao; que o papel deixe de existir noutros modulos; o que o dono pretende criar amanha, e por isso que a ordem segura e DDL antes do mint; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P266_PEN51_PREFLIGHT_CANDIDATA 10/0"
+}

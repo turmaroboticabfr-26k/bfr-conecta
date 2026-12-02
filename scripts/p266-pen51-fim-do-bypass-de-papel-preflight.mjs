@@ -106,6 +106,17 @@ const PROIBIDOS = /\b(GRANT|REVOKE|ALTER TABLE|CREATE TABLE|DROP |INSERT INTO|UP
 const verbosProibidos = (texto) => frases(texto).filter((s) => PROIBIDOS.test(s));
 const funcoesDaPagina = (texto) => [...new Set([...semComentarios(texto).matchAll(/CREATE OR REPLACE FUNCTION (?:public\.)?([a-z0-9_]+)/gi)].map((m) => m[1].toLowerCase()))].sort();
 const temPernaDeCargo = (texto) => /\brole\s*=/.test(String(texto));
+// O eixo do corpo da reversao julga-se por modo: a igualdade com o banco so tem positivo ANTES de aplicar, e
+// depois de aplicada a candidata o par do corpo vivo passa a ser o corpo da candidata. Os dois ramos tem caso
+// positivo, provado no --selfteste; uma clausula unica sobre os dois estados nao teria como bater.
+const julgaCorpoDaReversao = (modo, c) => {
+  const rev = normal(c.rev === null || c.rev === undefined ? '' : c.rev);
+  const cand = normal(c.cand === null || c.cand === undefined ? '' : c.cand);
+  const vivo = normal(c.vivo === null || c.vivo === undefined ? '' : c.vivo);
+  if (rev.length === 0 || vivo.length === 0 || temPernaDeCargo(rev) !== true) return false;
+  if (modo === 'candidata') return rev === vivo;
+  return cand.length > 0 && cand === vivo && rev !== cand && temPernaDeCargo(vivo) === false;
+};
 const PADROES_DE_PESSOAL = [
   /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/,
   /\b\d{11}\b/,
@@ -144,6 +155,13 @@ fx('corpo_da_pagina_separa_cabecalho_de_corpo', (() => { const c = corpoDaPagina
 fx('a_perna_do_cargo_se_detectada_na_reversao_e_ausente_na_candidata',
   temPernaDeCargo("AND role = " + lit('education_supervisor') + "::account_role") === true,
   temPernaDeCargo('SELECT public.bfr_has_municipal_grant(NULL);') === false);
+fx('a_clausula_do_corpo_da_reversao_tem_positivo_nos_dois_modos_e_recusa_o_estado_errado',
+  julgaCorpoDaReversao('candidata', { rev: 'A OR role = x', cand: 'B', vivo: 'A OR role = x' }) === true &&
+    julgaCorpoDaReversao('reversao', { rev: 'A OR role = x', cand: 'B', vivo: 'B' }) === true,
+  julgaCorpoDaReversao('candidata', { rev: 'A OR role = x', cand: 'B', vivo: 'B' }) === false &&
+    julgaCorpoDaReversao('reversao', { rev: 'A OR role = x', cand: 'B', vivo: 'A OR role = x' }) === false &&
+    julgaCorpoDaReversao('reversao', { rev: 'A OR role = x', cand: 'A OR role = x', vivo: 'A OR role = x' }) === false &&
+    julgaCorpoDaReversao('candidata', { rev: 'SELECT 1;', cand: 'B', vivo: 'SELECT 1;' }) === false);
 fx('fora_dos_licitos_ve_um_vacuum_e_nao_um_comment', foraDosLicitos('VACUUM public.t;').length === 1,
   foraDosLicitos('COMMENT ON FUNCTION public.f() IS ' + lit('PEN-51: texto com ponto; dentro') + ';').length === 0);
 fx('o_cortador_nao_corte_num_ponto_e_virgula_de_aspa_nem_de_tag_de_dolar',
@@ -241,17 +259,24 @@ g('os_nomes_da_ficha_sao_os_do_catalogo_por_conjunto_e_nao_por_contagem',
   { ficha_politicas: unicos(nm.politicas), vivo_politicas: nomesVivosDasPoliticas, ficha_funcoes: unicos(nm.funcoes), vivo_funcoes: nomesVivosDasFuncoes,
     mesas_das_politicas: politicasVivas.map((r) => String(r.mesa) + '::' + String(r.nome)) });
 
-// --- 4 a reversao repoe o texto vivo, por corpo normalizado e nao por memoria ---
+// --- 4 a reversao repoe o corpo que o modo pede, por texto normalizado e nao por memoria ---
+// Uma clausula por eixo, a face do portao 4 do p267 nesta familia. Antes de aplicar o banco tem o corpo antigo,
+// e prova-se que a reversao e esse corpo. Depois de aplicada a candidata, o corpo vivo e o da candidata: a
+// reversao tem de se distinguir dele e continuar a trazer a perna que a candidata retirou. Exigir ali a
+// igualdade com o vivo (o que esta ficha fazia) nao tem positivo nenhum e chumba uma aplicacao legitima.
 const corpoRev = corpoDaPagina(rev.texto, FUNCAO);
 const vivoSemCabecalho = normal(defViva.slice(defViva.indexOf('$function$') + 10, defViva.lastIndexOf('$function$')));
-g('a_reversao_repoe_o_corpo_que_vive_no_banco_por_texto_normalizado',
-  corpoRev !== null && corpoRev.corpo.length > 40 && normal(corpoRev.corpo) === normal(vivoSemCabecalho) && temPernaDeCargo(corpoRev.corpo) === true,
-  { reversao_bytes: rev.bytes, reversao_md5: rev.md5, corpo_da_reversao: corpoRev ? corpoRev.corpo : '<sem>', corpo_vivo: vivoSemCabecalho,
+const corpoCand = corpoDaPagina(cand.texto, FUNCAO);
+const chamaAConcessao = /bfr_has_municipal_grant\(/.test(corpoCand ? corpoCand.corpo : '');
+g('a_reversao_repoe_o_corpo_do_modo_pedido',
+  corpoRev !== null && corpoRev.corpo.length > 40 &&
+    julgaCorpoDaReversao(MODO, { rev: corpoRev.corpo, cand: corpoCand ? corpoCand.corpo : null, vivo: vivoSemCabecalho }) === true,
+  { modo: MODO, eixo_julgado: MODO === 'candidata' ? 'reversao == corpo vivo' : 'candidata == corpo vivo e reversao != candidata',
+    reversao_bytes: rev.bytes, reversao_md5: rev.md5, corpo_da_reversao: corpoRev ? corpoRev.corpo : '<sem>',
+    corpo_da_candidata: corpoCand ? corpoCand.corpo : '<sem>', corpo_vivo: vivoSemCabecalho,
     bytes_da_definicao_viva: Buffer.byteLength(defViva), md5_da_definicao_viva: md5(Buffer.from(defViva)), bytes_no_corpo_vivo: Buffer.byteLength(vivoSemCabecalho) });
 
 // --- 5 a candidata e a reescrita de um so nome, sem perna de cargo e sem graus novos ---
-const corpoCand = corpoDaPagina(cand.texto, FUNCAO);
-const chamaAConcessao = /bfr_has_municipal_grant\(/.test(corpoCand ? corpoCand.corpo : '');
 g('a_candidata_reescreve_um_solo_nome_sem_perna_de_cargo_e_sem_graus',
   corpoCand !== null && funcoesDaPagina(cand.texto).join(',') === FUNCAO && foraDosLicitos(cand.texto).length === 0 && verbosProibidos(cand.texto).length === 0 &&
     verbosProibidos(rev.texto).length === 0 && foraDosLicitos(rev.texto).length === 0 && temPernaDeCargo(corpoCand.corpo) === false && chamaAConcessao === true,
@@ -296,7 +321,7 @@ const saida = {
   ficha: { medida: med, nomes: nm },
   mundo: { perfis_com_o_papel: lidos.perfis_com_o_papel_do_ramo, concessoes_vivas: lidos.concessoes_vivas, linhas_de_auditoria: lidos.linhas_de_auditoria },
   portoes: portoes.length, portoes_lidos: portoes, vermelhos, fixtures,
-  o_que_prova: 'que as cinco cifras da linha MEDIDA e os nomes das duas listas da linha NOMES (as policies e a funcao, ambos os conjuntos impressos em portoes_lidos) sao o catalogo vivo deste instante, conferidos campo a campo e por conjunto de nomes; que a reversao repoe, texto por texto, o corpo que hoje vive no banco; que a candidata reescreve um so nome, sem perna de cargo, sem graus e sem verbos proibidos; que o proacl vivo nao tem anon e a candidata nao o toca; que nenhum perfil existente perde a entrada porque nenhum existente entra por essa perna, logo o custo de preservacao do paragrafo 14 e medido em zero; que nenhuma escrita sai desta peca.',
+  o_que_prova: 'que as cinco cifras da linha MEDIDA e os nomes das duas listas da linha NOMES (as policies e a funcao, ambos os conjuntos impressos em portoes_lidos) sao o catalogo vivo deste instante, conferidos campo a campo e por conjunto de nomes; que a reversao repoe, texto por texto, o corpo que o modo pede (o que hoje vive no banco antes de aplicar; o da candidata, com a perna de cargo de volta, depois de aplicada); que a candidata reescreve um so nome, sem perna de cargo, sem graus e sem verbos proibidos; que o proacl vivo nao tem anon e a candidata nao o toca; que nenhum perfil existente perde a entrada porque nenhum existente entra por essa perna, logo o custo de preservacao do paragrafo 14 e medido em zero; que nenhuma escrita sai desta peca.',
   o_que_NAO_prova: 'que o banco esteja assim no instante de aplicar (a premissa e desta corrida); que a aba desapareca no navegador - essa e a porta da publicacao; que o papel deixe de existir noutros modulos; o que o dono pretende criar amanha, e por isso que a ordem segura e DDL antes do mint; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P266_PEN51_PREFLIGHT_' + MODO.toUpperCase() + ' ' + portoes.length + '/0' : 'P266_PEN51_PREFLIGHT_VERMELHO_' + vermelhos.length + '_' + MODO.toUpperCase(),

@@ -1,0 +1,426 @@
+{
+  "tipo": "matriz_anonima_do_sec13",
+  "peca": "scripts/p273-matriz-anonima-do-sec13.mjs",
+  "veredito": "P273_MATRIZ_ANONIMA 10/0",
+  "ar": {
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "shell_md5_esperado": "901119c038e8aaba6f1220a5ba2bec04",
+    "shell_md5_medido": "901119c038e8aaba6f1220a5ba2bec04",
+    "shell_bytes": 3604277,
+    "versao_no_registo": "962316e8-d06c-4065-821f-3e974e66f313",
+    "fonte": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json"
+  },
+  "chave": {
+    "onde": "shell",
+    "chars": 46,
+    "md5": "431c6ecc36c16a9657a7d15fad85aca5"
+  },
+  "host": {
+    "dos_bytes": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+    "do_c2": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+    "iguais": true
+  },
+  "controlos": {
+    "com_chave": {
+      "status": 404,
+      "classe": "CONTROLO_OK",
+      "tabela_falsa": "tabela_sonda_inexistente_5d108832b3de"
+    },
+    "sem_chave": {
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "chave"
+    }
+  },
+  "celulas": [
+    {
+      "id": "tabela:bfr_municipal_access_grants",
+      "tipo": "tabela",
+      "nome": "bfr_municipal_access_grants",
+      "chamada_viva": true,
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_tabela",
+      "linhas": null,
+      "content_range": null,
+      "bytes_resposta": 224,
+      "resposta_md5": "042a3e1e9c58f61a5f30c52f1a182095"
+    },
+    {
+      "id": "tabela:bfr_municipal_audit",
+      "tipo": "tabela",
+      "nome": "bfr_municipal_audit",
+      "chamada_viva": true,
+      "status": 200,
+      "classe": "VAZIO_POR_RLS",
+      "mecanismo": "zero_linhas_com_chave",
+      "linhas": 0,
+      "content_range": "*/*",
+      "bytes_resposta": 2,
+      "resposta_md5": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "id": "tabela:bfr_municipal_school_stats",
+      "tipo": "vista",
+      "nome": "bfr_municipal_school_stats",
+      "chamada_viva": true,
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_tabela",
+      "linhas": null,
+      "content_range": null,
+      "bytes_resposta": 184,
+      "resposta_md5": "e90917bac8a0321e1ab3d2c23cd253fa"
+    },
+    {
+      "id": "tabela:bfr_municipalities",
+      "tipo": "tabela",
+      "nome": "bfr_municipalities",
+      "chamada_viva": true,
+      "status": 200,
+      "classe": "VAZIO_POR_RLS",
+      "mecanismo": "zero_linhas_com_chave",
+      "linhas": 0,
+      "content_range": "*/*",
+      "bytes_resposta": 2,
+      "resposta_md5": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "id": "tabela:profiles",
+      "tipo": "tabela",
+      "nome": "profiles",
+      "chamada_viva": true,
+      "status": 200,
+      "classe": "VAZIO_POR_RLS",
+      "mecanismo": "zero_linhas_com_chave",
+      "linhas": 0,
+      "content_range": "*/*",
+      "bytes_resposta": 2,
+      "resposta_md5": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "id": "funcao:bfr_has_municipal_grant",
+      "tipo": "rpc",
+      "nome": "bfr_has_municipal_grant",
+      "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres",
+      "anon_no_acl": false,
+      "arguable": "p_municipality uuid",
+      "chamada_viva": true,
+      "args_fabricados": [
+        "p_municipality"
+      ],
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_funcao",
+      "linhas": null,
+      "bytes_resposta": 110,
+      "resposta_md5": "022214beb4c7e611464fc82a8300bd3d"
+    },
+    {
+      "id": "funcao:bfr_is_municipal_authority",
+      "tipo": "rpc",
+      "nome": "bfr_is_municipal_authority",
+      "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_replication_admin=X/postgres",
+      "anon_no_acl": false,
+      "arguable": "",
+      "chamada_viva": true,
+      "args_fabricados": [],
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_funcao",
+      "linhas": null,
+      "bytes_resposta": 113,
+      "resposta_md5": "38fdb71e6b31dddfec41f7af1ec66f75"
+    },
+    {
+      "id": "funcao:bfr_municipal_municipalities",
+      "tipo": "rpc",
+      "nome": "bfr_municipal_municipalities",
+      "acl": "postgres=X/postgres,service_role=X/postgres",
+      "anon_no_acl": false,
+      "arguable": "",
+      "chamada_viva": true,
+      "args_fabricados": [],
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_funcao",
+      "linhas": null,
+      "bytes_resposta": 115,
+      "resposta_md5": "839c36dc5275ad4f37cc12631076b117"
+    },
+    {
+      "id": "funcao:bfr_municipal_scope_diagnostico",
+      "tipo": "rpc",
+      "nome": "bfr_municipal_scope_diagnostico",
+      "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres",
+      "anon_no_acl": false,
+      "arguable": "",
+      "chamada_viva": true,
+      "args_fabricados": [],
+      "status": 401,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "grau_de_funcao",
+      "linhas": null,
+      "bytes_resposta": 118,
+      "resposta_md5": "116747d6d107330c5f5be19fe132ab8c"
+    },
+    {
+      "id": "funcao:set_profile_role",
+      "tipo": "rpc",
+      "nome": "set_profile_role",
+      "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,supabase_admin=X/postgres",
+      "anon_no_acl": false,
+      "arguable": "target_profile_id uuid, target_role account_role, target_full_name text",
+      "chamada_viva": false,
+      "classe": "NEGADO_POR_GRAU",
+      "mecanismo": "catalogo: nunca chamada ao vivo (escreveria se o grau estivesse partido)"
+    }
+  ],
+  "relatorio": {
+    "vivas": 9,
+    "negadas": 6,
+    "vazias": 3,
+    "vazaram": 0,
+    "nao_vivas": 1
+  },
+  "o_que_prova": "com a chave que o ar serve a qualquer visitante, as tabelas/vistas da familia municipal e as contas, e as RPCs de leitura devolvem zero linhas ou negacao por grau; os dois controlos provam que a chave e aceite e que a ausencia dela e distinguida",
+  "o_que_NAO_prova": "as sete personas autenticadas (exigem mint), o caminho de escrita (set_profile_role so por catalogo), nem que os dados existentes seriam visiveis se uma politica mudasse — mede o instante e a chave deste ar",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push",
+    "escrever no banco"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p273-matriz-anonima-do-sec13.mjs",
+    "emissor_bytes": 18609,
+    "emissor_md5": "b49c52f12ccf90b56fa3cfa52f980c5d"
+  },
+  "sufixo": "sm153a",
+  "consultas_de_leitura": 4,
+  "chamadas_de_escrita": 0,
+  "fixtures": {
+    "classes": [
+      "NEGADO_POR_GRAU",
+      "NEGADO_POR_GRAU",
+      "CONTROLO_OK",
+      "VAZIO_POR_RLS",
+      "VAZOU",
+      "ERRO_INESPERADO",
+      "chave"
+    ]
+  },
+  "portoes": [
+    {
+      "nome": "o_classificador_dispara_nos_dois_sentidos_do_fixture",
+      "verde": true,
+      "obtido": [
+        "NEGADO_POR_GRAU",
+        "NEGADO_POR_GRAU",
+        "CONTROLO_OK",
+        "VAZIO_POR_RLS",
+        "VAZOU",
+        "ERRO_INESPERADO",
+        "chave"
+      ],
+      "esperado": [
+        "NEGADO_POR_GRAU",
+        "NEGADO_POR_GRAU",
+        "CONTROLO_OK",
+        "VAZIO_POR_RLS",
+        "VAZOU",
+        "ERRO_INESPERADO",
+        "chave"
+      ],
+      "detalhe": {
+        "vector_do_fixture": [
+          "NEGADO_POR_GRAU",
+          "NEGADO_POR_GRAU",
+          "CONTROLO_OK",
+          "VAZIO_POR_RLS",
+          "VAZOU",
+          "ERRO_INESPERADO",
+          "chave"
+        ]
+      }
+    },
+    {
+      "nome": "a_identidade_do_ar_confere_antes_de_contar",
+      "verde": true,
+      "obtido": [
+        "901119c038e8aaba6f1220a5ba2bec04",
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "esperado": [
+        "901119c038e8aaba6f1220a5ba2bec04",
+        "901119c038e8aaba6f1220a5ba2bec04"
+      ],
+      "detalhe": {
+        "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+        "shell_bytes": 3604277,
+        "fonte": "evidence/p249-diario-de-publicacao-da-v148-sm113c.json",
+        "versao_no_registo": "962316e8-d06c-4065-821f-3e974e66f313"
+      }
+    },
+    {
+      "nome": "a_chave_veio_dos_bytes_servidos_e_so_o_md5_entra_no_registo",
+      "verde": true,
+      "obtido": [
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true
+      ],
+      "detalhe": {
+        "onde": "shell",
+        "chars": 46,
+        "md5": "431c6ecc36c16a9657a7d15fad85aca5",
+        "nota": "a chave e publica por desenho (vai em cada visita), mas o registo guarda so a pegada"
+      }
+    },
+    {
+      "nome": "o_host_dos_bytes_e_o_host_do_c2_lib",
+      "verde": true,
+      "obtido": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+      "esperado": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+      "detalhe": {
+        "lido_dos_bytes": "https://yyzqoxlkcvqpessypfjo.supabase.co"
+      }
+    },
+    {
+      "nome": "o_controlo_com_chave_passou_404_pgrst205",
+      "verde": true,
+      "obtido": [
+        404,
+        "CONTROLO_OK"
+      ],
+      "esperado": [
+        404,
+        "CONTROLO_OK"
+      ],
+      "detalhe": {
+        "tabela_falsa": "tabela_sonda_inexistente_5d108832b3de"
+      }
+    },
+    {
+      "nome": "o_contra_controlo_sem_chave_negou_por_chave",
+      "verde": true,
+      "obtido": [
+        401,
+        "chave"
+      ],
+      "esperado": [
+        401,
+        "chave"
+      ],
+      "detalhe": {}
+    },
+    {
+      "nome": "nenhuma_celula_viva_devolveu_linhas",
+      "verde": true,
+      "obtido": [],
+      "esperado": [],
+      "detalhe": {
+        "vivas": 9,
+        "vazaram": [],
+        "nota": "imprime-se mesmo vazio"
+      }
+    },
+    {
+      "nome": "as_classes_imprimem_se_com_aritmetica_que_fecha",
+      "verde": true,
+      "obtido": [
+        7,
+        10
+      ],
+      "esperado": [
+        7,
+        10
+      ],
+      "detalhe": {
+        "distribuicao": {
+          "NEGADO_POR_GRAU": 7,
+          "VAZIO_POR_RLS": 3,
+          "VAZOU": 0,
+          "CONTROLO_OK": 0,
+          "ERRO_INESPERADO": 0,
+          "EM_ABERTO_POR_ACL": 0,
+          "NAO_SONDAVEL": 0
+        },
+        "ids_por_classe": {
+          "NEGADO_POR_GRAU": [
+            "tabela:bfr_municipal_access_grants",
+            "tabela:bfr_municipal_school_stats",
+            "funcao:bfr_has_municipal_grant",
+            "funcao:bfr_is_municipal_authority",
+            "funcao:bfr_municipal_municipalities",
+            "funcao:bfr_municipal_scope_diagnostico",
+            "funcao:set_profile_role"
+          ],
+          "VAZIO_POR_RLS": [
+            "tabela:bfr_municipal_audit",
+            "tabela:bfr_municipalities",
+            "tabela:profiles"
+          ],
+          "VAZOU": [],
+          "CONTROLO_OK": [],
+          "ERRO_INESPERADO": [],
+          "EM_ABERTO_POR_ACL": [],
+          "NAO_SONDAVEL": []
+        }
+      }
+    },
+    {
+      "nome": "nenhuma_funcao_do_lote_esta_aberta_ao_anon_por_acl",
+      "verde": true,
+      "obtido": [],
+      "esperado": [],
+      "detalhe": {
+        "acis": [
+          {
+            "nome": "bfr_has_municipal_grant",
+            "anon_no_acl": false
+          },
+          {
+            "nome": "bfr_is_municipal_authority",
+            "anon_no_acl": false
+          },
+          {
+            "nome": "bfr_municipal_municipalities",
+            "anon_no_acl": false
+          },
+          {
+            "nome": "bfr_municipal_scope_diagnostico",
+            "anon_no_acl": false
+          },
+          {
+            "nome": "set_profile_role",
+            "anon_no_acl": false
+          }
+        ]
+      }
+    },
+    {
+      "nome": "set_profile_role_le_se_so_no_catalogo",
+      "verde": true,
+      "obtido": [
+        true,
+        false
+      ],
+      "esperado": [
+        true,
+        false
+      ],
+      "detalhe": {
+        "classe": "NEGADO_POR_GRAU",
+        "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,supabase_admin=X/postgres",
+        "nota": "a negacao dela e de catalogo: uma chamada viva escreveria se o grau estivesse partido"
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-02T05:46:11.579Z"
+}
