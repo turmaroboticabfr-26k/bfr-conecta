@@ -1,0 +1,24 @@
+alvo=C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/.git/logs/refs/remotes/origin/main
+emissor_bytes=13771 emissor_md5=fb8eac59b16ebc275b99aa547a7579df
+registo_de_reflog_linhas=77
+reflog_de=b35d9c16310dd3a605502bb07054371ab91a15b3
+reflog_para=6f0b4cb15e37dbdc048ebfca7293cc57e73e608f
+reflog_causa=update by push
+reflog_epoch=1796187227
+reflog_fuso=-0300 reflog_fuso_minutos=-180
+reflog_em_utc=2026-12-02T04:53:47.000Z
+head=cd12d47c3fae972528cb8a1aaff69238d7cb1f0d
+origin_main=6f0b4cb15e37dbdc048ebfca7293cc57e73e608f
+status_sb_primeira_linha=## main...origin/main [ahead 1]
+commits_no_intervalo=3
+titulos_no_intervalo=3
+o_que_prova=que o registo do remoto no disco termina num envio, que HEAD e origin/main sao o mesmo objeto, que a primeira linha do status nao mostra ahead, e que o intervalo que a linha do reflog nomeia tem os titulos que conta
+o_que_NAO_prova=que o envio tenha sido autorizado por ninguem, que os titulos contidos no intervalo sejam os desta ronda, nem nada do estado do ar: esta peca so le o que o git registou neste repositorio
+portao_a_causa_da_ultima_linha_do_reflog_e_a_de_envio=OK obtido=update by push esperado=update by push
+portao_os_dois_hash_da_linha_do_reflog_tem_forma_de_objeto=OK obtido=40/40 esperado=40/40
+portao_o_hash_final_do_reflog_e_o_head=VERMELHO obtido=false esperado=igualdade
+portao_head_e_origin_main_sao_o_mesmo_objeto=VERMELHO obtido=false esperado=igualdade
+portao_a_primeira_linha_do_status_nao_mostra_ahead=VERMELHO obtido=true esperado=falso
+portao_o_count_do_intervalo_bate_com_a_lista_de_titulos=OK obtido=3/3 esperado=iguais
+P174_ESTADO_DO_REMOTO_MEDIDO
+P174_PARCIAL_VERMELHO portoes_vermelhos=["o_hash_final_do_reflog_e_o_head","head_e_origin_main_sao_o_mesmo_objeto","a_primeira_linha_do_status_nao_mostra_ahead"]
