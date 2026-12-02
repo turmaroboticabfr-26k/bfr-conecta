@@ -1,0 +1,463 @@
+{
+  "tipo": "contrato_do_painel_de_autorizacoes",
+  "peca": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+  "veredito": "P272_CONTRATO_MEDIDO 7/0",
+  "requisitos": [
+    {
+      "id": "email_do_servidor",
+      "classe": "DISPONIVEL_POR_JUNCAO",
+      "fonte": "contas.email",
+      "detalhe": null
+    },
+    {
+      "id": "papel_municipal",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.municipal_role",
+      "detalhe": null
+    },
+    {
+      "id": "municipio",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.municipality_id",
+      "detalhe": null
+    },
+    {
+      "id": "municipio_legivel",
+      "classe": "EM_FALTA_SEM_PECA",
+      "fonte": null,
+      "detalhe": null
+    },
+    {
+      "id": "estado_ativo_suspenso_revogado",
+      "classe": "EM_FALTA_COM_PECA",
+      "fonte": "p267-pen52-estado-da-concessao-ddl-candidata.sql coluna=status",
+      "detalhe": "hoje so ha duas faces (revoked_at nulo/nao nulo); os tres valores exigem a peca"
+    },
+    {
+      "id": "quem_concedeu",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.granted_by",
+      "detalhe": null
+    },
+    {
+      "id": "quando_concedeu",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.granted_at",
+      "detalhe": null
+    },
+    {
+      "id": "quem_removeu",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.revoked_by",
+      "detalhe": null
+    },
+    {
+      "id": "quando_removeu",
+      "classe": "DISPONIVEL_NA_MESA",
+      "fonte": "mesa.revoked_at",
+      "detalhe": null
+    },
+    {
+      "id": "historico_a_prova_de_adulteracao",
+      "classe": "EM_FALTA_SEM_PECA",
+      "fonte": null,
+      "detalhe": "gatilhos_na_mesa=0 relacoes_de_auditoria_no_esquema=bfr_grade_audit,bfr_lesson_attendance_audit,bfr_municipal_audit,bfr_specialized_audit_log,sports_audit_log,staff_security_audit,supervision_audit"
+    }
+  ],
+  "por_classe": {
+    "DISPONIVEL_NA_MESA": [
+      "papel_municipal",
+      "municipio",
+      "quem_concedeu",
+      "quando_concedeu",
+      "quem_removeu",
+      "quando_removeu"
+    ],
+    "DISPONIVEL_POR_JUNCAO": [
+      "email_do_servidor"
+    ],
+    "EM_FALTA_COM_PECA": [
+      "estado_ativo_suspenso_revogado"
+    ],
+    "EM_FALTA_SEM_PECA": [
+      "municipio_legivel",
+      "historico_a_prova_de_adulteracao"
+    ]
+  },
+  "fontes": {
+    "mesa": [
+      "id",
+      "profile_id",
+      "municipality_id",
+      "municipal_role",
+      "granted_by",
+      "granted_at",
+      "revoked_by",
+      "revoked_at"
+    ],
+    "contas": [
+      "id",
+      "email",
+      "full_name",
+      "role",
+      "created_at",
+      "phone",
+      "birth_date",
+      "display_name_custom",
+      "photo_path"
+    ],
+    "municipios": {
+      "tabela": {
+        "nome": "bfr_municipal_access_grants",
+        "tipo": "r"
+      },
+      "colunas": [
+        "id",
+        "profile_id",
+        "municipality_id",
+        "municipal_role",
+        "granted_by",
+        "granted_at",
+        "revoked_by",
+        "revoked_at"
+      ],
+      "relacoes": [
+        {
+          "nome": "bfr_municipal_access_grants",
+          "tipo": "r"
+        },
+        {
+          "nome": "bfr_municipal_audit",
+          "tipo": "r"
+        },
+        {
+          "nome": "bfr_municipal_school_stats",
+          "tipo": "v"
+        },
+        {
+          "nome": "bfr_municipalities",
+          "tipo": "r"
+        }
+      ]
+    },
+    "pecas": [
+      {
+        "ficheiro": "p143-revoke-anon-e-publico-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p144-rm52-conteudo-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p145-a1-confirmar-calendario-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p255-pen47-politicas-de-negacao-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p256-pen50-graus-de-anon-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p260-pen17-aviso-ao-responsavel-ddl-candidata.sql",
+        "add_colunas": [
+          "attendance.notification_status",
+          "attendance.notified_at",
+          "grades.notification_status",
+          "grades.notified_at"
+        ]
+      },
+      {
+        "ficheiro": "p266-pen51-fim-do-bypass-de-papel-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p267-pen52-estado-da-concessao-ddl-candidata.sql",
+        "add_colunas": [
+          "bfr_municipal_access_grants.status"
+        ]
+      },
+      {
+        "ficheiro": "p271-pen55-graus-de-escrita-de-papel-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen38-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen39-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen41-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen42-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen43-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p73-pen48-ddl-candidata.sql",
+        "add_colunas": []
+      },
+      {
+        "ficheiro": "p74-pen44-ddl-candidata.sql",
+        "add_colunas": []
+      }
+    ]
+  },
+  "mesa": {
+    "nome": "bfr_municipal_access_grants",
+    "rls_ligado": true,
+    "forcar_rls": false,
+    "gatilhos": [],
+    "politicas": [
+      {
+        "nome": "bfr_municipal_grants_grant",
+        "comando": "a",
+        "papeis": "authenticated",
+        "qual": "",
+        "verificacao": "(bfr_is_platform_admin() AND (granted_by = auth.uid()))"
+      },
+      {
+        "nome": "bfr_municipal_grants_revoke",
+        "comando": "w",
+        "papeis": "authenticated",
+        "qual": "bfr_is_platform_admin()",
+        "verificacao": "bfr_is_platform_admin()"
+      },
+      {
+        "nome": "bfr_municipal_grants_self_read",
+        "comando": "r",
+        "papeis": "authenticated",
+        "qual": "((profile_id = auth.uid()) OR bfr_is_platform_admin() OR bfr_is_municipal_authority())",
+        "verificacao": ""
+      }
+    ],
+    "indices": [
+      {
+        "nome": "bfr_municipal_access_grants_pkey",
+        "definicao": "CREATE UNIQUE INDEX bfr_municipal_access_grants_pkey ON public.bfr_municipal_access_grants USING btree (id)"
+      },
+      {
+        "nome": "bfr_municipal_grants_one_active_per_profile",
+        "definicao": "CREATE UNIQUE INDEX bfr_municipal_grants_one_active_per_profile ON public.bfr_municipal_access_grants USING btree (profile_id, municipality_id) WHERE (revoked_at IS NULL)"
+      }
+    ],
+    "linhas": 0,
+    "revogadas": 0
+  },
+  "auditoria_like_no_esquema": [
+    {
+      "nome": "bfr_grade_audit",
+      "tipo": "r"
+    },
+    {
+      "nome": "bfr_lesson_attendance_audit",
+      "tipo": "r"
+    },
+    {
+      "nome": "bfr_municipal_audit",
+      "tipo": "r"
+    },
+    {
+      "nome": "bfr_specialized_audit_log",
+      "tipo": "r"
+    },
+    {
+      "nome": "sports_audit_log",
+      "tipo": "r"
+    },
+    {
+      "nome": "staff_security_audit",
+      "tipo": "r"
+    },
+    {
+      "nome": "supervision_audit",
+      "tipo": "r"
+    }
+  ],
+  "o_que_prova": "cada requisito do painel tem uma classe e uma fonte lida do catalogo ou duma peca versionada, e o mundo de hoje cabe na aritmetica das quatro classes",
+  "o_que_NAO_prova": "que o painel renderiza, que os tres estados (ativo/suspenso/revogado) existem vivos (nao existem: so a peca os acrescenta), que o historico e a prova de adulteracao (nao ha gatilho nem relacao de auditoria ligada a esta mesa)",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar DDL",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push",
+    "escrever no banco"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p272-contrato-do-painel-de-autorizacoes.mjs",
+    "emissor_bytes": 14460,
+    "emissor_md5": "492986a1ee67a5e5e81f4ae9ef5759b6"
+  },
+  "sufixo": "sm150a",
+  "consultas_de_leitura": 10,
+  "chamadas_de_escrita": 0,
+  "fixtures": {
+    "classes": [
+      "DISPONIVEL_NA_MESA",
+      "DISPONIVEL_POR_JUNCAO",
+      "DISPONIVEL_POR_JUNCAO",
+      "EM_FALTA_COM_PECA",
+      "EM_FALTA_SEM_PECA",
+      "DISPONIVEL_NA_MESA"
+    ],
+    "add_column": [
+      [
+        "status"
+      ],
+      0
+    ]
+  },
+  "portoes": [
+    {
+      "nome": "o_classificador_dispara_nos_dois_sentidos_do_fixture",
+      "verde": true,
+      "obtido": [
+        "DISPONIVEL_NA_MESA",
+        "DISPONIVEL_POR_JUNCAO",
+        "DISPONIVEL_POR_JUNCAO",
+        "EM_FALTA_COM_PECA",
+        "EM_FALTA_SEM_PECA",
+        "DISPONIVEL_NA_MESA"
+      ],
+      "esperado": [
+        "DISPONIVEL_NA_MESA",
+        "DISPONIVEL_POR_JUNCAO",
+        "DISPONIVEL_POR_JUNCAO",
+        "EM_FALTA_COM_PECA",
+        "EM_FALTA_SEM_PECA",
+        "DISPONIVEL_NA_MESA"
+      ],
+      "detalhe": {
+        "primeiras_quatro": "uma por classe",
+        "quinta": "negativo sem fonte",
+        "sexta": "a coluna presente na mesa vence a peca"
+      }
+    },
+    {
+      "nome": "o_leitor_de_add_column_dispara_nos_dois_sentidos",
+      "verde": true,
+      "obtido": [
+        [
+          "status"
+        ],
+        0
+      ],
+      "esperado": [
+        [
+          "status"
+        ],
+        0
+      ],
+      "detalhe": {
+        "com": "ALTER TABLE public.bfr_municipal_access_grants\n  ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'ativo';",
+        "sem": "ALTER TABLE bfr_municipal_access_grants ALTER COLUMN granted_at SET NOT NULL;"
+      }
+    },
+    {
+      "nome": "todos_os_requisitos_tem_veredicto_numa_das_quatro_classes",
+      "verde": true,
+      "obtido": [
+        10,
+        true,
+        true
+      ],
+      "esperado": [
+        10,
+        true,
+        true
+      ],
+      "detalhe": {
+        "requisitos": [
+          "email_do_servidor",
+          "papel_municipal",
+          "municipio",
+          "municipio_legivel",
+          "estado_ativo_suspenso_revogado",
+          "quem_concedeu",
+          "quando_concedeu",
+          "quem_removeu",
+          "quando_removeu",
+          "historico_a_prova_de_adulteracao"
+        ]
+      }
+    },
+    {
+      "nome": "a_aritmetica_das_quatro_classes_fecha",
+      "verde": true,
+      "obtido": 10,
+      "esperado": 10,
+      "detalhe": {
+        "por_classe": {
+          "DISPONIVEL_NA_MESA": 6,
+          "DISPONIVEL_POR_JUNCAO": 1,
+          "EM_FALTA_COM_PECA": 1,
+          "EM_FALTA_SEM_PECA": 2
+        },
+        "nota": "imprime-se mesmo quando uma classe fica vazia"
+      }
+    },
+    {
+      "nome": "as_politicas_da_mesa_saem_impressas_com_comando_legitimo",
+      "verde": true,
+      "obtido": [
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true
+      ],
+      "detalhe": {
+        "lidas": 3,
+        "nomes": [
+          "bfr_municipal_grants_grant:a",
+          "bfr_municipal_grants_revoke:w",
+          "bfr_municipal_grants_self_read:r"
+        ]
+      }
+    },
+    {
+      "nome": "a_ficha_do_mundo_fecha_revogadas_dentro_das_linhas",
+      "verde": true,
+      "obtido": [
+        0,
+        true
+      ],
+      "esperado": [
+        0,
+        true
+      ],
+      "detalhe": {
+        "linhas": 0,
+        "revogadas": 0,
+        "nota": "sem coluna de revogacao o campo le-se null com nome, nao se re-escreve a consulta"
+      }
+    },
+    {
+      "nome": "zero_escrita_nesta_peca",
+      "verde": true,
+      "obtido": 0,
+      "esperado": 0,
+      "detalhe": {
+        "consultas_de_leitura": 10
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-02T03:28:28.457Z"
+}
