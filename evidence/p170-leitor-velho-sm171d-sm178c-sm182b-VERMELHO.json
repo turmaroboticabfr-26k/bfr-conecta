@@ -1,0 +1,102 @@
+{
+ "modo": "medida",
+ "em": "2026-12-03T00:19:28.284Z",
+ "veredicto": "P170_VERMELHO 2/9",
+ "emissor_bytes": 73721,
+ "emissor_md5": "e094572ecc824721ed54631e76dd8a6c",
+ "causa": null,
+ "portoes": [
+  {
+   "portao": "portao_5_nenhuma_grandeza_diverge_sem_declaracao",
+   "verde": false,
+   "valor": [
+    "p288/instrumento.emissor_bytes",
+    "p288/instrumento.emissor_md5"
+   ]
+  },
+  {
+   "portao": "portao_7_a_causa_declarada_bate_ou_nao_ha_causa_declaravel",
+   "verde": false,
+   "valor": {
+    "ramo": "causa_por_declarar",
+    "folhas_numericas_divergentes": 1,
+    "lista": [
+     "p288/instrumento.emissor_bytes"
+    ]
+   }
+  }
+ ],
+ "portoes_verdes": [
+  {
+   "portao": "portao_1_as_duas_rondas_teem_os_mesmos_numeros_de_peca",
+   "verde": true,
+   "valor": {
+    "pares": 1,
+    "sufixo_a": "sm171d",
+    "sufixo_b": "sm178c"
+   }
+  },
+  {
+   "portao": "portao_2_cada_folha_tem_par_na_outra_ronda",
+   "verde": true,
+   "valor": {
+    "so_em_a": 0,
+    "so_em_b": 0
+   }
+  },
+  {
+   "portao": "portao_3_os_carimbos_foram_lidos_do_produtor",
+   "verde": true,
+   "valor": [
+    "p288=em+gerado_em"
+   ]
+  },
+  {
+   "portao": "portao_4_todo_carimbo_de_corrida_e_selo_iso",
+   "verde": true,
+   "valor": {
+    "carimbos_divergentes": 1,
+    "sem_selo": 2
+   }
+  },
+  {
+   "portao": "portao_6_nenhuma_grandeza_declarada_que_nao_divergiu",
+   "verde": true,
+   "valor": []
+  },
+  {
+   "portao": "portao_8_todo_tempo_de_corrida_divergente_e_numero",
+   "verde": true,
+   "valor": {
+    "chaves_lidas_dos_produtores": 1,
+    "folhas_de_tempo_divergentes": 1,
+    "lista": [
+     "p288/ms=22221->21740"
+    ],
+    "nao_numericas": []
+   }
+  },
+  {
+   "portao": "portao_9_toda_divergencia_de_grandeza_ou_de_pegada_pede_a_pegada_do_emissor_dos_dois_lados",
+   "verde": true,
+   "valor": {
+    "pares_com_grandezas_divergentes": 1,
+    "lista": [
+     "p288=emissor_diverge:g3:p2(snapshot_fora_do_repo.caminho+snapshot_fora_do_repo.md5)"
+    ],
+    "sem_pegada": [],
+    "folhas_de_grandeza_no_total": 3
+   }
+  }
+ ],
+ "atribuicao_dos_pares": [
+  {
+   "id": "p288",
+   "emissor_a": "peca C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/p288-pen59-censo-das-linhas-do-fixture.mjs no_disco=34441:b5c69494",
+   "emissor_b": "peca C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/p288-pen59-censo-das-linhas-do-fixture.mjs no_disco=34441:b5c69494",
+   "mesmo_caminho": true,
+   "pegadas_a": "snapshot_fora_do_repo=1409:afbe9044@C:\\Users\\pcmac\\Documents\\Qoder\\scratch-p288/p288-snapshot-das-linhas-do-fixture-sm171d.json:bate_com_o_disco=true",
+   "pegadas_b": "snapshot_fora_do_repo=1409:9f7e761c@C:\\Users\\pcmac\\Documents\\Qoder\\scratch-p288/p288-snapshot-das-linhas-do-fixture-sm178c.json:bate_com_o_disco=true"
+  }
+ ]
+}

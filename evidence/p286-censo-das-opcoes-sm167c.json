@@ -1,0 +1,827 @@
+{
+  "tipo": "censo_das_opcoes_de_area",
+  "peca": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+  "veredito": "P286_CENSO_MEDIDO 14/0",
+  "pedido_do_dono": "retirar as opcoes de area inventadas e os registros de teste, manter os cargos originais, autorizar a area municipal por email",
+  "ar": {
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "shell_md5": "7cadc9c55bf53caece46f02d98c725fd",
+    "shell_bytes": 3611050,
+    "linhas": 29520,
+    "fonte_no_disco": "bfr-candidata-v149-area-do-email/index.html",
+    "diario": "p283-diario-de-publicacao-da-v149-sm162p.json",
+    "bytes_declados_no_diario": 3611050
+  },
+  "base": {
+    "ficheiro": "app/index.html",
+    "bytes": 3539737,
+    "md5": "576b73916c57098740a5e0acccda972d",
+    "linhas": 28738
+  },
+  "produtor": {
+    "ficheiro": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+    "md5": "2635e155eb227ad3352acbafc6def131",
+    "pares": [
+      "secretario_municipal",
+      "secretario_adjunto",
+      "gestor_autorizado",
+      "equipe_administrativa"
+    ],
+    "separador_bytes": 4,
+    "marcadores": [
+      "AREA-BLOCO-INICIO",
+      "AREA-BLOCO-FIM"
+    ],
+    "ddl_do_historico": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql",
+    "mesa_de_historico_lida_da_ddl": "bfr_municipal_grant_history"
+  },
+  "cargos": {
+    "no_ar": 15,
+    "na_base": 15,
+    "identicos_entre_feixes": true,
+    "duplicados_no_ar": [],
+    "no_dominio_do_banco": 15,
+    "lista": [
+      {
+        "codigo": "parent",
+        "rotulo": "Responsável"
+      },
+      {
+        "codigo": "student",
+        "rotulo": "Aluno"
+      },
+      {
+        "codigo": "pedagogical",
+        "rotulo": "Professor / equipe pedagógica"
+      },
+      {
+        "codigo": "coordinator",
+        "rotulo": "Coordenador(a) escolar"
+      },
+      {
+        "codigo": "monitor",
+        "rotulo": "Monitor"
+      },
+      {
+        "codigo": "gatekeeper",
+        "rotulo": "Porteiro"
+      },
+      {
+        "codigo": "developer",
+        "rotulo": "Administrador"
+      },
+      {
+        "codigo": "director",
+        "rotulo": "Direção escolar"
+      },
+      {
+        "codigo": "secretary",
+        "rotulo": "Secretaria escolar"
+      },
+      {
+        "codigo": "aee",
+        "rotulo": "Professor(a) do AEE"
+      },
+      {
+        "codigo": "psychology",
+        "rotulo": "Psicologia escolar"
+      },
+      {
+        "codigo": "social_work",
+        "rotulo": "Assistente social"
+      },
+      {
+        "codigo": "sports_operator",
+        "rotulo": "Operador(a) de placar"
+      },
+      {
+        "codigo": "education_supervisor",
+        "rotulo": "Supervisor(a) de ensino"
+      },
+      {
+        "codigo": "pending",
+        "rotulo": "Aguardando aprovação"
+      }
+    ]
+  },
+  "opcoes_sinteticas": {
+    "secretario_municipal": {
+      "rotulo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082138,
+            "linha": 9018,
+            "coluna": 28
+          }
+        ]
+      },
+      "codigo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082115,
+            "linha": 9018,
+            "coluna": 5
+          }
+        ]
+      }
+    },
+    "secretario_adjunto": {
+      "rotulo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082187,
+            "linha": 9019,
+            "coluna": 26
+          }
+        ]
+      },
+      "codigo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082166,
+            "linha": 9019,
+            "coluna": 5
+          }
+        ]
+      }
+    },
+    "gestor_autorizado": {
+      "rotulo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082233,
+            "linha": 9020,
+            "coluna": 25
+          }
+        ]
+      },
+      "codigo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082213,
+            "linha": 9020,
+            "coluna": 5
+          }
+        ]
+      }
+    },
+    "equipe_administrativa": {
+      "rotulo": {
+        "no_ar": 2,
+        "na_base": 1,
+        "posicoes": [
+          {
+            "offset": 1082288,
+            "linha": 9021,
+            "coluna": 29
+          },
+          {
+            "offset": 2591339,
+            "linha": 21858,
+            "coluna": 91
+          }
+        ]
+      },
+      "codigo": {
+        "no_ar": 1,
+        "na_base": 0,
+        "posicoes": [
+          {
+            "offset": 1082264,
+            "linha": 9021,
+            "coluna": 5
+          }
+        ]
+      }
+    }
+  },
+  "colisoes_de_rotulo": [
+    {
+      "rotulo": "Equipe administrativa",
+      "na_base": 1,
+      "no_ar": 2
+    }
+  ],
+  "etiqueta_composta": {
+    "no_ar": 1,
+    "na_base": 0,
+    "dentro_da_regiao_injetada": 1,
+    "posicoes": [
+      {
+        "offset": 1099426,
+        "linha": 9190,
+        "coluna": 150
+      }
+    ],
+    "separador_sozinho_no_ar": 960,
+    "regiao": {
+      "inicio": {
+        "offset": 1098587,
+        "linha": 9177,
+        "coluna": 12
+      },
+      "fim": {
+        "offset": 1103980,
+        "linha": 9251,
+        "coluna": 4
+      }
+    }
+  },
+  "banco": {
+    "municipios": [
+      {
+        "id": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+        "nome": "Sao Paulo (SM8 fixture — apagar)",
+        "uf": "SP",
+        "escolas": "0",
+        "concessoes": "1",
+        "marcada_para_limpeza": 2
+      },
+      {
+        "id": "cde2740e-9f09-45a5-9cd6-6ee3d6b17268",
+        "nome": "São Paulo",
+        "uf": "SP",
+        "escolas": "4",
+        "concessoes": "0",
+        "marcada_para_limpeza": 0
+      }
+    ],
+    "mesa_das_concessoes": {
+      "nome": "bfr_municipal_access_grants",
+      "linhas": 1,
+      "restricao_de_papel": "bfr_municipal_access_grants_municipal_role_check",
+      "dominio_lido_do_banco": [
+        "secretario_municipal",
+        "secretario_adjunto",
+        "gestor_autorizado",
+        "equipe_administrativa"
+      ],
+      "restricao_de_estado": "bfr_municipal_access_grants_estado_coerente",
+      "restricoes_lidas": 8
+    },
+    "concessoes": [
+      {
+        "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+        "papel_municipal": "equipe_administrativa",
+        "estado": "ativo",
+        "municipio": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+        "conta": "ef318170-22ab-463d-a14b-0271fcebf335",
+        "quem_concedeu": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+        "quando": "2026-12-02 19:23:14.048+00",
+        "recebedor": {
+          "dominio": "gmail.com",
+          "comprimento": 21,
+          "md5_12": "ae2d598f0549"
+        }
+      }
+    ],
+    "historico": {
+      "mesa": "bfr_municipal_grant_history",
+      "colunas": [
+        "seq",
+        "grant_id",
+        "profile_id",
+        "municipality_id",
+        "municipal_role",
+        "granted_by",
+        "granted_at",
+        "revoked_by",
+        "revoked_at",
+        "status",
+        "operacao",
+        "mudou_em",
+        "mudou_papel",
+        "anterior_hash",
+        "registro_hash"
+      ],
+      "linhas": "1",
+      "com_ligacao_anterior": "0",
+      "com_registros": "1",
+      "contas": "1",
+      "coluna_de_ligacao_viva": true
+    },
+    "contas": {
+      "total": 11,
+      "por_papel": {
+        "developer": 2,
+        "secretary": 1,
+        "monitor": 1,
+        "pending": 1,
+        "student": 1,
+        "pedagogical": 1,
+        "director": 1,
+        "aee": 1,
+        "coordinator": 1,
+        "gatekeeper": 1
+      }
+    },
+    "graus_de_escrita_em_contas": {
+      "authenticated/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "authenticated/UPDATE": [
+        "birth_date",
+        "display_name_custom",
+        "full_name",
+        "phone",
+        "photo_path"
+      ],
+      "postgres/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "postgres/UPDATE": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "service_role/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "service_role/UPDATE": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ]
+    },
+    "politicas_de_contas": [
+      {
+        "nome": "director_dashboard_read_profiles",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_chat_staff_directory_read",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_hide_test_accounts",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_read",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_staff_update",
+        "cmd": "UPDATE",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_update_self",
+        "cmd": "UPDATE",
+        "papeis": "{authenticated}"
+      }
+    ],
+    "politicas_de_insert_de_contas": 0,
+    "funcoes_da_porta": {
+      "bfr_has_municipal_grant": {
+        "bytes": 271,
+        "ocorrencias_de_papel": 0,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": true
+      },
+      "bfr_is_municipal_authority": {
+        "bytes": 48,
+        "ocorrencias_de_papel": 0,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": false
+      },
+      "bfr_is_platform_admin": {
+        "bytes": 141,
+        "ocorrencias_de_papel": 1,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": false
+      }
+    },
+    "funcoes_que_juntam_email_a_concessao": [],
+    "coluna_municipio_nas_escolas": 1
+  },
+  "o_que_prova": "no instante da corrida: os 15 cargos do ar sao os mesmos 15 da base e os dois batem com o dominio do banco, as 4 opcoes de area existem uma vez cada no ar e zero na base, a etiqueta composta vive dentro da regiao injetada, o banco so aceita esses valores por restricao de verificacao, e a porta de autoridade municipal le a mesa de concessoes sem consultar papel nem endereco eletronico",
+  "o_que_NAO_prova": "que a area funciona para uma conta autenticada (zero cadeias vivas nesta ronda), que o RLS recusa a insercao em contas na pratica — medido no catalogo como 0 politicas de INSERT, sem toque de browser —, nem que o registro marcado para limpeza pode ser apagado sem tocar em dados legítimos: a limpeza e uma DELETE linha a linha e pede OK literal do dono",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever o feixe corrigido no ar",
+    "aplicar DDL de dominio",
+    "DELETE de municipio, concessao ou historico",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+    "emissor_bytes": 25761,
+    "emissor_md5": "8fcc9face12519a1b65fa24135cf07a7",
+    "produtor_md5": "2635e155eb227ad3352acbafc6def131"
+  },
+  "sufixo": "sm167c",
+  "consultas_de_leitura": 14,
+  "chamadas_de_escrita": 0,
+  "portoes": [
+    {
+      "nome": "a_identidade_do_ar_confere_com_o_diario_antes_de_contar",
+      "verde": true,
+      "obtido": [
+        "7cadc9c55bf53caece46f02d98c725fd",
+        3611050
+      ],
+      "esperado": [
+        "7cadc9c55bf53caece46f02d98c725fd",
+        3611050
+      ],
+      "detalhe": {
+        "diario": "p283-diario-de-publicacao-da-v149-sm162p.json",
+        "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+        "ficheiro_no_disco": "bfr-candidata-v149-area-do-email/index.html",
+        "linhas": 29520
+      }
+    },
+    {
+      "nome": "as_agulhas_vem_do_produtor_e_o_leitor_discrimina",
+      "verde": true,
+      "obtido": [
+        4,
+        2,
+        1
+      ],
+      "esperado": [
+        4,
+        2,
+        1
+      ],
+      "detalhe": {
+        "produtor": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+        "separador_bytes": 4,
+        "ancora_cargos": "const profileRoleOptions = ["
+      }
+    },
+    {
+      "nome": "cada_opcao_sintetica_vive_no_ar_e_nao_vive_na_base",
+      "verde": true,
+      "obtido": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "esperado": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "detalhe": {
+        "por_codigo": {
+          "secretario_municipal": 1,
+          "secretario_adjunto": 1,
+          "gestor_autorizado": 1,
+          "equipe_administrativa": 1
+        },
+        "nota": "o zero na base e o que torna a remocao uma excisao e nao uma reconstrucao"
+      }
+    },
+    {
+      "nome": "os_cargos_batem_entre_base_ar_e_dominio_do_banco",
+      "verde": true,
+      "obtido": [
+        15,
+        true,
+        "[\"aee\",\"coordinator\",\"developer\",\"director\",\"education_supervisor\",\"gatekeeper\",\"monitor\",\"parent\",\"pedagogical\",\"pending\",\"psychology\",\"secretary\",\"social_work\",\"sports_operator\",\"student\"]",
+        0
+      ],
+      "esperado": [
+        15,
+        true,
+        "[\"aee\",\"coordinator\",\"developer\",\"director\",\"education_supervisor\",\"gatekeeper\",\"monitor\",\"parent\",\"pedagogical\",\"pending\",\"psychology\",\"secretary\",\"social_work\",\"sports_operator\",\"student\"]",
+        0
+      ],
+      "detalhe": {
+        "ar": 15,
+        "base": 15,
+        "dominio": 15
+      }
+    },
+    {
+      "nome": "os_marcadores_do_bloco_injetado_sao_um_no_ar_e_zero_na_base",
+      "verde": true,
+      "obtido": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "esperado": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "detalhe": {
+        "marcadores": [
+          "AREA-BLOCO-INICIO",
+          "AREA-BLOCO-FIM"
+        ],
+        "excisao_possivel": true
+      }
+    },
+    {
+      "nome": "a_etiqueta_composta_existe_so_dentro_da_regiao_injetada",
+      "verde": true,
+      "obtido": [
+        1,
+        1,
+        0
+      ],
+      "esperado": [
+        1,
+        1,
+        0
+      ],
+      "detalhe": {
+        "posicoes": [
+          {
+            "offset": 1099426,
+            "linha": 9190,
+            "coluna": 150
+          }
+        ],
+        "regiao": [
+          {
+            "offset": 1098587,
+            "linha": 9177,
+            "coluna": 12
+          },
+          {
+            "offset": 1103980,
+            "linha": 9251,
+            "coluna": 4
+          }
+        ],
+        "separador_sozinho_no_ar": 960,
+        "nota": "a agulha e a expressao inteira lida do produtor, porque o separador a solo vive noutras paginas do app"
+      }
+    },
+    {
+      "nome": "a_colisao_de_rotulo_e_medida_e_a_lista_de_exame_e_completa",
+      "verde": true,
+      "obtido": [
+        4,
+        [
+          [
+            true,
+            1
+          ]
+        ]
+      ],
+      "esperado": [
+        4,
+        [
+          [
+            true,
+            1
+          ]
+        ]
+      ],
+      "detalhe": {
+        "colidentes": [
+          "Equipe administrativa"
+        ],
+        "nota": "um rotulo que ja existia na base passa a ter mais uma ocorrencia por causa da lista injetada; imprime-se vazio se nao houver colisao"
+      }
+    },
+    {
+      "nome": "o_dominio_do_papel_municipal_bate_entre_banco_e_produtor",
+      "verde": true,
+      "obtido": [
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "sim"
+      ],
+      "esperado": [
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "sim"
+      ],
+      "detalhe": {
+        "restricao": "bfr_municipal_access_grants_municipal_role_check",
+        "banco": [
+          "secretario_municipal",
+          "secretario_adjunto",
+          "gestor_autorizado",
+          "equipe_administrativa"
+        ],
+        "produtor": [
+          "secretario_municipal",
+          "secretario_adjunto",
+          "gestor_autorizado",
+          "equipe_administrativa"
+        ],
+        "nota": "a correcao da interface nao apaga esta restricao: mudar o conjunto e DDL e pede OK"
+      }
+    },
+    {
+      "nome": "as_linhas_vivas_batem_com_os_censos",
+      "verde": true,
+      "obtido": [
+        1,
+        1,
+        true
+      ],
+      "esperado": [
+        1,
+        1,
+        true
+      ],
+      "detalhe": {
+        "municipios": 2,
+        "historico": "1"
+      }
+    },
+    {
+      "nome": "nenhuma_concessao_aponta_para_conta_inexistente",
+      "verde": true,
+      "obtido": [],
+      "esperado": [],
+      "detalhe": {
+        "contas": 11,
+        "papeis": {
+          "developer": 2,
+          "secretary": 1,
+          "monitor": 1,
+          "pending": 1,
+          "student": 1,
+          "pedagogical": 1,
+          "director": 1,
+          "aee": 1,
+          "coordinator": 1,
+          "gatekeeper": 1
+        },
+        "municipios": [
+          "Sao Paulo (SM8 fixture — apagar)",
+          "São Paulo"
+        ]
+      }
+    },
+    {
+      "nome": "nenhum_endereco_eletronico_cru_sai_no_registo",
+      "verde": true,
+      "obtido": [
+        false,
+        false,
+        0
+      ],
+      "esperado": [
+        false,
+        false,
+        0
+      ],
+      "detalhe": {
+        "nota": "nenhuma funcao do esquema junta um endereco eletronico a uma concessao — e exatamente o critério que o dono pede"
+      }
+    },
+    {
+      "nome": "a_porta_municipal_decide_por_concessao_e_nao_por_papel",
+      "verde": true,
+      "obtido": [
+        0,
+        0
+      ],
+      "esperado": [
+        0,
+        0
+      ],
+      "detalhe": {
+        "le_a_mesa": true,
+        "autoridade_chama_a_funcao": true,
+        "ocorrencias_de_papel_no_predicado_admin": 1
+      }
+    },
+    {
+      "nome": "depois_da_pen55_papel_e_endereco_nao_sao_escreviveis_por_authenticated",
+      "verde": true,
+      "obtido": [
+        [],
+        "sim",
+        2,
+        0
+      ],
+      "esperado": [
+        [],
+        "sim",
+        2,
+        0
+      ],
+      "detalhe": {
+        "update_colunas_lidas": [
+          "birth_date",
+          "display_name_custom",
+          "full_name",
+          "phone",
+          "photo_path"
+        ],
+        "nota": "eixo 1 = as duas colunas que dariam autoridade por edicao nao estao no UPDATE; o 3 e o controlo de que o mesmo filtro sabe devolver duas, lido do INSERT da mesma consulta; o 4 e o que torna o grau de INSERT inerte. Medido no catalogo, nao testado em vivo."
+      }
+    },
+    {
+      "nome": "zero_escrita_nesta_peca",
+      "verde": true,
+      "obtido": 0,
+      "esperado": 0,
+      "detalhe": {
+        "consultas_de_leitura": 14,
+        "chamadas_http": 1
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-02T21:13:50.399Z"
+}

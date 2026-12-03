@@ -1,0 +1,713 @@
+{
+  "tipo": "candidata_autorizacao_so_por_email",
+  "peca": "scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs",
+  "veredito": "P292_V151_VERMELHO 15/20 falhas=os_quatro_codigos_de_cargo_municipal_fora_do_feixe,os_tres_rotulos_recusados_fora_do_feixe,o_painel_de_autorizacoes_deixa_de_escolher_papel,os_blocos_novos_compilam,o_feixe_encolhe_e_preserva_a_estrutura",
+  "pedido_do_dono": "manter os cargos e perfis originais do aplicativo e acrescentar somente a autorizacao por email; nao criar cargos municipais nem nomes de cidade, estado ou secretaria como opcao de cargo",
+  "entrada": {
+    "ficheiro": "bfr-candidata-v150-painel-de-autorizacoes\\index.html",
+    "md5": "cd63abc713f8103fe63f348a3204bf4a",
+    "bytes": 3627953,
+    "linhas": 29672,
+    "ficha": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json"
+  },
+  "app_original": {
+    "ficheiro": "app/index.html",
+    "md5": "576b73916c57098740a5e0acccda972d",
+    "bytes": 3539737,
+    "linha": 8987,
+    "cargos_span_md5": "f2c21ea6be2e609d78c937af62aa9ea6",
+    "cargos_span_bytes": 751,
+    "pin_de_pegada": "f2c21ea6be2e609d78c937af62aa9ea6"
+  },
+  "produto": {
+    "pasta": "bfr-candidata-v151-autorizacao-so-por-email",
+    "ficheiro": "bfr-candidata-v151-autorizacao-so-por-email\\index.html",
+    "md5": "9b62977a1ec2503820fbc38b47714939",
+    "bytes": 3628259,
+    "linhas": 29675
+  },
+  "operacoes": [
+    {
+      "nome": "o_vector_de_cargos_municipais_vira_um_marcador",
+      "tipo": "span",
+      "sonda": "const municipalAreaOptions = [",
+      "linha_no_produto": 9017,
+      "bytes_sai": 234,
+      "bytes_entra": 82
+    },
+    {
+      "nome": "a_caixa_da_area_deixa_de_misturar_cidade_com_cargo",
+      "tipo": "sub",
+      "sonda": "return municipalAreaOptions.map(",
+      "linha_no_produto": 9193,
+      "bytes_sai": 364,
+      "bytes_entra": 177
+    },
+    {
+      "nome": "o_valor_selecionado_deixa_de_ser_par_municipio_papel",
+      "tipo": "sub",
+      "sonda": "const actual = viva ? municipalAreaOptions[0][0]",
+      "linha_no_produto": 9198,
+      "bytes_sai": 80,
+      "bytes_entra": 56
+    },
+    {
+      "nome": "entra_a_resolucao_do_municipio_pela_concessao_viva",
+      "tipo": "sub",
+      "sonda": "function municipioDaArea(viva) {",
+      "linha_no_produto": 9187,
+      "bytes_sai": 36,
+      "bytes_entra": 476
+    },
+    {
+      "nome": "a_gravacao_deixa_de_ler_codigo_e_cidade_dentro_do_valor",
+      "tipo": "sub",
+      "sonda": "causa:'a tela só escreve o marcador",
+      "linha_no_produto": 9223,
+      "bytes_sai": 196,
+      "bytes_entra": 369
+    },
+    {
+      "nome": "o_painel_da_pen53_deixa_de_listar_os_quatro_papeis",
+      "tipo": "sub",
+      "sonda": "papeis: [\"autorizado\"],",
+      "linha_no_produto": 29347,
+      "bytes_sai": 107,
+      "bytes_entra": 125
+    },
+    {
+      "nome": "a_caixa_de_conceder_deixa_de_escrever_o_papel_cru",
+      "tipo": "sub",
+      "sonda": "esc(AUT.rotuloMarcador)",
+      "linha_no_produto": 29458,
+      "bytes_sai": 216,
+      "bytes_entra": 254
+    }
+  ],
+  "censos_no_produto": {
+    "codigos_municipais": {
+      "secretario_municipal": 0,
+      "secretario_adjunto": 0,
+      "gestor_autorizado": 0,
+      "equipe_administrativa": 0
+    },
+    "rotulos_recusados": {
+      "Secretaria municipal": 0,
+      "Secretaria adjunta": 0,
+      "Gestor(a) autorizado(a)": 0
+    },
+    "equipe_administrativa_no_feixe_original": 1,
+    "equipe_administrativa_no_produto": 1,
+    "marcador": 1,
+    "vector_do_marcador": 1,
+    "vector_dos_cargos_municipais": 0,
+    "etiqueta_composta": 0,
+    "rotulos_dos_quinze_cargos": 15,
+    "cabecalhos_de_leitura": 2,
+    "rotas_de_escrita_na_mesa": 3,
+    "janelas_do_molde_de_cargo": 2,
+    "ofensas_no_molde_de_cargo": 0
+  },
+  "dependencia_pen58": {
+    "dominio_lido_de": "evidence/p287-pen58-preflight-candidata-sm169a.json",
+    "valores_no_dominio": 4,
+    "dominio": "secretario_municipal,secretario_adjunto,gestor_autorizado,equipe_administrativa",
+    "restricao": "bfr_municipal_access_grants_municipal_role_check",
+    "pen58_aplicada_hoje": false,
+    "o_que_significa": "o dominio ainda nao admite o marcador: a tela mostra o controle mas o banco recusa a escrita ate a PEN-58 ser aplicada, e a mensagem de recusa aparece na linha"
+  },
+  "o_que_prova": "que a candidata existe em disco sem nenhum dos quatro codigos municipais, sem os tres rotulos recusados, sem a etiqueta composta e sem a lista de papeis do painel; que os quinze cargos do aplicativo continuam a ser os mesmos 751 bytes do feixe original, com a mesma pegada de app/index.html; e que a diferenca de cabecalhos lidos e exactamente a que a operacao da caixa de conceder produz",
+  "o_que_NAO_prova": "que a pagina renderiza (nenhum browser correu contra a candidata), que a concessao escreve no banco (esta peca nao faz chamada nenhuma de leitura ou de escrita), que o marcador e aceite pelo dominio - a PEN-58 nao esta aplicada e a regua da dependencia imprime o estado lido; que uma conta sem municipio visivel possa ser marcada pela tela de cargos (a tela recusa e diz por que); e que nenhum usuario comum veja dados municipais restritos - isso so se prova com contas autenticadas contra o backend",
+  "o_que_este_verde_nao_autoriza": [
+    "publicar",
+    "deploy",
+    "aplicar DDL ou DML",
+    "apagar a linha do fixture",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs",
+    "emissor_bytes": 36375,
+    "emissor_md5": "430dea81c0355c29dfa4f80c67fc8b61"
+  },
+  "sufixo": "sm177a",
+  "consultas_de_leitura": 0,
+  "chamadas_de_escrita": 0,
+  "zeros": {
+    "ddl_aplicada": 0,
+    "dml_aplicada": 0,
+    "delete": 0,
+    "publicacao": 0,
+    "mint": 0,
+    "rotacao": 0,
+    "push": 0,
+    "byte_do_ar": 0
+  },
+  "portoes": [
+    {
+      "nome": "a_entrada_e_a_que_o_p284_declarou",
+      "verde": true,
+      "obtido": [
+        1,
+        "cd63abc713f8103fe63f348a3204bf4a",
+        3627953
+      ],
+      "esperado": [
+        1,
+        "cd63abc713f8103fe63f348a3204bf4a",
+        3627953
+      ],
+      "detalhe": {
+        "entrada": "bfr-candidata-v150-painel-de-autorizacoes\\index.html",
+        "ficha": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json"
+      }
+    },
+    {
+      "nome": "as_sete_operacoes_foram_aplicadas",
+      "verde": true,
+      "obtido": [
+        "o_vector_de_cargos_municipais_vira_um_marcador",
+        "a_caixa_da_area_deixa_de_misturar_cidade_com_cargo",
+        "o_valor_selecionado_deixa_de_ser_par_municipio_papel",
+        "entra_a_resolucao_do_municipio_pela_concessao_viva",
+        "a_gravacao_deixa_de_ler_codigo_e_cidade_dentro_do_valor",
+        "o_painel_da_pen53_deixa_de_listar_os_quatro_papeis",
+        "a_caixa_de_conceder_deixa_de_escrever_o_papel_cru"
+      ],
+      "esperado": [
+        "o_vector_de_cargos_municipais_vira_um_marcador",
+        "a_caixa_da_area_deixa_de_misturar_cidade_com_cargo",
+        "o_valor_selecionado_deixa_de_ser_par_municipio_papel",
+        "entra_a_resolucao_do_municipio_pela_concessao_viva",
+        "a_gravacao_deixa_de_ler_codigo_e_cidade_dentro_do_valor",
+        "o_painel_da_pen53_deixa_de_listar_os_quatro_papeis",
+        "a_caixa_de_conceder_deixa_de_escrever_o_papel_cru"
+      ],
+      "detalhe": {
+        "bytes_sai": [
+          234,
+          364,
+          80,
+          36,
+          196,
+          107,
+          216
+        ],
+        "bytes_entra": [
+          82,
+          177,
+          56,
+          476,
+          369,
+          125,
+          254
+        ],
+        "linha_no_produto": [
+          9017,
+          9193,
+          9198,
+          9187,
+          9223,
+          29347,
+          29458
+        ]
+      }
+    },
+    {
+      "nome": "a_inversao_restaurou_a_entrada_antes_de_escrever",
+      "verde": true,
+      "obtido": [
+        "cd63abc713f8103fe63f348a3204bf4a",
+        true
+      ],
+      "esperado": [
+        "cd63abc713f8103fe63f348a3204bf4a",
+        true
+      ],
+      "detalhe": {
+        "bytes_entrada": 3627953,
+        "bytes_produto": 3628259
+      }
+    },
+    {
+      "nome": "o_produto_no_disco_e_o_mesmo_buffer",
+      "verde": true,
+      "obtido": [
+        "9b62977a1ec2503820fbc38b47714939"
+      ],
+      "esperado": [
+        "9b62977a1ec2503820fbc38b47714939"
+      ],
+      "detalhe": {
+        "ficheiro": "bfr-candidata-v151-autorizacao-so-por-email\\index.html"
+      }
+    },
+    {
+      "nome": "os_quinze_cargos_do_aplicativo_estao_intactos",
+      "verde": true,
+      "obtido": [
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        15
+      ],
+      "esperado": [
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        "f2c21ea6be2e609d78c937af62aa9ea6",
+        15
+      ],
+      "detalhe": {
+        "bytes": 751,
+        "linha": 9020
+      }
+    },
+    {
+      "nome": "os_quatro_codigos_de_cargo_municipal_fora_do_feixe",
+      "verde": false,
+      "obtido": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "contagens": {
+          "secretario_municipal": [
+            2,
+            0
+          ],
+          "secretario_adjunto": [
+            2,
+            0
+          ],
+          "gestor_autorizado": [
+            2,
+            0
+          ],
+          "equipe_administrativa": [
+            2,
+            0
+          ]
+        },
+        "nota": "a coluna municipal_role do banco continua a guarda-los nas linhas vivas: o que sai e a opcao na tela"
+      }
+    },
+    {
+      "nome": "os_tres_rotulos_recusados_fora_do_feixe",
+      "verde": false,
+      "obtido": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "contagens": {
+          "Secretaria municipal": [
+            1,
+            0
+          ],
+          "Secretaria adjunta": [
+            1,
+            0
+          ],
+          "Gestor(a) autorizado(a)": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "nome": "a_ocorrencia_legitima_de_equipe_administrativa_preservada",
+      "verde": true,
+      "obtido": [
+        1,
+        1,
+        true,
+        false
+      ],
+      "esperado": [
+        1,
+        1,
+        true,
+        false
+      ],
+      "detalhe": {
+        "linha_no_app": 21787,
+        "no_feixe_original": 1,
+        "no_produto": 1,
+        "na_entrada": 2,
+        "motivo": "a ocorrencia do feixe original e o rotulo duma equipa da escola, nao um cargo municipal: a que sai e a do vector dos cargos"
+      }
+    },
+    {
+      "nome": "a_etiqueta_composta_de_cidade_desaparece",
+      "verde": true,
+      "obtido": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "esperado": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "detalhe": {
+        "nota": "o split do par municipio|papel vivia so dentro do bloco da area, e o feixe conta-o uma vez"
+      }
+    },
+    {
+      "nome": "o_marcador_e_um_valor_so",
+      "verde": true,
+      "obtido": [
+        1,
+        1,
+        false,
+        true
+      ],
+      "esperado": [
+        1,
+        1,
+        false,
+        true
+      ],
+      "detalhe": {
+        "linha_do_vector": 9017
+      }
+    },
+    {
+      "nome": "o_molde_de_cargo_nao_contem_cidade_nem_papel_municipal",
+      "verde": true,
+      "obtido": [
+        0,
+        2,
+        0
+      ],
+      "esperado": [
+        0,
+        2,
+        0
+      ],
+      "detalhe": {
+        "janelas_de_400_chars": 2
+      }
+    },
+    {
+      "nome": "as_frases_do_bloco_que_nenhuma_operacao_nomeia_ficam_verbatim",
+      "verde": true,
+      "obtido": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "esperado": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "detalhe": {
+        "contagem": 11
+      }
+    },
+    {
+      "nome": "as_tres_rotas_de_escrita_ficam_na_mesa",
+      "verde": true,
+      "obtido": [
+        3,
+        3
+      ],
+      "esperado": [
+        3,
+        3
+      ],
+      "detalhe": {
+        "nota": "insert de concessao, update de alteracao, update de revogacao - a mesma mesa, o mesmo RLS, nenhuma nova rota"
+      }
+    },
+    {
+      "nome": "as_guardas_de_papel_e_de_conta_preservadas",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "contagens": [
+          {
+            "agulha": "currentProfile?.role !== 'developer'",
+            "entrada": 31,
+            "produto": 31
+          },
+          {
+            "agulha": "profile.id === currentUser?.id",
+            "entrada": 3,
+            "produto": 3
+          },
+          {
+            "agulha": "A recusa vem da pol",
+            "entrada": 1,
+            "produto": 1
+          }
+        ],
+        "nota": "a porta de escrita continua no banco: a tela nao ganha autoridade nenhuma, e o motivo impresso do painel da PEN-53 diz que a recusa vem da politica da mesa"
+      }
+    },
+    {
+      "nome": "o_painel_de_autorizacoes_deixa_de_escolher_papel",
+      "verde": false,
+      "obtido": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "esperado": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "detalhe": {
+        "linha_da_caixa": 29458,
+        "selector_de_municipio_preservado": 29457
+      }
+    },
+    {
+      "nome": "os_dos_cabecalhos_de_leitura_ficam_como_estao",
+      "verde": true,
+      "obtido": [
+        2,
+        true
+      ],
+      "esperado": [
+        2,
+        true
+      ],
+      "detalhe": {
+        "contagens": [
+          4,
+          2
+        ],
+        "motivo": "as duas tabelas de leitura mostram o valor gravado na coluna; a linha viva do banco ainda traz o valor antigo, logo o cabecalho nao pode prometer um marcador que a linha nao tem",
+        "linhas_no_produto": [
+          29441,
+          29467
+        ]
+      }
+    },
+    {
+      "nome": "a_dependencia_do_dominio_vivo_bate_com_o_que_o_feixe_escreve",
+      "verde": true,
+      "obtido": [
+        false,
+        4,
+        4
+      ],
+      "esperado": [
+        false,
+        4,
+        4
+      ],
+      "detalhe": {
+        "ficha": "evidence/p287-pen58-preflight-candidata-sm169a.json",
+        "restricao": "bfr_municipal_access_grants_municipal_role_check",
+        "nota": "se a PEN-58 for aplicada esta regua passa a imprimir o outro estado e a tela passa a gravar; hoje o dominio nao admite o marcador e a recusa vem do banco"
+      }
+    },
+    {
+      "nome": "nenhum_fragmento_injectado_tem_crase",
+      "verde": true,
+      "obtido": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": null
+    },
+    {
+      "nome": "os_blocos_novos_compilam",
+      "verde": false,
+      "obtido": [
+        "ok",
+        "erro:Unexpected token ')'"
+      ],
+      "esperado": [
+        "ok",
+        "ok"
+      ],
+      "detalhe": {
+        "nota": "declaracoes e corpos de funcao compilados com node:vm, nunca executados"
+      }
+    },
+    {
+      "nome": "o_feixe_encolhe_e_preserva_a_estrutura",
+      "verde": false,
+      "obtido": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "esperado": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "detalhe": {
+        "linhas_entrada": 29672,
+        "linhas_produto": 29675,
+        "delta_bytes": 306
+      }
+    }
+  ],
+  "vermelhos": [
+    "os_quatro_codigos_de_cargo_municipal_fora_do_feixe",
+    "os_tres_rotulos_recusados_fora_do_feixe",
+    "o_painel_de_autorizacoes_deixa_de_escolher_papel",
+    "os_blocos_novos_compilam",
+    "o_feixe_encolhe_e_preserva_a_estrutura"
+  ],
+  "em": "2026-12-02T23:16:17.750Z"
+}

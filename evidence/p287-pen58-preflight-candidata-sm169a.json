@@ -1,0 +1,560 @@
+{
+ "instrumento": {
+  "ficheiro": "scripts/p287-pen58-marcador-de-area-preflight.mjs",
+  "emissor_bytes": 42417,
+  "emissor_md5": "636df4388a8099133ad33bee63a7a3b2"
+ },
+ "modo": "candidata",
+ "sufixo": "sm169a",
+ "origem_das_reguas": {
+  "comum": "scripts/p275-quatro-ddl-aplica.mjs",
+  "declaradas_aqui": [
+   "create_table",
+   "create_trigger",
+   "drop_trigger"
+  ],
+  "forma_de_credencial": "uniao das duas familias desta casa"
+ },
+ "procedencia": {
+  "contador_das_opcoes": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+  "aplicador_da_familia": "scripts/p275-quatro-ddl-aplica.mjs",
+  "nome_do_historico_lido_de": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql"
+ },
+ "banco": {
+  "restricao": "bfr_municipal_access_grants_municipal_role_check",
+  "restricoes_da_mesa": 8,
+  "restricoes_do_historico": 1,
+  "restricoes_do_historico_que_citam_a_coluna": [],
+  "restricoes_terceiras_da_mesa_que_citam_a_coluna": [],
+  "def_crua": "CHECK ((municipal_role = ANY (ARRAY['secretario_municipal'::text, 'secretario_adjunto'::text, 'gestor_autorizado'::text, 'equipe_administrativa'::text])))",
+  "esqueleto": "CHECK ((municipal_role = ANY (ARRAY['VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO])))",
+  "validada": true,
+  "dominio_na_ordem_viva": [
+   "secretario_municipal",
+   "secretario_adjunto",
+   "gestor_autorizado",
+   "equipe_administrativa"
+  ],
+  "valores_admissiveis_antes": 4,
+  "tipos_do_array": [
+   "text"
+  ],
+  "tipo_da_coluna": "text",
+  "natureza_do_tipo": "b",
+  "nao_nulo": true,
+  "tipo_do_historico": "text",
+  "comentario_vivo": null,
+  "linhas": 2,
+  "valores_por_mesa": [
+   "bfr_municipal_access_grants:equipe_administrativa=1",
+   "bfr_municipal_grant_history:equipe_administrativa=1"
+  ],
+  "rotulos_do_account_role": [
+   "pending",
+   "parent",
+   "student",
+   "pedagogical",
+   "developer",
+   "monitor",
+   "gatekeeper",
+   "coordinator",
+   "secretary",
+   "aee",
+   "director",
+   "psychology",
+   "social_work",
+   "sports_operator",
+   "education_supervisor"
+  ],
+  "objetos_que_citam_a_coluna": [
+   "funcao:bfr_log_municipal_grant_change"
+  ],
+  "objetos_que_fixam_uma_palavra_viva": [],
+  "graus_da_mesa": [
+   "authenticated/DELETE",
+   "authenticated/INSERT",
+   "authenticated/REFERENCES",
+   "authenticated/SELECT",
+   "authenticated/TRIGGER",
+   "authenticated/TRUNCATE",
+   "authenticated/UPDATE",
+   "postgres/DELETE",
+   "postgres/INSERT",
+   "postgres/REFERENCES",
+   "postgres/SELECT",
+   "postgres/TRIGGER",
+   "postgres/TRUNCATE",
+   "postgres/UPDATE",
+   "service_role/DELETE",
+   "service_role/INSERT",
+   "service_role/REFERENCES",
+   "service_role/SELECT",
+   "service_role/TRIGGER",
+   "service_role/TRUNCATE",
+   "service_role/UPDATE"
+  ],
+  "servidor": "17.6"
+ },
+ "leituras": 10,
+ "escritas_tentadas": 0,
+ "marcador": {
+  "palavra": "autorizado",
+  "linhas_que_ja_o_usam": 0
+ },
+ "comentario_da_candidata": "Marcador da autorizacao de area, nao um cargo. O valor escrito pela interface corrigida e autorizado. Os quatro valores legados continuam admissiveis durante a transicao e saem de uso com a PEN-59.",
+ "fichas": {
+  "candidata": {
+   "caminho": "scripts/p287-pen58-marcador-de-area-ddl-candidata.sql",
+   "bytes": 7060,
+   "md5": "bc724b871f89773b93d879f9c94dd703",
+   "medida": {
+    "linhas_da_mesa": 1,
+    "valores_admissiveis_antes": 4,
+    "valores_admissiveis_depois": 5,
+    "linhas_fora_do_marcador_novo": 2,
+    "colunas_alteradas": 1,
+    "mesas_alvo": 1,
+    "linhas_com_marcador": 0,
+    "restricoes_da_mesa": 8,
+    "comentario_vivo_null": 1
+   },
+   "censo": {
+    "alter_table": 2,
+    "comment": 1,
+    "create_function": 0,
+    "create_index": 0,
+    "create_or_replace_function": 0,
+    "create_policy": 0,
+    "create_table": 0,
+    "create_trigger": 0,
+    "credencial": 0,
+    "delete_from": 0,
+    "drop_column": 0,
+    "drop_constraint": 1,
+    "drop_function": 0,
+    "drop_index": 0,
+    "drop_policy": 0,
+    "drop_schema_ou_database": 0,
+    "drop_table": 0,
+    "drop_trigger": 0,
+    "grant": 0,
+    "grant_execute": 0,
+    "insert_into": 0,
+    "notify": 1,
+    "revoke": 0,
+    "revoke_execute": 0,
+    "set_local": 2,
+    "truncate": 0,
+    "update_fora_de_funcao": 0
+   },
+   "nomes": {
+    "marcador_novo": "autorizado",
+    "valores_legados_mantidos": "equipe_administrativa,gestor_autorizado,secretario_adjunto,secretario_municipal",
+    "restricao": "bfr_municipal_access_grants_municipal_role_check",
+    "mesa": "bfr_municipal_access_grants",
+    "ordem_viva": "secretario_municipal,secretario_adjunto,gestor_autorizado,equipe_administrativa"
+   },
+   "varredura": {
+    "alter_table": 2,
+    "comment": 1,
+    "create_function": 0,
+    "create_index": 0,
+    "create_or_replace_function": 0,
+    "create_policy": 0,
+    "delete_from": 0,
+    "drop_column": 0,
+    "drop_constraint": 1,
+    "drop_function": 0,
+    "drop_index": 0,
+    "drop_policy": 0,
+    "drop_schema_ou_database": 0,
+    "drop_table": 0,
+    "grant": 0,
+    "grant_execute": 0,
+    "insert_into": 0,
+    "notify": 1,
+    "revoke": 0,
+    "revoke_execute": 0,
+    "set_local": 2,
+    "truncate": 0,
+    "update_fora_de_funcao": 0,
+    "create_table": 0,
+    "create_trigger": 0,
+    "drop_trigger": 0,
+    "credencial": 0
+   },
+   "add": {
+    "nome": "bfr_municipal_access_grants_municipal_role_check",
+    "def": "CHECK ((municipal_role = ANY (ARRAY['autorizado'::text, 'equipe_administrativa'::text, 'gestor_autorizado'::text, 'secretario_adjunto'::text, 'secretario_municipal'::text])))",
+    "valores": [
+     "autorizado",
+     "equipe_administrativa",
+     "gestor_autorizado",
+     "secretario_adjunto",
+     "secretario_municipal"
+    ],
+    "tipos": [
+     "text"
+    ],
+    "not_valid": false
+   },
+   "drop": [
+    "bfr_municipal_access_grants_municipal_role_check"
+   ]
+  },
+  "reversao": {
+   "caminho": "scripts/p287-pen58-marcador-de-area-ddl-reversao.sql",
+   "bytes": 4638,
+   "md5": "11ce2530d01c674196b425b5ab6fb581",
+   "censo": {
+    "alter_table": 2,
+    "comment": 1,
+    "create_function": 0,
+    "create_index": 0,
+    "create_or_replace_function": 0,
+    "create_policy": 0,
+    "create_table": 0,
+    "create_trigger": 0,
+    "credencial": 0,
+    "delete_from": 0,
+    "drop_column": 0,
+    "drop_constraint": 1,
+    "drop_function": 0,
+    "drop_index": 0,
+    "drop_policy": 0,
+    "drop_schema_ou_database": 0,
+    "drop_table": 0,
+    "drop_trigger": 0,
+    "grant": 0,
+    "grant_execute": 0,
+    "insert_into": 0,
+    "notify": 1,
+    "revoke": 0,
+    "revoke_execute": 0,
+    "set_local": 2,
+    "truncate": 0,
+    "update_fora_de_funcao": 0
+   },
+   "varredura": {
+    "alter_table": 2,
+    "comment": 1,
+    "create_function": 0,
+    "create_index": 0,
+    "create_or_replace_function": 0,
+    "create_policy": 0,
+    "delete_from": 0,
+    "drop_column": 0,
+    "drop_constraint": 1,
+    "drop_function": 0,
+    "drop_index": 0,
+    "drop_policy": 0,
+    "drop_schema_ou_database": 0,
+    "drop_table": 0,
+    "grant": 0,
+    "grant_execute": 0,
+    "insert_into": 0,
+    "notify": 1,
+    "revoke": 0,
+    "revoke_execute": 0,
+    "set_local": 2,
+    "truncate": 0,
+    "update_fora_de_funcao": 0,
+    "create_table": 0,
+    "create_trigger": 0,
+    "drop_trigger": 0,
+    "credencial": 0
+   },
+   "add": {
+    "nome": "bfr_municipal_access_grants_municipal_role_check",
+    "def": "CHECK ((municipal_role = ANY (ARRAY['secretario_municipal'::text, 'secretario_adjunto'::text, 'gestor_autorizado'::text, 'equipe_administrativa'::text])))",
+    "valores": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ],
+    "tipos": [
+     "text"
+    ],
+    "not_valid": false
+   },
+   "comentario": "IS NULL"
+  }
+ },
+ "portoes": [
+  {
+   "nome": "o_estado_do_banco_e_o_do_modo_pedido",
+   "verde": true,
+   "detalhe": {
+    "modo": "candidata",
+    "valores_admissiveis_agora": 4,
+    "antes_na_ficha": 4,
+    "depois_na_ficha": 5,
+    "dominio_vivo": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ]
+   }
+  },
+  {
+   "nome": "as_duas_paginas_sao_transacao_unica",
+   "verde": true,
+   "detalhe": {
+    "candidata": [
+     "BEGIN;",
+     "COMMIT;"
+    ],
+    "reversao": [
+     "BEGIN;",
+     "COMMIT;"
+    ]
+   }
+  },
+  {
+   "nome": "o_censo_declarado_bate_com_a_varredura_nas_duas_paginas",
+   "verde": true,
+   "detalhe": {
+    "desvios_candidata": [],
+    "desvios_reversao": []
+   }
+  },
+  {
+   "nome": "as_classes_do_aplicador_fora_da_lista_de_trabalho_sao_begin_commit_e_valem_uma_cada",
+   "verde": true,
+   "detalhe": {
+    "chaves_do_aplicador": [
+     "drop_table",
+     "truncate",
+     "insert_into",
+     "delete_from",
+     "update_fora_de_funcao",
+     "drop_schema_ou_database",
+     "drop_function",
+     "create_function",
+     "create_or_replace_function",
+     "alter_table",
+     "create_index",
+     "drop_index",
+     "drop_constraint",
+     "drop_column",
+     "drop_policy",
+     "create_policy",
+     "grant",
+     "revoke",
+     "grant_execute",
+     "revoke_execute",
+     "comment",
+     "notify",
+     "set_local",
+     "begin",
+     "commit"
+    ],
+    "fora": [
+     "begin",
+     "commit"
+    ],
+    "begin_commit": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "nome": "a_mesa_alvo_e_a_das_concessoes_e_nenhuma_outra_nas_duas_paginas",
+   "verde": true,
+   "detalhe": {
+    "frases_na_mesa_das_concessoes": 3,
+    "frases_no_historico": 0,
+    "mesas_decladas": 1
+   }
+  },
+  {
+   "nome": "o_drop_constraint_da_candidata_nomeia_a_restricao_viva",
+   "verde": true,
+   "detalhe": {
+    "lido_na_candidata": [
+     "bfr_municipal_access_grants_municipal_role_check"
+    ],
+    "lido_na_reversao": [
+     "bfr_municipal_access_grants_municipal_role_check"
+    ],
+    "viva_no_catalogo": "bfr_municipal_access_grants_municipal_role_check",
+    "restricoes_da_mesa": 8
+   }
+  },
+  {
+   "nome": "os_valores_legados_mantidos_sao_os_do_catalogo",
+   "verde": true,
+   "detalhe": {
+    "ficha": [
+     "equipe_administrativa",
+     "gestor_autorizado",
+     "secretario_adjunto",
+     "secretario_municipal"
+    ],
+    "catalogo_por_letra": [
+     "equipe_administrativa",
+     "gestor_autorizado",
+     "secretario_adjunto",
+     "secretario_municipal"
+    ],
+    "ordem_viva": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ]
+   }
+  },
+  {
+   "nome": "o_add_constraint_da_candidata_e_os_legados_mais_o_marcador_e_o_marcador_nao_e_cargo",
+   "verde": true,
+   "detalhe": {
+    "marcador": "autorizado",
+    "pagina": [
+     "autorizado",
+     "equipe_administrativa",
+     "gestor_autorizado",
+     "secretario_adjunto",
+     "secretario_municipal"
+    ],
+    "catalogo": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ],
+    "cargos_do_app": 15,
+    "restricao_da_ficha": "bfr_municipal_access_grants_municipal_role_check",
+    "restricao_da_pagina": "bfr_municipal_access_grants_municipal_role_check",
+    "tipos": [
+     "text"
+    ]
+   }
+  },
+  {
+   "nome": "a_reversao_repoe_a_lista_na_ordem_viva_e_na_forma_do_catalogo",
+   "verde": true,
+   "detalhe": {
+    "reversao": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ],
+    "viva_na_ordem": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ],
+    "esqueleto_da_pagina": "CHECK ((municipal_role = ANY (ARRAY['VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO])))",
+    "esqueleto_vivo": "CHECK ((municipal_role = ANY (ARRAY['VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO])))",
+    "tipos": [
+     [
+      "text"
+     ],
+     [
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "nome": "a_reversao_restaura_o_comentario_da_coluna_lido_do_catalogo",
+   "verde": true,
+   "detalhe": {
+    "catalogo": null,
+    "pagina": "IS NULL",
+    "bytes_no_catalogo": 0
+   }
+  },
+  {
+   "nome": "nenhuma_linha_viva_fica_fora_do_dominio_depois_da_candidata",
+   "verde": true,
+   "detalhe": {
+    "valores_vivos": [
+     "bfr_municipal_access_grants:equipe_administrativa=1",
+     "bfr_municipal_grant_history:equipe_administrativa=1"
+    ],
+    "dominio_da_candidata": [
+     "autorizado",
+     "equipe_administrativa",
+     "gestor_autorizado",
+     "secretario_adjunto",
+     "secretario_municipal"
+    ],
+    "linhas_da_mesa_declaradas": 1,
+    "linhas_fora_do_marcador_na_ficha": 2
+   }
+  },
+  {
+   "nome": "a_mesa_de_historico_nao_pede_pagina_irma",
+   "verde": true,
+   "detalhe": {
+    "restricoes_do_historico": [
+     "bfr_municipal_grant_history_pkey:PRIMARY KEY (seq)"
+    ],
+    "que_citam_a_coluna": [],
+    "outras_restricoes_que_citam": [],
+    "tipo_concessoes": "text",
+    "tipo_historico": "text"
+   }
+  },
+  {
+   "nome": "o_dominio_e_de_restricao_e_nao_de_enum_nem_de_dominio_de_tipo",
+   "verde": true,
+   "detalhe": {
+    "natureza": "b",
+    "tipo": "text",
+    "enums_com_o_nome_da_coluna": 0,
+    "tipos_do_array": [
+     "text"
+    ]
+   }
+  },
+  {
+   "nome": "a_candidata_nao_escreve_not_valid_e_a_restricao_viva_esta_validada",
+   "verde": true,
+   "detalhe": {
+    "not_valid_na_candidata": false,
+    "not_valid_na_reversao": false,
+    "validada_agora": true
+   }
+  },
+  {
+   "nome": "nenhum_objeto_do_esquema_fixa_uma_das_palavras_vivas",
+   "verde": true,
+   "detalhe": {
+    "citam_a_coluna": [
+     "funcao:bfr_log_municipal_grant_change"
+    ],
+    "fixam_palavra": [],
+    "agulhas": [
+     "secretario_municipal",
+     "secretario_adjunto",
+     "gestor_autorizado",
+     "equipe_administrativa"
+    ],
+    "nota": "as agulhas desta consulta vem do ARRAY lido do catalogo na corrida, nao do texto desta peca"
+   }
+  },
+  {
+   "nome": "as_classes_que_a_familia_poem_a_zero_estao_a_zero_nas_duas_paginas",
+   "verde": true,
+   "detalhe": {
+    "nao_zero_candidata": [],
+    "nao_zero_reversao": [],
+    "zeros_julgadas": 21
+   }
+  }
+ ],
+ "veredito": "16/0",
+ "o_que_prova": "as duas paginas julgadas contra o catalogo vivo: 16 portoes, dominio de 4 valores lido do servidor, 2 linhas vivas, reversao com a lista e o comentario do catalogo, zero nas 21 classes que a familia recusa",
+ "o_que_NAO_prova": "nada foi aplicado: o banco nao mudou. O modo --reversao julga o estado de depois, que so existe depois de aplicar; nenhuma corrida prova que a interface corrigida grava o marcador nem que as contas autenticadas o leem - isso pede feixe e cadeia viva.",
+ "ms": 2750
+}

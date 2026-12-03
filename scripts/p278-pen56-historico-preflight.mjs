@@ -315,6 +315,15 @@ fx('o_alvo_da_politica_se_le_fora_do_nome_para_o_portao_ter_para_onde_apontar',
   extraiPoliticas(PAGINA_DUAS_POLITICAS).alvos.every((a) => nomeia(a, NOME_DA_MESA_NOVA)),
   extraiPoliticas(PAGINA_DE_POLITICA_DA_MESA_VELHA).alvos.every((a) => nomeia(a, NOME_DA_MESA)) &&
   extraiPoliticas(PAGINA_DE_POLITICA_DA_MESA_VELHA).alvos.every((a) => nomeia(a, NOME_DA_MESA_NOVA)) === false);
+// Face do §SM.66 (uma regua por classe de objeto) medida na corrida de 02/12: a contagem de terceiros varria
+// pg_attribute sem declarar a classe do pg_class, por isso o INDICE que a propria candidata cria sobre
+// grant_id (bfr_grant_history_grant_idx) entrou como mesa e o portao ficou vermelho com o objeto que a DDL
+// poe. A classe passa a fazer parte da string construida; o fixture e a linha de antes, sem o filtro.
+const careceDaClasseDeMesa = (txt) => /from pg_attribute a/.test(txt) && /c\.relname as mesa/.test(txt) && !/c\.relkind = 'r'/.test(txt);
+const SQL_DA_CLASSE_DE_MESA = " and c.relkind = 'r'";
+fx('a_contagem_de_terceiros_declara_a_classe_de_mesas_e_nao_de_indices',
+  careceDaClasseDeMesa('select c.relname as mesa, a.attname as coluna from pg_attribute a join pg_class c on c.oid = a.attrelid where a.attnum > 0') === true,
+  careceDaClasseDeMesa('select c.relname as mesa, a.attname as coluna from pg_attribute a join pg_class c on c.oid = a.attrelid where a.attnum > 0' + SQL_DA_CLASSE_DE_MESA) === false);
 
 if (SELF) {
   const rotaFx = fixtures.filter((f) => !f.dispara || !f.nao_dispara).map((f) => f.nome);
@@ -373,10 +382,16 @@ const exclui = unicos([NOME_DA_MESA, NOME_DA_MESA_NOVA]).map(lit).join(',');
 const auditoria = await vivo('select c.relname as nome from pg_class c join pg_namespace n on n.oid = c.relnamespace' +
   ' where n.nspname = ' + lit(ESQUEMA) + " and c.relkind = 'r' and c.relname not in (" + exclui + ')' +
   ' and (c.relname ilike ' + lit('%audit%') + ' or c.relname ilike ' + lit('%historico%') + ' or c.relname ilike ' + lit('%log%') + ') order by 1');
-const citamConcessoes = await vivo('select c.relname as mesa, a.attname as coluna from pg_attribute a' +
+const sqlCitacoesDeTerceiros = (comClasse) => 'select c.relname as mesa, c.relkind as classe, a.attname as coluna from pg_attribute a' +
   ' join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace' +
   ' where n.nspname = ' + lit(ESQUEMA) + ' and a.attnum > 0 and not a.attisdropped and c.relname not in (' + exclui + ')' +
-  ' and (a.attname ilike ' + lit('%grant%') + ' or a.attname ilike ' + lit('%concess%') + ') order by 1, 2');
+  (comClasse ? SQL_DA_CLASSE_DE_MESA : '') +
+  ' and (a.attname ilike ' + lit('%grant%') + ' or a.attname ilike ' + lit('%concess%') + ') order by 1, 3';
+const citamConcessoes = await vivo(sqlCitacoesDeTerceiros(true));
+// A volta sem o filtro fica no registo para que a causa do vermelho de 02/12 seja relida no artefacto, nao na
+// minha prosa: o que sai da diferenca sao objetos nao tabulares que a regua velha contava como mesa.
+const citamSemClasse = await vivo(sqlCitacoesDeTerceiros(false));
+const vazamentoDeClasse = citamSemClasse.filter((x) => !citamConcessoes.some((y) => y.mesa === x.mesa && y.coluna === x.coluna));
 const mesaNovaViva = await vivo('select count(*)::int as existe from pg_class c join pg_namespace n on n.oid = c.relnamespace' +
   ' where n.nspname = ' + lit(ESQUEMA) + ' and c.relname = ' + lit(NOME_DA_MESA_NOVA) + " and c.relkind = 'r'");
 const funcoesVivas = await vivo('select p.proname as nome from pg_proc p join pg_namespace n on n.oid = p.pronamespace' +
@@ -609,8 +624,9 @@ g('o_backfill_e_desnecessario_porque_a_mesa_esta_vazia',
   { modo: MODO, declarado_na_ficha: mCand.linhas_da_mesa, linhas_vivas_agora: censoVivo.linhas_da_mesa, vivas_agora: censoVivo.concessoes_vivas, insert_into_na_candidata: vCand.insert_into, update_fora_de_funcao: vCand.update_fora_de_funcao, linhas_da_mesa_nova: censoVivo.graus_na_mesa_nova });
 g('nenhuma_mesa_de_auditoria_do_esquema_cita_as_concessoes',
   auditoria.length === mCand.mesas_de_auditoria_no_esquema && citamConcessoes.length === mCand.citacoes_de_concessoes_em_terceiros &&
-  citamConcessoes.length === 0 && !!reg272.auditoria_like_no_esquema && reg272.auditoria_like_no_esquema.length > 0,
-  { lidas_agora: auditoria.map((a) => a.nome), declaradas: mCand.mesas_de_auditoria_no_esquema, no_registo_p272: (reg272.auditoria_like_no_esquema || []).map((a) => a.nome), citacoes_lidas: citamConcessoes.map((x) => x.mesa + '.' + x.coluna), declaradas_citacoes: mCand.citacoes_de_concessoes_em_terceiros });
+  citamConcessoes.length === 0 && !!reg272.auditoria_like_no_esquema && reg272.auditoria_like_no_esquema.length > 0 &&
+  careceDaClasseDeMesa(sqlCitacoesDeTerceiros(true)) === false && vazamentoDeClasse.every((x) => x.classe !== 'r'),
+  { lidas_agora: auditoria.map((a) => a.nome), declaradas: mCand.mesas_de_auditoria_no_esquema, no_registo_p272: (reg272.auditoria_like_no_esquema || []).map((a) => a.nome), citacoes_lidas: citamConcessoes.map((x) => x.mesa + '.' + x.coluna), declaradas_citacoes: mCand.citacoes_de_concessoes_em_terceiros, fora_da_classe_mesa: vazamentoDeClasse.map((x) => x.mesa + ':' + x.classe + '.' + x.coluna) });
 g('as_duas_paginas_tem_transacao_unica_e_a_reversao_nao_recria',
   transacaoUnica(cand.texto) === true && transacaoUnica(rev.texto) === true && vCand.set_local >= 1 && vRev.set_local >= 1 &&
   vRev.create_table === 0 && vRev.create_or_replace_function === 0 && vRev.create_trigger === 0 &&

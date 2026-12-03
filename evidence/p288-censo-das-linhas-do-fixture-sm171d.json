@@ -1,0 +1,426 @@
+{
+ "peca": "scripts/p288-pen59-censo-das-linhas-do-fixture.mjs",
+ "modo": "censo",
+ "sufixo": "sm171d",
+ "instrumento": {
+  "ficheiro": "scripts/p288-pen59-censo-das-linhas-do-fixture.mjs",
+  "emissor_bytes": 34126,
+  "emissor_md5": "b66f621f6ba18c1f741b5a289f55d4ee"
+ },
+ "procedencia": {
+  "marcador": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+  "classes_de_vinculo": "scripts/p201-fks-por-conta-de-teste.mjs",
+  "nome_do_historico_lido_de": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql"
+ },
+ "banco": {
+  "mesa_de_municipios": "bfr_municipalities",
+  "mesa_das_concessoes": "bfr_municipal_access_grants",
+  "mesa_do_historico": "bfr_municipal_grant_history",
+  "colunas_do_historico": [
+   "seq",
+   "grant_id",
+   "profile_id",
+   "municipality_id",
+   "municipal_role",
+   "granted_by",
+   "granted_at",
+   "revoked_by",
+   "revoked_at",
+   "status",
+   "operacao",
+   "mudou_em",
+   "mudou_papel",
+   "anterior_hash",
+   "registro_hash"
+  ],
+  "municipios": [
+   {
+    "id": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+    "nome": "Sao Paulo (SM8 fixture — apagar)",
+    "uf": "SP",
+    "marcada": true,
+    "ocorrencias_do_marcador": 2
+   },
+   {
+    "id": "cde2740e-9f09-45a5-9cd6-6ee3d6b17268",
+    "nome": "São Paulo",
+    "uf": "SP",
+    "marcada": false,
+    "ocorrencias_do_marcador": 0
+   }
+  ],
+  "concessoes_do_alvo": [
+   {
+    "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+    "role": "equipe_administrativa",
+    "status": "ativo",
+    "concedida_em": "2026-12-02 19:23:14.048+00",
+    "conta_md5_12": "68ce63b836bf"
+   }
+  ],
+  "historico_do_alvo": [
+   {
+    "seq": "1",
+    "role": "equipe_administrativa",
+    "operacao": "insert",
+    "registro_hash_12": "7e7f694bd077",
+    "anterior_hash_12": ""
+   }
+  ],
+  "linhas_fora_do_alvo_no_historico": 0,
+  "historico_alcancado_so_pelo_municipio": [],
+  "vinculos": [
+   {
+    "conname": "bfr_municipal_access_grants_municipality_id_fkey",
+    "tabela": "public.bfr_municipal_access_grants",
+    "referenciada": "public.bfr_municipalities",
+    "deltype": "c",
+    "classe": "cascata",
+    "colunas_locais": "municipality_id",
+    "linhas_que_apontam": 1
+   },
+   {
+    "conname": "schools_municipality_id_fkey",
+    "tabela": "public.schools",
+    "referenciada": "public.bfr_municipalities",
+    "deltype": "a",
+    "classe": "bloqueia",
+    "colunas_locais": "municipality_id",
+    "linhas_que_apontam": 0
+   }
+  ],
+  "por_classe": {
+   "cascata": 1,
+   "bloqueia": 1
+  },
+  "unidades_confirmadas": [
+   {
+    "unidade": "public.bfr_municipal_access_grants::8b075951-64ae-4ac7-b6f8-32bcd593df67",
+    "coluna": "id",
+    "linhas": 1,
+    "esta_no_alvo": true,
+    "classe": "cascata"
+   }
+  ],
+  "gatilhos": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_trg_municipal_grant_history",
+    "evento": "DELETE",
+    "momento": "AFTER",
+    "orientacao": "ROW"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_trg_municipal_grant_history",
+    "evento": "INSERT",
+    "momento": "AFTER",
+    "orientacao": "ROW"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_trg_municipal_grant_history",
+    "evento": "UPDATE",
+    "momento": "AFTER",
+    "orientacao": "ROW"
+   }
+  ],
+  "gatilhos_de_apagar": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_trg_municipal_grant_history",
+    "evento": "DELETE",
+    "momento": "AFTER",
+    "orientacao": "ROW"
+   }
+  ],
+  "politicas": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_municipal_grants_grant",
+    "comando": "INSERT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_municipal_grants_self_read",
+    "comando": "SELECT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "nome": "bfr_municipal_grants_revoke",
+    "comando": "UPDATE",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "nome": "bfr_grant_history_append",
+    "comando": "INSERT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "nome": "bfr_grant_history_read",
+    "comando": "SELECT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "nome": "bfr_municipalities_insert",
+    "comando": "INSERT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "nome": "bfr_municipalities_read",
+    "comando": "SELECT",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "nome": "bfr_municipalities_update",
+    "comando": "UPDATE",
+    "regra": "PERMISSIVE",
+    "papeis": "{authenticated}"
+   }
+  ],
+  "graus_de_apagar": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "papel": "authenticated"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "papel": "postgres"
+   },
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "papel": "service_role"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "papel": "anon"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "papel": "authenticated"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "papel": "postgres"
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "papel": "service_role"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "papel": "anon"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "papel": "authenticated"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "papel": "postgres"
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "papel": "service_role"
+   }
+  ],
+  "quebras_de_cadeia": []
+ },
+ "alvo": {
+  "linhas_por_mesa": {
+   "public.bfr_municipalities": 1,
+   "public.bfr_municipal_access_grants": 1,
+   "public.bfr_municipal_grant_history": 1
+  },
+  "total": 3,
+  "chaves": [
+   "public.bfr_municipalities::ef4647c2-80a8-466a-810d-2a1579c20a95",
+   "public.bfr_municipal_access_grants::8b075951-64ae-4ac7-b6f8-32bcd593df67",
+   "public.bfr_municipal_grant_history::1"
+  ]
+ },
+ "consequencia": {
+  "unidades_fora_do_alvo": [],
+  "passos_de_reposicao": [
+   {
+    "tipo": "insert",
+    "tabela": "public.bfr_municipal_access_grants",
+    "chave": "public.bfr_municipal_access_grants::8b075951-64ae-4ac7-b6f8-32bcd593df67"
+   }
+  ]
+ },
+ "snapshot_fora_do_repo": {
+  "caminho": "C:\\Users\\pcmac\\Documents\\Qoder\\scratch-p288/p288-snapshot-das-linhas-do-fixture-sm171d.json",
+  "bytes": 1409,
+  "md5": "afbe90440f057b670d4634d809a36be2"
+ },
+ "leituras": 18,
+ "escritas_tentadas": 0,
+ "portoes": [
+  {
+   "nome": "o_marcador_de_limpeza_e_lido_do_produtor",
+   "verde": true,
+   "detalhe": {
+    "ficheiro": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+    "literal": "/fixture|apagar|teste|test/gi"
+   }
+  },
+  {
+   "nome": "a_classe_de_vinculo_lida_do_produtor_nao_precisa_de_vocabulario_novo",
+   "verde": true,
+   "detalhe": {
+    "ficheiro": "scripts/p201-fks-por-conta-de-teste.mjs:66",
+    "mapa": {
+     "a": "bloqueia",
+     "r": "bloqueia",
+     "c": "cascata",
+     "n": "anula_ref",
+     "d": "anula_ref"
+    },
+    "letras_fora": [],
+    "classes_fora": [],
+    "faltam": []
+   }
+  },
+  {
+   "nome": "uma_linha_de_municipio_leva_o_marcador_e_a_legitima_nao",
+   "verde": true,
+   "detalhe": {
+    "total": 2,
+    "alcancadas": 1,
+    "nomes": [
+     "Sao Paulo (SM8 fixture — apagar)",
+     "São Paulo"
+    ]
+   }
+  },
+  {
+   "nome": "cada_linha_alvo_fica_snapshotada_fora_do_repo",
+   "verde": true,
+   "detalhe": {
+    "caminho": "C:\\Users\\pcmac\\Documents\\Qoder\\scratch-p288/p288-snapshot-das-linhas-do-fixture-sm171d.json",
+    "contagens": {
+     "municipios": 1,
+     "concessoes": 1,
+     "historico": 1
+    }
+   }
+  },
+  {
+   "nome": "nenhum_vinculo_fica_fora_de_classe_conhecida",
+   "verde": true,
+   "detalhe": {
+    "por_classe": {
+     "cascata": 1,
+     "bloqueia": 1
+    },
+    "desconhecidas": []
+   }
+  },
+  {
+   "nome": "nenhuma_cascata_apaga_linha_fora_do_alvo",
+   "verde": true,
+   "detalhe": {
+    "morrem": [],
+    "bloco": [],
+    "anulam": []
+   }
+  },
+  {
+   "nome": "nenhuma_conta_e_alvo_da_limpeza",
+   "verde": true,
+   "detalhe": {
+    "alvos": [
+     "public.bfr_municipal_access_grants",
+     "public.bfr_municipal_grant_history",
+     "public.bfr_municipalities"
+    ],
+    "contas_citadas_pelas_concessoes": 1
+   }
+  },
+  {
+   "nome": "a_cadeia_do_historico_nao_fica_quebrada_pelo_apagar",
+   "verde": true,
+   "detalhe": {
+    "quebras": [],
+    "linhas_fora_do_alvo_no_historico": 0
+   }
+  },
+  {
+   "nome": "as_dos_leituras_de_gatilho_batem_por_nome",
+   "verde": true,
+   "detalhe": {
+    "via_information_schema": [
+     "bfr_municipal_access_grants.bfr_trg_municipal_grant_history"
+    ],
+    "via_pg_trigger": [
+     "bfr_municipal_access_grants.bfr_trg_municipal_grant_history"
+    ]
+   }
+  },
+  {
+   "nome": "nenhum_gatilho_de_apagamento_escreve_linha_fora_do_snapshot",
+   "verde": false,
+   "detalhe": {
+    "gatilhos_de_apagar": [
+     "bfr_municipal_access_grants.bfr_trg_municipal_grant_history em AFTER ROW"
+    ],
+    "mesa_do_historico": "bfr_municipal_grant_history",
+    "politicas_de_apagar_o_historico": []
+   }
+  },
+  {
+   "nome": "cada_unidade_contada_e_uma_linha_real_da_sua_mesa",
+   "verde": true,
+   "detalhe": {
+    "confirmadas": [
+     {
+      "unidade": "public.bfr_municipal_access_grants::8b075951-64ae-4ac7-b6f8-32bcd593df67",
+      "coluna": "id",
+      "linhas": 1,
+      "esta_no_alvo": true,
+      "classe": "cascata"
+     }
+    ],
+    "unidades": 1
+   }
+  },
+  {
+   "nome": "o_registo_do_repo_nao_deixa_endereco_eletronico",
+   "verde": true,
+   "detalhe": {
+    "nota": "conferido depois de serializar, no portao final"
+   }
+  },
+  {
+   "nome": "zero_escritas_tentadas_e_as_leituras_estao_contadas",
+   "verde": true,
+   "detalhe": {
+    "leituras": 18,
+    "escritas_tentadas": 0
+   }
+  }
+ ],
+ "vermelhos": [
+  "nenhum_gatilho_de_apagamento_escreve_linha_fora_do_snapshot"
+ ],
+ "veredito": "12/1",
+ "o_que_prova": "o numero de linhas por mesa que uma limpeza do fixture tocaria, a classe de cada vinculo que aponta para elas, os gatilhos e politicas das tres mesas e o estado da cadeia de hashes antes do apagamento",
+ "o_que_NAO_prova": "nada foi apagado nem escrito: 0 DDL, 0 DML, 0 DELETE. Esta peca nao prova que a decisao de limpar seja do dono nem que o candidato gerado a partir daqui seja executavel sem a peca de aplicacao de DML; e nao prova o efeito sobre auth.users nem sobre o cache do PostgREST",
+ "em": "2026-12-02T22:03:49.236Z",
+ "ms": 22221
+}

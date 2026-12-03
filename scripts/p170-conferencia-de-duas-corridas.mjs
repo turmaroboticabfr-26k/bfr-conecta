@@ -272,6 +272,26 @@ function lePegadasDoRegisto(reg, caminhoDoEmissor) {
   // pedia causa para os bytes da propria pieza. A descoberta e por forma (o filho tem bytes numerico e md5 string),
   // nunca por nome lembrado; um objecto de topo que ja e pegada nao e explorado, para a medida do mundo que mora
   // dentro dele continuar a pedir declaracao, e um filho sem essa forma tambem fica medida.
+  // As ocasioes de pegada que vivem ANINHADAS dentro dum objecto de topo sao medidas pelo censo versionado
+  // `scripts/p293-censo-das-grafias-da-pegada.mjs`, cuja corrida mais recente fica em `evidence/` com o pino dos bytes
+  // deste leitor. Este comentario nao replica os totais dessa corrida: cada registo que o censo escreve no directorio
+  // que ele varre muda-lhes um digito, e uma cifra envelhecida ja nao e medida. O que o censo lista, e que se mantem,
+  // e a existencia das duas formas aninhadas -- vistas nos objectos `instrumento`, `premissa`, `emissor`, `fonte_censo`,
+  // `fonte_diff`, `portao_do_pre_voo` e `reguas` -- e sao essas duas formas que os dois ciclos abaixo procuram: o par
+  // `<base>_bytes` cujo irmao `<base>_md5` e string, e o filho `{bytes,md5}` dum objecto que ele proprio nao e pegada.
+  // Nenhuma das duas se descobre pelo nome do objecto; sem elas a folha caia em `grandeza_medida`, pelo que o portao 5
+  // pedia declaracao e o portao 7 pedia causa para os bytes da propria peca que escreve o registo.
+  for (const k of chaves) {
+    const v = reg[k];
+    if (!v || typeof v !== 'object' || Array.isArray(v) || (typeof v.bytes === 'number' && typeof v.md5 === 'string')) continue;
+    for (const sk of Object.keys(v)) {
+      const base = sk.length > 6 && sk.slice(-6) === '_bytes' ? sk.slice(0, -6) : null;
+      if (base && typeof v[sk] === 'number' && typeof v[base + '_md5'] === 'string') {
+        saida[k + '.' + base] = { bytes: v[sk], md5: v[base + '_md5'], grafia: 'par',
+          caminho_lido: ou(v[base + '_caminho'], ou(v[base + '_arquivo'], caminhoDoEmissor)) };
+      }
+    }
+  }
   for (const k of chaves) {
     const v = reg[k];
     if (!v || typeof v !== 'object' || (typeof v.bytes === 'number' && typeof v.md5 === 'string')) continue;
@@ -796,6 +816,19 @@ function fixtures() {
     return serializaPegadas(m) + '/' + m.emissor.grafia;
   })());
   ok('negativo_par_incompleto_de_pegada_nao_inventa', '', serializaPegadas(lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 7 })));
+  ok('positivo_a_pegada_em_par_dentro_dum_objecto_e_lida', 'instrumento.emissor:100:aa/par', (() => {
+    const m = lePegadasDoRegisto({ instrumento: { emissor_bytes: 100, emissor_md5: 'aa' } });
+    return serializaPegadas(m) + '/' + m['instrumento.emissor'].grafia;
+  })());
+  ok('positivo_o_par_dentro_dum_objecto_nomeia_as_quatro_folhas_chatadas',
+    'instrumento.emissor_arquivo|instrumento.emissor_bytes|instrumento.emissor_caminho|instrumento.emissor_md5',
+    [...folhasDaPegada(lePegadasDoRegisto({ instrumento: { emissor_bytes: 100, emissor_md5: 'aa' } }))].sort().join('|'));
+  ok('positivo_o_objecto_de_bytes_md5_dentro_dum_objecto_e_lida', 'emissor.produto:100:aa/objecto', (() => {
+    const m = lePegadasDoRegisto({ emissor: { produto: { bytes: 100, md5: 'aa' } } });
+    return serializaPegadas(m) + '/' + m['emissor.produto'].grafia;
+  })());
+  ok('negativo_par_incompleto_dentro_dum_objecto_nao_inventa', '',
+    serializaPegadas(lePegadasDoRegisto({ instrumento: { emissor_bytes: 100 } })));
   ok('positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara', 'scripts/portao-indice.mjs',
     lePegadasDoRegisto({ emissor: { arquivo: 'scripts/portao-indice.mjs', bytes: 100, md5: 'aa' } }, 'C:/repo/scripts/p125-x.mjs').emissor.caminho_lido);
   ok('positivo_a_pegada_de_par_sem_caminho_recaiu_no_emissor', 'C:/repo/scripts/p211-x.mjs',
@@ -859,8 +892,8 @@ function portoesDeFixtures(casos) {
       .every((n) => casos.find((c) => c.nome === n).bate), 3);
   // A familia do nono portao e da leitura da identidade, com o faltante nomeado em vez dum numero: o numero de
   // casos so se le no valor do chk (a lista nomeada e a fonte dele), nunca num digito dactilografado aqui. As faces
-  // sao as do portao (igual, divergente, sem pegada dum lado, zero folhas) e as do leitor (as duas grafias do
-  // emissor, a via derivada do nome, os quatro abortos que a cercam e as tres grafias de caminho de pegada).
+  // sao as do portao (igual, divergente, sem pegada dum lado, zero folhas) e as do leitor (a cada grafia da pegada o
+  // seu caso positivo, a via derivada do nome, os quatro abortos que a cercam e as tres grafias de caminho de pegada).
   const NOMESDONOVE = ['positivo_a_divergencia_com_pegada_igual_e_atribuida_a_regua_nao_ao_mundo',
     'negativo_pegada_faltante_de_um_lado_chumba_o_nove', 'negativo_o_sem_pegada_nomeia_o_par',
     'positivo_o_emissor_divergente_e_nomeado_na_lista', 'positivo_a_pegada_divergente_nao_pede_declaracao',
@@ -874,7 +907,8 @@ function portoesDeFixtures(casos) {
     'negativo_identidade_que_nao_e_texto_nao_e_lida_como_caminho', 'positivo_a_derivacao_do_nome_resolve_neste_repo',
     'negativo_id_sem_peza_aborta_com_a_lista', 'negativo_familia_sem_id_numerico_aborta_em_vez_de_adivinhar',
     'positivo_a_pegada_em_par_de_chaves_e_lida', 'positivo_a_pegada_em_objecto_e_lida',
-    'negativo_par_incompleto_de_pegada_nao_inventa', 'positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara',
+    'negativo_par_incompleto_de_pegada_nao_inventa', 'positivo_o_objecto_de_bytes_md5_dentro_dum_objecto_e_lida',
+    'positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara',
     'positivo_a_pegada_de_par_sem_caminho_recaiu_no_emissor', 'negativo_a_pegada_sem_caminho_e_sem_emissor_nao_inventa'];
   const semNove = NOMESDONOVE.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
   chk('fixture_a_atribuicao_por_emissor_tem_as_faces_e_o_leitor_las', semNove.length === 0,

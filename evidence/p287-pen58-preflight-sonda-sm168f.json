@@ -1,0 +1,103 @@
+{
+ "instrumento": {
+  "ficheiro": "scripts/p287-pen58-marcador-de-area-preflight.mjs",
+  "emissor_bytes": 41732,
+  "emissor_md5": "b01fb6162c3dc37f16e564cff0aa32f0"
+ },
+ "modo": "sonda",
+ "sufixo": "sm168f",
+ "origem_das_reguas": {
+  "comum": "scripts/p275-quatro-ddl-aplica.mjs",
+  "declaradas_aqui": [
+   "create_table",
+   "create_trigger",
+   "drop_trigger"
+  ],
+  "forma_de_credencial": "uniao das duas familias desta casa"
+ },
+ "procedencia": {
+  "contador_das_opcoes": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+  "aplicador_da_familia": "scripts/p275-quatro-ddl-aplica.mjs",
+  "nome_do_historico_lido_de": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql"
+ },
+ "banco": {
+  "restricao": "bfr_municipal_access_grants_municipal_role_check",
+  "restricoes_da_mesa": 8,
+  "restricoes_do_historico": 1,
+  "restricoes_do_historico_que_citam_a_coluna": [],
+  "restricoes_terceiras_da_mesa_que_citam_a_coluna": [],
+  "def_crua": "CHECK ((municipal_role = ANY (ARRAY['secretario_municipal'::text, 'secretario_adjunto'::text, 'gestor_autorizado'::text, 'equipe_administrativa'::text])))",
+  "esqueleto": "CHECK ((municipal_role = ANY (ARRAY['VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO, 'VALOR'::TIPO])))",
+  "validada": true,
+  "dominio_na_ordem_viva": [
+   "secretario_municipal",
+   "secretario_adjunto",
+   "gestor_autorizado",
+   "equipe_administrativa"
+  ],
+  "valores_admissiveis_antes": 4,
+  "tipos_do_array": [
+   "text"
+  ],
+  "tipo_da_coluna": "text",
+  "natureza_do_tipo": "b",
+  "nao_nulo": true,
+  "tipo_do_historico": "text",
+  "comentario_vivo": null,
+  "linhas": 2,
+  "valores_por_mesa": [
+   "bfr_municipal_access_grants:equipe_administrativa=1",
+   "bfr_municipal_grant_history:equipe_administrativa=1"
+  ],
+  "rotulos_do_account_role": [
+   "pending",
+   "parent",
+   "student",
+   "pedagogical",
+   "developer",
+   "monitor",
+   "gatekeeper",
+   "coordinator",
+   "secretary",
+   "aee",
+   "director",
+   "psychology",
+   "social_work",
+   "sports_operator",
+   "education_supervisor"
+  ],
+  "objetos_que_citam_a_coluna": [
+   "funcao:bfr_log_municipal_grant_change"
+  ],
+  "objetos_que_fixam_uma_palavra_viva": [],
+  "graus_da_mesa": [
+   "authenticated/DELETE",
+   "authenticated/INSERT",
+   "authenticated/REFERENCES",
+   "authenticated/SELECT",
+   "authenticated/TRIGGER",
+   "authenticated/TRUNCATE",
+   "authenticated/UPDATE",
+   "postgres/DELETE",
+   "postgres/INSERT",
+   "postgres/REFERENCES",
+   "postgres/SELECT",
+   "postgres/TRIGGER",
+   "postgres/TRUNCATE",
+   "postgres/UPDATE",
+   "service_role/DELETE",
+   "service_role/INSERT",
+   "service_role/REFERENCES",
+   "service_role/SELECT",
+   "service_role/TRIGGER",
+   "service_role/TRUNCATE",
+   "service_role/UPDATE"
+  ],
+  "servidor": "17.6"
+ },
+ "leituras": 10,
+ "escritas_tentadas": 0,
+ "o_que_prova": "o estado vivo em que a candidata se escreve: 8 restricoes na mesa das concessoes, dominio de 4 valores na ordem do catalogo, coluna do tipo text (natureza b), 2 linhas nas duas mesas, comentario ausente, 1 objetos que citam a coluna e 0 que fixam uma das palavras vivas",
+ "o_que_NAO_prova": "que a candidata seja aplicavel: isso julgam os modos --candidata e --reversao. Nada se escreve no banco nem no esquema.",
+ "ms": 3218
+}
