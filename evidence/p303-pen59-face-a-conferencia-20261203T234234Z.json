@@ -1,0 +1,994 @@
+{
+ "peca": "scripts/p303-pen59-face-a-aplica.mjs",
+ "modo": "conferencia",
+ "pagina": "p289",
+ "peca_pinned": "PEN-59 face A",
+ "emissor": {
+  "bytes": 110402,
+  "md5": "c9a32154fb4c8a1fc62e82e2083b75f7",
+  "linhas": 1030
+ },
+ "em": "2026-12-03T23:42:34.915Z",
+ "ok_literal_usado": null,
+ "ok_origem": "ok para todos do dono em 03/12, resposta a tabela cuja linha \"PEN-57...61, DELETE de limpeza\" exigia OK literal; as frases por objeto sao as declaradas nesta peca; a frase da reversao tem palavra propria e nao foi usada. Publicacao, mint, rotacao e push tem OK proprio, e a face B (apagar a linha do municipio do fixture) pede OK por linha.",
+ "frases_por_modo": {
+  "aplicacao": "aplicar PEN-59 face A",
+  "reversao": "reverter PEN-59 face A",
+  "conferencia": null
+ },
+ "chamadas_de_escrita": 0,
+ "escreveu_banco": false,
+ "leituras_de_estado": 14,
+ "escritas_tentadas": 0,
+ "ficheiros": {
+  "candidata": {
+   "caminho": "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-candidata.sql",
+   "bytes": 7346,
+   "md5": "0c8754dab20a2fe064b9c468c291844c"
+  },
+  "reversao": {
+   "caminho": "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-reversao.sql",
+   "bytes": 3085,
+   "md5": "d672809653260e5ff0c736327afe137d"
+  },
+  "pre_voo": {
+   "caminho": "scripts/p291-pen59-limpeza-preflight.mjs",
+   "bytes": 44227,
+   "md5": "d220a5dff0bd3722f2c597684a0d25b4"
+  },
+  "censo": {
+   "caminho": "evidence/p288-censo-das-linhas-do-fixture-sm171d.json",
+   "bytes": 10651,
+   "md5": "aeadc67b4a7a446ac637d2a610560fd7"
+  },
+  "pagina_julgada": {
+   "caminho": "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-candidata.sql",
+   "bytes": 7346,
+   "md5": "0c8754dab20a2fe064b9c468c291844c"
+  }
+ },
+ "fontes_herdadas": {
+  "censo": "evidence/p288-censo-das-linhas-do-fixture-sm171d.json",
+  "paginas": [
+   "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-candidata.sql",
+   "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-reversao.sql"
+  ],
+  "estado_pedido": {
+   "tabela": "bfr_municipal_access_grants",
+   "coluna": "status",
+   "valor": "revogado"
+  },
+  "portoes_do_fonte": 20
+ },
+ "alvo": {
+  "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+  "oito": "8b075951",
+  "status_no_censo": "ativo",
+  "role_no_censo": "equipe_administrativa",
+  "conta_md5_12": "68ce63b836bf",
+  "concedida_em": "2026-12-02 19:23:14.048+00",
+  "lido_de": "evidence/p288-censo-das-linhas-do-fixture-sm171d.json",
+  "censo_md5": "aeadc67b4a7a446ac637d2a610560fd7",
+  "uuids_na_folha": 3
+ },
+ "sufixo": {
+  "carimbo": "20261203T234234Z",
+  "antes": "pinado",
+  "depois": "lido_na_escrita"
+ },
+ "pin": {
+  "caminho": "evidence/p303-pen59-face-a-aplica-aplicacao-20261203T233437Z.json",
+  "bytes": 44804,
+  "md5": "5e4845ba404e0c2eef1c172f0e937900"
+ },
+ "retrato_do_pino": {
+  "partes": {
+   "modo_do_pino_e_de_escrita": {
+    "verde": true,
+    "nota": "aplicacao"
+   },
+   "escreveu_no_banco": {
+    "verde": true,
+    "nota": "true"
+   },
+   "zero_escritas_de_leitor": {
+    "verde": true,
+    "nota": "0"
+   },
+   "frase_do_pino_e_a_deste_modo": {
+    "verde": true,
+    "nota": "aplicar PEN-59 face A"
+   },
+   "pagina_do_pino_e_p289": {
+    "verde": true,
+    "nota": "p289"
+   },
+   "as_das_paginas_de_SQL_batem_com_o_disco": {
+    "verde": true,
+    "nota": "0c8754dab20a2fe064b9c468c291844c"
+   },
+   "o_estado_antes_ve_dum_pino": {
+    "verde": true,
+    "nota": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\evidence\\p291-pen59-limpeza-preflight-20261203T233437Z.json"
+   },
+   "o_antes_e_o_depois_estao_no_pino": {
+    "verde": true,
+    "nota": "estado_antes,estado_depois"
+   },
+   "o_pino_traz_as_trece_camadas_do_estado": {
+    "verde": true,
+    "nota": ""
+   },
+   "o_veredito_do_pino_assina_a_peca": {
+    "verde": true,
+    "nota": "P303_DML_APLICADA_COM_CONFERENCIA_VERMELHA PEN-59 face A"
+   }
+  },
+  "nomes": [
+   "modo_do_pino_e_de_escrita",
+   "escreveu_no_banco",
+   "zero_escritas_de_leitor",
+   "frase_do_pino_e_a_deste_modo",
+   "pagina_do_pino_e_p289",
+   "as_das_paginas_de_SQL_batem_com_o_disco",
+   "o_estado_antes_ve_dum_pino",
+   "o_antes_e_o_depois_estao_no_pino",
+   "o_pino_traz_as_trece_camadas_do_estado",
+   "o_veredito_do_pino_assina_a_peca"
+  ],
+  "lidas": 10,
+  "vermelhos_das_partes": [],
+  "verde": true
+ },
+ "acao_de_escrita": "nenhuma: o modo conferir nao envia pagina ao banco e nao gasta OK",
+ "estado_antes": {
+  "alvo": {
+   "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+   "status": "ativo",
+   "municipal_role": "equipe_administrativa",
+   "profile_id": "ef318170-22ab-463d-a14b-0271fcebf335",
+   "granted_by": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "revoked_by": null,
+   "municipality_id": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+   "granted_at": "2026-12-02T19:23:14.048+00:00",
+   "revoked_at": null,
+   "revoked_at_estado": "nulo",
+   "revoked_by_estado": "nulo",
+   "colunas": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "retrato": "[[\"granted_at\",\"2026-12-02T19:23:14.048+00:00\"],[\"granted_by\",\"4236bf9a-ca99-4fed-b862-1d73912c3784\"],[\"id\",\"8b075951-64ae-4ac7-b6f8-32bcd593df67\"],[\"municipal_role\",\"equipe_administrativa\"],[\"municipality_id\",\"ef4647c2-80a8-466a-810d-2a1579c20a95\"],[\"profile_id\",\"ef318170-22ab-463d-a14b-0271fcebf335\"],[\"revoked_at\",null],[\"revoked_by\",null],[\"status\",\"ativo\"]]"
+  },
+  "concessoes": [
+   {
+    "id": "8b075951",
+    "role": "equipe_administrativa",
+    "status": "ativo",
+    "conta": "ef318170",
+    "concessionario": "4236bf9a",
+    "granted_at": "2026-12-02 19:23:14"
+   }
+  ],
+  "linhas_da_mesa": 1,
+  "histograma": {
+   "ativo": 1
+  },
+  "municipios": [
+   {
+    "id": "cde2740e",
+    "name": "São Paulo",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-21 17:40:05",
+    "igual_a_updated_at": true
+   },
+   {
+    "id": "ef4647c2",
+    "name": "Sao Paulo (SM8 fixture — apagar)",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-18 04:31:09",
+    "igual_a_updated_at": true
+   }
+  ],
+  "linhas_de_municipio": 2,
+  "historico": {
+   "linhas": 1,
+   "seqs": [
+    "1:insert:authenticated"
+   ],
+   "quebras": [],
+   "registro_hash_da_ultima": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787",
+   "do_alvo": [
+    {
+     "seq": "1",
+     "operacao": "insert",
+     "papel": "authenticated",
+     "ah": "",
+     "rh": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787"
+    }
+   ],
+   "ultimo_seq": "1"
+  },
+  "perfis": [
+   {
+    "id": "4236bf9a",
+    "papel": "developer",
+    "anterior_a_concessao": true
+   },
+   {
+    "id": "ef318170",
+    "papel": "aee",
+    "anterior_a_concessao": true
+   }
+  ],
+  "uuids_das_contas": [
+   "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "ef318170-22ab-463d-a14b-0271fcebf335"
+  ],
+  "escolas": {
+   "linhas": 6,
+   "por_municipio": [
+    "cde2740e=4",
+    "=2"
+   ]
+  },
+  "politicas": [
+   "bfr_municipal_access_grants/bfr_municipal_grants_grant=INSERT",
+   "bfr_municipal_access_grants/bfr_municipal_grants_revoke=UPDATE",
+   "bfr_municipal_access_grants/bfr_municipal_grants_self_read=SELECT",
+   "bfr_municipal_grant_history/bfr_grant_history_append=INSERT",
+   "bfr_municipal_grant_history/bfr_grant_history_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_insert=INSERT",
+   "bfr_municipalities/bfr_municipalities_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_update=UPDATE"
+  ],
+  "camadas": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   }
+  ],
+  "gatilhos": [
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history DELETE ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history INSERT ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history UPDATE ROW"
+  ],
+  "graus_de_apagar": [
+   "bfr_municipal_access_grants:authenticated",
+   "bfr_municipal_access_grants:postgres",
+   "bfr_municipal_access_grants:service_role",
+   "bfr_municipal_grant_history:authenticated",
+   "bfr_municipal_grant_history:postgres",
+   "bfr_municipal_grant_history:service_role",
+   "bfr_municipalities:authenticated",
+   "bfr_municipalities:postgres",
+   "bfr_municipalities:service_role"
+  ],
+  "bypass_no_cluster": [
+   "postgres",
+   "service_role",
+   "supabase_admin",
+   "supabase_etl_admin",
+   "supabase_read_only_user"
+  ],
+  "saltadores_na_mesa": [
+   "postgres",
+   "service_role"
+  ],
+  "acl_da_mesa": [
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role"
+  ],
+  "mesas_contadas": {
+   "bfr_municipal_access_grants": 1,
+   "bfr_municipal_grant_history": 1,
+   "bfr_municipalities": 2,
+   "profiles": 2,
+   "schools": 6
+  }
+ },
+ "pin_estado_depois": {
+  "alvo": {
+   "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+   "status": "revogado",
+   "municipal_role": "equipe_administrativa",
+   "profile_id": "ef318170-22ab-463d-a14b-0271fcebf335",
+   "granted_by": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "revoked_by": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "municipality_id": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+   "granted_at": "2026-12-02T19:23:14.048+00:00",
+   "revoked_at": "2026-12-03T23:35:20.78844+00:00",
+   "revoked_at_estado": "preenchido",
+   "revoked_by_estado": "preenchido",
+   "colunas": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "retrato": "[[\"granted_at\",\"2026-12-02T19:23:14.048+00:00\"],[\"granted_by\",\"4236bf9a-ca99-4fed-b862-1d73912c3784\"],[\"id\",\"8b075951-64ae-4ac7-b6f8-32bcd593df67\"],[\"municipal_role\",\"equipe_administrativa\"],[\"municipality_id\",\"ef4647c2-80a8-466a-810d-2a1579c20a95\"],[\"profile_id\",\"ef318170-22ab-463d-a14b-0271fcebf335\"],[\"revoked_at\",\"2026-12-03T23:35:20.78844+00:00\"],[\"revoked_by\",\"4236bf9a-ca99-4fed-b862-1d73912c3784\"],[\"status\",\"revogado\"]]"
+  },
+  "concessoes": [
+   {
+    "id": "8b075951",
+    "role": "equipe_administrativa",
+    "status": "revogado",
+    "conta": "ef318170",
+    "concessionario": "4236bf9a",
+    "granted_at": "2026-12-02 19:23:14"
+   }
+  ],
+  "linhas_da_mesa": 1,
+  "histograma": {
+   "revogado": 1
+  },
+  "municipios": [
+   {
+    "id": "cde2740e",
+    "name": "São Paulo",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-21 17:40:05",
+    "igual_a_updated_at": true
+   },
+   {
+    "id": "ef4647c2",
+    "name": "Sao Paulo (SM8 fixture — apagar)",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-18 04:31:09",
+    "igual_a_updated_at": true
+   }
+  ],
+  "linhas_de_municipio": 2,
+  "historico": {
+   "linhas": 2,
+   "seqs": [
+    "1:insert:authenticated",
+    "2:update:postgres"
+   ],
+   "quebras": [],
+   "registro_hash_da_ultima": "ee1214f17db4e8d15c02d469e645f10697678a208c7efe56b53883495dfe262e",
+   "do_alvo": [
+    {
+     "seq": "1",
+     "operacao": "insert",
+     "papel": "authenticated",
+     "ah": "",
+     "rh": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787"
+    },
+    {
+     "seq": "2",
+     "operacao": "update",
+     "papel": "postgres",
+     "ah": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787",
+     "rh": "ee1214f17db4e8d15c02d469e645f10697678a208c7efe56b53883495dfe262e"
+    }
+   ],
+   "ultimo_seq": "2"
+  },
+  "perfis": [
+   {
+    "id": "4236bf9a",
+    "papel": "developer",
+    "anterior_a_concessao": true
+   },
+   {
+    "id": "ef318170",
+    "papel": "aee",
+    "anterior_a_concessao": true
+   }
+  ],
+  "uuids_das_contas": [
+   "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "ef318170-22ab-463d-a14b-0271fcebf335"
+  ],
+  "escolas": {
+   "linhas": 6,
+   "por_municipio": [
+    "cde2740e=4",
+    "=2"
+   ]
+  },
+  "politicas": [
+   "bfr_municipal_access_grants/bfr_municipal_grants_grant=INSERT",
+   "bfr_municipal_access_grants/bfr_municipal_grants_revoke=UPDATE",
+   "bfr_municipal_access_grants/bfr_municipal_grants_self_read=SELECT",
+   "bfr_municipal_grant_history/bfr_grant_history_append=INSERT",
+   "bfr_municipal_grant_history/bfr_grant_history_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_insert=INSERT",
+   "bfr_municipalities/bfr_municipalities_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_update=UPDATE"
+  ],
+  "camadas": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   }
+  ],
+  "gatilhos": [
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history DELETE ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history INSERT ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history UPDATE ROW"
+  ],
+  "graus_de_apagar": [
+   "bfr_municipal_access_grants:authenticated",
+   "bfr_municipal_access_grants:postgres",
+   "bfr_municipal_access_grants:service_role",
+   "bfr_municipal_grant_history:authenticated",
+   "bfr_municipal_grant_history:postgres",
+   "bfr_municipal_grant_history:service_role",
+   "bfr_municipalities:authenticated",
+   "bfr_municipalities:postgres",
+   "bfr_municipalities:service_role"
+  ],
+  "bypass_no_cluster": [
+   "postgres",
+   "service_role",
+   "supabase_admin",
+   "supabase_etl_admin",
+   "supabase_read_only_user"
+  ],
+  "saltadores_na_mesa": [
+   "postgres",
+   "service_role"
+  ],
+  "acl_da_mesa": [
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role"
+  ],
+  "mesas_contadas": {
+   "bfr_municipal_access_grants": 1,
+   "bfr_municipal_grant_history": 2,
+   "bfr_municipalities": 2,
+   "profiles": 2,
+   "schools": 6
+  }
+ },
+ "pin_do_estado_antes": {
+  "comparaveis": [
+   "bypass_no_cluster",
+   "concessoes",
+   "gatilhos",
+   "graus_de_apagar",
+   "municipios",
+   "politicas",
+   "saltadores_na_mesa"
+  ],
+  "divergentes_por_classe": [],
+  "scalar": [],
+  "scalar_divergente": [],
+  "obrigatorias": [
+   "concessoes",
+   "municipios",
+   "politicas",
+   "gatilhos",
+   "graus_de_apagar",
+   "bypass_no_cluster"
+  ],
+  "ausentes": []
+ },
+ "estado_depois": {
+  "alvo": {
+   "id": "8b075951-64ae-4ac7-b6f8-32bcd593df67",
+   "status": "revogado",
+   "municipal_role": "equipe_administrativa",
+   "profile_id": "ef318170-22ab-463d-a14b-0271fcebf335",
+   "granted_by": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "revoked_by": "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "municipality_id": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+   "granted_at": "2026-12-02T19:23:14.048+00:00",
+   "revoked_at": "2026-12-03T23:35:20.78844+00:00",
+   "revoked_at_estado": "preenchido",
+   "revoked_by_estado": "preenchido",
+   "colunas": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "retrato": "[[\"granted_at\",\"2026-12-02T19:23:14.048+00:00\"],[\"granted_by\",\"4236bf9a-ca99-4fed-b862-1d73912c3784\"],[\"id\",\"8b075951-64ae-4ac7-b6f8-32bcd593df67\"],[\"municipal_role\",\"equipe_administrativa\"],[\"municipality_id\",\"ef4647c2-80a8-466a-810d-2a1579c20a95\"],[\"profile_id\",\"ef318170-22ab-463d-a14b-0271fcebf335\"],[\"revoked_at\",\"2026-12-03T23:35:20.78844+00:00\"],[\"revoked_by\",\"4236bf9a-ca99-4fed-b862-1d73912c3784\"],[\"status\",\"revogado\"]]"
+  },
+  "concessoes": [
+   {
+    "id": "8b075951",
+    "role": "equipe_administrativa",
+    "status": "revogado",
+    "conta": "ef318170",
+    "concessionario": "4236bf9a",
+    "granted_at": "2026-12-02 19:23:14"
+   }
+  ],
+  "linhas_da_mesa": 1,
+  "histograma": {
+   "revogado": 1
+  },
+  "municipios": [
+   {
+    "id": "cde2740e",
+    "name": "São Paulo",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-21 17:40:05",
+    "igual_a_updated_at": true
+   },
+   {
+    "id": "ef4647c2",
+    "name": "Sao Paulo (SM8 fixture — apagar)",
+    "uf": "SP",
+    "code_ibge": "null",
+    "created_at": "2026-11-18 04:31:09",
+    "igual_a_updated_at": true
+   }
+  ],
+  "linhas_de_municipio": 2,
+  "historico": {
+   "linhas": 2,
+   "seqs": [
+    "1:insert:authenticated",
+    "2:update:postgres"
+   ],
+   "quebras": [],
+   "registro_hash_da_ultima": "ee1214f17db4e8d15c02d469e645f10697678a208c7efe56b53883495dfe262e",
+   "do_alvo": [
+    {
+     "seq": "1",
+     "operacao": "insert",
+     "papel": "authenticated",
+     "ah": "",
+     "rh": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787"
+    },
+    {
+     "seq": "2",
+     "operacao": "update",
+     "papel": "postgres",
+     "ah": "7e7f694bd07787dfd5d9992884cf630be749389b64841e809c33e6678d37b787",
+     "rh": "ee1214f17db4e8d15c02d469e645f10697678a208c7efe56b53883495dfe262e"
+    }
+   ],
+   "ultimo_seq": "2"
+  },
+  "perfis": [
+   {
+    "id": "4236bf9a",
+    "papel": "developer",
+    "anterior_a_concessao": true
+   },
+   {
+    "id": "ef318170",
+    "papel": "aee",
+    "anterior_a_concessao": true
+   }
+  ],
+  "uuids_das_contas": [
+   "4236bf9a-ca99-4fed-b862-1d73912c3784",
+   "ef318170-22ab-463d-a14b-0271fcebf335"
+  ],
+  "escolas": {
+   "linhas": 6,
+   "por_municipio": [
+    "cde2740e=4",
+    "=2"
+   ]
+  },
+  "politicas": [
+   "bfr_municipal_access_grants/bfr_municipal_grants_grant=INSERT",
+   "bfr_municipal_access_grants/bfr_municipal_grants_revoke=UPDATE",
+   "bfr_municipal_access_grants/bfr_municipal_grants_self_read=SELECT",
+   "bfr_municipal_grant_history/bfr_grant_history_append=INSERT",
+   "bfr_municipal_grant_history/bfr_grant_history_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_insert=INSERT",
+   "bfr_municipalities/bfr_municipalities_read=SELECT",
+   "bfr_municipalities/bfr_municipalities_update=UPDATE"
+  ],
+  "camadas": [
+   {
+    "mesa": "bfr_municipal_access_grants",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipal_grant_history",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   },
+   {
+    "mesa": "bfr_municipalities",
+    "rls": true,
+    "forca": false,
+    "politicas_de_delete": false
+   }
+  ],
+  "gatilhos": [
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history DELETE ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history INSERT ROW",
+   "bfr_municipal_access_grants.bfr_trg_municipal_grant_history UPDATE ROW"
+  ],
+  "graus_de_apagar": [
+   "bfr_municipal_access_grants:authenticated",
+   "bfr_municipal_access_grants:postgres",
+   "bfr_municipal_access_grants:service_role",
+   "bfr_municipal_grant_history:authenticated",
+   "bfr_municipal_grant_history:postgres",
+   "bfr_municipal_grant_history:service_role",
+   "bfr_municipalities:authenticated",
+   "bfr_municipalities:postgres",
+   "bfr_municipalities:service_role"
+  ],
+  "bypass_no_cluster": [
+   "postgres",
+   "service_role",
+   "supabase_admin",
+   "supabase_etl_admin",
+   "supabase_read_only_user"
+  ],
+  "saltadores_na_mesa": [
+   "postgres",
+   "service_role"
+  ],
+  "acl_da_mesa": [
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "authenticated",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "postgres",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role",
+   "service_role"
+  ],
+  "mesas_contadas": {
+   "bfr_municipal_access_grants": 1,
+   "bfr_municipal_grant_history": 2,
+   "bfr_municipalities": 2,
+   "profiles": 2,
+   "schools": 6
+  }
+ },
+ "fresco_depois": {
+  "face": "candidata",
+  "rotulo": "",
+  "origem": "pinado_no_registo_de_escrita",
+  "registo": "",
+  "verde": false
+ },
+ "pin_do_estado_depois": {
+  "partes": {
+   "comparaveis": [
+    "bypass_no_cluster",
+    "concessoes",
+    "gatilhos",
+    "graus_de_apagar",
+    "municipios",
+    "politicas",
+    "saltadores_na_mesa"
+   ],
+   "divergentes_por_classe": [],
+   "scalar": [],
+   "scalar_divergente": [],
+   "obrigatorias": [
+    "concessoes",
+    "municipios",
+    "politicas",
+    "gatilhos",
+    "graus_de_apagar",
+    "bypass_no_cluster"
+   ],
+   "ausentes": []
+  },
+  "camadas": 7,
+  "ausentes": [],
+  "divergentes": [],
+  "lidas": 7,
+  "todas": true,
+  "banco_lido": true
+ },
+ "retrato_das_camadas": {
+  "camadas": 13,
+  "divergentes": [],
+  "nao_numericas": [],
+  "lista": [
+   {
+    "camada": "alvo",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "camadas",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "concessoes",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "escolas",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "gatilhos",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "graus_de_apagar",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "histograma",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "historico",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "linhas_da_mesa",
+    "igual": true,
+    "clase": "numero"
+   },
+   {
+    "camada": "mesas_contadas",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "municipios",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "perfis",
+    "igual": true,
+    "clase": "estrutura"
+   },
+   {
+    "camada": "politicas",
+    "igual": true,
+    "clase": "estrutura"
+   }
+  ]
+ },
+ "conferencia": {
+  "as_quatro_pecas_estao_lidas_e_as_duas_paginas_sao_documentos_distintos": true,
+  "a_pagina_do_modo_e_a_que_o_pre_voo_certificou": true,
+  "o_censo_lido_e_o_mesmo_do_pre_voo": true,
+  "o_pre_voo_da_face_de_antes_correu_verde": true,
+  "o_pre_voo_da_face_contraria_rebate_so_na_classe_de_estado": true,
+  "o_alvo_ve_do_censo_e_nao_desta_peca": true,
+  "o_estado_de_antes_e_o_que_o_modo_parte": true,
+  "o_estado_de_antes_bate_com_a_folha_do_pre_voo": true,
+  "o_estado_de_antes_ve_dum_registo_e_nao_duma_escolha": true,
+  "a_guarda_da_pagina_ven_antes_da_escrita_e_aborta_por_contagem": true,
+  "a_pagina_e_transaccao_unica_e_escreve_numa_so_mesa": true,
+  "a_pagina_escreve_so_as_colunas_que_a_ficha_nomeia": true,
+  "o_valor_de_status_escrito_e_o_que_o_modo_produz": true,
+  "o_predicado_nao_se_alarga": true,
+  "a_linha_alvo_mudou_na_direccao_do_modo": true,
+  "as_colunas_fora_das_nomeadas_estao_identicas": true,
+  "uma_sozinha_linha_de_estado_mudou_contada_por_histograma": true,
+  "nenhuma_linha_foi_apagada": true,
+  "o_historico_acrescentou_exatamente_uma_linha": true,
+  "a_pagina_de_reversao_inverte_a_candidata_de_volta": true,
+  "a_reversao_devolve_os_tres_valores_medidos_no_instante_de_referencia": true,
+  "nenhuma_linha_de_perfil_municipio_ou_escola_foi_tocada": true,
+  "a_conta_afectada_e_a_do_censo_e_inalterada": true,
+  "as_politicas_os_graus_os_gatilhos_e_o_rls_estao_identicos": true,
+  "as_cifras_da_ficha_batem_com_a_folha_do_pre_voo": true,
+  "a_classe_de_estado_confirma_o_depois_na_classe_de_depois": true,
+  "os_portoes_do_registo_de_depois_estao_todos_no_fonte_e_o_veredito_bate": true,
+  "o_estado_de_depois_bate_com_a_folha_do_registo_de_depois": true,
+  "esta_peeca_nao_tentou_escrever_pelos_lectores": true,
+  "a_frase_da_corrida_de_leitura_e_nenhuma": true,
+  "o_pino_reune_as_dez_partes_exigiveis_de_um_par_destas_paginas": true,
+  "nenhuma_camada_do_estado_vivo_diverge_do_depois_pinado": true,
+  "o_antes_da_conferencia_e_herdado_e_nao_re_medido": true,
+  "esta_peeca_nao_escreveu_nesta_corrida": true,
+  "o_registo_do_repo_nao_deixa_endereco_eletronico_nem_credencial": true
+ },
+ "varredura": {
+  "sobre": "os dois estados do alvo, os dois vereditos, o retrato da conta e o do historico serializados",
+  "pessoal": 0,
+  "credencial": 0,
+  "paginas_em_disco": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "vermelhos_das_clausulas": [],
+ "contagem_da_conferencia": {
+  "clausulas": 35,
+  "verdes": 35,
+  "vermelhos": 0,
+  "relogio_ms": 3176
+ },
+ "erro_de_escrita": null,
+ "erro_de_runtime": null,
+ "tempo_ms": 3176,
+ "mudou_de_estado": {
+  "lidas_por_diff": 3,
+  "nao_esperadas": 0,
+  "colunas_fora_das_nomeadas": [],
+  "nomeadas_na_ficha": 3,
+  "colunas_da_mesa_na_ficha": [
+   9,
+   9
+  ],
+  "colunas_da_mesa_lidas": 9,
+  "fora_das_nomeadas_lidas": [
+   "granted_at",
+   "granted_by",
+   "id",
+   "municipal_role",
+   "municipality_id",
+   "profile_id"
+  ],
+  "anotacoes_fora_do_diff": [
+   "colunas",
+   "retrato",
+   "revoked_at_estado",
+   "revoked_by_estado"
+  ]
+ },
+ "retrato_do_historico": {
+  "linhas": [
+   1,
+   2
+  ],
+  "operacao": "update",
+  "papel": "postgres",
+  "cadeia_bate": true,
+  "seq_sobe": true,
+  "hashes": true,
+  "quebras_depois": 0
+ },
+ "retrato_das_contas": {
+  "id_inalterado": true,
+  "pinada_pelo_hash_do_censo": true,
+  "papel_lido": "aee",
+  "duas_contas_em_torno": true
+ },
+ "regua": {
+  "classe_de_estado": [
+   "o_estado_do_banco_e_o_do_modo_pedido",
+   "o_estado_vivo_do_alvo_e_o_do_censo",
+   "as_linhas_alvo_batem_com_o_snapshot_coluna_a_coluna",
+   "a_reversao_repoe_os_valores_lidos"
+  ],
+  "previsao_de_vermelhos_de_depois": [
+   "a_reversao_repoe_os_valores_lidos"
+  ],
+  "minimo_portoes": 19
+ },
+ "veredito": "P303_CONFERENCIA_POS_APLICACAO_VERDE PEN-59 face A",
+ "o_que_prova": "Sem chamada de escrita e sem frase: a pagina julgada esta byte a byte como no pre-voo, o estado de antes vem do registo pinado e nao duma re-medida minha, e as treze camadas do estado vivo de agora batem com o depois que a escrita gravou (alvo, concessoes, linhas_da_mesa, histograma, municipios, historico, perfis, escolas, politicas, camadas, gatilhos, graus_de_apagar, mesas_contadas). Julga em leitura que a linha 8b075951 esta revogado com revoked_at preenchido e revoked_by preenchido, que a conta pinada pelo hash do censo e a mesma, e que as colunas da mesa fora das tres nomeadas nao mudaram -- as anotacoes do leitor estao fora desse diff e o registo nomeia-as.",
+ "o_que_NAO_prova": "Nao escreve nada, por isso nao gasta OK nenhum e nao re-autoriza a escrita que o pino registou: a frase deste objeto ja se gastou la. Nao prova o efeito na interface nem em sessao autenticada: nenhum browser correu nesta ronda, e o que fecha a porta municipal e a leitura do status com a conta do perfil (penca #535). Nao apaga a linha, nao remove o municipio do fixture (face B, com OK por linha), nao mexe em graus, politicas nem DDL nenhuma.",
+ "zeros": {
+  "escritas_no_banco": 0,
+  "linhas_apagadas": 0,
+  "ddl": 0,
+  "publicacao": 0,
+  "mint": 0,
+  "rotacao": 0,
+  "push": 0,
+  "bytes_do_ar_alterados": 0,
+  "ok_gasto": 0,
+  "navegador": 0
+ }
+}

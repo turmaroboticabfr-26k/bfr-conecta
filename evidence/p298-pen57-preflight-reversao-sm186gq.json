@@ -1,0 +1,521 @@
+{
+ "tipo": "preflight",
+ "modo": "reversao",
+ "veredito": "P298_PREFLIGHT_REVERSAO 13/0",
+ "em": "2026-12-03T20:27:56.568Z",
+ "msd": 14457,
+ "o_que_prova": "que o catalogo vivo de agora fixa a mesa bfr_municipal_grant_history com o RLS ligado e a forca desligada, que o papel anon tem exactamente os oito graus nominais da ficha neste modo (ou zero, no modo reversao), que as duas politicas existem por nome e so para authenticated com zero de DELETE, que os dois papeis de navegador nao saltam o RLS (na mesa e no cluster), que a frase de graus da ficha revoga (e a da reversao devolve) a mesma lista de oito com a mesa e o papel certos, que a trilha do historico e escrita por um gatilho SECURITY INVOKER da mesa das concessoes que nunca escreve como anon, de onde vem o grau (as linhas de default do esquema com anon=) e que esta pagina nao toca nesse default, e que o fonte do repo tem 0 referencias a mesa",
+ "o_que_NAO_prova": "que o anon hoje leia ou escreva um byte - esta peca so le o catalogo; que nenhum cliente fora do repo use a mesa com o anon; o efeito de aplicar (mede-se na conferencia do aplicador depois); e que o grau nao volte por outra mesa nova, porque o default do esquema fica como esta",
+ "o_que_este_verde_nao_autoriza": "aplicar a candidata, publicar feixe, mintar contas, rodar rotacao, aplicar a PEN-60 ou a PEN-59, ou enviar nada - a pagina de DDL so corre com o OK literal do dono nomeando o caminho dela",
+ "emissor_bytes": 34162,
+ "emissor_md5": "459ecf18c92b4a328383cd638cd3a1a0",
+ "fichas": {
+  "candidata": {
+   "caminho": "scripts/p297-pen57-graus-de-anon-na-mesa-do-historico-ddl-candidata.sql",
+   "bytes": 6619,
+   "md5": "245d75d853ccfce46a38ce8da17a7340"
+  },
+  "reversao": {
+   "caminho": "scripts/p297-pen57-graus-de-anon-na-mesa-do-historico-ddl-reversao.sql",
+   "bytes": 1919,
+   "md5": "2007efefa1404671b39299f1d04c3851"
+  },
+  "preflight": {
+   "caminho": "scripts/p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs",
+   "bytes": 34162,
+   "md5": "459ecf18c92b4a328383cd638cd3a1a0"
+  },
+  "procedencia": {
+   "caminho": "evidence/p280-pen56-conferencia-pos-aplicacao-sm161d.json",
+   "bytes": 25089,
+   "md5": "6b587c66a00138d8133d804a3616a894"
+  },
+  "produtor": {
+   "caminho": "scripts/p280-pen56-conferencia-pos-aplicacao.mjs",
+   "bytes": 40786,
+   "md5": "053e166fbc3460588639c1d143b3c472"
+  },
+  "fonte": {
+   "caminho": "app/index.html",
+   "bytes": 3539737,
+   "md5": "576b73916c57098740a5e0acccda972d"
+  }
+ },
+ "procedencia": {
+  "registo": "evidence/p280-pen56-conferencia-pos-aplicacao-sm161d.json",
+  "veredito": "P280_CONFERENCIA_POS_APLICACAO 15/0 · leituras=15 escritas=0 · fixtures=9/0",
+  "emissor_md5": "053e166fbc3460588639c1d143b3c472",
+  "acl_do_registo": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+  "peca_que_a_reverte": "inexistente - nenhuma candidata revoga os graus de anon na mesa nova"
+ },
+ "catalogo": {
+  "acl_crua": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+  "graus_por_papel": [
+   "authenticated:DELETE",
+   "authenticated:INSERT",
+   "authenticated:MAINTAIN",
+   "authenticated:REFERENCES",
+   "authenticated:SELECT",
+   "authenticated:TRIGGER",
+   "authenticated:TRUNCATE",
+   "authenticated:UPDATE",
+   "postgres:DELETE",
+   "postgres:INSERT",
+   "postgres:MAINTAIN",
+   "postgres:REFERENCES",
+   "postgres:SELECT",
+   "postgres:TRIGGER",
+   "postgres:TRUNCATE",
+   "postgres:UPDATE",
+   "service_role:DELETE",
+   "service_role:INSERT",
+   "service_role:MAINTAIN",
+   "service_role:REFERENCES",
+   "service_role:SELECT",
+   "service_role:TRIGGER",
+   "service_role:TRUNCATE",
+   "service_role:UPDATE"
+  ],
+  "papeis_com_graus": [
+   "authenticated",
+   "postgres",
+   "service_role"
+  ],
+  "politicas_por_letra": {
+   "a": 1,
+   "r": 1
+  },
+  "papeis_das_politicas": [
+   "authenticated"
+  ],
+  "saltadores_na_mesa": [
+   "postgres",
+   "service_role"
+  ],
+  "bypass_no_cluster": [
+   "postgres",
+   "service_role",
+   "supabase_admin",
+   "supabase_etl_admin",
+   "supabase_read_only_user"
+  ],
+  "gatilhos_na_mesa_nova": [],
+  "gatilhos_na_mesa_das_concessoes": [
+   "bfr_trg_municipal_grant_history=DELETE",
+   "bfr_trg_municipal_grant_history=INSERT",
+   "bfr_trg_municipal_grant_history=UPDATE"
+  ],
+  "funcao_da_trilha": [
+   {
+    "nome": "bfr_log_municipal_grant_change",
+    "definer": false,
+    "dono": "postgres"
+   }
+  ],
+  "papeis_que_escreveram_na_trilha": [
+   {
+    "papel": "authenticated",
+    "linhas": 1
+   }
+  ],
+  "linhas_da_mesa": 1
+ },
+ "causa_da_herdanca": {
+  "linhas_de_default_no_esquema": 6,
+  "com_grau_de_anon_na_classe_r": 2,
+  "acls": [
+   "r:{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+   "f:{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+   "S:{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+   "S:{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+   "r:{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+   "f:{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+  ]
+ },
+ "fonte": {
+  "caminho": "app/index.html",
+  "bytes": 3539737,
+  "md5": "576b73916c57098740a5e0acccda972d",
+  "referencias": 0
+ },
+ "medida_da_ficha": {
+  "mesas_alvo": 1,
+  "papeis_com_graus": 4,
+  "graus_de_anon": 8,
+  "linhas_de_grau": 32,
+  "politicas_da_mesa": 2,
+  "policy_de_delete": 0,
+  "saltadores_na_mesa": 2,
+  "saltadores_no_cluster": 5,
+  "referencias_no_fonte_do_repo": 0,
+  "linhas_na_mesa": 1,
+  "gatilhos_na_mesa": 0,
+  "privilegios_default_de_mesa_com_anon": 2
+ },
+ "nomes_da_ficha": {
+  "mesa": [
+   "bfr_municipal_grant_history"
+  ],
+  "graus_de_anon": [
+   "DELETE",
+   "INSERT",
+   "MAINTAIN",
+   "REFERENCES",
+   "SELECT",
+   "TRIGGER",
+   "TRUNCATE",
+   "UPDATE"
+  ],
+  "papeis_com_graus": [
+   "anon",
+   "authenticated",
+   "postgres",
+   "service_role"
+  ],
+  "politicas": [
+   "bfr_grant_history_append",
+   "bfr_grant_history_read"
+  ],
+  "saltadores": [
+   "postgres",
+   "service_role"
+  ]
+ },
+ "portoes": [
+  {
+   "nome": "procedencia_da_lacuna_lida_do_registo_e_nao_da_memoria",
+   "verde": true,
+   "detalhe": {
+    "veredito_lido": "P280_CONFERENCIA_POS_APLICACAO 15/0 · leituras=15 escritas=0 · fixtures=9/0",
+    "esperado": "P280_CONFERENCIA_POS_APLICACAO 15/0 · leituras=15 escritas=0 · fixtures=9/0",
+    "emissor_bytes_registo": 40786,
+    "produtor_bytes": 40786,
+    "emissor_md5_bate": true,
+    "graus_lidos_na_procedencia": [
+     "a",
+     "r",
+     "w",
+     "d",
+     "D",
+     "x",
+     "t",
+     "m"
+    ],
+    "graus_de_anon_na_mesa_das_concessoes": [],
+    "peca_que_a_reverte": "inexistente - nenhuma candidata revoga os graus de anon na mesa nova"
+   }
+  },
+  {
+   "nome": "a_mesa_resolve_por_classe_e_o_rls_do_catalogo_e_o_do_registo",
+   "verde": true,
+   "detalhe": {
+    "mesas_alvo_da_ficha": 1,
+    "linhas_lidas": 1,
+    "objetos_com_o_nome": [
+     {
+      "mesa": "bfr_municipal_grant_history",
+      "clase": "r"
+     }
+    ],
+    "rls": true,
+    "forca": false,
+    "rls_da_procedencia": {
+     "ligado": true,
+     "forcado": false,
+     "politicas": 2
+    },
+    "linhas_da_mesa": 1
+   }
+  },
+  {
+   "nome": "o_estado_do_banco_e_o_do_modo_pedido",
+   "verde": true,
+   "detalhe": {
+    "modo": "reversao",
+    "graus_de_anon_agora": [],
+    "graus_esperados": [],
+    "privilegios_por_grau": [
+     "DELETE:nao",
+     "INSERT:nao",
+     "MAINTAIN:nao",
+     "REFERENCES:nao",
+     "SELECT:nao",
+     "TRIGGER:nao",
+     "TRUNCATE:nao",
+     "UPDATE:nao"
+    ],
+    "acl_agora": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+    "acl_esperada_no_modo": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+    "papeis_agora": [
+     "authenticated",
+     "postgres",
+     "service_role"
+    ],
+    "papeis_esperados": [
+     "authenticated",
+     "postgres",
+     "service_role"
+    ],
+    "linhas_de_grau_agora": 24,
+    "linhas_esperadas": 24
+   }
+  },
+  {
+   "nome": "as_duas_politicas_existem_por_nome_so_para_authenticated_e_nenhuma_de_delete",
+   "verde": true,
+   "detalhe": {
+    "politicas_lidas": 2,
+    "nomes": [
+     "bfr_grant_history_append",
+     "bfr_grant_history_read"
+    ],
+    "nomes_da_ficha": [
+     "bfr_grant_history_append",
+     "bfr_grant_history_read"
+    ],
+    "por_comando": {
+     "a": 1,
+     "r": 1
+    },
+    "papeis": [
+     "authenticated"
+    ]
+   }
+  },
+  {
+   "nome": "os_graus_da_mesa_sao_oito_por_papel_e_os_papeis_sao_os_da_ficha",
+   "verde": true,
+   "detalhe": {
+    "papeis_agora": [
+     "authenticated",
+     "postgres",
+     "service_role"
+    ],
+    "papeis_da_ficha": [
+     "anon",
+     "authenticated",
+     "postgres",
+     "service_role"
+    ],
+    "cifra_papeis_da_ficha": 4,
+    "linhas_de_grau_agora": 24,
+    "graus_por_papel": 8
+   }
+  },
+  {
+   "nome": "quem_salta_o_rls_na_mesa_e_no_cluster_sao_os_da_ficha_e_os_dois_papeis_de_navegador_nao",
+   "verde": true,
+   "detalhe": {
+    "saltadores_na_mesa_medidos": [
+     "postgres",
+     "service_role"
+    ],
+    "saltadores_da_ficha": [
+     "postgres",
+     "service_role"
+    ],
+    "cifra_da_mesa": 2,
+    "bypass_no_cluster": [
+     "postgres",
+     "service_role",
+     "supabase_admin",
+     "supabase_etl_admin",
+     "supabase_read_only_user"
+    ],
+    "cifra_do_cluster": 5,
+    "papeis_consultados": 4
+   }
+  },
+  {
+   "nome": "a_trilha_do_historico_nao_depende_do_grau_de_anon",
+   "verde": true,
+   "detalhe": {
+    "gatilhos_na_mesa_nova": [],
+    "gatilhos_na_mesa_das_concessoes": [
+     "bfr_trg_municipal_grant_history=DELETE",
+     "bfr_trg_municipal_grant_history=INSERT",
+     "bfr_trg_municipal_grant_history=UPDATE"
+    ],
+    "funcao_da_trilha": [
+     {
+      "nome": "bfr_log_municipal_grant_change",
+      "definer": false,
+      "dono": "postgres"
+     }
+    ],
+    "papeis_que_escreveram_na_trilha": [
+     {
+      "papel": "authenticated",
+      "linhas": 1
+     }
+    ]
+   }
+  },
+  {
+   "nome": "a_ficha_revoga_exactamente_os_oito_graus_e_a_reversao_devolve_os_mesmos",
+   "verde": true,
+   "detalhe": {
+    "candidata": {
+     "frases": 1,
+     "graus": [
+      "DELETE",
+      "INSERT",
+      "MAINTAIN",
+      "REFERENCES",
+      "SELECT",
+      "TRIGGER",
+      "TRUNCATE",
+      "UPDATE"
+     ],
+     "tabela": "public.bfr_municipal_grant_history",
+     "papel": "anon"
+    },
+    "reversao": {
+     "frases": 1,
+     "graus": [
+      "DELETE",
+      "INSERT",
+      "MAINTAIN",
+      "REFERENCES",
+      "SELECT",
+      "TRIGGER",
+      "TRUNCATE",
+      "UPDATE"
+     ],
+     "tabela": "public.bfr_municipal_grant_history",
+     "papel": "anon"
+    },
+    "graus_esperados": [
+     "DELETE",
+     "INSERT",
+     "MAINTAIN",
+     "REFERENCES",
+     "SELECT",
+     "TRIGGER",
+     "TRUNCATE",
+     "UPDATE"
+    ],
+    "graus_da_ficha": [
+     "DELETE",
+     "INSERT",
+     "MAINTAIN",
+     "REFERENCES",
+     "SELECT",
+     "TRIGGER",
+     "TRUNCATE",
+     "UPDATE"
+    ],
+    "mesa_da_ficha": [
+     "bfr_municipal_grant_history"
+    ],
+    "mesa_esperada": "bfr_municipal_grant_history"
+   }
+  },
+  {
+   "nome": "a_ficha_nao_tem_verbo_fora_dos_licitos_nem_proibido",
+   "verde": true,
+   "detalhe": {
+    "fora_da_candidata": [],
+    "fora_da_reversao": [],
+    "proibidos_da_candidata": [],
+    "proibidos_da_reversao": [],
+    "ordem_candidata": [
+     "REVOKE"
+    ],
+    "ordem_reversao": [
+     "GRANT"
+    ]
+   }
+  },
+  {
+   "nome": "nenhuma_escrita_tentada_e_as_cifras_de_conta_batem",
+   "verde": true,
+   "detalhe": {
+    "leituras": 12,
+    "escritas_tentadas": 0,
+    "referencias_no_fonte_medidas": 0,
+    "referencias_da_ficha": 0,
+    "fonte_bytes": 3539737,
+    "fonte_md5": "576b73916c57098740a5e0acccda972d",
+    "linhas_da_mesa_agora": 1,
+    "linhas_da_ficha": 1,
+    "papeis_na_mesa": 3,
+    "graus_na_mesa": 24
+   }
+  },
+  {
+   "nome": "a_causa_da_herdanca_e_medida_e_esta_pagina_nao_a_toca",
+   "verde": true,
+   "detalhe": {
+    "linhas_de_default_no_esquema": 6,
+    "com_grau_de_anon_na_classe_r": 2,
+    "cifra_da_ficha": 2,
+    "acls": [
+     "r:{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+     "f:{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+     "S:{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+     "S:{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+     "r:{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+     "f:{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    ]
+   }
+  },
+  {
+   "nome": "nenhum_dado_pessoal_entra_no_registo",
+   "verde": true,
+   "detalhe": {
+    "padroes_variados": 4,
+    "fichas_varridas": 2,
+    "achados_nas_fichas": 0
+   }
+  },
+  {
+   "nome": "nenhuma_cifra_ou_nome_da_ficha_fica_sem_portao",
+   "verde": true,
+   "detalhe": {
+    "cifras_da_ficha": [
+     "gatilhos_na_mesa",
+     "graus_de_anon",
+     "linhas_de_grau",
+     "linhas_na_mesa",
+     "mesas_alvo",
+     "papeis_com_graus",
+     "policy_de_delete",
+     "politicas_da_mesa",
+     "privilegios_default_de_mesa_com_anon",
+     "referencias_no_fonte_do_repo",
+     "saltadores_na_mesa",
+     "saltadores_no_cluster"
+    ],
+    "cifras_fora_do_mapa": [],
+    "mapa_fora_das_cifras": [],
+    "nomes_da_ficha": [
+     "graus_de_anon",
+     "mesa",
+     "papeis_com_graus",
+     "politicas",
+     "saltadores"
+    ],
+    "nomes_fora_do_mapa": [],
+    "mapa_fora_dos_nomes": [],
+    "portoes_nao_corridos": []
+   }
+  }
+ ],
+ "vermelhos": [],
+ "fixtures": {
+  "total": 11,
+  "rota": []
+ },
+ "leituras_de_catalogo": 12,
+ "chamadas_de_escrita": 0,
+ "zeros": {
+  "ddl_aplicado": 0,
+  "publicacao": 0,
+  "mint": 0,
+  "rotacao": 0,
+  "push": 0,
+  "delete_de_dados": 0,
+  "bytes_do_ar_alterados": 0
+ }
+}

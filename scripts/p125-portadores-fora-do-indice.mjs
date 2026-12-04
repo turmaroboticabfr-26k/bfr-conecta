@@ -71,6 +71,10 @@ const DECLARADOS = [
   { arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119c.json', a_prosa_diz: 'os casamentos dos dois registos do PEN-08 resolvem, por hash, nos nomes da lista que o produtor declara' },
   { arquivo: 'evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json', a_prosa_diz: 'os casamentos dos dois registos do PEN-08 resolvem, por hash, nos nomes da lista que o produtor declara' },
   { arquivo: 'scripts/p254-exposicao-anonima-das-doze-01-12.mjs', a_prosa_diz: 'o casamento do fonte da exposição anónima é trecho de programa da linha do auto-teste' },
+  // O aplicador da PEN-60 (03/12, §SM.130): a classe vem de scripts/p305-prova-classe-do-portador-de-p302.mjs,
+  // que compara a régua source a source com a linha declarada do portão, localiza o casamento no alvo e dá o
+  // positivo com um candidato de formato real composto em tempo de execução. A frase vive no item 14 do runbook.
+  { arquivo: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', a_prosa_diz: 'o casamento do aplicador da PEN-60 é escada teclada do alfabeto e dos algarismos na linha do auto-teste' },
   // O script de mint do SM.103 saiu desta lista no §SM.107: a varredura `sm107e` mediu-lhe zero casamentos depois
   // de a chave dactilografada ter passado a ler-se dos bytes servidos, e um nome sem casamento no sweep nao e um
   // portador declarado — e um ficheiro comum, que entrou no indice. A frase correspondente do runbook (item 11)

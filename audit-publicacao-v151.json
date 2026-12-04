@@ -1,0 +1,175 @@
+{
+  "version": "v151",
+  "data": "2026-12-03T19:13:25.648Z",
+  "ok_literal": "ok para todos",
+  "nota_do_ok": "resposta a folha de pendencias de 02/12, em que cada linha ia com o seu custo; a palavra cobre a linha de publicacao v150/v151 desta folha e nada mais",
+  "escopo_do_ok": "so o deploy: o resto das linhas da folha vive nos registos proprios; 0 DDL nova, 0 mint, 0 rotacao, 0 DELETE, 0 push deste comite",
+  "peca_que_escreve_este_diario": "scripts/p296-pos-deploy-e-diario-da-v151.mjs",
+  "emissor_md5": "77b3cc7bdf36159fe95113949731b6bc",
+  "emissor_bytes": 22382,
+  "sufixo": "sm200k",
+  "origem_dos_numeros": {
+    "bundle": "evidence/p295-bundle-da-v151-sm200e.json → reguas, veredito, etiquetas e emissor",
+    "esperado_do_bundle": "worker-deploy-v151-autorizacao-so-por-email/esperado-v151.json → htmlMd5, workerMd5, cacheLabel e as duas derivacoes em cadeia",
+    "candidata_certificada": "evidence/p292-v151-autorizacao-so-por-email-sm177b.json → produto e instrumento",
+    "primeira_derivacao": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json → base, produto e emissor",
+    "ar_antes": "evidence/p206-activos-do-ar-por-http-sm200b.json → shell",
+    "ar_depois": "evidence/p206-activos-do-ar-por-http-sm200j-VERMELHO.json → shell, manifesto_servido, activos_no_ar",
+    "identificador": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v151-sm200i.txt → regex do Current Version ID, do Uploaded, do Read N files e do Total Upload",
+    "versao_anterior": "audit-publicacao-v149.json → deploy.version_id e conferencia_no_ar"
+  },
+  "bundle": {
+    "directoria": "worker-deploy-v151-autorizacao-so-por-email",
+    "workerMd5": "4d1cca0bf332ec401b73c1069aabd158",
+    "worker_bytes": 3693974,
+    "cache_label": "uniesco-conecta-v151",
+    "ficheiros_na_directoria": 19,
+    "activos_no_disco": 16
+  },
+  "deploy": {
+    "worker": "bfr-conecta",
+    "version_id": "831b8473-e8c8-4651-9046-e78bd95c5ac0",
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "upload_kib": "3598.05"
+  },
+  "publicado": true,
+  "antes_do_envio": {
+    "shell_md5": "7cadc9c55bf53caece46f02d98c725fd",
+    "shell_bytes": 3611050,
+    "versao_no_ar": "v149"
+  },
+  "candidata_no_disco": {
+    "directoria": "bfr-candidata-v151-autorizacao-so-por-email",
+    "index_html_md5": "9b62977a1ec2503820fbc38b47714939",
+    "index_html_bytes": 3628259
+  },
+  "cadeia_das_duas_derivacoes": {
+    "saltos": [
+      149,
+      150,
+      150,
+      151
+    ],
+    "primeira": {
+      "peca": "scripts/p284-derivador-da-v150-painel-de-autorizacoes.mjs",
+      "base_md5": "7cadc9c55bf53caece46f02d98c725fd",
+      "produto_md5": "cd63abc713f8103fe63f348a3204bf4a"
+    },
+    "segunda": {
+      "peca": "scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs",
+      "entrada_md5": "cd63abc713f8103fe63f348a3204bf4a",
+      "produto_md5": "9b62977a1ec2503820fbc38b47714939"
+    },
+    "nota": "a v150 nao sobe ao ar: o salto v149 -> v151 e certificado pelos dois elos e fechado sobre o ar de antes e de depois no portao c1b"
+  },
+  "conferencia_no_ar": {
+    "shell_md5": "9b62977a1ec2503820fbc38b47714939",
+    "shell_bytes": 3628259,
+    "versao": "831b8473-e8c8-4651-9046-e78bd95c5ac0",
+    "og_site_name": "UNIESCO",
+    "theme_color": "#00399b",
+    "manifest": "UNIESCO / UNIESCO / #00399b",
+    "manifesto_md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "activos_no_ar": [
+      {
+        "rel": "manifest",
+        "href": "manifest.json",
+        "status": 200,
+        "bytes": 626,
+        "md5": "61cba0fcc84eecd4053c3ad75b011fd4"
+      },
+      {
+        "rel": "icon",
+        "href": "uniesco-icon-192.png",
+        "status": 200,
+        "bytes": 21725,
+        "md5": "114493b17b6c8a5843b54d617d7822bc"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "uniesco-icon-180.png",
+        "status": 200,
+        "bytes": 19789,
+        "md5": "03e9ef9f5fcba8f4c89b40ab5373e871"
+      }
+    ]
+  },
+  "entradas": {
+    "p295": "evidence/p295-bundle-da-v151-sm200e.json",
+    "esperado_bundle": "worker-deploy-v151-autorizacao-so-por-email/esperado-v151.json",
+    "p292": "evidence/p292-v151-autorizacao-so-por-email-sm177b.json",
+    "p284": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json",
+    "p206_antes": "evidence/p206-activos-do-ar-por-http-sm200b.json",
+    "p206_depois": "evidence/p206-activos-do-ar-por-http-sm200j-VERMELHO.json",
+    "stdout": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v151-sm200i.txt",
+    "diario_anterior": "audit-publicacao-v149.json",
+    "p211": "evidence/p211-porta-da-publicacao-contra-o-ar-sm200h.json",
+    "p206_fonte": "scripts/p206-activos-do-ar-por-http.mjs"
+  },
+  "vereditos_lidos": {
+    "p295": "P295_VERDE 21/0",
+    "p292": "P292_V151_DERIVADA 21/0",
+    "p284": "o registo do p284 nao declara veredito: julga-se pelos portoes (20/20)",
+    "p206_antes": "P206_AR_OK 9/0",
+    "p206_depois": "P206_AR_VERMELHO 8/1",
+    "p211": "P211_PORTA_VERMELHO 9/2"
+  },
+  "o_que_este_deploy_muda_para_um_usuario_real": "os quatro cargos municipais saem do seletor de cargo (continuam guardados nas linhas vivas do banco); a caixa da area deixa de misturar cidade com cargo e resolve o municipio pela concessao viva; o painel de autorizacoes deixa de listar os quatro papeis municipais e a caixa de conceder grava o marcador em vez do papel cru. Os bytes servidos passaram de 3611050 para 3628259.",
+  "o_que_este_diario_nao_autoriza": "DDL nova, DML, DELETE das linhas do fixture, mint, rotacao, decisoes humanas e qualquer envio para o remoto",
+  "o_que_nao_prova": "que a opcao nova funcione para um utilizador real: nenhum browser correu depois deste deploy; o p206 mede bytes, cabecalhos e manifesto, nao interacao. A aplicacao da PEN-58 (o dominio que admite o marcador) vive nos registos do aplicador dela e nao se re-conta aqui: este diario prova o deploy, nao a escrita no banco.",
+  "estado_do_remoto_medido_agora": {
+    "head": "78cae40",
+    "status_sb_primeira_linha": "## main...origin/main"
+  },
+  "portoes": [
+    "c1_a_shell_servida_e_o_mesmo_hash_por_quatro_rotas_independentes",
+    "c1b_a_cadeia_das_duas_derivacoes_fecha_sobre_o_ar_antes_e_depois",
+    "c2_a_shell_servida_bate_em_bytes_com_a_candidata_medida_no_disco",
+    "c3_o_ar_mudou_em_relacao_ao_instante_antes_do_envio",
+    "c4_o_identificador_da_versao_tem_forma_de_uuid_e_nao_e_o_da_versao_anterior",
+    "c5_a_url_do_envio_e_a_url_medida_no_ar",
+    "c6_a_pegada_do_emissor_do_bundle_bate_com_o_fonte_em_disco",
+    "c7_o_status_do_ar_e_200_e_a_marca_nao_regressou",
+    "c8_os_activos_lidos_pelo_wrangler_sao_os_escritos_no_bundle",
+    "c9_a_etiqueta_de_cache_nova_e_a_que_o_bundle_declarou",
+    "c10_o_veredito_do_bundle_que_subiu_nao_tinha_vermelho",
+    "c11_a_certidao_do_p292_e_verde_e_a_pegada_do_emissor_bate_com_o_disco",
+    "c11b_a_certidao_do_p284_esta_verde_pelos_portoes_e_a_pegada_do_emissor_bate_com_o_disco",
+    "c12_o_worker_que_subiu_e_o_mesmo_medido_no_bundle_em_disco",
+    "c13_as_classes_vermelhas_do_portao_antes_do_envio_sao_so_as_duas_conhecidas",
+    "c14_nenhum_campo_do_diario_fica_vazio",
+    "c15_o_diario_declara_todas_as_chaves_que_o_consumidor_do_ar_le",
+    "c16_a_pegada_declarada_bate_com_uma_segunda_leitura_do_fonte_e_a_adulterada_nao"
+  ],
+  "vermelhos": [],
+  "contrato_do_consumidor_medido": {
+    "fonte": "scripts/p206-activos-do-ar-por-http.mjs",
+    "chaves": [
+      "bundle",
+      "bundle.workerMd5",
+      "conferencia_no_ar",
+      "conferencia_no_ar.manifest",
+      "conferencia_no_ar.shell_bytes",
+      "conferencia_no_ar.shell_md5",
+      "deploy",
+      "deploy.url",
+      "version"
+    ],
+    "faltam_no_diario": []
+  },
+  "adaptacoes_sobre_o_molde_p283": {
+    "cadeia": "o p283 certificava um salto so (a certidao do p277 era o elo unico); aqui o c1b fecha os dois elos v149 -> v150 -> v151 sobre o ar de antes e de depois, lidos dos registos e da copia embutida no esperado",
+    "p284": "o p283 nao lia a primeira derivacao; aqui o c11b julga a certidao do p284 pelos portoes (o registo dele nao declara veredito) e confere a pegada do emissor em disco",
+    "c13": "a assinatura pre-deploy e o par R3+R5, nao o trio R3+R5+R6: o R6 foi fechado por re-corrida fresca do p171 antes do envio",
+    "c15": "o terceiro digito passou de medida (v148 -> 1) para assercao (v149 -> 0), porque o diario anterior foi escrito sob o mesmo contrato do consumidor"
+  },
+  "guarda_de_campos_vazios": {
+    "verificado": true,
+    "caminhos_vazios": [],
+    "sujo_do_fixture": [
+      "manifesto_md5",
+      "deploy.version_id"
+    ],
+    "limpo_do_fixture": []
+  }
+}

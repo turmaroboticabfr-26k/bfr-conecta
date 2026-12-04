@@ -1677,6 +1677,25 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     guard volta a dar vermelho por nome — as duas coberturas, declaração aqui e assinatura no emissor, porque a
     peneira vê o nome antes do `add` e o portão do índice vê-o depois.
 
+14. **O portador do aplicador da PEN-60 (03/12, §SM.130): declarado com a classe provada por peça versionada.** A
+    varredura do `03/12` (`evidence/p125-portadores-fora-do-indice-21-11-sm201a.json`, vermelho preservado: 1
+    portador não declarado de 11 portões) deixou um nome: `scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs`,
+    com um casamento único de 41 bytes. A classe não vem de eu reler a linha: vem de
+    `scripts/p305-prova-classe-do-portador-de-p302.mjs`, que lê a régua da linha declarada do próprio portão e a
+    compara `source` a `source` com o seu literal, localiza o casamento no alvo e aborta se achar mais de um.
+    **o casamento do aplicador da PEN-60 é escada teclada do alfabeto e dos algarismos na linha do auto-teste**: o
+    corpo medido — tirado o prefixo de três caracteres que a própria régua exige, os três segmentos unidos e
+    postos em minúsculas — é exactamente o alfabeto latino seguido dos dez algarismos, 36 caracteres sem nenhum
+    repetido, nenhum dos três segmentos decodifica como objeto, e a cadeia está entre aspas na linha 574, dentro
+    duma asserção do auto-teste que não lê ambiente, disco nem rede. Um token com esta forma não autentica chamada
+    nenhuma. A mesma função classificadora, aplicada a um candidato de formato real composto em tempo de execução,
+    diz «token» — é o controlo que dá positivo à régua, e o registo `evidence/p305-prova-classe-do-portador-de-p302-sm201b.json`
+    imprime os 11 portões verdes sem nunca imprimir um valor. Não editei o aplicador: a sua própria pegada está
+    carimbada nos registos da PEN-60 — `147 078` bytes e `b4599bb1…` no instante da conferência, que é o mesmo número
+    que a peça de classe mede hoje no disco — e mexer numa linha de teste por medo do padrão seria trocar a prova por
+    um verde. A assinatura vive em `EXCECOES` de
+    `scripts/portao-indice.mjs`, com as duas coberturas da lista 13: declaração aqui, assinatura no emissor.
+
 
 ## 6 · Índice das peças nomeadas
 

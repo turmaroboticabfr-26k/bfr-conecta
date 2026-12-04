@@ -1,0 +1,832 @@
+{
+ "tipo": "derivador_de_candidata",
+ "peca": "scripts/p284-derivador-da-v150-painel-de-autorizacoes.mjs",
+ "emissor_md5": "a2d332e4f2f7f8100f9f0aefdb260056",
+ "emissor_bytes": 62570,
+ "sufixo": "sm164f",
+ "em": "2026-12-02T19:42:48.644Z",
+ "alvo": "PEN-53 painel de autorizações municipais",
+ "ar_pinado": {
+  "diario": "audit-publicacao-v149.json",
+  "versao": "v149",
+  "shell_md5": "7cadc9c55bf53caece46f02d98c725fd",
+  "shell_bytes": 3611050
+ },
+ "base": {
+  "caminho": "bfr-candidata-v149-area-do-email\\index.html",
+  "md5": "7cadc9c55bf53caece46f02d98c725fd",
+  "bytes": 3611050,
+  "linhas": 29520
+ },
+ "produto": {
+  "directoria": "bfr-candidata-v150-painel-de-autorizacoes",
+  "ficheiro": "bfr-candidata-v150-painel-de-autorizacoes\\index.html",
+  "md5": "cd63abc713f8103fe63f348a3204bf4a",
+  "bytes": 3627953,
+  "linhas": 29672
+ },
+ "contrato_lido": {
+  "registo": "evidence/p272-contrato-do-painel-sm163a.json",
+  "veredito": "P272_CONTRATO_MEDIDO 7/0",
+  "sufixo_do_contrato": "sm163a",
+  "requisitos": [
+   "email_do_servidor",
+   "papel_municipal",
+   "municipio",
+   "municipio_legivel",
+   "estado_ativo_suspenso_revogado",
+   "quem_concedeu",
+   "quando_concedeu",
+   "quem_removeu",
+   "quando_removeu",
+   "historico_a_prova_de_adulteracao"
+  ],
+  "por_classe": {
+   "DISPONIVEL_NA_MESA": [
+    "papel_municipal",
+    "municipio",
+    "estado_ativo_suspenso_revogado",
+    "quem_concedeu",
+    "quando_concedeu",
+    "quem_removeu",
+    "quando_removeu",
+    "historico_a_prova_de_adulteracao"
+   ],
+   "DISPONIVEL_POR_JUNCAO": [
+    "email_do_servidor",
+    "municipio_legivel"
+   ],
+   "EM_FALTA_COM_PECA": [],
+   "EM_FALTA_SEM_PECA": []
+  },
+  "politicas_da_mesa": [
+   "bfr_municipal_grants_grant:a",
+   "bfr_municipal_grants_revoke:w",
+   "bfr_municipal_grants_self_read:r"
+  ],
+  "gatilhos_da_mesa": [
+   "bfr_trg_municipal_grant_history"
+  ],
+  "linhas_da_mesa_no_contrato": 0
+ },
+ "ddl_lidas": {
+  "scripts/sm4-ddl-municipal-candidata.sql": {
+   "colunas_da_mesa": [
+    "id",
+    "profile_id",
+    "municipality_id",
+    "municipal_role",
+    "granted_by",
+    "granted_at",
+    "revoked_by",
+    "revoked_at"
+   ],
+   "papeis": [
+    "secretario_municipal",
+    "secretario_adjunto",
+    "gestor_autorizado",
+    "equipe_administrativa"
+   ]
+  },
+  "scripts/p267-pen52-estado-da-concessao-ddl-candidata.sql": {
+   "coluna": "status",
+   "valores": [
+    "ativo",
+    "suspenso",
+    "revogado"
+   ],
+   "default": "ativo"
+  },
+  "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql": {
+   "colunas_do_historico": [
+    "seq",
+    "grant_id",
+    "profile_id",
+    "municipality_id",
+    "municipal_role",
+    "granted_by",
+    "granted_at",
+    "revoked_by",
+    "revoked_at",
+    "status",
+    "operacao",
+    "mudou_em",
+    "mudou_papel",
+    "anterior_hash",
+    "registro_hash"
+   ],
+   "gatilho": "bfr_trg_municipal_grant_history"
+  }
+ },
+ "bate_ddl_com_catalogo": {
+  "mesa": {
+   "declara": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "catalogo": [
+    "granted_at",
+    "granted_by",
+    "id",
+    "municipal_role",
+    "municipality_id",
+    "profile_id",
+    "revoked_at",
+    "revoked_by",
+    "status"
+   ],
+   "so_na_peca": [],
+   "so_no_catalogo": []
+  },
+  "historico": {
+   "declara": [
+    "anterior_hash",
+    "grant_id",
+    "granted_at",
+    "granted_by",
+    "mudou_em",
+    "mudou_papel",
+    "municipal_role",
+    "municipality_id",
+    "operacao",
+    "profile_id",
+    "registro_hash",
+    "revoked_at",
+    "revoked_by",
+    "seq",
+    "status"
+   ],
+   "catalogo": [
+    "anterior_hash",
+    "grant_id",
+    "granted_at",
+    "granted_by",
+    "mudou_em",
+    "mudou_papel",
+    "municipal_role",
+    "municipality_id",
+    "operacao",
+    "profile_id",
+    "registro_hash",
+    "revoked_at",
+    "revoked_by",
+    "seq",
+    "status"
+   ],
+   "so_na_peca": [],
+   "so_no_catalogo": []
+  },
+  "nota": "as listas são as do parser do CREATE (mais a coluna que a PEN-52 acrescenta por ALTER) contra o catálogo vivo lido no registo do contrato; o campo de diferença vem cheio dos dois lados, porque a versão anterior do parser perdia toda coluna que trouxesse a restrição escrita na própria linha"
+ },
+ "injectado": {
+  "operacoes": [
+   "a_aba_no_vetor_de_separadores",
+   "o_carregador_no_vetor_de_carregadores",
+   "o_bloco_de_funcoes_antes_do_vetor_de_desenho",
+   "o_desenhador_no_vetor_de_desenho",
+   "os_tres_ouvintes_de_clique"
+  ],
+  "bloco_linhas": 144,
+  "colunas_usadas_pelo_bloco": [
+   "anterior_hash",
+   "email",
+   "full_name",
+   "grant_id",
+   "granted_at",
+   "granted_by",
+   "id",
+   "mudou_em",
+   "mudou_papel",
+   "municipal_role",
+   "municipality_id",
+   "name",
+   "operacao",
+   "profile_id",
+   "registro_hash",
+   "revoked_at",
+   "revoked_by",
+   "role",
+   "seq",
+   "status",
+   "uf"
+  ],
+  "numericos": [
+   {
+    "numero": 0,
+    "ocorrencias_no_produto": 10,
+    "motivo": "posição inicial de fatia, valor inicial dos três contadores da cadeia e a palavra «zero» impressa na faixa de histórico vazio"
+   },
+   {
+    "numero": 1,
+    "ocorrencias_no_produto": 7,
+    "motivo": "incremento da sequência na conferência da cadeia e índice do vetor"
+   },
+   {
+    "numero": 11,
+    "ocorrencias_no_produto": 3,
+    "motivo": "tamanho de fonte dos rodapés, igual ao do módulo onde o bloco entra"
+   },
+   {
+    "numero": 12,
+    "ocorrencias_no_produto": 3,
+    "motivo": "truncatura de hash impressa"
+   },
+   {
+    "numero": 53,
+    "ocorrencias_no_produto": 2,
+    "motivo": "número da pendência, citado só nos dois comentários de cabeçalho do bloco: não governa pedido nem tela"
+   },
+   {
+    "numero": 200,
+    "ocorrencias_no_produto": 1,
+    "motivo": "linhas de histórico impressas na tela"
+   },
+   {
+    "numero": 500,
+    "ocorrencias_no_produto": 2,
+    "motivo": "limite de linhas de concessões e de histórico pedidos ao backend"
+   },
+   {
+    "numero": 2000,
+    "ocorrencias_no_produto": 1,
+    "motivo": "limite de contas na lista do formulário"
+   }
+  ],
+  "numericos_declarados": [
+   0,
+   1,
+   11,
+   12,
+   53,
+   200,
+   500,
+   2000
+  ],
+  "glifos_novos": {},
+  "escape_do_icone": "'\\u26e8'",
+  "predicados_na_tela": {
+   "leitura": "((profile_id = auth.uid()) OR bfr_is_platform_admin() OR bfr_is_municipal_authority())",
+   "concessao": "(bfr_is_platform_admin() AND (granted_by = auth.uid()))",
+   "revogacao": "bfr_is_platform_admin()"
+  }
+ },
+ "voltas_do_instrumento": {
+  "proveniencia": "cada corrida abortada ou vermelha desta peça tem aqui uma linha; o selfteste não escreve registo, por isso as saídas dele vivem em capturas fora do repo e cada sufixo nomeia a sua. A lista pára na corrida anterior a esta: o sufixo dela própria é o deste ficheiro de registo, o sufixo do selfteste das mesmas letras é o da captura abaixo",
+  "captura_do_verde_fora_do_repo": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/p284-selfteste-sm164e.txt",
+  "corridas": [
+   {
+    "sufixo": "sm163s",
+    "saida": "aborto antes do selfteste",
+    "causa": "a minha guarda do espelho exigia que todas as colunas da mesa, incluindo a chave id, aparecessem no histórico; o histórico é chaveado por seq e liga a linha por grant_id"
+   },
+   {
+    "sufixo": "sm163t",
+    "saida": "21/3",
+    "causa": "moldura do vm punha uma função anónima em posição de declaração; a régua de colunas contava o campo de resposta error como coluna; dois números do bloco não tinham motivo"
+   },
+   {
+    "sufixo": "sm163u",
+    "saida": "24/1",
+    "causa": "os dois números sem motivo saíram com linha, coluna e vizinho de cada ocorrência: zero vem de fatia, dos contadores e da palavra impressa; cinquenta e três só dos comentários. Restava um vermelho meu: o nome de um portão estava gralhado"
+   },
+   {
+    "sufixo": "sm163v",
+    "saida": "26/1",
+    "causa": "o meu próprio fixture do localizador continha três ocorrências do número e eu esperava duas — o localizador estava certo, a minha conta não"
+   },
+   {
+    "sufixo": "sm163w",
+    "saida": "27/0",
+    "causa": "verde; re-corrido com captura fora do repo como sm163y, que deu 29/0 depois dos dois portões novos"
+   },
+   {
+    "sufixo": "sm163x",
+    "saida": "aborto no caminho de escrita, depois do produto escrito",
+    "causa": "o leitor dos predicados pedia quatro espaços de recuo e os três predicados vivem na mesma linha, por isso só o primeiro era lido; o aborto é a guarda a funcionar"
+   },
+   {
+    "sufixo": "sm163y",
+    "saida": "29/0",
+    "causa": "verde com a leitura dos predicados feita por substring contra o catálogo e com o negativo que aborta quando a declaração falta"
+   },
+   {
+    "sufixo": "sm163z",
+    "saida": "19/0, produto escrito",
+    "causa": "verde de portão e vermelho de leitura: relido o registo, o campo de confronto das peças de DDL com o catálogo dizia divergência nas duas mesas. A causa era o meu parser de CREATE, que descartava qualquer linha contendo a palavra da restrição e perdia a coluna que a traz escrita na própria linha. O campo prometia o contrário do que media"
+   },
+   {
+    "sufixo": "sm164a",
+    "saida": "30/1",
+    "causa": "o portão novo comparava um par de listas aninhadas contra quatro listas vazias no mesmo nível; o comparador é literal, a forma esperada era minha e estava errada"
+   },
+   {
+    "sufixo": "sm164b",
+    "saida": "32/0",
+    "causa": "verde com o filtro ancorado no início da linha, o diferenciador das duas mãos com positivo próprio e o confronto das peças de DDL contra o catálogo nos dois sentidos"
+   },
+   {
+    "sufixo": "sm164c",
+    "saida": "20/0, produto escrito",
+    "causa": "o feixe escrito é byte a byte o mesmo que o da ronda anterior: o parser corrigido só governa a leitura das peças de DDL, não injecta nada no bloco; o registo passa a listar as colunas dos dois lados em vez do booleano enganoso"
+   }
+  ]
+ },
+ "portoes": [
+  {
+   "nome": "a_base_e_o_feixe_servido",
+   "verde": true,
+   "obtido": [
+    1,
+    "7cadc9c55bf53caece46f02d98c725fd",
+    3611050
+   ],
+   "esperado": [
+    1,
+    "7cadc9c55bf53caece46f02d98c725fd",
+    3611050
+   ]
+  },
+  {
+   "nome": "as_cinco_operacoes_foram_aplicadas",
+   "verde": true,
+   "obtido": 5,
+   "esperado": 5
+  },
+  {
+   "nome": "a_inversao_restaurou_a_base_antes_de_escrever",
+   "verde": true,
+   "obtido": [
+    "7cadc9c55bf53caece46f02d98c725fd"
+   ],
+   "esperado": [
+    "7cadc9c55bf53caece46f02d98c725fd"
+   ]
+  },
+  {
+   "nome": "o_produto_no_disco_e_o_mesmo_buffer",
+   "verde": true,
+   "obtido": [
+    "cd63abc713f8103fe63f348a3204bf4a",
+    3627953
+   ],
+   "esperado": [
+    "cd63abc713f8103fe63f348a3204bf4a",
+    3627953
+   ]
+  },
+  {
+   "nome": "as_cinco_sondas_tem_linha_no_produto",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "o_produto_compila_no_sitio_do_modulo",
+   "verde": true,
+   "obtido": "ok",
+   "esperado": "ok"
+  },
+  {
+   "nome": "as_duas_escritas_na_mesa_e_nenhuma_apagada",
+   "verde": true,
+   "obtido": [
+    "insert",
+    "update"
+   ],
+   "esperado": [
+    "insert",
+    "update"
+   ]
+  },
+  {
+   "nome": "nenhuma_coluna_do_painel_fora_do_catalogo_vivo",
+   "verde": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "as_pecas_de_ddl_batem_com_o_catalogo_vivo",
+   "verde": true,
+   "obtido": [
+    [
+     [],
+     []
+    ],
+    [
+     [],
+     []
+    ]
+   ],
+   "esperado": [
+    [
+     [],
+     []
+    ],
+    [
+     [],
+     []
+    ]
+   ]
+  },
+  {
+   "nome": "os_dez_requisitos_do_contrato_todos_no_feixe",
+   "verde": true,
+   "obtido": [
+    [],
+    [],
+    []
+   ],
+   "esperado": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "nome": "os_tres_predicados_do_banco_aparecem_na_tela",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "nenhum_fragmento_injectado_tem_crase",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "nenhum_glifo_novo_entraria_no_feixe",
+   "verde": true,
+   "obtido": {},
+   "esperado": {}
+  },
+  {
+   "nome": "os_numericos_do_bloco_no_produto_estao_todos_declarados",
+   "verde": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "a_escrita_ganha_linhas_sem_perder_estrutura",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "as_palavras_do_painel_sao_contadas_no_produto",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "nenhuma_identidade_antiga_acrescentaria_ao_feixe",
+   "verde": true,
+   "obtido": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "esperado": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nome": "o_bloco_fala_sem_alert_e_sem_prompt",
+   "verde": true,
+   "obtido": [
+    true,
+    true,
+    true
+   ],
+   "esperado": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "nome": "a_aba_e_a_unica_entrada_nova_no_vetor_de_separadores",
+   "verde": true,
+   "obtido": [
+    10,
+    11,
+    1
+   ],
+   "esperado": [
+    10,
+    11,
+    1
+   ]
+  },
+  {
+   "nome": "o_numero_de_abas_do_vetor_bate_com_as_abas_renderizadas",
+   "verde": true,
+   "obtido": [
+    11,
+    11,
+    [],
+    []
+   ],
+   "esperado": [
+    11,
+    11,
+    [],
+    []
+   ]
+  }
+ ],
+ "vermelhos": [],
+ "detalhes": {
+  "a_base_e_o_feixe_servido": {
+   "base": "bfr-candidata-v149-area-do-email\\index.html",
+   "diario": "audit-publicacao-v149.json",
+   "versao_do_diario": "v149"
+  },
+  "as_cinco_operacoes_foram_aplicadas": {
+   "operacoes": [
+    "a_aba_no_vetor_de_separadores",
+    "o_carregador_no_vetor_de_carregadores",
+    "o_bloco_de_funcoes_antes_do_vetor_de_desenho",
+    "o_desenhador_no_vetor_de_desenho",
+    "os_tres_ouvintes_de_clique"
+   ]
+  },
+  "a_inversao_restaurou_a_base_antes_de_escrever": {
+   "bytes_base": 3611050,
+   "bytes_produto": 3627953,
+   "linhas_ganhas": 152
+  },
+  "o_produto_no_disco_e_o_mesmo_buffer": {
+   "ficheiro": "bfr-candidata-v150-painel-de-autorizacoes\\index.html"
+  },
+  "as_cinco_sondas_tem_linha_no_produto": {
+   "linhas": {
+    "a_aba_no_vetor_de_separadores": 28799,
+    "o_carregador_no_vetor_de_carregadores": 29031,
+    "o_bloco_de_funcoes_antes_do_vetor_de_desenho": 29334,
+    "o_desenhador_no_vetor_de_desenho": 29479,
+    "os_tres_ouvintes_de_clique": 29540
+   }
+  },
+  "o_produto_compila_no_sitio_do_modulo": {
+   "motivo": "o bloco vive dentro da IIFE do SM6: se não compila ali, não compila em parte alguma"
+  },
+  "as_duas_escritas_na_mesa_e_nenhuma_apagada": {
+   "nota": "concessão por insert, revogação por update; delete não existe na tela nem tem política no banco"
+  },
+  "nenhuma_coluna_do_painel_fora_do_catalogo_vivo": {
+   "usadas": [
+    "anterior_hash",
+    "email",
+    "full_name",
+    "grant_id",
+    "granted_at",
+    "granted_by",
+    "id",
+    "mudou_em",
+    "mudou_papel",
+    "municipal_role",
+    "municipality_id",
+    "name",
+    "operacao",
+    "profile_id",
+    "registro_hash",
+    "revoked_at",
+    "revoked_by",
+    "role",
+    "seq",
+    "status",
+    "uf"
+   ],
+   "reguas": 2,
+   "lidas_do_contrato": 21
+  },
+  "as_pecas_de_ddl_batem_com_o_catalogo_vivo": {
+   "mesa_declara": 9,
+   "mesa_catalogo": 9,
+   "hist_declara": 15,
+   "hist_catalogo": 15
+  },
+  "os_dez_requisitos_do_contrato_todos_no_feixe": {
+   "nota": "os nomes dos requisitos são os do registo do p272; a agulha de cada um é declarada na peça e contada no produto",
+   "requisitos": [
+    "email_do_servidor",
+    "papel_municipal",
+    "municipio",
+    "municipio_legivel",
+    "estado_ativo_suspenso_revogado",
+    "quem_concedeu",
+    "quando_concedeu",
+    "quem_removeu",
+    "quando_removeu",
+    "historico_a_prova_de_adulteracao"
+   ]
+  },
+  "os_tres_predicados_do_banco_aparecem_na_tela": {
+   "nota": "a tela imprime a string lida do catálogo; nada de predicado re-dactilografado no rodapé"
+  },
+  "nenhum_fragmento_injectado_tem_crase": {
+   "motivo": "o bloco entra dentro dum feixe onde a crase fecharia um literal"
+  },
+  "nenhum_glifo_novo_entraria_no_feixe": {
+   "nota": "só escrita já presente na base: o varredor de codepoint não viu acento nenhum entrar, e o nome U+ fica aqui impresso se vir"
+  },
+  "os_numericos_do_bloco_no_produto_estao_todos_declarados": {
+   "por_numero": {
+    "0": "posição inicial de fatia, valor inicial dos três contadores da cadeia e a palavra «zero» impressa na faixa de histórico vazio",
+    "1": "incremento da sequência na conferência da cadeia e índice do vetor",
+    "11": "tamanho de fonte dos rodapés, igual ao do módulo onde o bloco entra",
+    "12": "truncatura de hash impressa",
+    "53": "número da pendência, citado só nos dois comentários de cabeçalho do bloco: não governa pedido nem tela",
+    "200": "linhas de histórico impressas na tela",
+    "500": "limite de linhas de concessões e de histórico pedidos ao backend",
+    "2000": "limite de contas na lista do formulário"
+   },
+   "lidos_no_disco": [
+    0,
+    1,
+    11,
+    12,
+    53,
+    200,
+    500,
+    2000
+   ],
+   "ocorrencias_no_disco": [
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     53,
+     2
+    ],
+    [
+     200,
+     1
+    ],
+    [
+     500,
+     2
+    ],
+    [
+     2000,
+     1
+    ]
+   ]
+  },
+  "a_escrita_ganha_linhas_sem_perder_estrutura": {
+   "linhas_base": 29520,
+   "linhas_produto": 29672
+  },
+  "as_palavras_do_painel_sao_contadas_no_produto": {
+   "por_palavra": {
+    "bfr_municipal_access_grants": 6,
+    "bfr_municipal_grant_history": 1,
+    "bfr_municipalities": 2,
+    "municipal_role": 9,
+    "municipality_id": 9,
+    "granted_by": 7,
+    "granted_at": 5,
+    "revoked_by": 7,
+    "revoked_at": 8,
+    "registro_hash": 6,
+    "anterior_hash": 3,
+    "data-autoriza-conceder": 2,
+    "data-autoriza-revogar": 2,
+    "data-autoriza-export": 3,
+    "PEN53-AUTORIZACOES-INICIO": 1,
+    "PEN53-AUTORIZACOES-FIM": 1
+   }
+  },
+  "nenhuma_identidade_antiga_acrescentaria_ao_feixe": {
+   "nota": "o produto não acrescenta nenhuma ocorrência das duas agulhas antigas"
+  },
+  "o_bloco_fala_sem_alert_e_sem_prompt": {
+   "motivo": "o aviso vive no feixe e redesenha, como no resto do módulo; sem saída modal"
+  },
+  "a_aba_e_a_unica_entrada_nova_no_vetor_de_separadores": {
+   "nota": "as dez abas do SM6 publicadas, mais esta; o vector tem uma declaração só no feixe"
+  },
+  "o_numero_de_abas_do_vetor_bate_com_as_abas_renderizadas": {
+   "nota": "uma aba sem desenhador é um botão morto: a régua conta os dois vetores e as duas diferenças"
+  }
+ },
+ "o_que_prova": "a candidata v150 existe em disco, deriva byte a byte do feixe que está no ar (v149), os 5 pontos de injeção são únicos e reversíveis, o bloco compila no sítio onde vive dentro da IIFE do SM6, e cada coluna que o painel pede foi lida do catálogo vivo no contrato p272-contrato-do-painel-sm163a.json.",
+ "o_que_NAO_prova": "nada do comportamento no browser: nenhuma sessão autenticada abriu esta tela, nenhuma concessão foi escrita pelo painel, e a conferência da cadeia nunca correu contra linhas reais — o contrato lido declara linhas_da_mesa=0. Isso é a porta das contas autenticadas, não esta.",
+ "o_que_este_verde_nao_autoriza": "publicar: não há OK para a v150 (a linha 616 do ledger pede OK de publicação próprio para o painel); não há bundle; não há DDL; não há mint; não há rotação; não há push.",
+ "zeros": {
+  "ddl_aplicada": 0,
+  "escrita_no_banco": 0,
+  "publicacao": 0,
+  "bundle": 0,
+  "mint": 0,
+  "rotacao": 0,
+  "push": 0,
+  "delete_na_tela": 0,
+  "bytes_do_ar_alterados": 0
+ }
+}

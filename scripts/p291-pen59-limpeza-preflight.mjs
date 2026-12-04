@@ -16,9 +16,11 @@
 //   node scripts/p291-pen59-limpeza-preflight.mjs --candidata p289        (P291_SUF=smNNNa)
 //   node scripts/p291-pen59-limpeza-preflight.mjs --candidata p290
 //   node scripts/p291-pen59-limpeza-preflight.mjs --reversao  p289|p290
-// Em modo --reversao a peca julga o estado DEPOIS da candidata. Neste instante nada foi aplicado, por isso o
-// portao `o_estado_do_banco_e_o_do_modo_pedido` e vermelho com a causa nomeada - o mesmo molde de
-// P274_PREFLIGHT_REVERSAO 11/1 (SSM.122) e P271_PREFLIGHT_REVERSAO 13/1 (SSM.123).
+// Em modo --reversao a peca julga o estado DEPOIS da candidata, por isso o portao
+// `o_estado_do_banco_e_o_do_modo_pedido` rebate vermelho enquanto a candidata nao foi aplicada - o mesmo molde de
+// P274_PREFLIGHT_REVERSAO 11/1 (SSM.122) e P271_PREFLIGHT_REVERSAO 13/1 (SSM.123). A p289 foi aplicada em 03/12,
+// logo o seu modo --candidata e que passa a rebater; a p290 continua no estado anterior e o seu --candidata e o
+// seu --reversao que se distinguem por esse portao.
 //
 // Regras desta casa, aplicadas:
 //   * os uuid do alvo NAO sao dactilografados aqui: vao lidos do registo do censo p288, e a peca aborta se nao os
@@ -55,7 +57,10 @@ const AGULHA_EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const MESA_G = 'bfr_municipal_access_grants';
 const MESA_M = 'bfr_municipalities';
 const MESA_H = 'bfr_municipal_grant_history';
-const F_CENSO = 'evidence/p288-censo-das-linhas-do-fixture-sm171d.json';
+// O censo citado e o instante DEPOIS da face A (p289 aplicada em 03/12): o snapshot anterior ja nao descreve a
+// linha viva (status/revoked_at mudaram) nem o historico (1 linha -> 2), e o portao por coluna compararia o banco
+// contra uma fotografia superada.
+const F_CENSO = 'evidence/p288-censo-das-linhas-do-fixture-sm192a.json';
 const PCS = {
   p289: {
     candidata: 'scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-candidata.sql',
@@ -208,6 +213,29 @@ function cobreSnapshot(colunas, snapshotLinhas) {
   return { cobertas, fora: colunas.filter((c) => !vistos.has(c.coluna)).map((c) => c.coluna), vistos: [...vistos].sort() };
 }
 
+// ---- a guarda do censo citado -------------------------------------------------------------------------------
+// Nao pinha o numero de linhas do alvo: a face A (p289, aplicada em 03/12) acrescentou uma linha ao historico e a
+// lista do censo passou de 3 para 4, pelo que um digito fixo rebentaria sobre um censo honesto. O que a peca exige
+// e a propriedade que torna o censo utilizavel: cada linha contada tem chave nomeada, cada mesa e nomeada tantas
+// vezes como e contada, e as duas linhas de dados que a pagina apaga la estao, uma por mesa.
+function guardaDoCenso(alvo, mesasDeDados) {
+  const a = alvo || {};
+  const chaves = (a.chaves || []).map(String);
+  const porMesa = a.linhas_por_mesa || {};
+  const total = Number(a.total);
+  if (!Number.isFinite(total) || total <= 0) return { ok: false, causa: 'o censo nao declara um total de linhas do alvo' };
+  if (chaves.length !== total) return { ok: false, causa: 'o censo conta ' + total + ' linhas do alvo e nomeia ' + chaves.length + ' chaves' };
+  for (const m of Object.keys(porMesa)) {
+    const n = chaves.filter((k) => k.indexOf(m + '::') === 0).length;
+    if (n !== Number(porMesa[m])) return { ok: false, causa: 'a mesa ' + m + ' e contada ' + porMesa[m] + ' vezes e nomeada ' + n + ' vezes' };
+  }
+  for (const m of mesasDeDados || []) {
+    const n = chaves.filter((k) => k.indexOf('public.' + m + '::') === 0).length;
+    if (n !== 1) return { ok: false, causa: 'o censo nomeia ' + n + ' linhas de public.' + m + ', a pagina precisa exatamente uma' };
+  }
+  return { ok: true, chaves: chaves, total: total };
+}
+
 // ---- selfteste ---------------------------------------------------------------------------------------------
 const FX_G = 'public.' + MESA_G;
 const PAGINA_BOA = [
@@ -224,6 +252,11 @@ const PAGINA_SEM_MEDIDA = PAGINA_BOA.replace('-- MEDIDA: linhas_alvo=1 politicas
 const FX_CHAVE = '8b075951-64ae-4ac7-b6f8-32bcd593df67';
 const FX_SNAPSHOT = [{ id: 'x', role: 'equipe_administrativa', criado: '2026-11-18' }];
 const FX_INSERT = "INSERT INTO public.bfr_municipalities (id, name, uf, created_at, updated_at) VALUES ('a'::uuid, 'b', 'SP', '2026-11-18 04:31:09.323427+00'::timestamptz, now());";
+const FX_MESA = 'public.' + MESA_M;
+const FX_MESA_H = 'public.' + MESA_H;
+const FX_CHAVES_4 = [FX_MESA + '::m1', FX_G + '::g1', FX_MESA_H + '::1', FX_MESA_H + '::2'];
+const FX_POR_MESA_4 = { 'public.bfr_municipalities': 1, 'public.bfr_municipal_access_grants': 1, 'public.bfr_municipal_grant_history': 2 };
+const FX_POR_MESA_3 = { 'public.bfr_municipalities': 1, 'public.bfr_municipal_access_grants': 1, 'public.bfr_municipal_grant_history': 1 };
 
 function selfteste() {
   const FIX = [];
@@ -279,7 +312,14 @@ function selfteste() {
     divideFontes(['a', 'b'], { x: ['a'], y: ['b'] }).sem_fonte.length === 0 && divideFontes(['a', 'b'], { x: ['a'], y: ['b'] }).fonte_dupla.length === 0),
   fx('a_cifra_que_a_regua_nao_calcula_cai_fora_e_a_que_el_calcula_nao',
     cifrasForaDaRegua(['a', 'bloqueia'], ['a']).join() === 'bloqueia',
-    cifrasForaDaRegua(['a', 'b'], ['a', 'b']).length === 0);
+    cifrasForaDaRegua(['a', 'b'], ['a', 'b']).length === 0),
+  // o censo de quatro linhas (instante pos-face-A) tem de passar e o de tres (instante sm171d) tambem: o que rebate
+  // e a chave que falta ou a mesa contada sem ser nomeada, nunca o comprimento da lista.
+  fx('a_guarda_do_censo_pede_a_propriedade_e_nao_o_digito',
+    guardaDoCenso({ total: 4, linhas_por_mesa: FX_POR_MESA_4, chaves: FX_CHAVES_4.slice(0, 3) }, [MESA_M, MESA_G]).ok === false
+      && guardaDoCenso({ total: 3, linhas_por_mesa: { 'public.bfr_municipalities': 1, 'public.bfr_municipal_grant_history': 2 }, chaves: [FX_MESA + '::m1', FX_MESA_H + '::1', FX_MESA_H + '::2'] }, [MESA_M, MESA_G]).ok === false,
+    guardaDoCenso({ total: 4, linhas_por_mesa: FX_POR_MESA_4, chaves: FX_CHAVES_4 }, [MESA_M, MESA_G]).ok === true
+      && guardaDoCenso({ total: 3, linhas_por_mesa: FX_POR_MESA_3, chaves: FX_CHAVES_4.slice(0, 3) }, [MESA_M, MESA_G]).ok === true);
   const maus = FIX.filter((f) => f.faltas.length);
   const total = FIX.length;
   console.log('P291_SELFTESTE ' + (total - maus.length) + '/' + maus.length + ' · fixtures=' + total + ' · maus=' + JSON.stringify(maus.map((f) => f.nome + ':' + f.faltas.join('+'))));
@@ -297,7 +337,8 @@ if (SELF) selfteste();
 const recBruto = LEITURA_DO_DISCO(F_CENSO);
 const rec = JSON.parse(recBruto.toString('utf8'));
 const alvoChaves = ((rec.alvo || {}).chaves || []).map(String);
-if (alvoChaves.length !== 3) throw new Error('ABORTA: o registo do censo nao tem 3 chaves de alvo, tem ' + alvoChaves.length);
+const guardaCenso = guardaDoCenso(rec.alvo, [MESA_M, MESA_G]);
+if (!guardaCenso.ok) throw new Error('ABORTA: ' + guardaCenso.causa + ' (registo ' + F_CENSO + ')');
 const SNAP = (rec.snapshot_fora_do_repo || {}).caminho;
 if (!SNAP || !existsSync(SNAP)) throw new Error('ABORTA: o snapshot fora do repo nao esta no disco em ' + String(SNAP));
 const snapBuf = readFileSync(SNAP);

@@ -1,0 +1,107 @@
+{
+  "peca": "scripts/p305-prova-classe-do-portador-de-p302.mjs",
+  "em": "2026-12-04T01:22:07.346Z",
+  "alvo": "scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+  "emissor": {
+    "arquivo": "scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+    "bytes": 147078,
+    "md5": "b4599bb1fc53200b07d122191eb5ce34",
+    "linhas": 1260
+  },
+  "emissor_da_regua": {
+    "linha": 8,
+    "source_comprimento": 57,
+    "flags": "g",
+    "arquivo": "scripts/portao-indice.mjs",
+    "bytes": 24076,
+    "md5": "fc42687a5822aa93153386e8ff28296c",
+    "linhas": 263
+  },
+  "casamento": {
+    "n": 1,
+    "linha": 574,
+    "coluna": 110,
+    "comprimento": 41,
+    "md5_do_valor": "067121f9f1ec8866d457e2e76cbe508a",
+    "segmentos": 3,
+    "segmentos_comprimentos": [
+      13,
+      11,
+      15
+    ],
+    "codepoints_primeiro_ultimo_por_segmento": [
+      [
+        101,
+        106
+      ],
+      [
+        107,
+        85
+      ],
+      [
+        118,
+        57
+      ]
+    ],
+    "letras_por_segmento": [
+      {
+        "baixas": 12,
+        "altas": 1,
+        "digitos": 0
+      },
+      {
+        "baixas": 6,
+        "altas": 5,
+        "digitos": 0
+      },
+      {
+        "baixas": 5,
+        "altas": 0,
+        "digitos": 10
+      }
+    ],
+    "delimitadores_no_fonte": {
+      "antes": "'",
+      "depois": "'"
+    },
+    "assercao_do_selfteste": "a_regua_de_pessoal_ve_email_cpf_e_token_e_calca_na_acl"
+  },
+  "regra_de_classe": {
+    "corpo_obrigatorio": "eyJ",
+    "escada_de_referencia_comprimento": 36,
+    "predicate": "corpo (valor sem o prefixo que a propria regua exige, segmentos unidos, em minusculas) === escada_de_referencia",
+    "segundo_pilar": "nenhum dos tres segmentos decodifica como objeto JSON"
+  },
+  "candidato_de_formato_real": {
+    "como_nasce": "composto em tempo de execucao por base64url de cabecalho e claims, nunca escrito em letra nenhuma nem gravado",
+    "decodifica_json": [
+      true,
+      true,
+      false
+    ],
+    "corpo_e_escada": false,
+    "comprimento": 213
+  },
+  "excecao_para_o_emissor": {
+    "arquivo": "scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+    "classe": "jwt",
+    "n": 1,
+    "comprimentos": "41"
+  },
+  "o_que_prova": "o casamento de 41 bytes no aplicador da PEN-60 e uma cadeia teclada a mao: o seu corpo e exactamente o alfabeto latino seguido dos dez algarismos, nenhum dos tres segmentos decodifica como JSON, e a cadeia vive entre aspas na linha duma assercao do auto-teste que nao le ambiente nem disco. Um token desta forma nao pode autenticar chamada nenhuma.",
+  "o_que_NAO_prova": "nao prova que o aplicador esteja correcto, nem que a PEN-60 esteja bem aplicada; prova so a classe deste casamento. Nao cobre outros ficheiros: a varredura e por alvo nomeado, e uma segunda ocorrencia noutro ficheiro pede re-corrida desta pieza com o alvo trocado. O valor nunca sai aqui, nem no stdout, nem no registo.",
+  "portoes": [
+    "1_a_regua_do_meu_literal_e_a_mesma_do_emissor_source_e_flags",
+    "2_um_s_casamento_no_varrido",
+    "3_nenhum_dos_tres_segmentos_decodifica_json",
+    "4_o_corpo_tecado_bate_com_a_escada_do_alfabeto_e_dos_algarismos",
+    "5_a_escada_de_referencia_tem_a_forma_declarada",
+    "6_vive_na_linha_duma_assercao_de_selfteste",
+    "7_vive_entre_aspas_simples_do_fonte",
+    "8_a_linha_nao_le_nada_do_ambiente_ou_do_disco",
+    "9_o_candidato_de_formato_real_nao_e_classificado_como_escada",
+    "10_a_mesma_funcao_classifica_o_carregador_como_escada",
+    "11_a_linha_lida_do_emissor_e_a_declaracao_do_padrao"
+  ],
+  "vermelhos": []
+}

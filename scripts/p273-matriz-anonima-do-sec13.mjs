@@ -5,12 +5,13 @@
 // diretamente pelo backend» so se prova batendo ao backend, nao escondendo componentes. As oito personas da
 // matriz exigem mint (bloqueado); a coluna ANONIMA nao exige conta nenhuma e e a primeira que qualquer estranho
 // tem. Regra da casa aplicada: a identidade do ar prova-se ANTES de contar - URL lida do diario de publicacao
-// mais recente (p249), md5 do shell servido comparado com `conferencia_no_ar.shell_md5`, e aborta se divergir.
+// mais recente da familia de diarios de publicacao, md5 do shell servido comparado com `conferencia_no_ar.shell_md5`,
+// e aborta se divergir.
 // A chave anonima NAO se dactilografa nem vive no registo: extrai-se dos bytes que o ar serve (e o que qualquer
 // visitante recebe) e so o md5 dela entra no registo. `set_profile_role` nunca e chamada ao vivo (se o grau
 // estivesse partido, a chamada escrevia): a negacao dela mede-se no catalogo, e o mecanismo vivo demonstra-se
 // nos dois predicados de leitura.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { DIR, HOST, sql } from 'file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs';
 
@@ -65,13 +66,20 @@ const FIX_CLASSES = [
 const FIX_CLASSES_ESPERADO = ['NEGADO_POR_GRAU', 'NEGADO_POR_GRAU', 'CONTROLO_OK', 'VAZIO_POR_RLS', 'VAZOU', 'ERRO_INESPERADO', 'chave'];
 
 // ---- 2) a identidade do ar, lida do diario de publicacao mais recente --------------------------------------
-const F_P249 = readdirSync(REPO + '/evidence').filter((f) => /^p249-diario-de-publicacao-da-v148-.*\.json$/.test(f)).sort().pop();
-if (!F_P249) throw new Error('ABORTA: nao ha diario de publicacao da v148 em evidence/ — a identidade do ar nao se supoe');
-const p249 = JSON.parse(readFileSync(REPO + '/evidence/' + F_P249, 'utf8'));
-const URL_AR = p249.deploy && p249.deploy.url;
-const SHELL_MD5_ESPERADO = p249.conferencia_no_ar && p249.conferencia_no_ar.shell_md5;
-const VERSAO_DO_REGISTO = p249.conferencia_no_ar && p249.conferencia_no_ar.versao;
-if (!URL_AR || !SHELL_MD5_ESPERADO) throw new Error('ABORTA: o diario ' + F_P249 + ' nao tem deploy.url/conferencia_no_ar.shell_md5');
+// A familia nao e fixada por numero de peca nem de versao: a cada publicacao nova nasce outro diario, e um filtro
+// preso a uma versao superada aborta com o md5 do ar a divergir do que ele proprio prega (medido em 03/12).
+const DIARIOS = readdirSync(REPO + '/evidence')
+  .filter((f) => /^p\d+-diario-de-publicacao-da-v\d+-.*\.json$/.test(f))
+  .map((f) => ({ ficheiro: f, versao: Number(/-da-v(\d+)-/.exec(f)[1]), mtime: statSync(REPO + '/evidence/' + f).mtimeMs }))
+  .sort((a, b) => a.versao - b.versao || a.mtime - b.mtime || (a.ficheiro < b.ficheiro ? -1 : 1));
+if (!DIARIOS.length) throw new Error('ABORTA: nao ha nenhum diario de publicacao da familia em evidence/ — a identidade do ar nao se supoe');
+const PINO = DIARIOS[DIARIOS.length - 1];
+const F_DIARIO = PINO.ficheiro;
+const diario = JSON.parse(readFileSync(REPO + '/evidence/' + F_DIARIO, 'utf8'));
+const URL_AR = diario.deploy && diario.deploy.url;
+const SHELL_MD5_ESPERADO = diario.conferencia_no_ar && diario.conferencia_no_ar.shell_md5;
+const VERSAO_DO_REGISTO = diario.conferencia_no_ar && diario.conferencia_no_ar.versao;
+if (!URL_AR || !SHELL_MD5_ESPERADO) throw new Error('ABORTA: o diario ' + F_DIARIO + ' nao tem deploy.url/conferencia_no_ar.shell_md5');
 const rShell = await fetch(URL_AR + '/', { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(30000) });
 if (rShell.status !== 200) throw new Error('ABORTA: o ar respondeu ' + rShell.status + ' ao shell — nada a medir');
 const bytesShell = Buffer.from(await rShell.arrayBuffer());
@@ -190,7 +198,7 @@ const distribuicao = Object.fromEntries(TODAS_CLASSES.map((k) => [k, celulas.fil
 const somaDistribuicao = Object.values(distribuicao).reduce((a, b) => a + b, 0);
 const portoes = [
   gate('o_classificador_dispara_nos_dois_sentidos_do_fixture', FIX_CLASSES, FIX_CLASSES_ESPERADO, { vector_do_fixture: FIX_CLASSES }),
-  gate('a_identidade_do_ar_confere_antes_de_contar', [SHELL_MD5_MEDIDO, SHELL_MD5_ESPERADO], [SHELL_MD5_ESPERADO, SHELL_MD5_ESPERADO], { url: URL_AR, shell_bytes: bytesShell.length, fonte: 'evidence/' + F_P249, versao_no_registo: VERSAO_DO_REGISTO }),
+  gate('a_identidade_do_ar_confere_antes_de_contar', [SHELL_MD5_MEDIDO, SHELL_MD5_ESPERADO], [SHELL_MD5_ESPERADO, SHELL_MD5_ESPERADO], { url: URL_AR, shell_bytes: bytesShell.length, fonte: 'evidence/' + F_DIARIO, versao_no_registo: VERSAO_DO_REGISTO }),
   gate('a_chave_veio_dos_bytes_servidos_e_so_o_md5_entra_no_registo', [chaveAnon.length >= 40, ondeChave !== null], [true, true], { onde: ondeChave, chars: chaveAnon.length, md5: md5(Buffer.from(chaveAnon)), nota: 'a chave e publica por desenho (vai em cada visita), mas o registo guarda so a pegada' }),
   gate('o_host_dos_bytes_e_o_host_do_c2_lib', HOST_DOS_BYTES, HOST, { lido_dos_bytes: HOST_DOS_BYTES }),
   gate('o_controlo_com_chave_passou_404_pgrst205', [controlo.status, cControlo.classe], [404, 'CONTROLO_OK'], { tabela_falsa: NOME_FALSO }),
@@ -207,7 +215,7 @@ const registo = {
   tipo: 'matriz_anonima_do_sec13',
   peca: 'scripts/p273-matriz-anonima-do-sec13.mjs',
   veredito: falhas.length ? 'P273_MATRIZ_ANONIMA_VERMELHO ' + falhas.length + '/' + portoes.length + ' falhas=' + falhas.join(',') : 'P273_MATRIZ_ANONIMA ' + portoes.length + '/0',
-  ar: { url: URL_AR, shell_md5_esperado: SHELL_MD5_ESPERADO, shell_md5_medido: SHELL_MD5_MEDIDO, shell_bytes: bytesShell.length, versao_no_registo: VERSAO_DO_REGISTO, fonte: 'evidence/' + F_P249 },
+  ar: { url: URL_AR, shell_md5_esperado: SHELL_MD5_ESPERADO, shell_md5_medido: SHELL_MD5_MEDIDO, shell_bytes: bytesShell.length, versao_no_registo: VERSAO_DO_REGISTO, fonte: 'evidence/' + F_DIARIO, familia_de_diarios: DIARIOS.map((d) => d.ficheiro + ' v' + d.versao), pino_escolhido: F_DIARIO },
   chave: { onde: ondeChave, chars: chaveAnon.length, md5: md5(Buffer.from(chaveAnon)) },
   host: { dos_bytes: HOST_DOS_BYTES, do_c2: HOST, iguais: HOST_DOS_BYTES === HOST },
   controlos: { com_chave: { status: controlo.status, classe: cControlo.classe, tabela_falsa: NOME_FALSO }, sem_chave: { status: contraControlo.status, classe: cContra.classe, mecanismo: cContra.mecanismo } },

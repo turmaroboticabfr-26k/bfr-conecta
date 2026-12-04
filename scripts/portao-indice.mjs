@@ -199,6 +199,18 @@ const EXCECOES = [
     arquivo: 'scripts/p254-exposicao-anonima-das-doze-01-12.mjs', classe: 'senha', n: 1, comprimentos: '19',
     motivo: 'o casado e trecho de programa da linha 133: a aspa do rotulo do campo e a que abre o literal seguinte deixam a expressao de concatenacao do auto-teste entre elas, pelo que os 19 caracteres medidos sao codigo e nao dado. Marca da classe por caracteres fora do alfabeto dum nome (medida p221, clausula dos fontes, com fixture nos dois sentidos). Editar a linha mudaria a identidade da peca que o diario e o registo filho carimbam, por isso se assina a classe em vez de re-escrever o fonte.',
   },
+  // O aplicador da PEN-60 (03/12, §SM.130): um casamento de 41 bytes, classe provada por peca versionada e nao por
+  // memoria. `scripts/p305-prova-classe-do-portador-de-p302.mjs` le esta linha, compara a regua source a source
+  // com o seu proprio literal, localiza o casamento no alvo e decide nos dois sentidos: nenhum dos tres segmentos
+  // decodifica como objeto, o corpo do casado e exactamente o alfabeto latino seguido dos dez algarismos (36
+  // caracteres, nenhum repetido), e a cadeia vive entre aspas na linha duma assercao do auto-teste que nao le
+  // ambiente nem disco. O candidato de formato real, composto em tempo de execucao pela mesma funcao, e classificado
+  // como token — sem o positivo, a regla seria uma licenca, nao uma medida. Corrida:
+  // `evidence/p305-prova-classe-do-portador-de-p302-sm201b.json` (11 portoes, zero vermelhos, nenhum valor).
+  {
+    arquivo: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', classe: 'jwt', n: 1, comprimentos: '41',
+    motivo: 'escada teclada a mao na linha do auto-teste: o corpo e o alfabeto seguido dos algarismos e nenhum dos tres segmentos decodifica JSON, pelo que a cadeia nao autentica chamada nenhuma. Editar a linha mudaria a identidade do aplicador que os registos da aplicacao e da conferencia da PEN-60 carimbam.',
+  },
 ];
 
 const lista = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);

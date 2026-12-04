@@ -1,0 +1,451 @@
+{
+  "peca": "scripts/p295-gera-bundle-da-v151.mjs",
+  "em": "2026-12-03T19:06:18.510Z",
+  "sufixo": "sm200e",
+  "veredito": "P295_VERDE 21/0",
+  "total": {
+    "ok": 21,
+    "falha": 0
+  },
+  "portoes": [
+    {
+      "nome": "p1_o_esperado_da_base_declara_as_reguas_que_a_peca_usa",
+      "verde": true,
+      "detalhe": {
+        "chaves_lidas": 35,
+        "ausentes": []
+      }
+    },
+    {
+      "nome": "p2_a_base_e_o_worker_que_o_esperado_certificou",
+      "verde": true,
+      "detalhe": {
+        "lido": {
+          "md5": "625ade76206737df9472dab366a8fd22",
+          "bytes": 3676393
+        },
+        "esperado": {
+          "md5": "625ade76206737df9472dab366a8fd22",
+          "bytes": 3676393
+        }
+      }
+    },
+    {
+      "nome": "p3_a_shell_da_base_e_a_que_o_ar_devolve_neste_instante",
+      "verde": true,
+      "detalhe": {
+        "embed": {
+          "md5": "7cadc9c55bf53caece46f02d98c725fd",
+          "bytes": 3611050
+        },
+        "ar": {
+          "status": 200,
+          "bytes": 3611050,
+          "md5": "7cadc9c55bf53caece46f02d98c725fd",
+          "theme_color": "#00399b",
+          "og_site_name": "UNIESCO"
+        },
+        "veredito_do_p206": "P206_AR_OK 9/0",
+        "falha_do_p206": 0,
+        "esperado": {
+          "md5": "7cadc9c55bf53caece46f02d98c725fd",
+          "bytes": 3611050
+        },
+        "etiqueta_do_ar": "v149",
+        "url": "https://bfr-conecta.turmaroboticabfr.workers.dev"
+      }
+    },
+    {
+      "nome": "p4_a_cadeia_das_duas_derivacoes_fecha_sobre_o_ar_do_instante",
+      "verde": true,
+      "detalhe": {
+        "ar_neste_instante": {
+          "md5": "7cadc9c55bf53caece46f02d98c725fd",
+          "bytes": 3611050,
+          "versao": "v149"
+        },
+        "numero_da_base_do_sw": 149,
+        "ficha_declarada_pelo_p292": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json",
+        "ficha_passada_por_linha": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json",
+        "saltos": [
+          149,
+          150,
+          150,
+          151
+        ],
+        "nota": "se o ar mudou desde a derivacao, ou se um dos elos nao casa, a candidata nao e sucessora do que esta servido e o bundle nao pode ir. O numero da base le-se de R284.base.caminho (a chave real do registo), nao de base.ficheiro: foi a troca destes nomes que deu saltos=[null,...] na primeira corrida real."
+      }
+    },
+    {
+      "nome": "p5_as_duas_certidoes_sao_verdes_e_o_produto_bate_com_o_disco",
+      "verde": true,
+      "detalhe": {
+        "veredito_do_p292": "P292_V151_DERIVADA 21/0",
+        "portoes_p292": "21/21",
+        "portoes_p284": "20/20",
+        "campos_ok_em_portoes": 0,
+        "vermelhos_declarados": 0,
+        "produto": {
+          "no_registo": {
+            "md5": "9b62977a1ec2503820fbc38b47714939",
+            "bytes": 3628259
+          },
+          "no_disco": {
+            "md5": "9b62977a1ec2503820fbc38b47714939",
+            "bytes": 3628259
+          },
+          "na_corrida": {
+            "bytes": 3628259
+          }
+        },
+        "nota": "o p284 nao declara veredito: a certidao dele julga-se pelos portoes e vermelhos, como o registo dele os grava"
+      }
+    },
+    {
+      "nome": "p6_as_pegadas_dos_dois_emissores_batem_com_o_fonte_em_disco",
+      "verde": true,
+      "detalhe": {
+        "p292": {
+          "no_registo": {
+            "md5": "43f26d483e1728894e307feaab69c675",
+            "bytes": 38482
+          },
+          "no_disco": {
+            "md5": "43f26d483e1728894e307feaab69c675",
+            "bytes": 38482
+          },
+          "peca": "scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs"
+        },
+        "p284": {
+          "no_registo": {
+            "md5": "a2d332e4f2f7f8100f9f0aefdb260056",
+            "bytes": 62570
+          },
+          "no_disco": {
+            "md5": "a2d332e4f2f7f8100f9f0aefdb260056",
+            "bytes": 62570
+          },
+          "peca": "scripts/p284-derivador-da-v150-painel-de-autorizacoes.mjs"
+        }
+      }
+    },
+    {
+      "nome": "p7_o_numero_novo_ve_do_registo_certificado_e_salta_so_a_v150",
+      "verde": true,
+      "detalhe": {
+        "numero_lido_da_base": 149,
+        "numero_do_registo_do_p292": 151,
+        "directoria_certificada": "bfr-candidata-v151-autorizacao-so-por-email",
+        "directoria_passada": "bfr-candidata-v151-autorizacao-so-por-email",
+        "etiqueta_nova": "uniesco-conecta-v151",
+        "nota": "a v150 nao sobe ao ar: o salto e da v149 para a v151, e a cadeia que o garante e a do p4"
+      }
+    },
+    {
+      "nome": "p8_os_activos_da_candidata_sao_um_subconjunto_byte_identico_do_public_da_base",
+      "verde": true,
+      "detalhe": {
+        "activos_na_base": 16,
+        "activos_na_candidata": 0,
+        "nomes": [],
+        "nota": "a candidata v151 traz so o index.html: os activos vem da base por copia, e esta linha prova que nao havia activo novo por trazermos nenhum"
+      }
+    },
+    {
+      "nome": "p9_o_sw_novo_e_a_troca_exacta_da_etiqueta_e_compila",
+      "verde": true,
+      "detalhe": {
+        "etiqueta_velha": "uniesco-conecta-v149",
+        "etiqueta_nova": "uniesco-conecta-v151",
+        "bytes_base": 5246,
+        "bytes_novo": 5246,
+        "velha_no_novo": 0,
+        "nova_no_novo": 1,
+        "compila": true
+      }
+    },
+    {
+      "nome": "p10_os_tres_embeds_reextraidos_batem",
+      "verde": true,
+      "detalhe": {
+        "html": "9b62977a1ec2503820fbc38b47714939",
+        "esperado_html": "9b62977a1ec2503820fbc38b47714939",
+        "sw_igual": true,
+        "csp_igual": true
+      }
+    },
+    {
+      "nome": "p11_fora_dos_tres_embeds_o_worker_e_byte_a_byte",
+      "verde": true,
+      "detalhe": {
+        "antes": "a58e0074f2fe4d74f27781d0f95d1572",
+        "depois": "a58e0074f2fe4d74f27781d0f95d1572"
+      }
+    },
+    {
+      "nome": "p12_os_deltas_fecham_pelas_duas_derivacoes",
+      "verde": true,
+      "detalhe": {
+        "delta_worker": 17581,
+        "delta_cod_html": 17581,
+        "delta_cru_html": 17209,
+        "delta_cod_sw": 0,
+        "delta_cru_sw": 0,
+        "escapados_html": 372,
+        "escapados_sw": 0,
+        "soma_das_duas_certidoes": 17209,
+        "nota": "a clausula das barras do p282 nao veio: com agulha vazia ela conta caracteres e acrescentar uma barra acrescenta sempre 1 (nunca pode falhar); aqui o fecho de identidade e dado pelos md5+bytes das duas certidoes e pelos quatro deltas"
+      }
+    },
+    {
+      "nome": "p13_a_shell_nova_introduz_zero_referencias_por_resolver",
+      "verde": true,
+      "detalhe": {
+        "refs_na_shell": 13,
+        "nao_resolvidas": [],
+        "fora_do_ambito": []
+      }
+    },
+    {
+      "nome": "p14_cada_portao_de_leitura_tem_fixture_que_o_atinja",
+      "verde": true,
+      "detalhe": {
+        "portoes": 13,
+        "alvos_na_tabela": 13,
+        "sem_fixture": []
+      }
+    },
+    {
+      "nome": "p15_o_worker_escrito_bate_com_o_da_corrida_e_compila",
+      "verde": true,
+      "detalhe": {
+        "md5": "4d1cca0bf332ec401b73c1069aabd158",
+        "bytes": 3693974,
+        "check_status": 0,
+        "erro": null
+      }
+    },
+    {
+      "nome": "p16_os_activos_escritos_sao_copia_byte_a_byte_e_o_html_nao_e_activo",
+      "verde": true,
+      "detalhe": {
+        "na_base": 16,
+        "no_novo": 16,
+        "divergentes": [],
+        "faltantes": [],
+        "a_mais": [],
+        "index_como_activo": false
+      }
+    },
+    {
+      "nome": "p17_a_etiqueta_nova_esta_no_worker_escrito_uma_vez_e_a_velha_zero",
+      "verde": true,
+      "detalhe": {
+        "nova": 1,
+        "velha": 0,
+        "html_do_worker_relido": "9b62977a1ec2503820fbc38b47714939",
+        "esperado": "9b62977a1ec2503820fbc38b47714939"
+      }
+    },
+    {
+      "nome": "p18_o_wrangler_e_os_headers_sao_os_da_base",
+      "verde": true,
+      "detalhe": {
+        "wrangler_md5": "f82b42bdf2952fa7c261fd1343ef60b0",
+        "headers_md5": "6f1f82a390b0e6111e3b8aff7d6415b2",
+        "headers_da_base": "6f1f82a390b0e6111e3b8aff7d6415b2",
+        "bate_com_a_base": true
+      }
+    },
+    {
+      "nome": "p19_o_esperado_re_lido_do_disco_bate_com_a_corrida",
+      "verde": true,
+      "detalhe": {
+        "campos": [
+          "workerMd5",
+          "workerBytes",
+          "swMd5",
+          "swBytes",
+          "htmlMd5",
+          "htmlBytes",
+          "cacheLabel",
+          "cascaMd5",
+          "cascaBytes",
+          "headersMd5",
+          "publicada"
+        ],
+        "bate": true,
+        "emissor": {
+          "md5": "fab6e0f04dbfe43a8ed468bcccf556b4",
+          "bytes": 45736
+        }
+      }
+    },
+    {
+      "nome": "p20_a_raiz_do_bundle_e_esperado_worker_wrangler_e_nada_mais",
+      "verde": true,
+      "detalhe": {
+        "raiz": [
+          "esperado-v151.json",
+          "worker.mjs",
+          "wrangler.toml"
+        ]
+      }
+    },
+    {
+      "nome": "p21_as_cifras_de_bytes_do_registo_batem_com_o_tamanho_lido_do_ficheiro",
+      "verde": true,
+      "detalhe": {
+        "medido": [
+          {
+            "campo": "workerBytes",
+            "no_registo": 3693974,
+            "no_disco": 3693974,
+            "bate": true,
+            "igual_ao_len_do_caminho": false
+          },
+          {
+            "campo": "cascaBytes",
+            "no_registo": 53924,
+            "no_disco": 53924,
+            "bate": true,
+            "igual_ao_len_do_caminho": false
+          },
+          {
+            "campo": "manifestoBytes",
+            "no_registo": 626,
+            "no_disco": 626,
+            "bate": true,
+            "igual_ao_len_do_caminho": false
+          },
+          {
+            "campo": "emissor_bytes",
+            "no_registo": 45736,
+            "no_disco": 45736,
+            "bate": true,
+            "igual_ao_len_do_caminho": false
+          },
+          {
+            "campo": "produto_bytes",
+            "no_registo": 3628259,
+            "no_disco": 3628259,
+            "bate": true,
+            "igual_ao_len_do_caminho": false
+          }
+        ],
+        "divergentes": [],
+        "com_firma_de_comprimento_de_caminho": [],
+        "nota": "cada cifra confere-se contra o tamanho do ficheiro que o campo nomeia, e produto_bytes e a shell da candidata na sua directoria, nao o worker"
+      }
+    }
+  ],
+  "emissor_md5": "fab6e0f04dbfe43a8ed468bcccf556b4",
+  "emissor_bytes": 45736,
+  "origem": {
+    "base": "worker-deploy-v149-area-do-email",
+    "esperado": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\worker-deploy-v149-area-do-email\\esperado-v149.json",
+    "candidata": "bfr-candidata-v151-autorizacao-so-por-email",
+    "registo_do_ar": "evidence/p206-activos-do-ar-por-http-sm200b.json",
+    "registo_do_p284": "evidence/p284-v150-painel-de-autorizacoes-sm164f.json",
+    "registo_do_p292": "evidence/p292-v151-autorizacao-so-por-email-sm177b.json",
+    "novo": "worker-deploy-v151-autorizacao-so-por-email"
+  },
+  "etiquetas": {
+    "velha": "uniesco-conecta-v149",
+    "nova": "uniesco-conecta-v151",
+    "numero_lido_da_base": 149,
+    "numero_lido_do_p292": 151
+  },
+  "reguas": {
+    "versao": "v151",
+    "workerMd5": "4d1cca0bf332ec401b73c1069aabd158",
+    "workerBytes": 3693974,
+    "swMd5": "778f731291eee7ffeb470d1fe058be8c",
+    "swBytes": 5246,
+    "cacheLabel": "uniesco-conecta-v151",
+    "htmlMd5": "9b62977a1ec2503820fbc38b47714939",
+    "htmlBytes": 3628259,
+    "cascaMd5": "88fe3409ff20394e184f8aa8e41bb6a3",
+    "cascaBytes": 53924,
+    "baseWorkerMd5": "625ade76206737df9472dab366a8fd22",
+    "baseHtmlMd5": "7cadc9c55bf53caece46f02d98c725fd",
+    "baseSwMd5": "af4ec0d704d6b840678c9dae963a4d18",
+    "baseCacheLabel": "uniesco-conecta-v149",
+    "baseCascaMd5": "88fe3409ff20394e184f8aa8e41bb6a3",
+    "baseCascaBytes": 53924,
+    "headersMd5": "6f1f82a390b0e6111e3b8aff7d6415b2",
+    "manifestoMd5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "manifestoBytes": 626,
+    "deltaWorkerBytes_codificado": 17581,
+    "deltaHtmlBytes_cru": 17209,
+    "deltaSwBytes_cru": 0,
+    "deltaCascaBytes_cru": 0,
+    "activos_na_base": 16,
+    "activos_trocados": [],
+    "produto_md5": "9b62977a1ec2503820fbc38b47714939",
+    "produto_bytes": 3628259,
+    "operacoes_da_candidata": [
+      "o_vector_de_cargos_municipais_vira_um_marcador",
+      "a_caixa_da_area_deixa_de_misturar_cidade_com_cargo",
+      "o_valor_selecionado_deixa_de_ser_par_municipio_papel",
+      "entra_a_resolucao_do_municipio_pela_concessao_viva",
+      "a_gravacao_deixa_de_ler_codigo_e_cidade_dentro_do_valor",
+      "o_painel_da_pen53_deixa_de_listar_os_quatro_papeis",
+      "a_caixa_de_conceder_deixa_de_escrever_o_papel_cru"
+    ],
+    "derivacoes_em_cadeia": [
+      {
+        "peca": "scripts/p284-derivador-da-v150-painel-de-autorizacoes.mjs",
+        "base": {
+          "md5": "7cadc9c55bf53caece46f02d98c725fd",
+          "bytes": 3611050
+        },
+        "produto": {
+          "md5": "cd63abc713f8103fe63f348a3204bf4a",
+          "bytes": 3627953
+        },
+        "emissor": {
+          "md5": "a2d332e4f2f7f8100f9f0aefdb260056",
+          "bytes": 62570
+        }
+      },
+      {
+        "peca": "scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs",
+        "entrada": {
+          "md5": "cd63abc713f8103fe63f348a3204bf4a",
+          "bytes": 3627953
+        },
+        "produto": {
+          "md5": "9b62977a1ec2503820fbc38b47714939",
+          "bytes": 3628259
+        },
+        "emissor": {
+          "md5": "43f26d483e1728894e307feaab69c675",
+          "bytes": 38482
+        }
+      }
+    ],
+    "origemReguas": [
+      "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\worker-deploy-v149-area-do-email\\esperado-v149.json",
+      "evidence/p206-activos-do-ar-por-http-sm200b.json",
+      "evidence/p292-v151-autorizacao-so-por-email-sm177b.json",
+      "evidence/p284-v150-painel-de-autorizacoes-sm164f.json",
+      "bfr-candidata-v151-autorizacao-so-por-email\\index.html"
+    ],
+    "ar_no_momento": {
+      "registo": "evidence/p206-activos-do-ar-por-http-sm200b.json",
+      "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+      "versao": "v149",
+      "shell_md5": "7cadc9c55bf53caece46f02d98c725fd",
+      "shell_bytes": 3611050,
+      "veredito_do_p206": "P206_AR_OK 9/0"
+    },
+    "gerada_por": "scripts/p295-gera-bundle-da-v151.mjs",
+    "emissor_md5": "fab6e0f04dbfe43a8ed468bcccf556b4",
+    "emissor_bytes": 45736,
+    "publicada": false,
+    "nota": "bundle local da candidata v151 (a autorizacao so por e-mail, segunda derivacao sobre o painel de autorizacoes). A v150 nao sobe ao ar: o salto e v149 -> v151, certificado pelas duas derivacoes em cadeia. Nada foi publicado, nada foi escrito no banco, nenhuma linha do ledger se fecha aqui."
+  },
+  "o_que_prova": "o bundle escrito difere da base v149 em dois corpos e mais nada: o embed HTML e a shell certificada pela cadeia de duas derivacoes (o p284 derivou-a do feixe que o ar serve no instante desta corrida e a p292 derivou a v151 sobre essa v150, com os saltos de versao consecutivos), o embed SW tem uma unica etiqueta nova com o numero lido do registo, e o esqueleto fora dos tres embeds e byte a byte igual; os 16 activos do public sao copia byte a byte da base; o worker compila; o esperado re-lido bate com a corrida.",
+  "o_que_NAO_prova": "nada do ar depois do envio: esta peca nao publica, nao corre wrangler, nao toca no banco. Ela nao prova que a pagina renderiza -- nenhum browser correu contra esta shell. A conferencia do ar e peca separada, depois do deploy."
+}
