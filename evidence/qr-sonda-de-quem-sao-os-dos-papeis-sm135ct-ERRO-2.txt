@@ -1,0 +1,10 @@
+file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20
+  if (!r.ok) throw new Error(`sql HTTP ${r.status}: ${t.slice(0, 400)}`);
+                   ^
+
+Error: sql HTTP 400: {"message":"Failed to run sql query: ERROR:  42883: operator does not exist: character varying = uuid\nLINE 1: select p.id::text as uid, p.role, p.created_at::text as criado, (u.id is not null) as conta_existe, (length(u.encrypted_password) > 0) as tem_senha_hash, (select count(*)::int from auth.sessions s where s.user_id = p.id) as sessoes, (select count(*)::int from auth.refresh_tokens t where t
+    at sql (file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/qr-sonda-de-quem-sao-os-dos-papeis-sm135ct.mjs:21:16
+
+Node.js v24.18.1

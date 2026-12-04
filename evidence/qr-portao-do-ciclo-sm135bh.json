@@ -1,0 +1,85 @@
+{
+ "peca": "scripts/qr-portao-do-ciclo-sm135be.cjs",
+ "em": "2026-12-04T21:29:12.718Z",
+ "sufixo": "sm135bh",
+ "copias": {
+  "pedidas": 30,
+  "conferidas": 30,
+  "byte_a_byte_da_fonte": 30,
+  "divergentes": [],
+  "ausentes": []
+ },
+ "redacco": {
+  "registo_plano_ainda_no_repo": false,
+  "redigido_no_repo": true,
+  "bytes_do_redigido": 827,
+  "md5_do_redigido": "b9ff816ce94aba92e29f548a51d991e6",
+  "classificacao_dos_endereicos_no_redigido": [
+   "ja_rastreado",
+   "ja_rastreado"
+  ]
+ },
+ "varredura_do_repo_pelo_nome_novo": {
+  "nomes_novos": 1,
+  "ficheiros_varridos": 5031,
+  "ofensores": []
+ },
+ "ledger": [
+  {
+   "linha": 625,
+   "partes_pipe": 6,
+   "bytes": 9660,
+   "citados_exatos": 20,
+   "citados_familias": [],
+   "ausentes": [],
+   "familias_sem_par": [],
+   "nuas": []
+  },
+  {
+   "linha": 626,
+   "partes_pipe": 6,
+   "bytes": 5751,
+   "citados_exatos": 11,
+   "citados_familias": [],
+   "ausentes": [],
+   "familias_sem_par": [],
+   "nuas": []
+  },
+  {
+   "linha": 814,
+   "partes_pipe": 3,
+   "bytes": 12946,
+   "citados_exatos": 23,
+   "citados_familias": [
+    {
+     "familia": "evidence/ah1-*",
+     "pares_no_disco": 98
+    },
+    {
+     "familia": "evidence/conta-pen-do-ledger-*",
+     "pares_no_disco": 4
+    },
+    {
+     "familia": "evidence/ah1-cuenta-pen-*",
+     "pares_no_disco": 9
+    }
+   ],
+   "ausentes": [],
+   "familias_sem_par": [],
+   "nuas": []
+  }
+ ],
+ "painel": {
+  "linhas": 256,
+  "bytes_ficheiro": 54979,
+  "linha_112_bytes": 3275,
+  "linha_112_md5": "a1a64e8baf6314743d8acc3461d086da"
+ },
+ "conta_versionada": {
+  "bytes": 100,
+  "md5": "176b3a673f2432878bcb81a544ea5b1a",
+  "soma_bate": true
+ },
+ "o_que_prova": "as copias da portabilidade sao byte a byte as fontes; nas tres linhas do ledger cada citacao exata aponta para um ficheiro que existe e cada familia anunciada com astisco tem pares contados no disco; nenhuma citacao nua fica sem prefixo; e o endereco que nunca esteve no indice nao esta em nenhum dos ficheiros varridos do repo.",
+ "o_que_NAO_prova": "nao prova a contagem das PEN: essa re-leitura e do portao do ledger, corrida no instante do stage. Nao prova que a candidata v152 esteja no ar nem que o teste real dos dois perfis foi feito."
+}

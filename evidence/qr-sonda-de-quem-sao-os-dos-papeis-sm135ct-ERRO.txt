@@ -1,0 +1,11 @@
+file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20
+  if (!r.ok) throw new Error(`sql HTTP ${r.status}: ${t.slice(0, 400)}`);
+                   ^
+
+Error: sql HTTP 400: {"message":"Failed to run sql query: ERROR:  42703: column \"id\" does not exist\nLINE 1: select id::text as uid, (select count(*)::int from auth.users u where u.id::text = g.uid) as existe_em_auth_users from (values ('422d584b-b758-4400-83a3-7dcf14c79a33'),('101e9ade-c1e9-42bd-b487-fc5d78e54eb7')) as g(uid);\n               ^\nHINT:  Perhaps you meant to reference the column \"g.uid\".\n"}
+    at sql (file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/qr-sonda-de-quem-sao-os-dos-papeis-sm135ct.mjs:17:25
+
+Node.js v24.18.1
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94

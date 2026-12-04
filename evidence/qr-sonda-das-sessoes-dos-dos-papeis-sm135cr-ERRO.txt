@@ -1,0 +1,10 @@
+file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20
+  if (!r.ok) throw new Error(`sql HTTP ${r.status}: ${t.slice(0, 400)}`);
+                   ^
+
+Error: sql HTTP 400: {"message":"Failed to run sql query: ERROR:  42703: column \"updated_at\" does not exist\nLINE 1: select id::text as uid, role, updated_at::text as actualizado from public.profiles where id::text in ('422d584b-b758-4400-83a3-7dcf14c79a33','101e9ade-c1e9-42bd-b487-fc5d78e54eb7') order by role;\n                                      ^\nHINT:  Perhaps you meant to reference the column \"profiles.crea
+    at sql (file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs:20:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/qr-sonda-das-sessoes-dos-dos-papeis-sm135cr.mjs:26:16
+
+Node.js v24.18.1

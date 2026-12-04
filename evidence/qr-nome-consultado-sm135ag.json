@@ -1,0 +1,76 @@
+{
+ "em": "2026-12-04T19:39:41.107Z",
+ "peca": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-11-15\\2e9c4296\\qr-nome-consultado-sm135ag.mjs",
+ "emissor_bytes": 3985,
+ "emissor_md5": "1af7e9c4da72ea60446de9db21a8506f",
+ "url_pedido": "https://bfr-conecta.turmaroboticabfr.workers.dev/",
+ "deploy_url_lida_do_diario": "deploy.url` e `shell_md5` do diário `p249` da `v148` (`sm113c`), e o `md5` medido do shell bateu com o esperado (`901119c0…`, `3 604 277` B, versão `962316e8…`); o host Supabase lido dos bytes servidos é o mesmo do `c2-lib.mjs`, e a chave — pública por desenho, vai em cada visita — entra no registo só pela pegada (`46` caracteres, `md5` `431c6ecc…`). Os dois controlos fecham a porta: com chave, a tabela falsa responde `404 PGRST205` (chave aceite, PostgREST alcançável); sem chave, `401` com mecanismo de chave. As quatro RPCs de leitura e a vista `bfr_municipal_school_stats` negam por grau (`401`; quatro graus de função e um de tabela), e as quatro mesas familiares (`bfr_municipal_access_grants`, `bfr_municipal_audit`, `bfr_municipalities`, `profiles`) respondem `200` com zero linhas sob RLS. O `set_profile_role` não se chama ao vivo — uma chamada escreveria se o grau estivesse partido — e a negação dele lê-se do catálogo, com ACL sem `anon`. Os dez portões fecham, entre eles o da distribuição com aritmética que fecha (`7` classes impressas mesmo quando vazias, soma `10`) e o que recusa qualquer função do lote aberta ao anónimo por ACL. Emissor `18 609` B / `b49c52f1…`; registo final `p273-matriz-anonima-sec13-sm151i.json`, com o `sm151b` mantido como a corrida verde anterior à re-forma do classificador (mesmo veredicto e mesmas células).",
+ "status_do_ar": 200,
+ "cf_version": null,
+ "fontes": {
+  "app/index.html (repo)": {
+   "bytes": 3539737,
+   "md5": "576b73916c57098740a5e0acccda972d",
+   "linhas": 28738,
+   "ocorrencias": {
+    "uniesco_school_shift_settings": 3,
+    "uniesco_school_calendar_days": 3,
+    "uniesco_teacher_directory": 29,
+    "bfr_school_shift_settings": 0,
+    "bfr_school_calendar_days": 0,
+    "client.from(": 197
+   },
+   "soma_por_grep_de_linha": {
+    "uniesco_school_shift_settings": 3,
+    "uniesco_school_calendar_days": 3,
+    "uniesco_teacher_directory": 26,
+    "bfr_school_shift_settings": 0,
+    "bfr_school_calendar_days": 0,
+    "client.from(": 176
+   }
+  },
+  "worker-deploy-v151/worker.mjs": {
+   "bytes": 3693974,
+   "md5": "4d1cca0bf332ec401b73c1069aabd158",
+   "linhas": 62,
+   "ocorrencias": {
+    "uniesco_school_shift_settings": 0,
+    "uniesco_school_calendar_days": 0,
+    "uniesco_teacher_directory": 0,
+    "bfr_school_shift_settings": 3,
+    "bfr_school_calendar_days": 3,
+    "client.from(": 197
+   },
+   "soma_por_grep_de_linha": {
+    "uniesco_school_shift_settings": 0,
+    "uniesco_school_calendar_days": 0,
+    "uniesco_teacher_directory": 0,
+    "bfr_school_shift_settings": 1,
+    "bfr_school_calendar_days": 1,
+    "client.from(": 1
+   }
+  },
+  "ar (GET)": {
+   "bytes": 3628259,
+   "md5": "9b62977a1ec2503820fbc38b47714939",
+   "linhas": 29675,
+   "ocorrencias": {
+    "uniesco_school_shift_settings": 0,
+    "uniesco_school_calendar_days": 0,
+    "uniesco_teacher_directory": 0,
+    "bfr_school_shift_settings": 3,
+    "bfr_school_calendar_days": 3,
+    "client.from(": 197
+   },
+   "soma_por_grep_de_linha": {
+    "uniesco_school_shift_settings": 0,
+    "uniesco_school_calendar_days": 0,
+    "uniesco_teacher_directory": 0,
+    "bfr_school_shift_settings": 3,
+    "bfr_school_calendar_days": 3,
+    "client.from(": 176
+   }
+  }
+ },
+ "nota": "ocorrencias contam por indexOf em todo o texto; linhas contam as linhas que contem a agulha"
+}

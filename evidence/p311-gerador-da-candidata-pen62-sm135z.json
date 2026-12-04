@@ -1,0 +1,47 @@
+{
+ "peca": "scripts/p311-gerador-da-candidata-pen62.mjs",
+ "em": "2026-12-04T19:24:03.603Z",
+ "sufixo": "sm135z",
+ "estado": "NAO APLICADA — candidata em sql/, zero DDL executado",
+ "autorizacao": "0 DDL, 0 aplicacao, 0 publicacao, 0 mint, 0 rotacao, 0 push, 0 linha de gate_checkins escrita",
+ "corpo_vivo": {
+  "bytes": 3873,
+  "md5": "f43e20be8633b52a1d29cf130eddd2d8"
+ },
+ "corpo_candidato": {
+  "bytes": 4225,
+  "md5": "e43d99c6d42ff67312bb3df0c53bb615"
+ },
+ "ainda_vivo_igual_ao_lido": true,
+ "terminadores": {
+  "faltando_ddl": [],
+  "faltando_reversao": [],
+  "origem_da_regua": "qr-parser-de-statements-sm135s.json: sem ; entre frases a API devolve 42601"
+ },
+ "ancora": [
+  {
+   "id": "guard",
+   "ocorrencias_no_vivo": 1,
+   "ocorrencias_no_candidato": 1
+  },
+  {
+   "id": "escopo",
+   "ocorrencias_no_vivo": 1,
+   "ocorrencias_no_candidato": 1
+  }
+ ],
+ "ficheiros": {
+  "ddl": "sql/pen-62-monitor-registro-qr-ddl.sql",
+  "ddl_bytes": 5559,
+  "ddl_md5": "7481a3614daf9f9d48f828662e4dbf68",
+  "reversao": "sql/pen-62-monitor-registro-qr-reversao.sql",
+  "reversao_bytes": 4488,
+  "reversao_md5": "62efb975d6fb2d7b9a8ff5b38ce58d0e"
+ },
+ "emissor": {
+  "bytes": 17567,
+  "md5": "286159184cacf1dcb627f62cc534fe89"
+ },
+ "o_que_prova": "a candidata substitui exactamente duas ancora dum corpo lido do catalogo neste instante, e a reversao devolve byte a byte o corpo lido (ainda_vivo_igual_ao_lido=true).",
+ "o_que_NAO_prova": "nao prova que a DDL funcione: nada foi executado. Nao prova que o Monitor consiga registar - isso exige aplicar e uma cadeia viva do papel, que hoje nao existe. Nao prova quantas linhas do brief isso fecha."
+}

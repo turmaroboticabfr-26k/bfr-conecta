@@ -1,0 +1,392 @@
+{
+ "em": "2026-12-04T19:37:06.918Z",
+ "peca": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-11-15\\2e9c4296\\qr-portao-vivo-sm135ac.mjs",
+ "emissor_bytes": 11362,
+ "emissor_md5": "32642721f58355bfa5daf26370e49a3a",
+ "produtor": {
+  "ficheiro": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/app/index.html",
+  "bytes": 3539737,
+  "md5": "576b73916c57098740a5e0acccda972d",
+  "linha_activeSchoolShift": 25562,
+  "linha_schoolClock": 25561
+ },
+ "regra_lida": {
+  "fuso": "America/Maceio",
+  "mapa_de_dias": {
+   "Monday": 1,
+   "Tuesday": 2,
+   "Wednesday": 3,
+   "Thursday": 4,
+   "Friday": 5,
+   "Saturday": 6,
+   "Sunday": 7
+  },
+  "clausulas_do_filtro": [
+   "confirmed_at",
+   "active_weekdays",
+   "entry_opens_at",
+   "shift_closes_at"
+  ],
+  "match_exige_um_so": true
+ },
+ "catalogo": {
+  "nomes_lidos": [
+   "bfr_school_calendar_days",
+   "bfr_school_calendar_month_targets",
+   "bfr_school_shift_settings"
+  ],
+  "alvo_shift": "bfr_school_shift_settings",
+  "alvo_calendario": "bfr_school_calendar_days",
+  "colunas_usadas": {
+   "turno": [
+    "school_year",
+    "shift",
+    "entry_opens_at",
+    "class_starts_at",
+    "shift_closes_at",
+    "active_weekdays",
+    "late_grace_minutes",
+    "confirmed_by",
+    "confirmed_at",
+    "updated_by",
+    "updated_at"
+   ],
+   "calendario": [
+    "school_year",
+    "school_date",
+    "calendar_status",
+    "label",
+    "source_status",
+    "confirmed_by",
+    "confirmed_at",
+    "updated_by",
+    "updated_at"
+   ]
+  }
+ },
+ "turnos": [
+  {
+   "school_year": 2026,
+   "shift": "matutino",
+   "entry_opens_at": "07:00:00",
+   "class_starts_at": "07:00:00",
+   "shift_closes_at": "11:30:00",
+   "active_weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "late_grace_minutes": 0,
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "updated_at": "2026-11-24 04:15:37.305122+00"
+  }
+ ],
+ "calendario_hoje": [
+  {
+   "school_year": 2026,
+   "school_date": "2026-12-04",
+   "calendar_status": "school_day",
+   "source_status": "confirmed",
+   "confirmed_at": "2026-11-24 06:17:05.388728+00"
+  }
+ ],
+ "relogios": {
+  "utc": "2026-12-04 19:37:15.440064",
+  "escolar": "2026-12-04 16:37:15.440064",
+  "tz_do_banco": "UTC"
+ },
+ "relogio_do_dispositivo": {
+  "tz_do_sistema": "America/Fortaleza",
+  "horas_do_sistema": "16:37",
+  "minuto_do_dia_local": 997,
+  "fuso_escolar": "America/Maceio",
+  "dia_da_semana_escolar": "Friday",
+  "minuto_do_dia_escolar": 997,
+  "coincide": true
+ },
+ "portao_por_linha": [
+  {
+   "shift": "matutino",
+   "confirmado": false,
+   "dia_na_grade": true,
+   "dentro_da_banda": false,
+   "banda": "07:00:00..11:30:00",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "passa_no_filtro_do_app": false,
+   "clausulas_que_falham": [
+    "confirmado",
+    "dentro_da_banda",
+    "passa_no_filtro_do_app"
+   ]
+  }
+ ],
+ "veredicto": {
+  "turnos_no_banco": 1,
+  "turnos_confirmados": 0,
+  "turnos_que_passam_no_filtro_agora": 0,
+  "activeSchoolShift_devolve": null,
+  "schoolDayConfirmed": true,
+  "gateReady": false,
+  "primeiro_bloqueio": [
+   "confirmado",
+   "dentro_da_banda",
+   "passa_no_filtro_do_app"
+  ]
+ },
+ "vistas_de_leitura": [],
+ "grants": [
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "anon",
+   "privilege_type": "TRIGGER"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "authenticated",
+   "privilege_type": "TRIGGER"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_calendar_days",
+   "grantee": "service_role",
+   "privilege_type": "TRIGGER"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "anon",
+   "privilege_type": "TRIGGER"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "authenticated",
+   "privilege_type": "TRIGGER"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "SELECT"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "DELETE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "TRUNCATE"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "REFERENCES"
+  },
+  {
+   "table_name": "bfr_school_shift_settings",
+   "grantee": "service_role",
+   "privilege_type": "TRIGGER"
+  }
+ ],
+ "politicas": [
+  {
+   "tablename": "bfr_school_calendar_days",
+   "policyname": "bfr_school_calendar_days_managers_write",
+   "permissive": "PERMISSIVE",
+   "cmd": "ALL",
+   "roles": "{authenticated}",
+   "qual": "((bfr_rls_session_role())::text = ANY (ARRAY['coordinator'::text, 'director'::text, 'developer'::text]))"
+  },
+  {
+   "tablename": "bfr_school_calendar_days",
+   "policyname": "bfr_school_calendar_days_staff_read",
+   "permissive": "PERMISSIVE",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(((bfr_rls_session_role())::text <> 'parent'::text) AND ((bfr_rls_session_role())::text <> 'student'::text))"
+  },
+  {
+   "tablename": "bfr_school_shift_settings",
+   "policyname": "bfr_school_shift_settings_managers_write",
+   "permissive": "PERMISSIVE",
+   "cmd": "ALL",
+   "roles": "{authenticated}",
+   "qual": "((bfr_rls_session_role())::text = ANY (ARRAY['coordinator'::text, 'director'::text, 'developer'::text]))"
+  },
+  {
+   "tablename": "bfr_school_shift_settings",
+   "policyname": "bfr_school_shift_settings_staff_read",
+   "permissive": "PERMISSIVE",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(((bfr_rls_session_role())::text <> 'parent'::text) AND ((bfr_rls_session_role())::text <> 'student'::text))"
+  }
+ ]
+}

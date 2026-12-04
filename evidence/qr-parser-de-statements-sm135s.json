@@ -1,0 +1,28 @@
+{
+ "peca": "qr-parser-de-statements-sm135s.mjs",
+ "em": "2026-12-04T19:17:55.096Z",
+ "questao": "um statement nao terminado com ; pode ser seguido de outro texto no mesmo script enviado a API de query?",
+ "resultados": [
+  {
+   "rotulo": "uma_sola_frase",
+   "http": 201,
+   "ok": true,
+   "corpo": "[{\"x\":\"a\"}]"
+  },
+  {
+   "rotulo": "duas_frases_com_ponto_e_virgula",
+   "http": 201,
+   "ok": true,
+   "corpo": "[{\"b\":1}]"
+  },
+  {
+   "rotulo": "duas_frases_sem_ponto_e_virgula",
+   "http": 400,
+   "ok": false,
+   "corpo": "{\"message\":\"Failed to run sql query: ERROR:  42601: syntax error at or near \\\"select\\\"\\nLINE 2: select 1 as b\\n        ^\\n\"}"
+  }
+ ],
+ "emissor_bytes": 2399,
+ "emissor_md5": "78b438fb7d2d26d4cfdf76dd16263ff3",
+ "o_que_NAO_prova": "prova o comportamento do parser sobre statements compostos; nao prova nada do conteudo da candidata PEN-62 nem executa DDL"
+}

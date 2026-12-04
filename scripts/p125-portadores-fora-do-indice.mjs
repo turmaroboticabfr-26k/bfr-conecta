@@ -75,6 +75,11 @@ const DECLARADOS = [
   // que compara a régua source a source com a linha declarada do portão, localiza o casamento no alvo e dá o
   // positivo com um candidato de formato real composto em tempo de execução. A frase vive no item 14 do runbook.
   { arquivo: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', a_prosa_diz: 'o casamento do aplicador da PEN-60 é escada teclada do alfabeto e dos algarismos na linha do auto-teste' },
+  // A sonda viva dos dois perfis (04/12, §SM.135): a classe vem de scripts/qr-posicao-dos-casamentos-do-emissor.mjs,
+  // que lê a régua da linha 9 do fonte do emissor, aborta se ela não trouxer a faixa, localiza por linha, coluna e
+  // comprimento e imprime zero valores. A frase vive no item 15 do runbook; a assinatura em EXCECOES do emissor é a
+  // segunda cobertura e o nome nesta lista é a terceira — a peneira vê o ficheiro antes do add, o portão vê-o depois.
+  { arquivo: 'scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs', a_prosa_diz: 'o casamento da sonda viva dos dois perfis é o rótulo duma coluna de comprimento, com o alcance a cruzar a quebra de linha, e está assinado no portão do índice' },
   // O script de mint do SM.103 saiu desta lista no §SM.107: a varredura `sm107e` mediu-lhe zero casamentos depois
   // de a chave dactilografada ter passado a ler-se dos bytes servidos, e um nome sem casamento no sweep nao e um
   // portador declarado — e um ficheiro comum, que entrou no indice. A frase correspondente do runbook (item 11)

@@ -1,0 +1,194 @@
+{
+ "em": "2026-12-04T18:39:58.562Z",
+ "peca": "scripts/p310-derivador-da-v152-portaria-sem-turno.mjs",
+ "emissor_bytes": 16173,
+ "emissor_md5": "fea6096fe08fda4d5a6d8674fdc23124",
+ "entrada": {
+  "ficheiro": "bfr-candidata-v151-autorizacao-so-por-email/index.html",
+  "md5": "9b62977a1ec2503820fbc38b47714939",
+  "bytes": 3628259
+ },
+ "pino_declarado_por": "worker-deploy-v151-autorizacao-so-por-email/esperado-v151.json",
+ "pino": [
+  "9b62977a1ec2503820fbc38b47714939",
+  3628259
+ ],
+ "produto": {
+  "diretoria": "bfr-candidata-v152-portaria-sem-turno",
+  "md5": "4c325fbc0b8603f73aa640b0e31b6fb1",
+  "bytes": 3627141
+ },
+ "veredito": "CANDIDATA_ESCRITA",
+ "o_que_NAO_prova": [
+  "que o turno confirmado exista no banco - a linha do matutino continua com confirmed_at NULL e nao ha linha do vespertino, isso so a Coordenacao ou o dono escrevem",
+  "que um Monitor consiga registrar - o banco recusa (is_gatekeeper = gatekeeper/developer, lido em def-is_gatekeeper.sql) e o bloco allowed() do feixe tambem restringe a gatekeeper/developer; isso pede DDL",
+  "que a candidata esteja no ar - 0 publicacao, 0 wrangler deploy",
+  "que a entrada aparece na tela de frequencia do professor - o modulo do professor so le attendance (21 chamadas medidas), nunca gate_checkins"
+ ],
+ "operacoes": [
+  {
+   "id": "gate_scan_ready_passa_a_ser_autorizacao",
+   "bytes_removidos": 68,
+   "bytes_acrescentados": 48
+  },
+  {
+   "id": "sai_o_bloqueio_do_registro_manual_fora_de_turno",
+   "bytes_removidos": 222,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "sai_a_recusa_do_registro_por_qr_fora_de_turno",
+   "bytes_removidos": 236,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "sai_a_recusa_da_confirmacao_visual_fora_de_turno",
+   "bytes_removidos": 277,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "a_recusa_de_arranque_passa_a_falar_de_autorizacao",
+   "bytes_removidos": 106,
+   "bytes_acrescentados": 110
+  },
+  {
+   "id": "a_pilula_do_painel_deixa_de_dizer_suspenso",
+   "bytes_removidos": 47,
+   "bytes_acrescentados": 45
+  },
+  {
+   "id": "a_nota_do_painel_deixa_de_prender_o_scanner_ao_turno",
+   "bytes_removidos": 57,
+   "bytes_acrescentados": 81
+  },
+  {
+   "id": "a_nota_deixa_de_exigir_motivo_fora_do_turno",
+   "bytes_removidos": 61,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "o_envoltorio_legado_passa_a_remapear_a_pilula_nova",
+   "bytes_removidos": 44,
+   "bytes_acrescentados": 42
+  },
+  {
+   "id": "a_nota_deixa_de_exigir_motivo_fora_do_turno",
+   "bytes_removidos": 61,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "sai_da_camera_o_texto_que_proibe_a_leitura_fora_de_turno",
+   "bytes_removidos": 141,
+   "bytes_acrescentados": 63
+  },
+  {
+   "id": "a_pilha_de_estado_deixa_de_ameacar_quem_esta_fora_do_turno",
+   "bytes_removidos": 72,
+   "bytes_acrescentados": 81
+  },
+  {
+   "id": "o_rotulo_do_motivo_deixa_de_falar_do_turno_ausente",
+   "bytes_removidos": 48,
+   "bytes_acrescentados": 18
+  },
+  {
+   "id": "o_small_do_leitor_deixa_de_prender_o_qr_a_sessao_confirmada",
+   "bytes_removidos": 56,
+   "bytes_acrescentados": 0
+  },
+  {
+   "id": "o_convite_da_camara_deixa_de_suspender_a_leitura",
+   "bytes_removidos": 274,
+   "bytes_acrescentados": 161
+  },
+  {
+   "id": "o_estado_do_scanner_passa_a_falar_de_autorizacao",
+   "bytes_removidos": 94,
+   "bytes_acrescentados": 97
+  }
+ ],
+ "linhas_entrada": 29675,
+ "linhas_produto": 29672,
+ "bytes_entrada": 3628259,
+ "bytes_produto": 3627141,
+ "bloco_script": [
+  "ok",
+  "ok"
+ ],
+ "preservacao": [
+  [
+   "const allowed = () => ['gatekeeper', 'develope",
+   1,
+   1
+  ],
+  [
+   "visual_confirmation:false",
+   2,
+   2
+  ],
+  [
+   "visual_confirmation:true",
+   2,
+   2
+  ],
+  [
+   "register_gate_checkin_v2",
+   1,
+   1
+  ],
+  [
+   "target_shift:activeSchoolShift()?.shift||null",
+   2,
+   2
+  ],
+  [
+   "function gateReady() { return Boolean(schoolDa",
+   1,
+   1
+  ],
+  [
+   "function activeSchoolShift()",
+   1,
+   1
+  ],
+  [
+   "function schoolDayConfirmed()",
+   1,
+   1
+  ],
+  [
+   "lastScannedToken && now - lastScannedAt < 4500",
+   1,
+   1
+  ],
+  [
+   "data-gate-central-camera",
+   11,
+   11
+  ],
+  [
+   "function gateSystemMessage()",
+   1,
+   1
+  ],
+  [
+   "registerGateCheckin(client, { target_badge_tok",
+   1,
+   1
+  ]
+ ],
+ "perdas_contadas": [
+  [
+   "intake_source",
+   6,
+   5,
+   1
+  ],
+  [
+   "exception_reason",
+   5,
+   4,
+   1
+  ]
+ ]
+}

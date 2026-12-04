@@ -1,0 +1,42 @@
+{
+ "peca": "scripts/p311-gerador-da-candidata-pen62.mjs",
+ "em": "2026-12-04T19:16:32.675Z",
+ "sufixo": "sm135e",
+ "estado": "NAO APLICADA — candidata em sql/, zero DDL executado",
+ "autorizacao": "0 DDL, 0 aplicacao, 0 publicacao, 0 mint, 0 rotacao, 0 push, 0 linha de gate_checkins escrita",
+ "corpo_vivo": {
+  "bytes": 3873,
+  "md5": "f43e20be8633b52a1d29cf130eddd2d8"
+ },
+ "corpo_candidato": {
+  "bytes": 4225,
+  "md5": "e43d99c6d42ff67312bb3df0c53bb615"
+ },
+ "ainda_vivo_igual_ao_lido": true,
+ "ancora": [
+  {
+   "id": "guard",
+   "ocorrencias_no_vivo": 1,
+   "ocorrencias_no_candidato": 1
+  },
+  {
+   "id": "escopo",
+   "ocorrencias_no_vivo": 1,
+   "ocorrencias_no_candidato": 1
+  }
+ ],
+ "ficheiros": {
+  "ddl": "sql/pen-62-monitor-registro-qr-ddl.sql",
+  "ddl_bytes": 5558,
+  "ddl_md5": "5dd310326445b03e36d5cd618c502ba5",
+  "reversao": "sql/pen-62-monitor-registro-qr-reversao.sql",
+  "reversao_bytes": 4487,
+  "reversao_md5": "ee94dd76835bc4b0615fdfe7269af7ac"
+ },
+ "emissor": {
+  "bytes": 14476,
+  "md5": "760c5b2f94389ec39322d2e80a563352"
+ },
+ "o_que_prova": "a candidata substitui exactamente duas ancora dum corpo lido do catalogo neste instante, e a reversao devolve byte a byte o corpo lido (ainda_vivo_igual_ao_lido=true).",
+ "o_que_NAO_prova": "nao prova que a DDL funcione: nada foi executado. Nao prova que o Monitor consiga registar - isso exige aplicar e uma cadeia viva do papel, que hoje nao existe. Nao prova quantas linhas do brief isso fecha."
+}

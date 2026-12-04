@@ -1696,6 +1696,29 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     um verde. A assinatura vive em `EXCECOES` de
     `scripts/portao-indice.mjs`, com as duas coberturas da lista 13: declaração aqui, assinatura no emissor.
 
+15. **O portador da sonda viva dos dois perfis (04/12, §SM.135): declarado com a classe provada por posição.** A
+    varredura do fecho (`evidence/p125-portadores-fora-do-indice-21-11-sm135ee.json`, `44 728` bytes e `a1c5a5d5…`
+    no instante, vermelho preservado: 1 portador não declarado de 11 portões, e a repetição `…-sm135eg.json`,
+    `44 763` e `9224f683…`, com o mesmo portador) deixou um nome:
+    `scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs`, com um casamento único de 24 caracteres. A classe não
+    vem de eu reler a linha: vem de `scripts/qr-posicao-dos-casamentos-do-emissor.mjs` (`2 728` bytes e `2eb11f00…`),
+    que lê a régua da linha 9 do fonte do emissor, aborta se ela não trouxer a faixa de seis a vinte e quatro,
+    localiza cada casamento por linha, coluna e comprimento e imprime `valores_impressos=0`. A corrida
+    (`evidence/qr-posicao-do-casamento-da-sonda-sm135ei.txt`, `363` bytes e `8881bcfa…`) deu um só casamento, na
+    linha 43, coluna 14, com `abrange_quebras=true`. **o casamento da sonda viva dos dois perfis é o rótulo duma
+    coluna de comprimento, com o alcance a cruzar a quebra de linha, e está assinado no portão do índice**: as duas
+    aspas que o limitam são a que fecha o rótulo do campo e a que abre o literal seguinte do mesmo `console.log` de
+    resultados, pelo que os 24 caracteres medidos são código de concatenação e não dado de conta — nenhuma cadeia com
+    esta forma autentica chamada nenhuma, e o `true` de atravessar quebras é a face que nenhuma credencial entre
+    aspas dum literal de linha única teria. Não editei a sonda: `3 122` bytes e `d421ce3b…` são a pegada que o
+    adendo §SM.135 carimba como produtora da medição do valor nulo na coluna de senha dos dois perfis, e limpar uma
+    linha de `console.log` por medo do padrão trocaria a prova por um verde. A assinatura vive em `EXCECOES` de
+    `scripts/portao-indice.mjs`, com as três coberturas das listas 13 e 14: frase aqui, assinatura no emissor e
+    nome na `DECLARADOS` do portão que vê os ficheiros antes do `add`. A corrida que assinou esta declaração, no
+    instante em que a escrevi, foi `evidence/p125-portadores-fora-do-indice-21-11-sm135ej.json` (`45 108` bytes e
+    `f50d3643…`): `P125_PORTADORES_FORA_DO_INDICE_OK 11/0`, com o mesmo portador declarado pelas três vias — o
+    veredicto de um portão vale no instante em que é tirado, e o ritual do `add` volta a corri-lo com nome novo.
+
 
 ## 6 · Índice das peças nomeadas
 

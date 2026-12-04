@@ -211,6 +211,18 @@ const EXCECOES = [
     arquivo: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', classe: 'jwt', n: 1, comprimentos: '41',
     motivo: 'escada teclada a mao na linha do auto-teste: o corpo e o alfabeto seguido dos algarismos e nenhum dos tres segmentos decodifica JSON, pelo que a cadeia nao autentica chamada nenhuma. Editar a linha mudaria a identidade do aplicador que os registos da aplicacao e da conferencia da PEN-60 carimbam.',
   },
+  // A sonda viva da senha e da sessao dos dois perfis (04/12, §SM.135): um casamento de 24 caracteres, classe
+  // provada por peca versionada e nao por memoria. `scripts/qr-posicao-dos-casamentos-do-emissor.mjs` le a linha da
+  // definicao desta regua no fonte, nunca imprime o casado e devolve a posicao: linha 43, coluna 14, com o
+  // alcance a atravessar a quebra de linha. As duas aspas que o limitam sao a que fecha o rotulo do campo de
+  // comprimento e a que abre o literal seguinte do mesmo console.log, pelo que os 24 caracteres sao codigo de
+  // programa e nao dado de conta. Remedio escolhido: assinar a classe. Limpar a linha mudaria os bytes da sonda
+  // que o adendo do diario carimba como produtora da medicao do NULL na coluna de senha dos dois perfis, e
+  // apagar a peca deitaria fora a unica corrida que mede esse NULL.
+  {
+    arquivo: 'scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs', classe: 'senha', n: 1, comprimentos: '24',
+    motivo: 'casado entre aspas do console.log da linha 43: o rotulo duma coluna de comprimento e a expressao de concatenacao que o segue, com o alcance a cruzar a quebra de linha, pelo que os 24 caracteres medidos sao codigo e nao dado. Localizado por posicao e nunca por valor, com o marcador de atravessar quebras a fechar a classe (medida scripts/qr-posicao-dos-casamentos-do-emissor.mjs, registo evidence/qr-posicao-do-casamento-da-sonda-sm135ei.txt). Editar a linha mudaria os bytes da sonda que o adendo do diario carimba como produtora da medicao do NULL.',
+  },
 ];
 
 const lista = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
