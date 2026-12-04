@@ -1,0 +1,795 @@
+{
+  "tipo": "censo_das_opcoes_de_area",
+  "peca": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+  "veredito": "P286_CENSO_MEDIDO 15/0",
+  "pedido_do_dono": "retirar as opcoes de area inventadas e os registros de teste, manter os cargos originais, autorizar a area municipal por email",
+  "ar": {
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "shell_md5": "9b62977a1ec2503820fbc38b47714939",
+    "shell_bytes": 3628259,
+    "linhas": 29675,
+    "fonte_no_disco": "bfr-candidata-v151-autorizacao-so-por-email/index.html",
+    "diario": "p296-diario-de-publicacao-da-v151-sm200k.json",
+    "bytes_declados_no_diario": 3628259
+  },
+  "base": {
+    "ficheiro": "app/index.html",
+    "bytes": 3539737,
+    "md5": "576b73916c57098740a5e0acccda972d",
+    "linhas": 28738
+  },
+  "produtor": {
+    "ficheiro": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+    "md5": "2635e155eb227ad3352acbafc6def131",
+    "pares": [
+      "secretario_municipal",
+      "secretario_adjunto",
+      "gestor_autorizado",
+      "equipe_administrativa"
+    ],
+    "separador_bytes": 4,
+    "marcadores": [
+      "AREA-BLOCO-INICIO",
+      "AREA-BLOCO-FIM"
+    ],
+    "ddl_do_historico": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql",
+    "mesa_de_historico_lida_da_ddl": "bfr_municipal_grant_history"
+  },
+  "cargos": {
+    "no_ar": 15,
+    "na_base": 15,
+    "identicos_entre_feixes": true,
+    "duplicados_no_ar": [],
+    "no_dominio_do_banco": 15,
+    "lista": [
+      {
+        "codigo": "parent",
+        "rotulo": "Responsável"
+      },
+      {
+        "codigo": "student",
+        "rotulo": "Aluno"
+      },
+      {
+        "codigo": "pedagogical",
+        "rotulo": "Professor / equipe pedagógica"
+      },
+      {
+        "codigo": "coordinator",
+        "rotulo": "Coordenador(a) escolar"
+      },
+      {
+        "codigo": "monitor",
+        "rotulo": "Monitor"
+      },
+      {
+        "codigo": "gatekeeper",
+        "rotulo": "Porteiro"
+      },
+      {
+        "codigo": "developer",
+        "rotulo": "Administrador"
+      },
+      {
+        "codigo": "director",
+        "rotulo": "Direção escolar"
+      },
+      {
+        "codigo": "secretary",
+        "rotulo": "Secretaria escolar"
+      },
+      {
+        "codigo": "aee",
+        "rotulo": "Professor(a) do AEE"
+      },
+      {
+        "codigo": "psychology",
+        "rotulo": "Psicologia escolar"
+      },
+      {
+        "codigo": "social_work",
+        "rotulo": "Assistente social"
+      },
+      {
+        "codigo": "sports_operator",
+        "rotulo": "Operador(a) de placar"
+      },
+      {
+        "codigo": "education_supervisor",
+        "rotulo": "Supervisor(a) de ensino"
+      },
+      {
+        "codigo": "pending",
+        "rotulo": "Aguardando aprovação"
+      }
+    ]
+  },
+  "opcoes_sinteticas": {
+    "secretario_municipal": {
+      "rotulo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      },
+      "codigo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      }
+    },
+    "secretario_adjunto": {
+      "rotulo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      },
+      "codigo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      }
+    },
+    "gestor_autorizado": {
+      "rotulo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      },
+      "codigo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      }
+    },
+    "equipe_administrativa": {
+      "rotulo": {
+        "no_ar": 1,
+        "na_base": 1,
+        "posicoes": [
+          {
+            "offset": 2591581,
+            "linha": 21861,
+            "coluna": 91
+          }
+        ]
+      },
+      "codigo": {
+        "no_ar": 0,
+        "na_base": 0,
+        "posicoes": []
+      }
+    }
+  },
+  "colisoes_de_rotulo": [
+    {
+      "rotulo": "Equipe administrativa",
+      "na_base": 1,
+      "no_ar": 1
+    }
+  ],
+  "etiqueta_composta": {
+    "no_ar": 0,
+    "na_base": 0,
+    "dentro_da_regiao_injetada": 0,
+    "posicoes": [],
+    "separador_sozinho_no_ar": 959,
+    "regiao": {
+      "inicio": {
+        "offset": 1098434,
+        "linha": 9174,
+        "coluna": 12
+      },
+      "fim": {
+        "offset": 1104222,
+        "linha": 9254,
+        "coluna": 4
+      }
+    }
+  },
+  "banco": {
+    "municipios": [
+      {
+        "id": "cde2740e-9f09-45a5-9cd6-6ee3d6b17268",
+        "nome": "São Paulo",
+        "uf": "SP",
+        "escolas": "4",
+        "concessoes": "0",
+        "marcada_para_limpeza": 0
+      }
+    ],
+    "mesa_das_concessoes": {
+      "nome": "bfr_municipal_access_grants",
+      "linhas": 0,
+      "restricao_de_papel": "bfr_municipal_access_grants_municipal_role_check",
+      "dominio_lido_do_banco": [
+        "autorizado",
+        "equipe_administrativa",
+        "gestor_autorizado",
+        "secretario_adjunto",
+        "secretario_municipal"
+      ],
+      "restricao_de_estado": "bfr_municipal_access_grants_estado_coerente",
+      "restricoes_lidas": 8
+    },
+    "concessoes": [],
+    "historico": {
+      "mesa": "bfr_municipal_grant_history",
+      "colunas": [
+        "seq",
+        "grant_id",
+        "profile_id",
+        "municipality_id",
+        "municipal_role",
+        "granted_by",
+        "granted_at",
+        "revoked_by",
+        "revoked_at",
+        "status",
+        "operacao",
+        "mudou_em",
+        "mudou_papel",
+        "anterior_hash",
+        "registro_hash"
+      ],
+      "linhas": "3",
+      "com_ligacao_anterior": "2",
+      "com_registros": "3",
+      "contas": "1",
+      "coluna_de_ligacao_viva": true
+    },
+    "contas": {
+      "total": 11,
+      "por_papel": {
+        "developer": 2,
+        "secretary": 1,
+        "monitor": 1,
+        "pending": 1,
+        "student": 1,
+        "pedagogical": 1,
+        "director": 1,
+        "aee": 1,
+        "coordinator": 1,
+        "gatekeeper": 1
+      }
+    },
+    "graus_de_escrita_em_contas": {
+      "authenticated/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "authenticated/UPDATE": [
+        "birth_date",
+        "display_name_custom",
+        "full_name",
+        "phone",
+        "photo_path"
+      ],
+      "postgres/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "postgres/UPDATE": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "service_role/INSERT": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ],
+      "service_role/UPDATE": [
+        "birth_date",
+        "created_at",
+        "display_name_custom",
+        "email",
+        "full_name",
+        "id",
+        "phone",
+        "photo_path",
+        "role"
+      ]
+    },
+    "politicas_de_contas": [
+      {
+        "nome": "director_dashboard_read_profiles",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_chat_staff_directory_read",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_hide_test_accounts",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_read",
+        "cmd": "SELECT",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_staff_update",
+        "cmd": "UPDATE",
+        "papeis": "{authenticated}"
+      },
+      {
+        "nome": "profiles_update_self",
+        "cmd": "UPDATE",
+        "papeis": "{authenticated}"
+      }
+    ],
+    "politicas_de_insert_de_contas": 0,
+    "funcoes_da_porta": {
+      "bfr_has_municipal_grant": {
+        "bytes": 271,
+        "ocorrencias_de_papel": 0,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": true
+      },
+      "bfr_is_municipal_authority": {
+        "bytes": 48,
+        "ocorrencias_de_papel": 0,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": false
+      },
+      "bfr_is_platform_admin": {
+        "bytes": 141,
+        "ocorrencias_de_papel": 1,
+        "ocorrencias_de_email": 0,
+        "menciona_a_mesa": false
+      }
+    },
+    "funcoes_que_juntam_email_a_concessao": [],
+    "coluna_municipio_nas_escolas": 1
+  },
+  "o_que_prova": "no instante da corrida, sobre o feixe servido cuja identidade foi conferida com o diario antes de contar: os 15 cargos do ar sao os mesmos 15 da base e os dois batem com o dominio do banco, as 4 opcoes que o dono recusou valem zero no ar e zero na base, a etiqueta composta nao existe em nenhum dos dois feixes, os marcadores do bloco injetado continuam um no ar e zero na base, o dominio vivo do papel municipal e o do produtor mais o marcador neutro lido da candidata da PEN-58, e a porta de autoridade municipal le a mesa de concessoes sem consultar papel nem endereco eletronico",
+  "o_que_NAO_prova": "que a area funciona para uma conta autenticada (zero cadeias vivas nesta ronda), que o RLS recusa a insercao em contas na pratica — medido no catalogo como 0 politicas de INSERT, sem toque de browser —, nem que o registro marcado para limpeza pode ser apagado sem tocar em dados legítimos: a limpeza e uma DELETE linha a linha e pede OK literal do dono",
+  "o_que_este_verde_nao_autoriza": [
+    "escrever o feixe corrigido no ar",
+    "aplicar DDL de dominio",
+    "DELETE de municipio, concessao ou historico",
+    "publicar",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "instrumento": {
+    "ficheiro": "scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+    "emissor_bytes": 29307,
+    "emissor_md5": "919ed1835dc6849ce2b63cd9db222d3b",
+    "produtor_md5": "2635e155eb227ad3352acbafc6def131"
+  },
+  "sufixo": "sm133e",
+  "consultas_de_leitura": 14,
+  "chamadas_de_escrita": 0,
+  "portoes": [
+    {
+      "nome": "a_identidade_do_ar_confere_com_o_diario_antes_de_contar",
+      "verde": true,
+      "obtido": [
+        "9b62977a1ec2503820fbc38b47714939",
+        3628259
+      ],
+      "esperado": [
+        "9b62977a1ec2503820fbc38b47714939",
+        3628259
+      ],
+      "detalhe": {
+        "diario": "p296-diario-de-publicacao-da-v151-sm200k.json",
+        "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+        "ficheiro_no_disco": "bfr-candidata-v151-autorizacao-so-por-email/index.html",
+        "linhas": 29675
+      }
+    },
+    {
+      "nome": "as_agulhas_vem_do_produtor_e_o_leitor_discrimina",
+      "verde": true,
+      "obtido": [
+        4,
+        2,
+        1
+      ],
+      "esperado": [
+        4,
+        2,
+        1
+      ],
+      "detalhe": {
+        "produtor": "scripts/p277-derivador-da-v149-area-do-email.mjs",
+        "separador_bytes": 4,
+        "ancora_cargos": "const profileRoleOptions = ["
+      }
+    },
+    {
+      "nome": "nenhuma_opcao_sintetica_vive_no_ar_nem_na_base",
+      "verde": true,
+      "obtido": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "esperado": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "detalhe": {
+        "por_codigo": {
+          "secretario_municipal": 0,
+          "secretario_adjunto": 0,
+          "gestor_autorizado": 0,
+          "equipe_administrativa": 0
+        },
+        "nota": "a correcao do dono foi ao ar na v151: as quatro opcoes recusadas sao zero no feixe servido e zero na base, e o positivo deste portao e o feixe anterior (v149), onde cada uma valia 1"
+      }
+    },
+    {
+      "nome": "os_cargos_batem_entre_base_ar_e_dominio_do_banco",
+      "verde": true,
+      "obtido": [
+        15,
+        true,
+        "[\"aee\",\"coordinator\",\"developer\",\"director\",\"education_supervisor\",\"gatekeeper\",\"monitor\",\"parent\",\"pedagogical\",\"pending\",\"psychology\",\"secretary\",\"social_work\",\"sports_operator\",\"student\"]",
+        0
+      ],
+      "esperado": [
+        15,
+        true,
+        "[\"aee\",\"coordinator\",\"developer\",\"director\",\"education_supervisor\",\"gatekeeper\",\"monitor\",\"parent\",\"pedagogical\",\"pending\",\"psychology\",\"secretary\",\"social_work\",\"sports_operator\",\"student\"]",
+        0
+      ],
+      "detalhe": {
+        "ar": 15,
+        "base": 15,
+        "dominio": 15
+      }
+    },
+    {
+      "nome": "os_marcadores_do_bloco_injetado_sao_um_no_ar_e_zero_na_base",
+      "verde": true,
+      "obtido": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "esperado": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "detalhe": {
+        "marcadores": [
+          "AREA-BLOCO-INICIO",
+          "AREA-BLOCO-FIM"
+        ],
+        "excisao_possivel": true
+      }
+    },
+    {
+      "nome": "a_etiqueta_composta_nao_existe_no_ar_nem_na_base",
+      "verde": true,
+      "obtido": [
+        0,
+        0,
+        0
+      ],
+      "esperado": [
+        0,
+        0,
+        0
+      ],
+      "detalhe": {
+        "posicoes": [],
+        "regiao": [
+          {
+            "offset": 1098434,
+            "linha": 9174,
+            "coluna": 12
+          },
+          {
+            "offset": 1104222,
+            "linha": 9254,
+            "coluna": 4
+          }
+        ],
+        "separador_sozinho_no_ar": 959,
+        "nota": "a agulha e a expressao inteira lida do produtor, porque o separador a solo vive noutras paginas do app; os marcadores do bloco continuam no ar e tem portao proprio, mas o molde que compunha cargo com area saiu com a v151"
+      }
+    },
+    {
+      "nome": "a_colisao_de_rotulo_e_medida_e_a_lista_de_exame_e_completa",
+      "verde": true,
+      "obtido": [
+        4,
+        [
+          [
+            true,
+            0
+          ]
+        ]
+      ],
+      "esperado": [
+        4,
+        [
+          [
+            true,
+            0
+          ]
+        ]
+      ],
+      "detalhe": {
+        "colidentes": [
+          "Equipe administrativa"
+        ],
+        "nota": "o unico rotulo que ja existia na base volta a ter no ar tantas ocorrencias quantas tem na base — a copia injetada saiu; imprime-se vazio se nao houver colisao"
+      }
+    },
+    {
+      "nome": "o_dominio_do_banco_e_o_do_produtor_mais_o_marcador_da_pen58",
+      "verde": true,
+      "obtido": [
+        [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "sim"
+      ],
+      "esperado": [
+        [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "sim"
+      ],
+      "detalhe": {
+        "restricao": "bfr_municipal_access_grants_municipal_role_check",
+        "banco": [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "produtor": [
+          "secretario_municipal",
+          "secretario_adjunto",
+          "gestor_autorizado",
+          "equipe_administrativa"
+        ],
+        "marcador_lido_da_candidata": "autorizado",
+        "candidata": "scripts/p287-pen58-marcador-de-area-ddl-candidata.sql",
+        "nota": "a PEN-58 foi aplicada com OK literal em 03/12, pelo que o dominio vivo tem os quatro valores legados mais o marcador neutro; o esperado le-se da linha NOMES da candidata versionada, nunca se digita"
+      }
+    },
+    {
+      "nome": "a_candidata_da_pen58_e_internamente_coerente",
+      "verde": true,
+      "obtido": [
+        [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ]
+      ],
+      "esperado": [
+        [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        [
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ]
+      ],
+      "detalhe": {
+        "linha_nomes": "-- NOMES: marcador_novo=autorizado valores_legados_mantidos=equipe_administrativa,gestor_autorizado,secretario_adjunto,secretario_municipal restricao=bfr_municipal_access_grants_mu",
+        "array_da_restricao": [
+          "autorizado",
+          "equipe_administrativa",
+          "gestor_autorizado",
+          "secretario_adjunto",
+          "secretario_municipal"
+        ],
+        "nota": "dois eixos: o ARRAY do ADD CONSTRAINT tem de ser o conjunto que a propria linha NOMES declara, e os legados que ela mantem tem de ser os quatro pares que o produtor escreve — o positivo de cada eixo e uma candidata editada por metade"
+      }
+    },
+    {
+      "nome": "as_linhas_vivas_batem_com_os_censos",
+      "verde": true,
+      "obtido": [
+        0,
+        0,
+        true
+      ],
+      "esperado": [
+        0,
+        0,
+        true
+      ],
+      "detalhe": {
+        "municipios": 1,
+        "historico": "3"
+      }
+    },
+    {
+      "nome": "nenhuma_concessao_aponta_para_conta_inexistente",
+      "verde": true,
+      "obtido": [],
+      "esperado": [],
+      "detalhe": {
+        "contas": 11,
+        "papeis": {
+          "developer": 2,
+          "secretary": 1,
+          "monitor": 1,
+          "pending": 1,
+          "student": 1,
+          "pedagogical": 1,
+          "director": 1,
+          "aee": 1,
+          "coordinator": 1,
+          "gatekeeper": 1
+        },
+        "municipios": [
+          "São Paulo"
+        ]
+      }
+    },
+    {
+      "nome": "nenhum_endereco_eletronico_cru_sai_no_registo",
+      "verde": true,
+      "obtido": [
+        false,
+        false,
+        0
+      ],
+      "esperado": [
+        false,
+        false,
+        0
+      ],
+      "detalhe": {
+        "nota": "nenhuma funcao do esquema junta um endereco eletronico a uma concessao — e exatamente o critério que o dono pede"
+      }
+    },
+    {
+      "nome": "a_porta_municipal_decide_por_concessao_e_nao_por_papel",
+      "verde": true,
+      "obtido": [
+        0,
+        0
+      ],
+      "esperado": [
+        0,
+        0
+      ],
+      "detalhe": {
+        "le_a_mesa": true,
+        "autoridade_chama_a_funcao": true,
+        "ocorrencias_de_papel_no_predicado_admin": 1
+      }
+    },
+    {
+      "nome": "depois_da_pen55_papel_e_endereco_nao_sao_escreviveis_por_authenticated",
+      "verde": true,
+      "obtido": [
+        [],
+        "sim",
+        2,
+        0
+      ],
+      "esperado": [
+        [],
+        "sim",
+        2,
+        0
+      ],
+      "detalhe": {
+        "update_colunas_lidas": [
+          "birth_date",
+          "display_name_custom",
+          "full_name",
+          "phone",
+          "photo_path"
+        ],
+        "nota": "eixo 1 = as duas colunas que dariam autoridade por edicao nao estao no UPDATE; o 3 e o controlo de que o mesmo filtro sabe devolver duas, lido do INSERT da mesma consulta; o 4 e o que torna o grau de INSERT inerte. Medido no catalogo, nao testado em vivo."
+      }
+    },
+    {
+      "nome": "zero_escrita_nesta_peca",
+      "verde": true,
+      "obtido": 0,
+      "esperado": 0,
+      "detalhe": {
+        "consultas_de_leitura": 14,
+        "chamadas_http": 1
+      }
+    }
+  ],
+  "vermelhos": [],
+  "em": "2026-12-04T15:27:33.456Z"
+}

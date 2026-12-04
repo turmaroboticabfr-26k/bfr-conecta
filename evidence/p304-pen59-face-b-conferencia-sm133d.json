@@ -1,0 +1,182 @@
+{
+  "peca": "scripts/p304-pen59-face-b-aplica.mjs",
+  "emissor": {
+    "bytes": 42350,
+    "md5": "fcc56881894e595d429661bbfeffe773"
+  },
+  "modo": "conferir",
+  "sufixo": "sm133d",
+  "conferido_de": {
+    "caminho": "evidence/p304-pen59-face-b-aplicar-sm133c.json",
+    "bytes": 11636,
+    "md5": "05ea75457df949ac20cc348d2d266e54",
+    "veredito": "23/0",
+    "em": "2026-12-04T15:25:55.089Z"
+  },
+  "estado_agora": {
+    "municipios": 1,
+    "concessoes": 0,
+    "historico": 3,
+    "contas": 11,
+    "municipio_do_fixture": {
+      "presente": false
+    },
+    "escolas_do_fixture": 0,
+    "municipio_legitimo": true,
+    "escolas_legitimas": 4,
+    "concessao": {
+      "presente": false
+    },
+    "linhas_no_historico": 3,
+    "operacao_ultima": "delete",
+    "cadeia": {
+      "linhas": 3,
+      "quebras": [],
+      "hashes_fora_de_64": 0
+    }
+  },
+  "portoes": [
+    {
+      "nome": "o_registo_citado_e_lido_do_disco",
+      "verde": true,
+      "detalhe": {
+        "caminho": "evidence/p304-pen59-face-b-aplicar-sm133c.json",
+        "bytes": 11636
+      }
+    },
+    {
+      "nome": "o_registo_e_de_escrita_do_modo_aplicar",
+      "verde": true,
+      "detalhe": {
+        "modo": "aplicar",
+        "escreveu_banco": true,
+        "recus": false,
+        "veredito": "23/0"
+      }
+    },
+    {
+      "nome": "a_pagina_aplicada_e_a_mesma_no_disco",
+      "verde": true,
+      "detalhe": {
+        "no_registo": "c75213de835836eef475038d2aff51d5",
+        "no_disco": "c75213de835836eef475038d2aff51d5"
+      }
+    },
+    {
+      "nome": "o_emissor_do_preflight_pinado_bate_com_o_disco",
+      "verde": true,
+      "detalhe": {
+        "ficheiro": "scripts/p291-pen59-limpeza-preflight.mjs",
+        "no_registo": "9fe309f73c1a725cfcc2729e9b05eac4",
+        "no_disco": "9fe309f73c1a725cfcc2729e9b05eac4"
+      }
+    },
+    {
+      "nome": "o_emissor_da_peca_pinado_bate_com_o_disco",
+      "verde": true,
+      "detalhe": {
+        "no_registo": "fcc56881894e595d429661bbfeffe773",
+        "no_disco": "fcc56881894e595d429661bbfeffe773"
+      }
+    },
+    {
+      "nome": "as_chaves_do_alvo_sao_lidas_do_censo",
+      "verde": true,
+      "detalhe": {
+        "municipio": "ef4647c2",
+        "concessao": "8b075951"
+      }
+    },
+    {
+      "nome": "o_municipio_preservado_vem_do_registo_pinado",
+      "verde": true,
+      "detalhe": {
+        "no_registo": "cde2740e-9f09-45a5-9cd6-6ee3d6b17268",
+        "alvo_do_censo": "ef4647c2"
+      }
+    },
+    {
+      "nome": "as_duas_linhas_do_fixture_foram_embora",
+      "verde": true,
+      "detalhe": {
+        "concessao_presente": false,
+        "municipio_presente": false,
+        "concessoes_na_mesa": 0,
+        "municipios_na_mesa": 1
+      }
+    },
+    {
+      "nome": "o_rasto_do_apagamento_ficou",
+      "verde": true,
+      "detalhe": {
+        "linhas_no_registo": 2,
+        "linhas_agora": 3,
+        "operacao_ultima": "delete"
+      }
+    },
+    {
+      "nome": "a_cadeia_de_hashes_do_historico_continua_integra",
+      "verde": true,
+      "detalhe": {
+        "linhas": 3,
+        "quebras": [],
+        "hashes_fora_de_64": 0
+      }
+    },
+    {
+      "nome": "o_rasto_fica_mudo_como_referencia",
+      "verde": true,
+      "detalhe": {
+        "fk_do_historico_para_a_concessao": 0,
+        "linhas_orfas": 3,
+        "linhas_no_historico": 3
+      }
+    },
+    {
+      "nome": "o_municipio_legitimo_e_as_escolas_estao_la",
+      "verde": true,
+      "detalhe": {
+        "municipios_fora_do_alvo": 1,
+        "lidos": [
+          "São Paulo:4"
+        ],
+        "escolas_do_legitimo_no_alvo": 4
+      }
+    },
+    {
+      "nome": "o_estado_depois_do_registo_e_o_de_agora",
+      "verde": true,
+      "detalhe": {
+        "divergentes": [],
+        "no_registo": {
+          "municipios": 1,
+          "concessoes": 0,
+          "contas": 11,
+          "historico": 3
+        },
+        "agora": {
+          "municipios": 1,
+          "concessoes": 0,
+          "contas": 11,
+          "historico": 3
+        }
+      }
+    },
+    {
+      "nome": "as_contas_nao_foram_tocadas",
+      "verde": true,
+      "detalhe": {
+        "no_registo_antes": 11,
+        "agora": 11
+      }
+    }
+  ],
+  "o_que_prova": "que neste instante as duas linhas do fixture nao estao no banco, o rasto do apagamento la esta com a cadeia de hashes integra e nem contas nem o municipio legitimo foram tocados",
+  "o_que_NAO_prova": "nada foi escrito: 0 DELETE, 0 INSERT, 0 DDL. A conferencia nao devolve as linhas e nao prova o efeito no cache do PostgREST nem nas opcoes do seletor servido.",
+  "vermelhos": [],
+  "veredito": "14/0",
+  "leituras": 11,
+  "escritas_tentadas": 0,
+  "em": "2026-12-04T15:26:16.756Z",
+  "ms": null
+}
