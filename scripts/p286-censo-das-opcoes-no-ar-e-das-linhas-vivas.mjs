@@ -69,6 +69,29 @@ if (!existsSync(REPO + '/' + F_HISTORICO_DDL)) throw new Error('ABORTA: a DDL do
 const MESA_HISTORICO = (readFileSync(REPO + '/' + F_HISTORICO_DDL, 'utf8').match(/create table(?: if not exists)?\s+(?:public\.)?([a-z_]+)/i) || [])[1];
 if (!MESA_HISTORICO) throw new Error('ABORTA: o nome da mesa de historico nao se leu da DDL que a cria');
 
+// ---- 1b) o dominio esperado depois da PEN-58, lido da candidata versionada (nunca dactilografado) -------------
+const F_PEN58_DDL = 'scripts/p287-pen58-marcador-de-area-ddl-candidata.sql';
+if (!existsSync(REPO + '/' + F_PEN58_DDL)) throw new Error('ABORTA: a candidata da PEN-58 ' + F_PEN58_DDL + ' nao esta no disco, o dominio esperado nao se supoe');
+const textoPen58 = readFileSync(REPO + '/' + F_PEN58_DDL, 'utf8');
+const linhaNomesPen58 = textoPen58.split('\n').find((l) => l.startsWith('-- NOMES:'));
+if (!linhaNomesPen58) throw new Error('ABORTA: a candidata da PEN-58 nao tem a linha NOMES, o marcador e os legados nao se leem');
+const leCampoNomes = (chave) => {
+  const m = linhaNomesPen58.match(new RegExp('(?:^| )' + chave + '=([^ ]+)'));
+  return m ? m[1] : null;
+};
+const MARCADOR_PEN58 = leCampoNomes('marcador_novo');
+const LEGADOS_PEN58 = String(leCampoNomes('valores_legados_mantidos') || '').split(',').filter(Boolean);
+if (!MARCADOR_PEN58 || LEGADOS_PEN58.length !== 4) throw new Error('ABORTA: a linha NOMES da PEN-58 devolve marcador=' + MARCADOR_PEN58 + ' legados=' + LEGADOS_PEN58.length + ' — a leitura falhou');
+const DOMINIO_ESPERADO = [MARCADOR_PEN58].concat(LEGADOS_PEN58);
+const arrayDaRestricao = (textoPen58.match(/ADD CONSTRAINT bfr_municipal_access_grants_municipal_role_check\s+CHECK \(\(municipal_role = ANY \(ARRAY\[([^\]]+)\]\)\)\)/) || [])[1];
+if (!arrayDaRestricao) throw new Error('ABORTA: o ADD CONSTRAINT vivo nao se leu da candidata da PEN-58');
+const DOMINIO_LIDO_DA_DDL = (arrayDaRestricao.match(/'([^']+)'/g) || []).map((s) => s.slice(1, -1));
+if (!DOMINIO_LIDO_DA_DDL.length) throw new Error('ABORTA: o ARRAY da restricao da PEN-58 nao devolveu valor nenhum');
+// fixtures dos dois leitores novos: cada um tem de discriminar a entrada a que falta o campo que le
+const FIX_NOMES_SEM_MARCADOR = ('-- NOMES: valores_legados_mantidos=a,b,c,d restricao=r mesa=m ordem_viva=o').match(/(?:^| )marcador_novo=([^ ]+)/);
+const FIX_ARRAY_SEM_ADD_CONSTRAINT = String("  CHECK ((municipal_role = ANY (ARRAY['a'::text])));").match(/ADD CONSTRAINT bfr_municipal_access_grants_municipal_role_check\s+CHECK \(\(municipal_role = ANY \(ARRAY\[([^\]]+)\]\)\)\)/);
+if (FIX_NOMES_SEM_MARCADOR !== null || FIX_ARRAY_SEM_ADD_CONSTRAINT !== null) throw new Error('ABORTA: os leitores da candidata da PEN-58 nao discriminam uma entrada sem o campo que leem');
+
 // ---- 2) a identidade do ar, lida do diario de publicacao mais recente --------------------------------------
 const diarios = readdirSync(REPO + '/evidence')
   .filter((f) => /^p\d+-diario-de-publicacao-.*\.json$/.test(f))
@@ -202,7 +225,7 @@ const registo = {
     funcoes_que_juntam_email_a_concessao: pontesEmailConcessao.map((f) => f.nome),
     coluna_municipio_nas_escolas: temMunicipalidadeNasEscolas,
   },
-  o_que_prova: 'no instante da corrida: os ' + cargosAr.length + ' cargos do ar sao os mesmos ' + cargosBase.length + ' da base e os dois batem com o dominio do banco, as ' + SINTETICAS.length + ' opcoes de area existem uma vez cada no ar e zero na base, a etiqueta composta vive dentro da regiao injetada, o banco so aceita esses valores por restricao de verificacao, e a porta de autoridade municipal le a mesa de concessoes sem consultar papel nem endereco eletronico',
+  o_que_prova: 'no instante da corrida, sobre o feixe servido cuja identidade foi conferida com o diario antes de contar: os ' + cargosAr.length + ' cargos do ar sao os mesmos ' + cargosBase.length + ' da base e os dois batem com o dominio do banco, as ' + SINTETICAS.length + ' opcoes que o dono recusou valem zero no ar e zero na base, a etiqueta composta nao existe em nenhum dos dois feixes, os marcadores do bloco injetado continuam um no ar e zero na base, o dominio vivo do papel municipal e o do produtor mais o marcador neutro lido da candidata da PEN-58, e a porta de autoridade municipal le a mesa de concessoes sem consultar papel nem endereco eletronico',
   o_que_NAO_prova: 'que a area funciona para uma conta autenticada (zero cadeias vivas nesta ronda), que o RLS recusa a insercao em contas na pratica — medido no catalogo como ' + politicasDeInsert.length + ' politicas de INSERT, sem toque de browser —, nem que o registro marcado para limpeza pode ser apagado sem tocar em dados legítimos: a limpeza e uma DELETE linha a linha e pede OK literal do dono',
   o_que_este_verde_nao_autoriza: ['escrever o feixe corrigido no ar', 'aplicar DDL de dominio', 'DELETE de municipio, concessao ou historico', 'publicar', 'mint ou rotacao de credenciais', 'git push'],
   instrumento: { ficheiro: 'scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs', emissor_bytes: 0, emissor_md5: 'a definir' },
@@ -223,12 +246,13 @@ const textoSerializado = JSON.stringify(registo);
 const portoes = [
   gate('a_identidade_do_ar_confere_com_o_diario_antes_de_contar', [MD5_AR, bytesAr.length], [ESPERA.shell_md5, ESPERA.shell_bytes], { diario: F_DIARIO, url: URL_AR, ficheiro_no_disco: F_AR, linhas: linhasAr.length }),
   gate('as_agulhas_vem_do_produtor_e_o_leitor_discrimina', [SINTETICAS.length, MARCADORES.length, FIX_PARES_PARTIDOS.length], [4, 2, 1], { produtor: F_PRODUTOR, separador_bytes: Buffer.byteLength(SEPARADOR), ancora_cargos: ANCORA_CARGOS }),
-  gate('cada_opcao_sintetica_vive_no_ar_e_nao_vive_na_base', SINTETICAS.map((s) => [porSintetica[s.codigo].codigo.no_ar, porSintetica[s.codigo].codigo.na_base]), SINTETICAS.map(() => [1, 0]), { por_codigo: Object.fromEntries(SINTETICAS.map((s) => [s.codigo, porSintetica[s.codigo].codigo.no_ar])), nota: 'o zero na base e o que torna a remocao uma excisao e nao uma reconstrucao' }),
+  gate('nenhuma_opcao_sintetica_vive_no_ar_nem_na_base', SINTETICAS.map((s) => [porSintetica[s.codigo].codigo.no_ar, porSintetica[s.codigo].codigo.na_base]), SINTETICAS.map(() => [0, 0]), { por_codigo: Object.fromEntries(SINTETICAS.map((s) => [s.codigo, porSintetica[s.codigo].codigo.no_ar])), nota: 'a correcao do dono foi ao ar na v151: as quatro opcoes recusadas sao zero no feixe servido e zero na base, e o positivo deste portao e o feixe anterior (v149), onde cada uma valia 1' }),
   gate('os_cargos_batem_entre_base_ar_e_dominio_do_banco', [cargosAr.length, JSON.stringify(cargosAr.slice().map((c) => c.codigo).sort()) === JSON.stringify(cargosBase.slice().map((c) => c.codigo).sort()), JSON.stringify(cargosAr.map((c) => c.codigo).slice().sort()), duplicadosNoAr.length], [15, true, JSON.stringify(papeisDoDominio.slice().sort()), 0], { ar: cargosAr.length, base: cargosBase.length, dominio: papeisDoDominio.length }),
   gate('os_marcadores_do_bloco_injetado_sao_um_no_ar_e_zero_na_base', MARCADORES.map((m) => [mede(m).no_ar, mede(m).na_base]), [[1, 0], [1, 0]], { marcadores: MARCADORES, excisao_possivel: true }),
-  gate('a_etiqueta_composta_existe_so_dentro_da_regiao_injetada', [posDoMolde.length, moldeDentroDaRegiao, ocorrencias(textoBase, MOLDE_AGULHA).length], [1, 1, 0], { posicoes: posDoMolde, regiao: [posDoInicio, posDoFim], separador_sozinho_no_ar: posDoSeparadorSozinho, nota: 'a agulha e a expressao inteira lida do produtor, porque o separador a solo vive noutras paginas do app' }),
-  gate('a_colisao_de_rotulo_e_medida_e_a_lista_de_exame_e_completa', [SINTETICAS.length, colidentes.map((r) => [r.na_base > 0, r.no_ar - r.na_base])], [4, [[true, 1]]], { colidentes: colidentes.map((r) => r.rotulo), nota: 'um rotulo que ja existia na base passa a ter mais uma ocorrencia por causa da lista injetada; imprime-se vazio se nao houver colisao' }),
-  gate('o_dominio_do_papel_municipal_bate_entre_banco_e_produtor', [dominioDoBanco.slice().sort(), restricaoEstado ? 'sim' : 'nao'], [SINTETICAS.map((s) => s.codigo).slice().sort(), 'sim'], { restricao: restricaoRole ? restricaoRole.nome : null, banco: dominioDoBanco, produtor: SINTETICAS.map((s) => s.codigo), nota: 'a correcao da interface nao apaga esta restricao: mudar o conjunto e DDL e pede OK' }),
+  gate('a_etiqueta_composta_nao_existe_no_ar_nem_na_base', [posDoMolde.length, moldeDentroDaRegiao, ocorrencias(textoBase, MOLDE_AGULHA).length], [0, 0, 0], { posicoes: posDoMolde, regiao: [posDoInicio, posDoFim], separador_sozinho_no_ar: posDoSeparadorSozinho, nota: 'a agulha e a expressao inteira lida do produtor, porque o separador a solo vive noutras paginas do app; os marcadores do bloco continuam no ar e tem portao proprio, mas o molde que compunha cargo com area saiu com a v151' }),
+  gate('a_colisao_de_rotulo_e_medida_e_a_lista_de_exame_e_completa', [SINTETICAS.length, colidentes.map((r) => [r.na_base > 0, r.no_ar - r.na_base])], [4, [[true, 0]]], { colidentes: colidentes.map((r) => r.rotulo), nota: 'o unico rotulo que ja existia na base volta a ter no ar tantas ocorrencias quantas tem na base — a copia injetada saiu; imprime-se vazio se nao houver colisao' }),
+  gate('o_dominio_do_banco_e_o_do_produtor_mais_o_marcador_da_pen58', [dominioDoBanco.slice().sort(), restricaoEstado ? 'sim' : 'nao'], [DOMINIO_ESPERADO.slice().sort(), 'sim'], { restricao: restricaoRole ? restricaoRole.nome : null, banco: dominioDoBanco, produtor: SINTETICAS.map((s) => s.codigo), marcador_lido_da_candidata: MARCADOR_PEN58, candidata: F_PEN58_DDL, nota: 'a PEN-58 foi aplicada com OK literal em 03/12, pelo que o dominio vivo tem os quatro valores legados mais o marcador neutro; o esperado le-se da linha NOMES da candidata versionada, nunca se digita' }),
+  gate('a_candidata_da_pen58_e_internamente_coerente', [DOMINIO_LIDO_DA_DDL.slice().sort(), LEGADOS_PEN58.slice().sort()], [DOMINIO_ESPERADO.slice().sort(), SINTETICAS.map((s) => s.codigo).slice().sort()], { linha_nomes: linhaNomesPen58.trim().slice(0, 180), array_da_restricao: DOMINIO_LIDO_DA_DDL, nota: 'dois eixos: o ARRAY do ADD CONSTRAINT tem de ser o conjunto que a propria linha NOMES declara, e os legados que ela mantem tem de ser os quatro pares que o produtor escreve — o positivo de cada eixo e uma candidata editada por metade' }),
   gate('as_linhas_vivas_batem_com_os_censos', [concessoes.length, linhasMesa, Number(historico[0].linhas) >= Number(linhasMesa)], [linhasMesa, linhasMesa, true], { municipios: municipios.length, historico: historico[0].linhas, ligacoes: historico[0].com_ligacao_anterior, registros_hash: historico[0].com_registros }),
   gate('nenhuma_concessao_aponta_para_conta_inexistente', concessoes.filter((c) => !idsDasContas.has(c.profile_id)).map((c) => c.id), [], { contas: contas.length, papeis: porPapel, municipios: municipios.map((m) => mascara(m.name)) }),
   gate('nenhum_endereco_eletronico_cru_sai_no_registo', [/@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(textoSerializado), /\beyJ[A-Za-z0-9_-]{8,}/.test(textoSerializado), pontesEmailConcessao.length], [false, false, 0], { nota: 'nenhuma funcao do esquema junta um endereco eletronico a uma concessao — e exatamente o critério que o dono pede' }),

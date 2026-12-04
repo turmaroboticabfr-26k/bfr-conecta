@@ -1,0 +1,3271 @@
+{
+ "tipo": "contrato_do_digesto_declarado_no_instante_de_depois",
+ "peca": "scripts/p307-contrato-do-digesto-declarado-posterior.cjs",
+ "sufixo": "sm131p",
+ "em": "2026-12-04T04:22:59.291Z",
+ "regras_lidas_do_p306": {
+  "RE_DECL": {
+   "linha": 18,
+   "corpo": "emissor_md5\\s*:"
+  },
+  "RE_SLICE": {
+   "linha": 19,
+   "corpo": "\\.slice\\(\\s*0\\s*,\\s*(\\d+)\\s*\\)"
+  },
+  "formas": [
+   {
+    "forma": "literal_de_32",
+    "linha": 35,
+    "regexes": [
+     "'[0-9a-f]{32}'"
+    ]
+   },
+   {
+    "forma": "literal_de_8",
+    "linha": 36,
+    "regexes": [
+     "'[0-9a-f]{8}'"
+    ]
+   },
+   {
+    "forma": "digesto_inteiro",
+    "linha": 37,
+    "regexes": [
+     "digest\\('hex'\\)\\s*[,}]\\/.test(l) || \\/digest\\('hex'\\),$"
+    ]
+   }
+  ]
+ },
+ "directorio_varrido": "scripts/",
+ "ficheiros_varridos": 825,
+ "linhas_que_o_predicado_velho_casou": 226,
+ "declaracoes_por_posicao_de_campo": 208,
+ "rejeitadas_por_posicao": 19,
+ "nomes_rejeitados": [
+  "p141-corpo-dos-nomes-abertos-ao-anonimo.mjs:225:247(token_antes_de__)",
+  "p142-origem-da-entrada-anon-no-acl.mjs:357:171(token_antes_de__)",
+  "p236-ganchos-do-ar-contra-os-instrumentos.mjs:651:259(token_antes_de_.)",
+  "p251-estado-pos-do-apagar-sm115.mjs:80:9(token_antes_de__)",
+  "p251-estado-pos-do-apagar-sm115.mjs:95:55(token_antes_de__)",
+  "p251-estado-pos-do-apagar-sm115.mjs:244:7(token_antes_de__)",
+  "p254-exposicao-anonima-das-doze-01-12.mjs:269:25(token_antes_de__)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:5:70(token_antes_de_.)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:239:25(token_antes_de_*)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:278:89(dentro_de_literal)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:282:82(token_antes_de_\")",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:284:110(token_antes_de_\")",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:285:108(token_antes_de_\")",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:289:85(dentro_de_literal)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:293:117(dentro_de_literal)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:303:88(token_antes_de_')",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:318:31(dentro_de_literal)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:328:30(dentro_de_literal)",
+  "p307-contrato-do-digesto-declarado-posterior.cjs:329:25(dentro_de_literal)"
+ ],
+ "motivos_das_rejeitadas": {
+  "token_antes_de__": 6,
+  "token_antes_de_.": 2,
+  "token_antes_de_*": 1,
+  "dentro_de_literal": 6,
+  "token_antes_de_\"": 3,
+  "token_antes_de_'": 1
+ },
+ "por_forma": {
+  "digesto_inteiro@32": 204,
+  "truncada_por_slice@8": 2,
+  "literal_de_8@8": 1,
+  "truncada_por_slice@12": 1
+ },
+ "nomes_por_forma": {
+  "digesto_inteiro@32": [
+   "p133-inventario-das-pendencias-abertas.mjs:635:3",
+   "p136-varre-cifras-do-ledger-no-ar.mjs:189:3",
+   "p137-candidatas-contra-diarios-de-publicacao.mjs:142:3",
+   "p138-censo-de-perfis-por-papel.mjs:68:3",
+   "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:310:34",
+   "p140-superficie-rpc-das-duas-formas.mjs:204:34",
+   "p141-corpo-dos-nomes-abertos-ao-anonimo.mjs:232:34",
+   "p142-origem-da-entrada-anon-no-acl.mjs:389:3",
+   "p143-revoke-anon-e-publico-aplica.mjs:249:3",
+   "p143-revoke-anon-e-publico-preflight.mjs:269:3",
+   "p143-revoke-anon-e-publico.mjs:369:3",
+   "p144-rm52-conteudo-calendario.mjs:301:3",
+   "p144-rm52-conteudo-preflight.mjs:373:3",
+   "p145-a1-confirmar-calendario-aplica.mjs:230:3",
+   "p145-a1-confirmar-calendario-preflight.mjs:178:3",
+   "p145-a1-default-acl-probe.mjs:22:3",
+   "p146-fase1-cobertura-bu.mjs:212:3",
+   "p147-fase2-identidade-visual.mjs:140:3",
+   "p149-sm48-aderencia-por-modulo.mjs:210:3",
+   "p164-medicao-no-ar-das-pen-sem-ok.mjs:738:34",
+   "p165-censo-em-leitura-das-pen-de-catalogo.mjs:470:34",
+   "p166-censo-em-leitura-dos-testes-e-cenarios-em-disco.mjs:470:3",
+   "p170-conferencia-de-duas-corridas.mjs:222:102",
+   "p170-conferencia-de-duas-corridas.mjs:592:121",
+   "p170-conferencia-de-duas-corridas.mjs:593:121",
+   "p170-conferencia-de-duas-corridas.mjs:606:122",
+   "p170-conferencia-de-duas-corridas.mjs:702:97",
+   "p170-conferencia-de-duas-corridas.mjs:710:99",
+   "p170-conferencia-de-duas-corridas.mjs:753:86",
+   "p170-conferencia-de-duas-corridas.mjs:755:86",
+   "p170-conferencia-de-duas-corridas.mjs:783:99",
+   "p170-conferencia-de-duas-corridas.mjs:793:102",
+   "p170-conferencia-de-duas-corridas.mjs:833:56",
+   "p170-conferencia-de-duas-corridas.mjs:840:117",
+   "p170-conferencia-de-duas-corridas.mjs:842:71",
+   "p170-conferencia-de-duas-corridas.mjs:847:80",
+   "p170-conferencia-de-duas-corridas.mjs:857:46",
+   "p170-conferencia-de-duas-corridas.mjs:859:46",
+   "p170-conferencia-de-duas-corridas.mjs:860:49",
+   "p170-conferencia-de-duas-corridas.mjs:954:68",
+   "p175-folha-das-decisoes-humanas.mjs:691:34",
+   "p179-onde-vive-o-nome-do-par.cjs:111:97",
+   "p179-onde-vive-o-nome-do-par.cjs:153:3",
+   "p180-janela-do-denominador-do-p125.cjs:177:5",
+   "p183-onde-moram-os-horarios-das-turmas.mjs:90:3",
+   "p184-grade-das-turmas-do-banco.mjs:51:3",
+   "p185-banda-confirmavel-contra-a-grade.mjs:191:18",
+   "p185-banda-confirmavel-contra-a-grade.mjs:193:25",
+   "p185-banda-confirmavel-contra-a-grade.mjs:195:22",
+   "p185-banda-confirmavel-contra-a-grade.mjs:213:22",
+   "p185-banda-confirmavel-contra-a-grade.mjs:218:31",
+   "p185-banda-confirmavel-contra-a-grade.mjs:220:53",
+   "p185-banda-confirmavel-contra-a-grade.mjs:221:27",
+   "p185-banda-confirmavel-contra-a-grade.mjs:356:3",
+   "p186-inventario-do-ar-e-do-residuo-da-identidade.mjs:559:3",
+   "p187-mapa-de-portas-por-papel.mjs:381:3",
+   "p199-forma-do-indice-de-memoria.mjs:233:5",
+   "p201-fks-por-conta-de-teste.mjs:326:34",
+   "p202-fase15-remocao-das-contas-de-teste.mjs:683:79",
+   "p202-fase15-remocao-das-contas-de-teste.mjs:742:70",
+   "p204-quantidades-do-relatorio-bu.mjs:379:3",
+   "p206-activos-do-ar-por-http.mjs:287:43",
+   "p209-confronto-de-dois-instantes-do-censo.mjs:166:41",
+   "p211-porta-da-publicacao-contra-o-ar.mjs:287:25",
+   "p217-varredura-da-marca-no-bundle-servido.mjs:578:3",
+   "p218-deriva-v146-cracha.mjs:360:3",
+   "p220-prova-no-browser-do-cracha.mjs:405:51",
+   "p221-classificacao-dos-casamentos-da-classe-chave.mjs:182:3",
+   "p223-gera-bundle-v146.mjs:72:228",
+   "p223-gera-bundle-v146.mjs:207:78",
+   "p224-preflight-v146.mjs:104:174",
+   "p224-preflight-v146.mjs:192:5",
+   "p225-pos-deploy-e-diario-v146.mjs:151:197",
+   "p225-pos-deploy-e-diario-v146.mjs:161:33",
+   "p226-diferenca-do-grupo-ddl.mjs:21:58",
+   "p230-gera-bundle-v147.mjs:77:228",
+   "p230-gera-bundle-v147.mjs:287:78",
+   "p231-confere-local-v147.mjs:117:31",
+   "p231-serve-v147-local.mjs:69:79",
+   "p232-censo-da-marca-por-familia.mjs:102:31",
+   "p234-pos-deploy-e-diario-v147.mjs:142:189",
+   "p234-pos-deploy-e-diario-v147.mjs:152:33",
+   "p235-censo-da-marca-por-token.mjs:166:3",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:689:3",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:691:111",
+   "p238-origem-da-chave-de-login.mjs:159:3",
+   "p239-alvo-dos-instrumentos-que-rebentam.mjs:397:5",
+   "p239-alvo-dos-instrumentos-que-rebentam.mjs:469:168",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:255:59",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:267:23",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:271:59",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:379:37",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:432:3",
+   "p242-prova-de-insercao-dentro-duma-linha.mjs:162:5",
+   "p242-prova-de-insercao-dentro-duma-linha.mjs:207:3",
+   "p243-regua-dos-ganchos-e-dos-escritores.mjs:613:3",
+   "p244-derivador-da-v148-produto-uniesco.mjs:700:5",
+   "p244-derivador-da-v148-produto-uniesco.mjs:765:25",
+   "p244-derivador-da-v148-produto-uniesco.mjs:875:23",
+   "p244-derivador-da-v148-produto-uniesco.mjs:1078:86",
+   "p245-portoes-offline-da-v148.mjs:549:3",
+   "p246-gera-bundle-da-v148.mjs:102:977",
+   "p246-gera-bundle-da-v148.mjs:125:225",
+   "p246-gera-bundle-da-v148.mjs:126:157",
+   "p246-gera-bundle-da-v148.mjs:319:3",
+   "p246-gera-bundle-da-v148.mjs:347:3",
+   "p249-diario-de-publicacao-da-v148.mjs:121:72",
+   "p250-apagar-a-familia-de-residuo-sm103.mjs:185:15",
+   "p250-apagar-a-familia-de-residuo-sm103.mjs:241:70",
+   "p251-estado-pos-do-apagar-sm115.mjs:258:127",
+   "p253-colunas-politicas-e-graus-dos-alvos-01-12.mjs:45:37",
+   "p254-exposicao-anonima-das-doze-01-12.mjs:267:28",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:258:28",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:261:141",
+   "p256-graus-de-anon-nas-seis.mjs:158:3",
+   "p256-graus-de-anon-nas-seis.mjs:162:145",
+   "p256-pen50-graus-de-anon-preflight.mjs:309:28",
+   "p257-pen08-o-que-a-peca-precisa-saber.mjs:503:3",
+   "p258-pen08-correccao-de-portaria-preflight.mjs:434:28",
+   "p259-pen17-o-que-a-peca-precisa-saber.mjs:339:3",
+   "p260-pen17-aviso-ao-responsavel-preflight.mjs:651:28",
+   "p261-ci-view-nova-com-security-invoker.mjs:329:28",
+   "p262-gatilhos-do-grupo-ddl.mjs:317:3",
+   "p263-estado-das-pecas-de-ddl-ja-aplicadas.mjs:411:3",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:142:88",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:226:77",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:227:74",
+   "p265-preflight-impacto-do-bypass.mjs:84:117",
+   "p265-preflight-impacto-do-bypass.mjs:196:3",
+   "p266-pen51-fim-do-bypass-de-papel-preflight.mjs:314:28",
+   "p267-pen52-estado-da-concessao-preflight.mjs:406:28",
+   "p268-pen53-quem-pode-escrever-concessoes.mjs:225:3",
+   "p269-pen53-cadeia-de-administracao.mjs:217:133",
+   "p269-pen53-cadeia-de-administracao.mjs:228:3",
+   "p270-pen55-escalada-do-papel.mjs:208:121",
+   "p270-pen55-escalada-do-papel.mjs:219:3",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:267:5",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:420:3",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:422:107",
+   "p272-contrato-do-painel-de-autorizacoes.mjs:176:121",
+   "p273-matriz-anonima-do-sec13.mjs:226:110",
+   "p274-pen54-graus-de-anon-preflight.mjs:195:5",
+   "p274-pen54-graus-de-anon-preflight.mjs:340:3",
+   "p274-pen54-graus-de-anon-preflight.mjs:342:111",
+   "p275-quatro-ddl-aplica.mjs:304:29",
+   "p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs:259:129",
+   "p277-derivador-da-v149-area-do-email.mjs:317:118",
+   "p278-pen56-historico-preflight.mjs:307:35",
+   "p278-pen56-historico-preflight.mjs:308:35",
+   "p278-pen56-historico-preflight.mjs:338:5",
+   "p278-pen56-historico-preflight.mjs:446:100",
+   "p278-pen56-historico-preflight.mjs:448:5",
+   "p278-pen56-historico-preflight.mjs:705:98",
+   "p278-pen56-historico-preflight.mjs:717:3",
+   "p279-pen56-historico-aplica.mjs:239:131",
+   "p279-pen56-historico-aplica.mjs:255:98",
+   "p279-pen56-historico-aplica.mjs:313:82",
+   "p280-pen56-conferencia-pos-aplicacao.mjs:380:3",
+   "p282-gera-bundle-da-v149.mjs:139:502",
+   "p282-gera-bundle-da-v149.mjs:352:3",
+   "p282-gera-bundle-da-v149.mjs:388:3",
+   "p284-derivador-da-v150-painel-de-autorizacoes.mjs:560:3",
+   "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs:231:108",
+   "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs:265:135",
+   "p287-pen58-marcador-de-area-preflight.mjs:307:112",
+   "p287-pen58-marcador-de-area-preflight.mjs:413:119",
+   "p288-pen59-censo-das-linhas-do-fixture.mjs:198:80",
+   "p288-pen59-censo-das-linhas-do-fixture.mjs:353:118",
+   "p292-derivador-da-v151-autorizacao-so-por-email.mjs:379:129",
+   "p293-censo-das-grafias-da-pegada.mjs:53:101",
+   "p293-censo-das-grafias-da-pegada.mjs:57:56",
+   "p293-censo-das-grafias-da-pegada.mjs:58:93",
+   "p293-censo-das-grafias-da-pegada.mjs:61:72",
+   "p293-censo-das-grafias-da-pegada.mjs:64:25",
+   "p293-censo-das-grafias-da-pegada.mjs:65:40",
+   "p293-censo-das-grafias-da-pegada.mjs:65:90",
+   "p293-censo-das-grafias-da-pegada.mjs:70:23",
+   "p294-pen58-marcador-de-area-aplica.mjs:316:138",
+   "p294-pen58-marcador-de-area-aplica.mjs:333:105",
+   "p294-pen58-marcador-de-area-aplica.mjs:393:89",
+   "p295-gera-bundle-da-v151.mjs:165:114",
+   "p295-gera-bundle-da-v151.mjs:166:633",
+   "p295-gera-bundle-da-v151.mjs:406:3",
+   "p295-gera-bundle-da-v151.mjs:442:3",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:209:5",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:390:3",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:392:115",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:455:128",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:486:123",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:542:107",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:293:27",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:316:44",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:337:5",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:587:3",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:589:98",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:590:161",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:591:99",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:794:55",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:882:113",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:921:143",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:1050:111",
+   "p303-pen59-face-a-aplica.mjs:714:95",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:445:61",
+   "pacote-municipal-confere-pecas.mjs:617:41"
+  ],
+  "truncada_por_slice@8": [
+   "p134-rotulos-da-secretaria-no-ar.mjs:115:3",
+   "p167-vocabulario-das-acoes-nomeadas.mjs:339:3"
+  ],
+  "literal_de_8@8": [
+   "p171-agrupamento-das-abertas-por-quem-as-fecha.mjs:175:137"
+  ],
+  "truncada_por_slice@12": [
+   "p255-pen47-politicas-de-negacao-preflight.mjs:89:40"
+  ]
+ },
+ "por_forma_regua_do_p306_hoje": {
+  "digesto_inteiro@32": 216,
+  "truncada_por_slice@8": 6,
+  "literal_de_8@8": 1,
+  "literal_de_32@32": 1,
+  "truncada_por_slice@12": 2
+ },
+ "nomes_por_forma_regua_do_p306_hoje": {
+  "digesto_inteiro@32": [
+   "p133-inventario-das-pendencias-abertas.mjs:635",
+   "p136-varre-cifras-do-ledger-no-ar.mjs:189",
+   "p137-candidatas-contra-diarios-de-publicacao.mjs:142",
+   "p138-censo-de-perfis-por-papel.mjs:68",
+   "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:310",
+   "p140-superficie-rpc-das-duas-formas.mjs:204",
+   "p141-corpo-dos-nomes-abertos-ao-anonimo.mjs:225",
+   "p141-corpo-dos-nomes-abertos-ao-anonimo.mjs:232",
+   "p142-origem-da-entrada-anon-no-acl.mjs:357",
+   "p142-origem-da-entrada-anon-no-acl.mjs:389",
+   "p143-revoke-anon-e-publico-aplica.mjs:249",
+   "p143-revoke-anon-e-publico-preflight.mjs:269",
+   "p143-revoke-anon-e-publico.mjs:369",
+   "p144-rm52-conteudo-calendario.mjs:301",
+   "p144-rm52-conteudo-preflight.mjs:373",
+   "p145-a1-confirmar-calendario-aplica.mjs:230",
+   "p145-a1-confirmar-calendario-preflight.mjs:178",
+   "p145-a1-default-acl-probe.mjs:22",
+   "p146-fase1-cobertura-bu.mjs:212",
+   "p147-fase2-identidade-visual.mjs:140",
+   "p149-sm48-aderencia-por-modulo.mjs:210",
+   "p164-medicao-no-ar-das-pen-sem-ok.mjs:738",
+   "p165-censo-em-leitura-das-pen-de-catalogo.mjs:470",
+   "p166-censo-em-leitura-dos-testes-e-cenarios-em-disco.mjs:470",
+   "p170-conferencia-de-duas-corridas.mjs:222",
+   "p170-conferencia-de-duas-corridas.mjs:592",
+   "p170-conferencia-de-duas-corridas.mjs:593",
+   "p170-conferencia-de-duas-corridas.mjs:606",
+   "p170-conferencia-de-duas-corridas.mjs:702",
+   "p170-conferencia-de-duas-corridas.mjs:710",
+   "p170-conferencia-de-duas-corridas.mjs:753",
+   "p170-conferencia-de-duas-corridas.mjs:755",
+   "p170-conferencia-de-duas-corridas.mjs:783",
+   "p170-conferencia-de-duas-corridas.mjs:793",
+   "p170-conferencia-de-duas-corridas.mjs:833",
+   "p170-conferencia-de-duas-corridas.mjs:840",
+   "p170-conferencia-de-duas-corridas.mjs:842",
+   "p170-conferencia-de-duas-corridas.mjs:847",
+   "p170-conferencia-de-duas-corridas.mjs:857",
+   "p170-conferencia-de-duas-corridas.mjs:859",
+   "p170-conferencia-de-duas-corridas.mjs:860",
+   "p170-conferencia-de-duas-corridas.mjs:954",
+   "p175-folha-das-decisoes-humanas.mjs:691",
+   "p179-onde-vive-o-nome-do-par.cjs:111",
+   "p179-onde-vive-o-nome-do-par.cjs:153",
+   "p180-janela-do-denominador-do-p125.cjs:177",
+   "p183-onde-moram-os-horarios-das-turmas.mjs:90",
+   "p184-grade-das-turmas-do-banco.mjs:51",
+   "p185-banda-confirmavel-contra-a-grade.mjs:191",
+   "p185-banda-confirmavel-contra-a-grade.mjs:193",
+   "p185-banda-confirmavel-contra-a-grade.mjs:195",
+   "p185-banda-confirmavel-contra-a-grade.mjs:213",
+   "p185-banda-confirmavel-contra-a-grade.mjs:218",
+   "p185-banda-confirmavel-contra-a-grade.mjs:220",
+   "p185-banda-confirmavel-contra-a-grade.mjs:221",
+   "p185-banda-confirmavel-contra-a-grade.mjs:356",
+   "p186-inventario-do-ar-e-do-residuo-da-identidade.mjs:559",
+   "p187-mapa-de-portas-por-papel.mjs:381",
+   "p199-forma-do-indice-de-memoria.mjs:233",
+   "p201-fks-por-conta-de-teste.mjs:326",
+   "p202-fase15-remocao-das-contas-de-teste.mjs:683",
+   "p202-fase15-remocao-das-contas-de-teste.mjs:742",
+   "p204-quantidades-do-relatorio-bu.mjs:379",
+   "p206-activos-do-ar-por-http.mjs:287",
+   "p209-confronto-de-dois-instantes-do-censo.mjs:166",
+   "p211-porta-da-publicacao-contra-o-ar.mjs:287",
+   "p217-varredura-da-marca-no-bundle-servido.mjs:578",
+   "p218-deriva-v146-cracha.mjs:360",
+   "p220-prova-no-browser-do-cracha.mjs:405",
+   "p221-classificacao-dos-casamentos-da-classe-chave.mjs:182",
+   "p223-gera-bundle-v146.mjs:72",
+   "p223-gera-bundle-v146.mjs:207",
+   "p224-preflight-v146.mjs:104",
+   "p224-preflight-v146.mjs:192",
+   "p225-pos-deploy-e-diario-v146.mjs:151",
+   "p225-pos-deploy-e-diario-v146.mjs:161",
+   "p226-diferenca-do-grupo-ddl.mjs:21",
+   "p230-gera-bundle-v147.mjs:77",
+   "p230-gera-bundle-v147.mjs:287",
+   "p231-confere-local-v147.mjs:117",
+   "p231-serve-v147-local.mjs:69",
+   "p232-censo-da-marca-por-familia.mjs:102",
+   "p234-pos-deploy-e-diario-v147.mjs:142",
+   "p234-pos-deploy-e-diario-v147.mjs:152",
+   "p235-censo-da-marca-por-token.mjs:166",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:689",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:691",
+   "p238-origem-da-chave-de-login.mjs:159",
+   "p239-alvo-dos-instrumentos-que-rebentam.mjs:397",
+   "p239-alvo-dos-instrumentos-que-rebentam.mjs:469",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:255",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:267",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:271",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:379",
+   "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:432",
+   "p242-prova-de-insercao-dentro-duma-linha.mjs:162",
+   "p242-prova-de-insercao-dentro-duma-linha.mjs:207",
+   "p243-regua-dos-ganchos-e-dos-escritores.mjs:613",
+   "p244-derivador-da-v148-produto-uniesco.mjs:700",
+   "p244-derivador-da-v148-produto-uniesco.mjs:765",
+   "p244-derivador-da-v148-produto-uniesco.mjs:875",
+   "p244-derivador-da-v148-produto-uniesco.mjs:1078",
+   "p245-portoes-offline-da-v148.mjs:549",
+   "p246-gera-bundle-da-v148.mjs:102",
+   "p246-gera-bundle-da-v148.mjs:125",
+   "p246-gera-bundle-da-v148.mjs:126",
+   "p246-gera-bundle-da-v148.mjs:319",
+   "p246-gera-bundle-da-v148.mjs:347",
+   "p249-diario-de-publicacao-da-v148.mjs:121",
+   "p250-apagar-a-familia-de-residuo-sm103.mjs:185",
+   "p250-apagar-a-familia-de-residuo-sm103.mjs:241",
+   "p251-estado-pos-do-apagar-sm115.mjs:95",
+   "p251-estado-pos-do-apagar-sm115.mjs:244",
+   "p251-estado-pos-do-apagar-sm115.mjs:258",
+   "p253-colunas-politicas-e-graus-dos-alvos-01-12.mjs:45",
+   "p254-exposicao-anonima-das-doze-01-12.mjs:267",
+   "p254-exposicao-anonima-das-doze-01-12.mjs:269",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:258",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:261",
+   "p256-graus-de-anon-nas-seis.mjs:158",
+   "p256-graus-de-anon-nas-seis.mjs:162",
+   "p256-pen50-graus-de-anon-preflight.mjs:309",
+   "p257-pen08-o-que-a-peca-precisa-saber.mjs:503",
+   "p258-pen08-correccao-de-portaria-preflight.mjs:434",
+   "p259-pen17-o-que-a-peca-precisa-saber.mjs:339",
+   "p260-pen17-aviso-ao-responsavel-preflight.mjs:651",
+   "p261-ci-view-nova-com-security-invoker.mjs:329",
+   "p262-gatilhos-do-grupo-ddl.mjs:317",
+   "p263-estado-das-pecas-de-ddl-ja-aplicadas.mjs:411",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:142",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:226",
+   "p264-fecha-sem-escrita-lido-dos-registos.mjs:227",
+   "p265-preflight-impacto-do-bypass.mjs:84",
+   "p265-preflight-impacto-do-bypass.mjs:196",
+   "p266-pen51-fim-do-bypass-de-papel-preflight.mjs:314",
+   "p267-pen52-estado-da-concessao-preflight.mjs:406",
+   "p268-pen53-quem-pode-escrever-concessoes.mjs:225",
+   "p269-pen53-cadeia-de-administracao.mjs:217",
+   "p269-pen53-cadeia-de-administracao.mjs:228",
+   "p270-pen55-escalada-do-papel.mjs:208",
+   "p270-pen55-escalada-do-papel.mjs:219",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:267",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:420",
+   "p271-pen55-graus-de-escrita-de-papel-preflight.mjs:422",
+   "p272-contrato-do-painel-de-autorizacoes.mjs:176",
+   "p273-matriz-anonima-do-sec13.mjs:226",
+   "p274-pen54-graus-de-anon-preflight.mjs:195",
+   "p274-pen54-graus-de-anon-preflight.mjs:340",
+   "p274-pen54-graus-de-anon-preflight.mjs:342",
+   "p275-quatro-ddl-aplica.mjs:304",
+   "p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs:259",
+   "p277-derivador-da-v149-area-do-email.mjs:317",
+   "p278-pen56-historico-preflight.mjs:307",
+   "p278-pen56-historico-preflight.mjs:308",
+   "p278-pen56-historico-preflight.mjs:338",
+   "p278-pen56-historico-preflight.mjs:446",
+   "p278-pen56-historico-preflight.mjs:448",
+   "p278-pen56-historico-preflight.mjs:705",
+   "p278-pen56-historico-preflight.mjs:717",
+   "p279-pen56-historico-aplica.mjs:239",
+   "p279-pen56-historico-aplica.mjs:255",
+   "p279-pen56-historico-aplica.mjs:313",
+   "p280-pen56-conferencia-pos-aplicacao.mjs:380",
+   "p282-gera-bundle-da-v149.mjs:139",
+   "p282-gera-bundle-da-v149.mjs:352",
+   "p282-gera-bundle-da-v149.mjs:388",
+   "p284-derivador-da-v150-painel-de-autorizacoes.mjs:560",
+   "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs:231",
+   "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs:265",
+   "p287-pen58-marcador-de-area-preflight.mjs:307",
+   "p287-pen58-marcador-de-area-preflight.mjs:413",
+   "p288-pen59-censo-das-linhas-do-fixture.mjs:198",
+   "p288-pen59-censo-das-linhas-do-fixture.mjs:353",
+   "p292-derivador-da-v151-autorizacao-so-por-email.mjs:379",
+   "p293-censo-das-grafias-da-pegada.mjs:53",
+   "p293-censo-das-grafias-da-pegada.mjs:57",
+   "p293-censo-das-grafias-da-pegada.mjs:58",
+   "p293-censo-das-grafias-da-pegada.mjs:61",
+   "p293-censo-das-grafias-da-pegada.mjs:64",
+   "p293-censo-das-grafias-da-pegada.mjs:65",
+   "p293-censo-das-grafias-da-pegada.mjs:70",
+   "p294-pen58-marcador-de-area-aplica.mjs:316",
+   "p294-pen58-marcador-de-area-aplica.mjs:333",
+   "p294-pen58-marcador-de-area-aplica.mjs:393",
+   "p295-gera-bundle-da-v151.mjs:165",
+   "p295-gera-bundle-da-v151.mjs:166",
+   "p295-gera-bundle-da-v151.mjs:406",
+   "p295-gera-bundle-da-v151.mjs:442",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:209",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:390",
+   "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs:392",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:455",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:486",
+   "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs:542",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:293",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:316",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:337",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:587",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:589",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:590",
+   "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs:591",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:794",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:882",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:921",
+   "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs:1050",
+   "p303-pen59-face-a-aplica.mjs:714",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:5",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:239",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:282",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:285",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:289",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:303",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:328",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:329",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:445",
+   "pacote-municipal-confere-pecas.mjs:617"
+  ],
+  "truncada_por_slice@8": [
+   "p134-rotulos-da-secretaria-no-ar.mjs:115",
+   "p167-vocabulario-das-acoes-nomeadas.mjs:339",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:651",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:278",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:284",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:293"
+  ],
+  "literal_de_8@8": [
+   "p171-agrupamento-das-abertas-por-quem-as-fecha.mjs:175"
+  ],
+  "literal_de_32@32": [
+   "p251-estado-pos-do-apagar-sm115.mjs:80"
+  ],
+  "truncada_por_slice@12": [
+   "p255-pen47-politicas-de-negacao-preflight.mjs:89",
+   "p307-contrato-do-digesto-declarado-posterior.cjs:318"
+  ]
+ },
+ "truncadas_por_slice_8_agora": [
+  "p134-rotulos-da-secretaria-no-ar.mjs:115:3",
+  "p167-vocabulario-das-acoes-nomeadas.mjs:339:3"
+ ],
+ "truncadas_confirmadas_no_fonte": [
+  "p134-rotulos-da-secretaria-no-ar.mjs:115:3",
+  "p167-vocabulario-das-acoes-nomeadas.mjs:339:3"
+ ],
+ "turma_ampla": {
+  "campos_por_nome": {
+   "aplicacao_md5": 2,
+   "worker_md5": 15,
+   "base_md5": 5,
+   "candidata_md5": 9,
+   "shell_md5": 36,
+   "origem_worker_md5": 1,
+   "html_md5": 16,
+   "medido_md5": 1,
+   "esperado_md5": 5,
+   "corpo_md5": 7,
+   "sonda_md5": 1,
+   "policies_md5": 1,
+   "candidate_md5": 1,
+   "bate_md5": 3,
+   "antes_md5": 1,
+   "depois_md5": 11,
+   "sw_md5": 9,
+   "modulo_pen40_md5": 2,
+   "literal_md5": 1,
+   "modulo_md5": 1,
+   "headers_md5": 8,
+   "servida_agora_md5": 1,
+   "sem_md5": 1,
+   "fonte_md5": 6,
+   "emissor_md5": 208,
+   "texto_md5": 1,
+   "id_fabricado_md5": 1,
+   "texto_resposta_md5": 1,
+   "p139_emissor_md5": 2,
+   "p139_md5": 1,
+   "registo_md5": 3,
+   "alvo_md5": 4,
+   "recorte_md5": 2,
+   "produtor_md5": 3,
+   "pega_md5": 1,
+   "backup_md5": 1,
+   "cert_md5": 3,
+   "ar_md5": 5,
+   "wrangler_md5": 6,
+   "conta_md5": 2,
+   "manifesto_md5": 9,
+   "index_html_md5": 4,
+   "anexo_md5": 1,
+   "peca_md5": 2,
+   "fixture_md5": 1,
+   "bloco_md5": 1,
+   "posdiario_md5": 1,
+   "casca_md5": 3,
+   "png_md5": 2,
+   "head_md5": 1,
+   "disco_md5": 1,
+   "partida_md5": 2,
+   "chegada_md5": 2,
+   "callback_md5": 2,
+   "fragmento_md5": 2,
+   "certidao_md5": 1,
+   "produto_md5": 5,
+   "reg_emissor_md5": 3,
+   "p253_emissor_md5": 1,
+   "bundle_md5": 1,
+   "definicao_md5": 2,
+   "reversao_md5": 5,
+   "feixe_md5": 1,
+   "resposta_md5": 3,
+   "aplicador_md5": 1,
+   "censo_md5": 3,
+   "cargos_span_md5": 1,
+   "entrada_md5": 1,
+   "por_md5": 2,
+   "modulo_base_md5": 1,
+   "modulo_cand_md5": 1,
+   "cadeia_md5": 1,
+   "vista_viva_md5": 1,
+   "vista_censo_md5": 1,
+   "controlo_funcao_de_totais_md5": 1,
+   "totals_md5": 1,
+   "local_md5": 2,
+   "servido_md5": 2,
+   "copias_por_md5": 1,
+   "sw_reversao_md5": 1,
+   "original_md5": 1,
+   "def_md5": 6,
+   "live_md5": 1,
+   "candidato_md5": 3,
+   "public_sw_md5": 1,
+   "sw_servido_md5": 2,
+   "candidata_worker_md5": 1,
+   "base_worker_md5": 1,
+   "senha_md5": 1,
+   "instrumento_md5": 5,
+   "shell_no_ar_md5": 1,
+   "topo_da_escada_md5": 1,
+   "base_v133_md5": 1,
+   "base_v119_md5": 1,
+   "vs_peca1_md5": 1,
+   "vs_esperado_v134_md5": 1,
+   "preflight_md5": 1,
+   "so_md5": 2,
+   "candidatas_md5": 1,
+   "vista_def_md5": 1,
+   "agora_md5": 1,
+   "payload_md5": 1,
+   "cand_md5": 1,
+   "cauda_md5": 1,
+   "embed_html_md5": 1,
+   "embed_sw_md5": 1,
+   "shell_servida_md5": 1,
+   "reversa_md5": 1,
+   "shell_v133b_md5": 1,
+   "shell_m5_md5": 1,
+   "index_md5": 4,
+   "v135_md5": 1,
+   "module_novo_md5": 1,
+   "v136_md5": 1,
+   "v137_md5": 1
+  },
+  "campos_cortados_por_nome": {
+   "shell_md5": 2,
+   "fonte_md5": 2,
+   "emissor_md5": 3,
+   "produtor_md5": 1,
+   "conta_md5": 2,
+   "registo_md5": 1,
+   "cadeia_md5": 1,
+   "senha_md5": 1,
+   "so_md5": 2
+  },
+  "cortes_por_comprimento": {
+   "8": 5,
+   "10": 1,
+   "12": 8,
+   "14": 1
+  },
+  "nomes_cortados": [
+   "ag4-pen30-no-ar.mjs:39 shell_md5@10",
+   "ag4-pen30-sonda.mjs:56 shell_md5@14",
+   "p127-prova-browser-p4-checkin.mjs:491 fonte_md5@12",
+   "p134-rotulos-da-secretaria-no-ar.mjs:115 emissor_md5@8",
+   "p167-vocabulario-das-acoes-nomeadas.mjs:339 emissor_md5@8",
+   "p167-vocabulario-das-acoes-nomeadas.mjs:341 produtor_md5@8",
+   "p207-preflight-v145.mjs:65 conta_md5@12",
+   "p224-preflight-v146.mjs:179 conta_md5@12",
+   "p238-origem-da-chave-de-login.mjs:164 fonte_md5@12",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:84 registo_md5@12",
+   "p255-pen47-politicas-de-negacao-preflight.mjs:89 emissor_md5@12",
+   "p73-pen38-alcance-por-concessao-20-11.mjs:130 cadeia_md5@12",
+   "seg-rotacao-8.mjs:114 senha_md5@12",
+   "sm23-estado-final-do-fecho-19-11.mjs:210 so_md5@8",
+   "sm24-estado-final-do-fecho-19-11.mjs:241 so_md5@8"
+  ],
+  "casos_no_selfteste": [
+   "positivo_um_campo_de_outro_nome_cortado_e_contado",
+   "positivo_o_comprimento_do_corte_e_lido",
+   "positivo_um_campo_sem_corte_declara_o_inteiro",
+   "negativo_um_campo_de_leitura_pontuada_nao_e_contado",
+   "negativo_um_campo_dentro_de_literal_nao_e_contado",
+   "positivo_a_varredura_nao_pedice_o_nome_emissor",
+   "positivo_a_varredura_localiza_a_ocorrencia",
+   "negativo_a_varredura_dum_corpo_sem_campo_nao_inventa",
+   "positivo_a_varredura_ve_o_que_o_predicado_estreito_nao_ve",
+   "negativo_a_linha_estreita_nao_conta_como_fora"
+  ],
+  "ocorrencias_fora_do_predicado_estreito": 300,
+  "agulha": "(\\w*_md5)\\s*:"
+ },
+ "ordens_de_nome_fora_da_familia": {
+  "agulha_ampla": "(\\w*_md5)\\s*:",
+  "separador_lido_da_ampla": "\\s*:",
+  "familias": [
+   {
+    "id": "comprimento_no_nome",
+    "agulha": "(\\w*_md5_[0-9]+)\\s*:",
+    "ocorrencias": 18,
+    "nomes_distintos": 11,
+    "por_nome": {
+     "anon_md5_8": 1,
+     "acesso_md5_8": 4,
+     "produtor_md5_8": 2,
+     "captura_p183_md5_8": 1,
+     "bytes_md5_8": 2,
+     "emissor_md5_8": 2,
+     "consumo_md5_8": 1,
+     "insumo_lido_md5_8": 1,
+     "email_md5_12": 1,
+     "conta_md5_12": 2,
+     "catalogo_md5_8": 1
+    },
+    "locais": [
+     "ah2-sonda-rest.mjs:36:97 anon_md5_8",
+     "ah2-varredura.mjs:309:87 acesso_md5_8",
+     "p183-onde-moram-os-horarios-das-turmas.mjs:92:3 produtor_md5_8",
+     "p184-grade-das-turmas-do-banco.mjs:53:3 produtor_md5_8",
+     "p184-grade-das-turmas-do-banco.mjs:55:3 captura_p183_md5_8",
+     "p199-forma-do-indice-de-memoria.mjs:94:5 bytes_md5_8",
+     "p199-forma-do-indice-de-memoria.mjs:116:5 bytes_md5_8",
+     "p239-alvo-dos-instrumentos-que-rebentam.mjs:443:145 emissor_md5_8",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:85:52 emissor_md5_8",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:100:5 consumo_md5_8",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:100:37 insumo_lido_md5_8",
+     "p250-apagar-a-familia-de-residuo-sm103.mjs:243:61 email_md5_12",
+     "p288-pen59-censo-das-linhas-do-fixture.mjs:357:122 conta_md5_12",
+     "p303-pen59-face-a-aplica.mjs:783:120 conta_md5_12",
+     "p74-pen35-varredura-desktop.mjs:397:85 acesso_md5_8",
+     "p75-aba-municipal-no-ar.mjs:185:25 acesso_md5_8",
+     "sm6-candidata-municipal.mjs:154:72 catalogo_md5_8",
+     "sm7-navegador-municipal.mjs:283:83 acesso_md5_8"
+    ],
+    "nao_confirmadas": [],
+    "nomes_comuns_com_a_ampla": []
+   },
+   {
+    "id": "ordem_invertida",
+    "agulha": "(md5_[A-Za-z][A-Za-z0-9_]*)\\s*:",
+    "ocorrencias": 288,
+    "nomes_distintos": 113,
+    "por_nome": {
+     "md5_shell_servida": 1,
+     "md5_reguada_pelo_deploy": 1,
+     "md5_disco": 10,
+     "md5_indice": 3,
+     "md5_tabela": 3,
+     "md5_papel": 4,
+     "md5_antes": 6,
+     "md5_shell": 43,
+     "md5_vistos": 1,
+     "md5_aceite": 1,
+     "md5_vivo": 2,
+     "md5_byte_identico": 1,
+     "md5_de_cada_um": 1,
+     "md5_literal": 1,
+     "md5_literal_igual_ao_servido": 1,
+     "md5_servido": 27,
+     "md5_no_fim": 3,
+     "md5_depois": 3,
+     "md5_agora": 6,
+     "md5_v141_em_disco": 1,
+     "md5_declarado": 5,
+     "md5_local": 9,
+     "md5_injectado": 1,
+     "md5_ini": 2,
+     "md5_fim": 2,
+     "md5_do_html": 1,
+     "md5_da_saida": 1,
+     "md5_do_bundle": 2,
+     "md5_apanhado": 3,
+     "md5_registrado_no_diario": 1,
+     "md5_da_shell": 1,
+     "md5_no_diario": 2,
+     "md5_em_disco": 1,
+     "md5_ar": 8,
+     "md5_bundle": 2,
+     "md5_do_artefacto": 2,
+     "md5_igual": 4,
+     "md5_confere": 7,
+     "md5_copia": 5,
+     "md5_origem": 4,
+     "md5_do_registo": 4,
+     "md5_do_ar": 1,
+     "md5_do_diario": 3,
+     "md5_diario": 1,
+     "md5_candidata": 2,
+     "md5_diario_depois": 1,
+     "md5_da_fatia": 1,
+     "md5_esperado": 4,
+     "md5_lido": 3,
+     "md5_bate": 3,
+     "md5_no_ar": 2,
+     "md5_provado_no_p231": 1,
+     "md5_no_registro": 1,
+     "md5_no_fonte": 1,
+     "md5_fonte_8": 1,
+     "md5_depois_bate": 1,
+     "md5_antes_bate": 1,
+     "md5_restaurado": 1,
+     "md5_da_base": 1,
+     "md5_de_volta": 1,
+     "md5_no_disco": 3,
+     "md5_no_registo": 1,
+     "md5_do_corpo": 2,
+     "md5_da_definicao_viva": 1,
+     "md5_da_definicao": 1,
+     "md5_do_valor": 1,
+     "md5_leg": 1,
+     "md5_do_render": 1,
+     "md5_render": 1,
+     "md5_esperado_de": 2,
+     "md5_bancada": 1,
+     "md5_esperado_v137": 1,
+     "md5_no_ar_do_diario": 1,
+     "md5_do_diario_anterior": 2,
+     "md5_varrido": 1,
+     "md5_node": 3,
+     "md5_sql": 2,
+     "md5_censado": 1,
+     "md5_ar_servido": 1,
+     "md5_v136": 2,
+     "md5_v136_local": 2,
+     "md5_v139_local": 1,
+     "md5_v139_em_disco": 1,
+     "md5_do_bundle_v140": 1,
+     "md5_bundle_v140": 1,
+     "md5_v140_em_disco": 1,
+     "md5_corpo": 1,
+     "md5_hexstring_do_corpo": 1,
+     "md5_primeiros_1MB": 1,
+     "md5_sem_os_ultimos_1KB": 1,
+     "md5_corpo_e_newline": 1,
+     "md5_utf8_reconvertido": 1,
+     "md5_do_primeiro_bloco_4096": 1,
+     "md5_espacado": 1,
+     "md5_live": 1,
+     "md5_esperado_do_diario_v89": 1,
+     "md5_servido_hoje": 1,
+     "md5_disk": 1,
+     "md5_igual_ao_disco": 1,
+     "md5_nova": 1,
+     "md5_igual_entre_os_dois_caminhos": 1,
+     "md5_no_artefacto_da_peca1": 1,
+     "md5_no_certidao_v134": 1,
+     "md5_no_esperado_v134": 1,
+     "md5_das_quatro_fichas": 1,
+     "md5_original": 1,
+     "md5_unico": 1,
+     "md5_dos_casados": 1,
+     "md5_citado": 6,
+     "md5_medido": 3,
+     "md5_shell_servido": 1,
+     "md5_mudou": 1,
+     "md5_novo": 3
+    },
+    "locais": [
+     "af1-auditoria-final.mjs:431:69 md5_shell_servida",
+     "af1-auditoria-final.mjs:431:97 md5_reguada_pelo_deploy",
+     "ah2-classifica-dirs-espelhado.mjs:49:73 md5_disco",
+     "ah2-classifica-dirs-espelhado.mjs:49:89 md5_indice",
+     "ah2-cliques-fixtura-visivel.mjs:100:173 md5_tabela",
+     "ah2-cliques-fixtura-visivel.mjs:100:201 md5_papel",
+     "ah2-cliques-fixtura-visivel.mjs:113:23 md5_papel",
+     "ah2-cliques-fixtura-visivel.mjs:263:179 md5_tabela",
+     "ah2-cliques-fixtura-visivel.mjs:263:207 md5_papel",
+     "ah2-cliques.mjs:93:34 md5_antes",
+     "ah2-confere-portas.mjs:85:3 md5_shell",
+     "ah2-fv-preflight-sql.mjs:19:3 md5_tabela",
+     "ah2-fv-preflight-sql.mjs:20:3 md5_papel",
+     "ah2-home-causa.mjs:116:93 md5_shell",
+     "ah2-home-nodos.mjs:106:99 md5_shell",
+     "ah2-home-papel-a-papel.mjs:88:97 md5_shell",
+     "ah2-m5-consolidador.mjs:67:113 md5_shell",
+     "ah2-m5-direcao-developer.mjs:40:67 md5_shell",
+     "ah2-m5-direcao-painel.mjs:52:64 md5_shell",
+     "ah2-m5-direcao-servido.mjs:28:79 md5_shell",
+     "ah2-m5-home-largas.mjs:27:44 md5_shell",
+     "ah2-m5-home-largas.mjs:56:51 md5_shell",
+     "ah2-m5-home-ranking.mjs:46:3 md5_vistos",
+     "ah2-m5-resolucao-vista.mjs:90:45 md5_shell",
+     "ah2-mobile-hit.mjs:97:109 md5_shell",
+     "ah2-mobile-nav-sonda.mjs:77:114 md5_shell",
+     "ah2-mobile.mjs:120:131 md5_shell",
+     "ah2-mobile2.mjs:221:132 md5_shell",
+     "ah2-sonda-apoio-tempo.mjs:39:105 md5_shell",
+     "ah2-sonda-armadilha.mjs:85:123 md5_shell",
+     "ah2-sonda-developer-perde-gaveta.mjs:46:156 md5_shell",
+     "ah2-sonda-developer-varrimento-completo.mjs:53:208 md5_shell",
+     "ah2-sonda-painel-desktop.mjs:41:168 md5_shell",
+     "ah2-sonda-painel-tempo.mjs:35:131 md5_shell",
+     "ah2-sonda-portas-por-papel.mjs:453:21 md5_shell",
+     "ah2-sonda-resultados.mjs:76:130 md5_shell",
+     "ah2-varredura.mjs:281:228 md5_shell",
+     "bu10-prioridades-20-11.mjs:343:18 md5_disco",
+     "bu10-prioridades-20-11.mjs:343:41 md5_indice",
+     "bu5-portas-do-ar-20-11.mjs:85:146 md5_aceite",
+     "c2r-42p17-apply.mjs:89:3 md5_vivo",
+     "c2r-42p17-apply.mjs:137:3 md5_vivo",
+     "fim-ac-numeros-d.mjs:78:5 md5_byte_identico",
+     "fin1-decisoes-produto.mjs:87:3 md5_de_cada_um",
+     "fin1b-marcas-ar.mjs:67:5 md5_literal",
+     "fin1b-marcas-ar.mjs:67:21 md5_literal_igual_ao_servido",
+     "h45-medicao.mjs:93:19 md5_servido",
+     "p100-caixa-vazia-escondida-no-ar.mjs:244:23 md5_servido",
+     "p100-caixa-vazia-escondida-no-ar.mjs:244:41 md5_no_fim",
+     "p100-caixa-vazia-escondida-no-ar.mjs:247:150 md5_antes",
+     "p100-caixa-vazia-escondida-no-ar.mjs:247:195 md5_depois",
+     "p101-diario-publicacao-v141.mjs:86:5 md5_agora",
+     "p103-gera-bundle-v142.mjs:95:46 md5_v141_em_disco",
+     "p103-gera-bundle-v142.mjs:95:82 md5_declarado",
+     "p104-pos-deploy-v142.mjs:58:151 md5_servido",
+     "p104-pos-deploy-v142.mjs:58:196 md5_local",
+     "p104-pos-deploy-v142.mjs:110:272 md5_servido",
+     "p104-pos-deploy-v142.mjs:110:334 md5_local",
+     "p105-painel-fecha-na-troca-no-ar.mjs:236:23 md5_servido",
+     "p105-painel-fecha-na-troca-no-ar.mjs:236:41 md5_no_fim",
+     "p106-vista-do-instante-do-fecho-no-ar.mjs:215:61 md5_shell",
+     "p106-vista-do-instante-do-fecho-no-ar.mjs:215:95 md5_injectado",
+     "p110-actor-da-escondida-por-pilha.mjs:266:9 md5_ini",
+     "p110-actor-da-escondida-por-pilha.mjs:266:23 md5_fim",
+     "p111-ator-da-escondida-por-simbolo-nos-bytes.mjs:298:9 md5_ini",
+     "p111-ator-da-escondida-por-simbolo-nos-bytes.mjs:298:23 md5_fim",
+     "p112-painel-fecha-na-troca-com-ator-por-celula-no-ar.mjs:274:23 md5_servido",
+     "p112-painel-fecha-na-troca-com-ator-por-celula-no-ar.mjs:274:41 md5_no_fim",
+     "p113-diario-publicacao-v142.mjs:110:5 md5_agora",
+     "p114-leitor-pen40-no-ar.mjs:44:64 md5_shell",
+     "p116-consistencia-de-versao.mjs:34:3 md5_do_html",
+     "p116-consistencia-de-versao.mjs:174:73 md5_da_saida",
+     "p116-consistencia-de-versao.mjs:174:94 md5_do_bundle",
+     "p116-consistencia-de-versao.mjs:321:111 md5_do_bundle",
+     "p136-varre-cifras-do-ledger-no-ar.mjs:52:50 md5_apanhado",
+     "p136-varre-cifras-do-ledger-no-ar.mjs:53:49 md5_registrado_no_diario",
+     "p137-candidatas-contra-diarios-de-publicacao.mjs:42:3 md5_da_shell",
+     "p137-candidatas-contra-diarios-de-publicacao.mjs:61:53 md5_agora",
+     "p137-candidatas-contra-diarios-de-publicacao.mjs:64:57 md5_agora",
+     "p137-candidatas-contra-diarios-de-publicacao.mjs:65:48 md5_agora",
+     "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:69:37 md5_no_diario",
+     "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:70:36 md5_apanhado",
+     "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:83:60 md5_declarado",
+     "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs:84:41 md5_em_disco",
+     "p140-superficie-rpc-das-duas-formas.mjs:48:37 md5_no_diario",
+     "p140-superficie-rpc-das-duas-formas.mjs:49:36 md5_apanhado",
+     "p140-superficie-rpc-das-duas-formas.mjs:135:137 md5_ar",
+     "p140-superficie-rpc-das-duas-formas.mjs:151:137 md5_bundle",
+     "p159-preflight-v144c.mjs:83:34 md5_ar",
+     "p164-medicao-no-ar-das-pen-sem-ok.mjs:562:48 md5_do_artefacto",
+     "p187-mapa-de-portas-por-papel.mjs:386:101 md5_shell",
+     "p188-agregado-da-matriz-lido-dos-registos.mjs:154:37 md5_shell",
+     "p188-agregado-da-matriz-lido-dos-registos.mjs:158:26 md5_shell",
+     "p188-agregado-da-matriz-lido-dos-registos.mjs:160:75 md5_shell",
+     "p188-agregado-da-matriz-lido-dos-registos.mjs:160:143 md5_shell",
+     "p188-agregado-da-matriz-lido-dos-registos.mjs:200:36 md5_shell",
+     "p189-atribuicao-do-sem-caixa-por-papel.mjs:97:62 md5_shell",
+     "p189-atribuicao-do-sem-caixa-por-papel.mjs:97:120 md5_shell",
+     "p189-atribuicao-do-sem-caixa-por-papel.mjs:98:73 md5_shell",
+     "p189-atribuicao-do-sem-caixa-por-papel.mjs:98:181 md5_shell",
+     "p193-falha-visivel-do-home-do-aluno.mjs:117:131 md5_local",
+     "p193-falha-visivel-do-home-do-aluno.mjs:550:104 md5_igual",
+     "p193-falha-visivel-do-home-do-aluno.mjs:550:171 md5_igual",
+     "p193-falha-visivel-do-home-do-aluno.mjs:551:95 md5_igual",
+     "p193-falha-visivel-do-home-do-aluno.mjs:551:180 md5_igual",
+     "p202-fase15-remocao-das-contas-de-teste.mjs:376:48 md5_confere",
+     "p202-fase15-remocao-das-contas-de-teste.mjs:581:73 md5_confere",
+     "p202-fase15-remocao-das-contas-de-teste.mjs:731:124 md5_confere",
+     "p202-fase15-remocao-das-contas-de-teste.mjs:747:142 md5_confere",
+     "p203-manifesto-e-icones-v145.mjs:70:70 md5_copia",
+     "p203-manifesto-e-icones-v145.mjs:70:94 md5_origem",
+     "p203-manifesto-e-icones-v145.mjs:70:120 md5_do_registo",
+     "p203-manifesto-e-icones-v145.mjs:111:110 md5_copia",
+     "p203-manifesto-e-icones-v145.mjs:111:126 md5_origem",
+     "p203-manifesto-e-icones-v145.mjs:111:143 md5_do_registo",
+     "p203-manifesto-e-icones-v145.mjs:121:110 md5_copia",
+     "p203-manifesto-e-icones-v145.mjs:121:126 md5_origem",
+     "p203-manifesto-e-icones-v145.mjs:121:143 md5_do_registo",
+     "p203-manifesto-e-icones-v145.mjs:181:49 md5_origem",
+     "p203-manifesto-e-icones-v145.mjs:181:71 md5_copia",
+     "p203-manifesto-e-icones-v145.mjs:181:94 md5_do_registo",
+     "p203-manifesto-e-icones-v145.mjs:258:99 md5_do_ar",
+     "p206-activos-do-ar-por-http.mjs:83:74 md5_do_diario",
+     "p206-activos-do-ar-por-http.mjs:136:139 md5_do_diario",
+     "p206-activos-do-ar-por-http.mjs:167:104 md5_servido",
+     "p206-activos-do-ar-por-http.mjs:167:128 md5_do_diario",
+     "p206-activos-do-ar-por-http.mjs:180:115 md5_servido",
+     "p206-activos-do-ar-por-http.mjs:180:159 md5_disco",
+     "p206-activos-do-ar-por-http.mjs:231:156 md5_servido",
+     "p206-activos-do-ar-por-http.mjs:231:200 md5_disco",
+     "p211-porta-da-publicacao-contra-o-ar.mjs:156:3 md5_ar",
+     "p211-porta-da-publicacao-contra-o-ar.mjs:156:37 md5_diario",
+     "p211-porta-da-publicacao-contra-o-ar.mjs:156:87 md5_candidata",
+     "p213-prova-da-guarda-do-anexo.mjs:79:5 md5_antes",
+     "p213-prova-da-guarda-do-anexo.mjs:80:5 md5_depois",
+     "p215-fixture-da-guarda-do-anexo-do-diario.mjs:63:5 md5_diario_depois",
+     "p218-deriva-v146-cracha.mjs:317:80 md5_da_fatia",
+     "p220-prova-no-browser-do-cracha.mjs:180:66 md5_esperado",
+     "p220-prova-no-browser-do-cracha.mjs:181:63 md5_esperado",
+     "p220-prova-no-browser-do-cracha.mjs:477:40 md5_lido",
+     "p220-prova-no-browser-do-cracha.mjs:477:64 md5_esperado",
+     "p220-prova-no-browser-do-cracha.mjs:692:214 md5_bate",
+     "p234-pos-deploy-e-diario-v147.mjs:105:247 md5_no_ar",
+     "p234-pos-deploy-e-diario-v147.mjs:105:269 md5_provado_no_p231",
+     "p239-alvo-dos-instrumentos-que-rebentam.mjs:209:7 md5_antes",
+     "p239-alvo-dos-instrumentos-que-rebentam.mjs:422:117 md5_no_registro",
+     "p239-alvo-dos-instrumentos-que-rebentam.mjs:422:151 md5_no_fonte",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:85:7 md5_fonte_8",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:95:107 md5_antes",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:120:7 md5_depois_bate",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:122:7 md5_antes_bate",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:241:59 md5_antes",
+     "p241-conferencia-do-reparo-entre-os-dois-censos.mjs:241:81 md5_depois",
+     "p244-derivador-da-v148-produto-uniesco.mjs:717:59 md5_restaurado",
+     "p244-derivador-da-v148-produto-uniesco.mjs:717:124 md5_da_base",
+     "p244-derivador-da-v148-produto-uniesco.mjs:750:63 md5_de_volta",
+     "p245-portoes-offline-da-v148.mjs:337:39 md5_lido",
+     "p245-portoes-offline-da-v148.mjs:337:66 md5_no_disco",
+     "p251-estado-pos-do-apagar-sm115.mjs:87:90 md5_confere",
+     "p251-estado-pos-do-apagar-sm115.mjs:227:108 md5_confere",
+     "p251-estado-pos-do-apagar-sm115.mjs:236:5 md5_confere",
+     "p251-estado-pos-do-apagar-sm115.mjs:257:70 md5_no_registo",
+     "p251-estado-pos-do-apagar-sm115.mjs:257:136 md5_agora",
+     "p259-pen17-o-que-a-peca-precisa-saber.mjs:321:37 md5_do_corpo",
+     "p259-pen17-o-que-a-peca-precisa-saber.mjs:349:46 md5_do_corpo",
+     "p263-estado-das-pecas-de-ddl-ja-aplicadas.mjs:91:5 md5_declarado",
+     "p266-pen51-fim-do-bypass-de-papel-preflight.mjs:277:58 md5_da_definicao_viva",
+     "p266-pen51-fim-do-bypass-de-papel-preflight.mjs:320:53 md5_da_definicao",
+     "p280-pen56-conferencia-pos-aplicacao.mjs:332:112 md5_no_disco",
+     "p305-prova-classe-do-portador-de-p302.mjs:106:5 md5_do_valor",
+     "p73-bancada-pen40-navexiste.mjs:148:472 md5_leg",
+     "p73-classifica-corpode-preflight.mjs:36:57 md5_no_disco",
+     "p73-classifica-corpode-preflight.mjs:40:61 md5_do_render",
+     "p73-corpus-lib.mjs:44:122 md5_render",
+     "p73-entrar-por-senha-cadeias-20-11.mjs:111:22 md5_shell",
+     "p73-estouro-no-ar-atual.mjs:91:29 md5_esperado_de",
+     "p73-leitor-bancada-pen40.mjs:33:192 md5_bancada",
+     "p73-leitor-bancada-pen40.mjs:33:248 md5_esperado_v137",
+     "p73-pen38-alcance-por-concessao-20-11.mjs:173:313 md5_no_ar_do_diario",
+     "p73-pen38-alcance-por-concessao-20-11.mjs:173:409 md5_do_diario_anterior",
+     "p73-pen38-alcance-por-concessao-20-11.mjs:191:216 md5_do_diario_anterior",
+     "p73-pen38-sonda-consumidor-do-diagnostico.mjs:112:28 md5_varrido",
+     "p73-pen42-preflight.mjs:233:63 md5_node",
+     "p73-pen42-preflight.mjs:233:86 md5_sql",
+     "p73-pen42-preflight.mjs:242:88 md5_node",
+     "p73-pen42-preflight.mjs:242:118 md5_sql",
+     "p73-pen42-preflight.mjs:251:67 md5_node",
+     "p73-renova-cadeias.mjs:37:111 md5_shell",
+     "p73-repete-bloqueadas.mjs:62:94 md5_shell",
+     "p73-rm52-estado-calendario.mjs:324:205 md5_bundle",
+     "p73-rm52-regua-de-completude-20-11.mjs:136:231 md5_lido",
+     "p73-rm52-regua-de-completude-20-11.mjs:136:252 md5_do_artefacto",
+     "p74-pen35-desktop-resumo.mjs:87:24 md5_esperado_de",
+     "p74-pen35-varredura-desktop.mjs:118:44 md5_shell",
+     "p74-pen35-varredura-desktop.mjs:121:40 md5_shell",
+     "p74-pen35-varredura-desktop.mjs:376:223 md5_shell",
+     "p75-aba-municipal-no-ar.mjs:182:39 md5_servido",
+     "p75-aba-municipal-no-ar.mjs:182:57 md5_esperado",
+     "p78-geometria-entrada-municipal.mjs:113:184 md5_servido",
+     "p79-onde-esta-entrada-municipal-varredura.mjs:232:23 md5_servido",
+     "p80-gaveta-movel-entrada-municipal.mjs:239:23 md5_servido",
+     "p81-pessoa-barra-municipal.mjs:185:23 md5_servido",
+     "p82-censo-seguranca-municipal.mjs:124:155 md5_censado",
+     "p82-censo-seguranca-municipal.mjs:124:181 md5_servido",
+     "p82-censo-seguranca-municipal.mjs:139:107 md5_ar",
+     "p82-censo-seguranca-municipal.mjs:139:128 md5_servido",
+     "p83-escopo-leitura-municipal.mjs:124:63 md5_ar",
+     "p85-gera-candidata-sonda-honesta.mjs:132:82 md5_ar_servido",
+     "p85-gera-candidata-sonda-honesta.mjs:132:109 md5_v136",
+     "p85-gera-candidata-sonda-honesta.mjs:141:28 md5_servido",
+     "p86-faixa-municipal-antes-depois.mjs:215:173 md5_v136_local",
+     "p86-faixa-municipal-antes-depois.mjs:215:205 md5_v139_local",
+     "p87-gera-candidata-v140-trilha-de-acesso.mjs:204:181 md5_servido",
+     "p87-gera-candidata-v140-trilha-de-acesso.mjs:204:203 md5_v136",
+     "p87-gera-candidata-v140-trilha-de-acesso.mjs:213:74 md5_servido",
+     "p87-gera-candidata-v140-trilha-de-acesso.mjs:213:96 md5_v136_local",
+     "p94-gera-bundle-v140.mjs:103:46 md5_v139_em_disco",
+     "p94-gera-bundle-v140.mjs:103:82 md5_declarado",
+     "p95-pos-deploy-v140.mjs:61:151 md5_servido",
+     "p95-pos-deploy-v140.mjs:61:196 md5_local",
+     "p95-pos-deploy-v140.mjs:95:272 md5_servido",
+     "p95-pos-deploy-v140.mjs:95:334 md5_local",
+     "p97-gera-candidata-v141-caixa-vazia.mjs:193:181 md5_servido",
+     "p97-gera-candidata-v141-caixa-vazia.mjs:193:203 md5_do_bundle_v140",
+     "p97-gera-candidata-v141-caixa-vazia.mjs:204:43 md5_servido",
+     "p97-gera-candidata-v141-caixa-vazia.mjs:204:65 md5_bundle_v140",
+     "p98-gera-bundle-v141.mjs:92:46 md5_v140_em_disco",
+     "p98-gera-bundle-v141.mjs:92:82 md5_declarado",
+     "p99-pos-deploy-v141.mjs:56:151 md5_servido",
+     "p99-pos-deploy-v141.mjs:56:196 md5_local",
+     "p99-pos-deploy-v141.mjs:90:272 md5_servido",
+     "p99-pos-deploy-v141.mjs:90:334 md5_local",
+     "pdf-hor-5-pos-deploy.mjs:141:58 md5_disco",
+     "pdf-hor-5-pos-deploy.mjs:141:98 md5_ar",
+     "pdf-hor-8-causa-md5.mjs:29:3 md5_corpo",
+     "pdf-hor-8-causa-md5.mjs:30:3 md5_hexstring_do_corpo",
+     "pdf-hor-8-causa-md5.mjs:31:3 md5_primeiros_1MB",
+     "pdf-hor-8-causa-md5.mjs:32:3 md5_sem_os_ultimos_1KB",
+     "pdf-hor-8-causa-md5.mjs:33:3 md5_corpo_e_newline",
+     "pdf-hor-8-causa-md5.mjs:34:3 md5_utf8_reconvertido",
+     "pdf-hor-8-causa-md5.mjs:36:3 md5_do_primeiro_bloco_4096",
+     "pf-throttle-aplica.mjs:39:80 md5_espacado",
+     "pf-throttle-confere-aplicacao.mjs:31:3 md5_live",
+     "pf-throttle-confere-aplicacao.mjs:31:23 md5_candidata",
+     "rm13-sonda-rotas.mjs:74:5 md5_ar",
+     "rm13-sonda-rotas.mjs:74:20 md5_disco",
+     "rm13-sonda-sw-disco.mjs:62:3 md5_esperado_do_diario_v89",
+     "rm13-sonda-sw-disco.mjs:63:3 md5_servido_hoje",
+     "rm69-medicao-ar.mjs:71:53 md5_disk",
+     "rm69-medicao-ar.mjs:72:38 md5_ar",
+     "seg-badge-traceado.mjs:24:86 md5_igual_ao_disco",
+     "seg-rotacao-8.mjs:145:132 md5_nova",
+     "sm22-conferencia-cifras-final.mjs:60:3 md5_igual_entre_os_dois_caminhos",
+     "sm22-conferencia-cifras-final.mjs:62:3 md5_no_artefacto_da_peca1",
+     "sm22-conferencia-cifras-final.mjs:62:49 md5_no_certidao_v134",
+     "sm22-conferencia-cifras.mjs:71:9 md5_no_ar",
+     "sm22-conferencia-cifras.mjs:71:26 md5_no_esperado_v134",
+     "sm22-estado-final.mjs:74:5 md5_das_quatro_fichas",
+     "sm22-estado-final.mjs:76:79 md5_original",
+     "sm22-estado-final.mjs:77:5 md5_copia",
+     "sm22-estado-final.mjs:112:3 md5_unico",
+     "sm22-verifica-excecao-chave.mjs:65:5 md5_dos_casados",
+     "sm22-verifica-regua-prioridades.mjs:118:26 md5_disco",
+     "sm22-verifica-regua-prioridades.mjs:118:54 md5_indice",
+     "sm23-escopo-aplicado-por-leitura-18-11.mjs:92:70 md5_servido",
+     "sm23-escopo-aplicado-por-leitura-18-11.mjs:92:88 md5_local",
+     "sm23-estado-final-do-fecho-19-11.mjs:92:82 md5_citado",
+     "sm23-estado-final-do-fecho-19-11.mjs:105:59 md5_citado",
+     "sm23-estado-final-do-fecho-19-11.mjs:110:44 md5_citado",
+     "sm23-estado-final-do-fecho-19-11.mjs:110:72 md5_medido",
+     "sm23-estado-final-do-fecho-19-11.mjs:112:5 md5_bate",
+     "sm23-formas-de-chamada-no-modulo-municipal-18-11.mjs:114:70 md5_servido",
+     "sm23-formas-de-chamada-no-modulo-municipal-18-11.mjs:114:88 md5_local",
+     "sm24-estado-final-do-fecho-19-11.mjs:89:83 md5_citado",
+     "sm24-estado-final-do-fecho-19-11.mjs:112:5 md5_citado",
+     "sm24-estado-final-do-fecho-19-11.mjs:112:33 md5_medido",
+     "sm24-estado-final-do-fecho-19-11.mjs:114:67 md5_bate",
+     "sm24-estado-final-do-fecho-19-11.mjs:143:45 md5_citado",
+     "sm24-estado-final-do-fecho-19-11.mjs:143:101 md5_medido",
+     "sm25-cobertura-desktop.mjs:57:37 md5_shell",
+     "sm25-verifica-catalogo-leitura.mjs:51:5 md5_shell_servido",
+     "v121-censo-sw-ouvintes.mjs:66:5 md5_mudou",
+     "v134-gera-candidata.mjs:44:72 md5_disco",
+     "v134-gera-candidata.mjs:44:115 md5_novo",
+     "v136-gera-candidata.mjs:170:7 md5_disco",
+     "v136-gera-candidata.mjs:170:48 md5_novo",
+     "v137-remendo-pen40.mjs:124:7 md5_disco",
+     "v137-remendo-pen40.mjs:124:48 md5_novo"
+    ],
+    "nao_confirmadas": [],
+    "nomes_comuns_com_a_ampla": []
+   }
+  ],
+  "casos_no_selfteste": 9
+ },
+ "marcas_do_contrato": [
+  {
+   "marca": "p133_publica_o_digesto_inteiro",
+   "peca": "p133-inventario-das-pendencias-abertas.mjs",
+   "linha": 635
+  },
+  {
+   "marca": "p171_exige_o_digesto_inteiro",
+   "peca": "p171-agrupamento-das-abertas-por-quem-as-fecha.mjs",
+   "linha": 87
+  },
+  {
+   "marca": "p171_nomeia_o_prefixo_na_recusa",
+   "peca": "p171-agrupamento-das-abertas-por-quem-as-fecha.mjs",
+   "linha": 89
+  },
+  {
+   "marca": "p170_devolve_a_cara_do_prefixo",
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 351
+  }
+ ],
+ "marcas_em_falta": [],
+ "marcas_que_casam_nas_linhas_de_antes": [],
+ "reconciliacao_com_o_censo_anterior": {
+  "registo": "evidence/p306-digesto-declarado-sm131i.json",
+  "nomes_de_antes": [
+   "p133-inventario-das-pendencias-abertas.mjs:632",
+   "p134-rotulos-da-secretaria-no-ar.mjs:115",
+   "p167-vocabulario-das-acoes-nomeadas.mjs:339",
+   "p236-ganchos-do-ar-contra-os-instrumentos.mjs:651"
+  ],
+  "por_nome": [
+   {
+    "nome": "p133-inventario-das-pendencias-abertas.mjs:632",
+    "peca": "p133-inventario-das-pendencias-abertas.mjs",
+    "linha": 632,
+    "declaracoes_de_hoje": [
+     "635:3@digesto_inteiro"
+    ],
+    "rumo": "a_peca_declara_agora_noutro_lugar"
+   },
+   {
+    "nome": "p134-rotulos-da-secretaria-no-ar.mjs:115",
+    "peca": "p134-rotulos-da-secretaria-no-ar.mjs",
+    "linha": 115,
+    "motivos": [],
+    "declaracoes_de_hoje": [
+     "115:3@truncada_por_slice"
+    ],
+    "rumo": "mesma_linha_declara_agora"
+   },
+   {
+    "nome": "p167-vocabulario-das-acoes-nomeadas.mjs:339",
+    "peca": "p167-vocabulario-das-acoes-nomeadas.mjs",
+    "linha": 339,
+    "motivos": [],
+    "declaracoes_de_hoje": [
+     "339:3@truncada_por_slice"
+    ],
+    "rumo": "mesma_linha_declara_agora"
+   },
+   {
+    "nome": "p236-ganchos-do-ar-contra-os-instrumentos.mjs:651",
+    "peca": "p236-ganchos-do-ar-contra-os-instrumentos.mjs",
+    "linha": 651,
+    "motivos": [
+     "token_antes_de_."
+    ],
+    "declaracoes_de_hoje": [
+     "689:3@digesto_inteiro",
+     "691:111@digesto_inteiro"
+    ],
+    "rumo": "mesma_linha_nao_e_declaracao"
+   }
+  ],
+  "por_rumo": {
+   "a_peca_declara_agora_noutro_lugar": 1,
+   "mesma_linha_declara_agora": 2,
+   "mesma_linha_nao_e_declaracao": 1
+  },
+  "sem_rumo": []
+ },
+ "selfteste": [
+  {
+   "nome": "positivo_um_campo_depois_de_virgula_e_declaracao",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "negativo_uma_leitura_em_ternario_nao_e_declaracao",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_ternario_do_p236_fica_na_lista_das_rejeitadas",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_motivo_do_ternario_e_o_ponto",
+   "esperado": "token_antes_de_.",
+   "obtido": "token_antes_de_.",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_campo_no_iniicio_de_linha_e_declaracao",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "negativo_um_campo_lido_de_outro_objecto_nao_e_declaracao",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_forma_truncada_e_medida_por_slice",
+   "esperado": "truncada_por_slice@8",
+   "obtido": "truncada_por_slice@8",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_forma_inteira_e_medida_por_digest",
+   "esperado": "digesto_inteiro@32",
+   "obtido": "digesto_inteiro@32",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_agulha_depois_de_virgula_dentro_de_literal_nao_e_declaracao",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_motivo_do_literal_e_nomeado",
+   "esperado": "dentro_de_literal",
+   "obtido": "dentro_de_literal",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_rumo_de_uma_linha_que_deixa_de_ser_campo",
+   "esperado": "mesma_linha_nao_e_declaracao",
+   "obtido": "mesma_linha_nao_e_declaracao",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_rumo_de_uma_linha_que_ainda_declara",
+   "esperado": "mesma_linha_declara_agora",
+   "obtido": "mesma_linha_declara_agora",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_rumo_de_uma_declaracao_que_mudou_de_linha",
+   "esperado": "a_peca_declara_agora_noutro_lugar",
+   "obtido": "a_peca_declara_agora_noutro_lugar",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_rumo_de_uma_peca_ja_sem_declaracao",
+   "esperado": "a_peca_nao_declara_em_nenhum_lugar",
+   "obtido": "a_peca_nao_declara_em_nenhum_lugar",
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_rumo_dum_fonte_que_sumiu",
+   "esperado": "ficheiro_nao_lido",
+   "obtido": "ficheiro_nao_lido",
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_rumo_de_um_numero_fora_do_ficheiro",
+   "esperado": "a_linha_nao_existe_hoje",
+   "obtido": "a_linha_nao_existe_hoje",
+   "bate": true
+  },
+  {
+   "nome": "positivo_um_campo_de_outro_nome_cortado_e_contado",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_comprimento_do_corte_e_lido",
+   "esperado": "12",
+   "obtido": "12",
+   "bate": true
+  },
+  {
+   "nome": "positivo_um_campo_sem_corte_declara_o_inteiro",
+   "esperado": "null",
+   "obtido": "null",
+   "bate": true
+  },
+  {
+   "nome": "negativo_um_campo_de_leitura_pontuada_nao_e_contado",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "negativo_um_campo_dentro_de_literal_nao_e_contado",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_varredura_nao_pedice_o_nome_emissor",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_varredura_localiza_a_ocorrencia",
+   "esperado": "k.mjs:2 fonte_md5@12",
+   "obtido": "k.mjs:2 fonte_md5@12",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_varredura_dum_corpo_sem_campo_nao_inventa",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_varredura_ve_o_que_o_predicado_estreito_nao_ve",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_linha_estreita_nao_conta_como_fora",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_ordem_invertida_e_contada_como_fora_da_familia",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_comprimento_no_nome_e_contado_como_fora_da_familia",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_familia_ampla_nao_repete_o_que_ja_e_dela",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "negativo_um_nome_sem_separador_de_campo_nao_e_contado",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_leitura_pontuada_da_ordem_invertida_nao_e_contada",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_ordem_invertida_dentro_de_literal_nao_e_contada",
+   "esperado": "0",
+   "obtido": "0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_varredura_fora_localiza_a_ocorrencia",
+   "esperado": "k.mjs:2:9 md5_ar",
+   "obtido": "k.mjs:2:9 md5_ar",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_segunda_passada_confirma_um_local_do_corpus",
+   "esperado": "0/local",
+   "obtido": "0/local",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_segunda_passada_ve_um_local_que_nao_casa",
+   "esperado": "1",
+   "obtido": "1",
+   "bate": true
+  }
+ ],
+ "esta_peca_tambem_e_varrida": true,
+ "o_que_prova": "quantas pecas declaram o digesto inteiro e quantas declaram um truncamento no instante de hoje, contadas por posicao de campo e nao por presenca da agulha, com a peca, a linha e a coluna de cada uma; a turma ampla dos campos que acabam em `_md5`, corrida sobre todas as linhas dos fichas e nao so sobre as que a agulha estreita casa; as ordens de nome que a agulha ampla nao le, cada uma com as suas ocorrencias, nomes e posicoes confirmadas numa segunda leitura do disco; e que as quatro marcas do contrato novo estao escritas nos tres fontes nomeados",
+ "o_que_NAO_prova": "que o valor declarado bata com o ficheiro em disco (mede-se por corrida, nao por censo de fonte), nem que as pecas ainda truncadas estejam erradas noutra regua que nao a do campo chamado emissor_md5, nem que as tres ordens de nome digam a mesma coisa: cada familia e contada pela sua agulha e o censo nao soma as tres num numero unico",
+ "declaracoes": [
+  {
+   "peca": "p133-inventario-das-pendencias-abertas.mjs",
+   "linha": 635,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p134-rotulos-da-secretaria-no-ar.mjs",
+   "linha": 115,
+   "coluna": 3,
+   "forma": "truncada_por_slice",
+   "comprimento": 8,
+   "texto": "emissor_md5: md5de(readFileSync(fileURLToPath(import.meta.url))).slice(0, 8),"
+  },
+  {
+   "peca": "p136-varre-cifras-do-ledger-no-ar.mjs",
+   "linha": 189,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p137-candidatas-contra-diarios-de-publicacao.mjs",
+   "linha": 142,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p138-censo-de-perfis-por-papel.mjs",
+   "linha": 68,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p139-acls-dos-nomes-do-ar-contra-o-alvo.mjs",
+   "linha": 310,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: euBruto.length, emissor_md5: md5(euBruto),"
+  },
+  {
+   "peca": "p140-superficie-rpc-das-duas-formas.mjs",
+   "linha": 204,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: euBruto.length, emissor_md5: md5(euBruto),"
+  },
+  {
+   "peca": "p141-corpo-dos-nomes-abertos-ao-anonimo.mjs",
+   "linha": 232,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: euBruto.length, emissor_md5: md5(euBruto),"
+  },
+  {
+   "peca": "p142-origem-da-entrada-anon-no-acl.mjs",
+   "linha": 389,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p143-revoke-anon-e-publico-aplica.mjs",
+   "linha": 249,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p143-revoke-anon-e-publico-preflight.mjs",
+   "linha": 269,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p143-revoke-anon-e-publico.mjs",
+   "linha": 369,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p144-rm52-conteudo-calendario.mjs",
+   "linha": 301,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p144-rm52-conteudo-preflight.mjs",
+   "linha": 373,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p145-a1-confirmar-calendario-aplica.mjs",
+   "linha": 230,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p145-a1-confirmar-calendario-preflight.mjs",
+   "linha": 178,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p145-a1-default-acl-probe.mjs",
+   "linha": 22,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p146-fase1-cobertura-bu.mjs",
+   "linha": 212,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(proprio),"
+  },
+  {
+   "peca": "p147-fase2-identidade-visual.mjs",
+   "linha": 140,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(proprio),"
+  },
+  {
+   "peca": "p149-sm48-aderencia-por-modulo.mjs",
+   "linha": 210,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(proprio),"
+  },
+  {
+   "peca": "p164-medicao-no-ar-das-pen-sem-ok.mjs",
+   "linha": 738,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: emissor.length, emissor_md5: md5(emissor),"
+  },
+  {
+   "peca": "p165-censo-em-leitura-das-pen-de-catalogo.mjs",
+   "linha": 470,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: emissor.length, emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p166-censo-em-leitura-dos-testes-e-cenarios-em-disco.mjs",
+   "linha": 470,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(EMISSOR_BRUTO).digest('hex'),"
+  },
+  {
+   "peca": "p167-vocabulario-das-acoes-nomeadas.mjs",
+   "linha": 339,
+   "coluna": 3,
+   "forma": "truncada_por_slice",
+   "comprimento": 8,
+   "texto": "emissor_md5: createHash('md5').update(eu).digest('hex').slice(0, 8),"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 222,
+   "coluna": 102,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "return { modo: corpo.modo, em: em, veredicto: corpo.veredicto, emissor_bytes: corpo.emissor_bytes, emissor_md5: corpo.em"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 592,
+   "coluna": 121,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const A = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor_bytes: 100, em"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 593,
+   "coluna": 121,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const B = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 10, lidos: 10 }, emissor_bytes: 100, em"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 606,
+   "coluna": 122,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const CB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 }, emissor_bytes: 100, e"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 702,
+   "coluna": 97,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const CORPOCOMCAUSA = { modo: 'medida', veredicto: 'P170_VERMELHO 1/8', emissor_bytes: 39604, emissor_md5: 'ec225e',"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 710,
+   "coluna": 99,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const RVSEM = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 2/8', emissor_bytes: 9, emissor_md5: 'cd',"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 753,
+   "coluna": 86,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const FICHA_A = { em: '2026-01-01T00:00:00.000Z', metodo: 'm', emissor_bytes: 100, emissor_md5: 'aa',"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 755,
+   "coluna": 86,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const FICHA_B = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', emissor_bytes: 140, emissor_md5: 'cc',"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 783,
+   "coluna": 99,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const RVATR = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 3/9', emissor_bytes: 9, emissor_md5: 'cd', causa"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 793,
+   "coluna": 102,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const RVSEMATR = corpoVermelho({ modo: 'medida', veredicto: 'P170_VERMELHO 1/9', emissor_bytes: 9, emissor_md5: 'cd', ca"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 833,
+   "coluna": 56,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const m = lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' });"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 840,
+   "coluna": 117,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "ok('negativo_par_incompleto_de_pegada_nao_inventa', '', serializaPegadas(lePegadasDoRegisto({ emissor_bytes: 100, emisso"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 842,
+   "coluna": 71,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const m = lePegadasDoRegisto({ instrumento: { emissor_bytes: 100, emissor_md5: 'aa' } });"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 847,
+   "coluna": 80,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "[...folhasDaPegada(lePegadasDoRegisto({ instrumento: { emissor_bytes: 100, emissor_md5: 'aa' } }))].sort().join('|'));"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 857,
+   "coluna": 46,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' }, 'C:/repo/scripts/p211-x.mjs').emissor.caminho_lido);"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 859,
+   "coluna": 46,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa', produtor: { caminho: 'C:/p169.mjs', bytes: 5, md5: 'b' } })."
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 860,
+   "coluna": 49,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "(lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' }).produtor || 'null'));"
+  },
+  {
+   "peca": "p170-conferencia-de-duas-corridas.mjs",
+   "linha": 954,
+   "coluna": 68,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpoPatch = { emissor_bytes: Buffer.byteLength(eu, 'utf8'), emissor_md5: createHash('md5').update(eu).digest('hex"
+  },
+  {
+   "peca": "p171-agrupamento-das-abertas-por-quem-as-fecha.mjs",
+   "linha": 175,
+   "coluna": 137,
+   "forma": "literal_de_8",
+   "comprimento": "8",
+   "texto": "const mkReg = (abertas, particao) => ({ peca: 'p133-inventario-das-pendencias-abertas.mjs', rotulo: 'f', em: 't', emisso"
+  },
+  {
+   "peca": "p175-folha-das-decisoes-humanas.mjs",
+   "linha": 691,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: emissor.length, emissor_md5: emissorMd5,"
+  },
+  {
+   "peca": "p179-onde-vive-o-nome-do-par.cjs",
+   "linha": 111,
+   "coluna": 97,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "fs.writeFileSync(captura, JSON.stringify({ modo: 'selfteste', em: new Date().toISOString(), emissor_md5: md5(eu), casos:"
+  },
+  {
+   "peca": "p179-onde-vive-o-nome-do-par.cjs",
+   "linha": 153,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(eu), emissor_bytes: Buffer.byteLength(eu, 'utf8'),"
+  },
+  {
+   "peca": "p180-janela-do-denominador-do-p125.cjs",
+   "linha": 177,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(corpo).digest('hex'),"
+  },
+  {
+   "peca": "p183-onde-moram-os-horarios-das-turmas.mjs",
+   "linha": 90,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(EU).digest('hex'),"
+  },
+  {
+   "peca": "p184-grade-das-turmas-do-banco.mjs",
+   "linha": 51,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(EU).digest('hex'),"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 191,
+   "coluna": 18,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const topo = { emissor_md5: 'aabb', medido: { minutos_locais: 1300, data_local: '2026-11-25', linhas: [] }, em: '2026-11"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 193,
+   "coluna": 25,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const duasGrafias = { emissor_md5: 'aabb', emissor: { md5: 'ccdd' }, medido: topo.medido, em: topo.em };"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 195,
+   "coluna": 22,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const modoSelf = { emissor_md5: 'aabb', modo: 'selfteste', medido: topo.medido, em: topo.em };"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 213,
+   "coluna": 22,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const CORPO_BASE = { emissor_md5: 'aabb', em: '2026-11-25T15:00:00.000Z', medido: { minutos_locais: 1300, data_local: '2"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 218,
+   "coluna": 31,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "['sem_campo_obrigatorio', { emissor_md5: 'aabb', em: CORPO_BASE.em }, 'sem_campo_obrigatorio'],"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 220,
+   "coluna": 53,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "['pega_nao_bate', Object.assign({}, CORPO_BASE, { emissor_md5: 'zzzz' }), 'pega_do_emissor_nao_bate'],"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 221,
+   "coluna": 27,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "['sem_instante_lido', { emissor_md5: 'aabb', medido: CORPO_BASE.medido }, 'sem_instante_lido'],"
+  },
+  {
+   "peca": "p185-banda-confirmavel-contra-a-grade.mjs",
+   "linha": 356,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(fonte).digest('hex'),"
+  },
+  {
+   "peca": "p186-inventario-do-ar-e-do-residuo-da-identidade.mjs",
+   "linha": 559,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(proprio),"
+  },
+  {
+   "peca": "p187-mapa-de-portas-por-papel.mjs",
+   "linha": 381,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(Buffer.from(EU, 'utf8')),"
+  },
+  {
+   "peca": "p199-forma-do-indice-de-memoria.mjs",
+   "linha": 233,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p201-fks-por-conta-de-teste.mjs",
+   "linha": 326,
+   "coluna": 34,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: emissor.length, emissor_md5: createHash('md5').update(emissor).digest('hex'),"
+  },
+  {
+   "peca": "p202-fase15-remocao-das-contas-de-teste.mjs",
+   "linha": 683,
+   "coluna": 79,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const backup = { peca: 'scripts/p202-fase15-remocao-das-contas-de-teste.mjs', emissor_md5: EMISSOR.md5, em: new Date().t"
+  },
+  {
+   "peca": "p202-fase15-remocao-das-contas-de-teste.mjs",
+   "linha": 742,
+   "coluna": 70,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "censo: { caminho: CAMINHO_CENSO.replace(/\\\\/g, '/'), em: censo.em, emissor_md5: censo.emissor_md5, estado: censo.estado,"
+  },
+  {
+   "peca": "p204-quantidades-do-relatorio-bu.mjs",
+   "linha": 379,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p206-activos-do-ar-por-http.mjs",
+   "linha": 287,
+   "coluna": 43,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: Buffer.byteLength(EU), emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p209-confronto-de-dois-instantes-do-censo.mjs",
+   "linha": 166,
+   "coluna": 41,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: Buffer.byteLength(EU), emissor_md5: md5(Buffer.from(EU)),"
+  },
+  {
+   "peca": "p211-porta-da-publicacao-contra-o-ar.mjs",
+   "linha": 287,
+   "coluna": 25,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: B(EU), emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p217-varredura-da-marca-no-bundle-servido.mjs",
+   "linha": 578,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(fonte),"
+  },
+  {
+   "peca": "p218-deriva-v146-cracha.mjs",
+   "linha": 360,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(DIR + '/scripts/p218-deriva-v146-cracha.mjs')),"
+  },
+  {
+   "peca": "p220-prova-no-browser-do-cracha.mjs",
+   "linha": 405,
+   "coluna": 51,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: Buffer.byteLength(EU, 'utf8'), emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p221-classificacao-dos-casamentos-da-classe-chave.mjs",
+   "linha": 182,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(fonte).digest('hex'),"
+  },
+  {
+   "peca": "p223-gera-bundle-v146.mjs",
+   "linha": 72,
+   "coluna": 228,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "writeFileSync(RED, JSON.stringify({ veredito: 'P223_BUNDLE_V146_VERMELHO ' + total.ok + '/' + total.falha, vermelhos: Ob"
+  },
+  {
+   "peca": "p223-gera-bundle-v146.mjs",
+   "linha": 207,
+   "coluna": 78,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p223-gera-bundle-v146.mjs', emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT),"
+  },
+  {
+   "peca": "p224-preflight-v146.mjs",
+   "linha": 104,
+   "coluna": 174,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "writeFileSync(RED, JSON.stringify({ veredito: 'P224_PREFLIGHT_V146_VERMELHO ' + total.ok + '/' + total.falha, vermelhos:"
+  },
+  {
+   "peca": "p224-preflight-v146.mjs",
+   "linha": 192,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(PECA_TXT),"
+  },
+  {
+   "peca": "p225-pos-deploy-e-diario-v146.mjs",
+   "linha": 151,
+   "coluna": 197,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "writeFileSync(RED, JSON.stringify({ veredito: 'P225_POS_DEPLOY_V146_VERMELHO ' + total.ok + '/' + total.falha, vermelhos"
+  },
+  {
+   "peca": "p225-pos-deploy-e-diario-v146.mjs",
+   "linha": 161,
+   "coluna": 33,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT),"
+  },
+  {
+   "peca": "p226-diferenca-do-grupo-ddl.mjs",
+   "linha": 21,
+   "coluna": 58,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const produto = { ...objeto, emissor_bytes: eu.length, emissor_md5: createHash('md5').update(eu).digest('hex') };"
+  },
+  {
+   "peca": "p230-gera-bundle-v147.mjs",
+   "linha": 77,
+   "coluna": 228,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "writeFileSync(RED, JSON.stringify({ veredito: 'P230_BUNDLE_V147_VERMELHO ' + total.ok + '/' + total.falha, vermelhos: Ob"
+  },
+  {
+   "peca": "p230-gera-bundle-v147.mjs",
+   "linha": 287,
+   "coluna": 78,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p230-gera-bundle-v147.mjs', emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT),"
+  },
+  {
+   "peca": "p231-confere-local-v147.mjs",
+   "linha": 117,
+   "coluna": 31,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT), publicado: false,"
+  },
+  {
+   "peca": "p231-serve-v147-local.mjs",
+   "linha": 69,
+   "coluna": 79,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "em: new Date().toISOString(), emissor_bytes: Buffer.byteLength(PECA_TXT), emissor_md5: createHash('md5').update(PECA_TXT"
+  },
+  {
+   "peca": "p232-censo-da-marca-por-familia.mjs",
+   "linha": 102,
+   "coluna": 31,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT), publicado: false,"
+  },
+  {
+   "peca": "p234-pos-deploy-e-diario-v147.mjs",
+   "linha": 142,
+   "coluna": 189,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "writeFileSync(RED, JSON.stringify({ veredito: 'P234_POS_DEPLOY_V147_VERMELHO ' + total.ok + '/' + total.falha, vermelhos"
+  },
+  {
+   "peca": "p234-pos-deploy-e-diario-v147.mjs",
+   "linha": 152,
+   "coluna": 33,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: B(PECA_TXT), emissor_md5: md5(PECA_TXT), publicado: false,"
+  },
+  {
+   "peca": "p235-censo-da-marca-por-token.mjs",
+   "linha": 166,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: createHash('md5').update(emissor, 'utf8').digest('hex'),"
+  },
+  {
+   "peca": "p236-ganchos-do-ar-contra-os-instrumentos.mjs",
+   "linha": 689,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(Buffer.from(emissor, 'utf8')),"
+  },
+  {
+   "peca": "p236-ganchos-do-ar-contra-os-instrumentos.mjs",
+   "linha": 691,
+   "coluna": 111,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "censo_anterior: censo && folha ? { registro: censo.f, em: censo.r.em || null, programa_declarado: produtor, emissor_md5:"
+  },
+  {
+   "peca": "p238-origem-da-chave-de-login.mjs",
+   "linha": 159,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(join(REPO, 'scripts/p238-origem-da-chave-de-login.mjs'), 'utf8')),"
+  },
+  {
+   "peca": "p239-alvo-dos-instrumentos-que-rebentam.mjs",
+   "linha": 397,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(join(RAIZ, EU), 'utf8')),"
+  },
+  {
+   "peca": "p239-alvo-dos-instrumentos-que-rebentam.mjs",
+   "linha": 469,
+   "coluna": 168,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "registro_consumido: { caminho: REGISTRO, bytes: bytes(readFileSync(REGISTRO, 'utf8')), md5: md5(readFileSync(REGISTRO, '"
+  },
+  {
+   "peca": "p241-conferencia-do-reparo-entre-os-dois-censos.mjs",
+   "linha": 255,
+   "coluna": 59,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumentos: { pasta: 'scripts' }, emissor_bytes: 0, emissor_md5: '',"
+  },
+  {
+   "peca": "p241-conferencia-do-reparo-entre-os-dois-censos.mjs",
+   "linha": 267,
+   "coluna": 23,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: 0, emissor_md5: '',"
+  },
+  {
+   "peca": "p241-conferencia-do-reparo-entre-os-dois-censos.mjs",
+   "linha": 271,
+   "coluna": 59,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumentos: { pasta: 'scripts' }, emissor_bytes: 0, emissor_md5: '',"
+  },
+  {
+   "peca": "p241-conferencia-do-reparo-entre-os-dois-censos.mjs",
+   "linha": 379,
+   "coluna": 37,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: bytes(fonte_st), emissor_md5: md5(fonte_st),"
+  },
+  {
+   "peca": "p241-conferencia-do-reparo-entre-os-dois-censos.mjs",
+   "linha": 432,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(fonte),"
+  },
+  {
+   "peca": "p242-prova-de-insercao-dentro-duma-linha.mjs",
+   "linha": 162,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(emissor),"
+  },
+  {
+   "peca": "p242-prova-de-insercao-dentro-duma-linha.mjs",
+   "linha": 207,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(emissor),"
+  },
+  {
+   "peca": "p243-regua-dos-ganchos-e-dos-escritores.mjs",
+   "linha": 613,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(emissor),"
+  },
+  {
+   "peca": "p244-derivador-da-v148-produto-uniesco.mjs",
+   "linha": 700,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(CAMINHO_DA_PECA)),"
+  },
+  {
+   "peca": "p244-derivador-da-v148-produto-uniesco.mjs",
+   "linha": 765,
+   "coluna": 25,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "gerada_por: PECA, emissor_md5: registo_de_saida.emissor_md5, emissor_bytes: registo_de_saida.emissor_bytes,"
+  },
+  {
+   "peca": "p244-derivador-da-v148-produto-uniesco.mjs",
+   "linha": 875,
+   "coluna": 23,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: 1, emissor_md5: 'fixtura',"
+  },
+  {
+   "peca": "p244-derivador-da-v148-produto-uniesco.mjs",
+   "linha": 1078,
+   "coluna": 86,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const registo = { medido: { bytes: 10, md5: 'aa', linhas: 2 }, emissor_bytes: 5, emissor_md5: 'bb', portoes: [{ ok: true"
+  },
+  {
+   "peca": "p245-portoes-offline-da-v148.mjs",
+   "linha": 549,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(emissor),"
+  },
+  {
+   "peca": "p246-gera-bundle-da-v148.mjs",
+   "linha": 102,
+   "coluna": 977,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "checa('p5_a_certidao_e_o_registo_do_p244_batem_com_a_base_do_ar_e_com_o_produto_do_disco_e_nada_publicado', CERT.gerada_"
+  },
+  {
+   "peca": "p246-gera-bundle-da-v148.mjs",
+   "linha": 125,
+   "coluna": 225,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "cert: { gerada_por: 'scripts/p244-derivador-da-v148-produto-uniesco.mjs', publicada: false, derivada_de: { md5: md5(shel"
+  },
+  {
+   "peca": "p246-gera-bundle-da-v148.mjs",
+   "linha": 126,
+   "coluna": 157,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "reg: { peca: 'scripts/p244-derivador-da-v148-produto-uniesco.mjs', veredito: 'P244_VERDE', portoes: [{ nome: 'a', ok: tr"
+  },
+  {
+   "peca": "p246-gera-bundle-da-v148.mjs",
+   "linha": 319,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(join(REPO, PECA))), emissor_bytes: Bf(join(REPO, PECA)),"
+  },
+  {
+   "peca": "p246-gera-bundle-da-v148.mjs",
+   "linha": 347,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: reguas.emissor_md5, emissor_bytes: reguas.emissor_bytes,"
+  },
+  {
+   "peca": "p249-diario-de-publicacao-da-v148.mjs",
+   "linha": 121,
+   "coluna": 72,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "portao_do_pre_voo: { veredito: p245.veredito, portoes: p245.portoes, emissor_md5: p245.emissor_md5 },"
+  },
+  {
+   "peca": "p250-apagar-a-familia-de-residuo-sm103.mjs",
+   "linha": 185,
+   "coluna": 15,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "peca: PECA, emissor_md5: EMISSOR.md5, em: new Date().toISOString(), modo: APLICA ? 'aplicacao' : 'simulacro',"
+  },
+  {
+   "peca": "p250-apagar-a-familia-de-residuo-sm103.mjs",
+   "linha": 241,
+   "coluna": 70,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "censo: { caminho: CAMINHO_CENSO.replace(/\\\\/g, '/'), em: censo.em, emissor_md5: censo.emissor_md5, linhas_bloqueantes: b"
+  },
+  {
+   "peca": "p251-estado-pos-do-apagar-sm115.mjs",
+   "linha": 258,
+   "coluna": 127,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "registo: { caminho: normal(CAMINHO_REGISTO), em: reg.em, veredicto: reg.veredicto, modo: reg.modo, vermelhos: regVerdict"
+  },
+  {
+   "peca": "p253-colunas-politicas-e-graus-dos-alvos-01-12.mjs",
+   "linha": 45,
+   "coluna": 37,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "return { emissor_bytes: b.length, emissor_md5: crypto.createHash('md5').update(b).digest('hex') };"
+  },
+  {
+   "peca": "p254-exposicao-anonima-das-doze-01-12.mjs",
+   "linha": 267,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: b.length, emissor_md5: crypto.createHash('md5').update(b).digest('hex'),"
+  },
+  {
+   "peca": "p255-pen47-politicas-de-negacao-preflight.mjs",
+   "linha": 89,
+   "coluna": 40,
+   "forma": "truncada_por_slice",
+   "comprimento": 12,
+   "texto": "emissor_bytes: reg254.emissor_bytes, emissor_md5: String(reg254.emissor_md5).slice(0, 12),"
+  },
+  {
+   "peca": "p255-pen47-politicas-de-negacao-preflight.mjs",
+   "linha": 258,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p255-pen47-politicas-de-negacao-preflight.mjs",
+   "linha": 261,
+   "coluna": 141,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "premissa: { registo: REGISTO.slice(REPO.length + 1), em: reg254.em, instrumento: reg254.instrumento, emissor_bytes: reg2"
+  },
+  {
+   "peca": "p256-graus-de-anon-nas-seis.mjs",
+   "linha": 158,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(euBuf),"
+  },
+  {
+   "peca": "p256-graus-de-anon-nas-seis.mjs",
+   "linha": 162,
+   "coluna": 145,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "premissa: { registo: REGISTO_254.slice(REPO.length + 1), em: reg254.em, instrumento: reg254.instrumento, emissor_bytes: "
+  },
+  {
+   "peca": "p256-pen50-graus-de-anon-preflight.mjs",
+   "linha": 309,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p257-pen08-o-que-a-peca-precisa-saber.mjs",
+   "linha": 503,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(eu),"
+  },
+  {
+   "peca": "p258-pen08-correccao-de-portaria-preflight.mjs",
+   "linha": 434,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p259-pen17-o-que-a-peca-precisa-saber.mjs",
+   "linha": 339,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: EMISSOR.md5,"
+  },
+  {
+   "peca": "p260-pen17-aviso-ao-responsavel-preflight.mjs",
+   "linha": 651,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p261-ci-view-nova-com-security-invoker.mjs",
+   "linha": 329,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p262-gatilhos-do-grupo-ddl.mjs",
+   "linha": 317,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: fontePegada.md5,"
+  },
+  {
+   "peca": "p263-estado-das-pecas-de-ddl-ja-aplicadas.mjs",
+   "linha": 411,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: fontePegada.md5,"
+  },
+  {
+   "peca": "p264-fecha-sem-escrita-lido-dos-registos.mjs",
+   "linha": 142,
+   "coluna": 88,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const produto = { ...objeto, em: new Date().toISOString(), emissor_bytes: eu.length, emissor_md5: createHash('md5').upda"
+  },
+  {
+   "peca": "p264-fecha-sem-escrita-lido-dos-registos.mjs",
+   "linha": 226,
+   "coluna": 77,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "fonte_censo: { caminho: caminhoCenso, emissor_bytes: censo.emissor_bytes, emissor_md5: censo.emissor_md5 },"
+  },
+  {
+   "peca": "p264-fecha-sem-escrita-lido-dos-registos.mjs",
+   "linha": 227,
+   "coluna": 74,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "fonte_diff: { caminho: caminhoDiff, emissor_bytes: diff.emissor_bytes, emissor_md5: diff.emissor_md5 },"
+  },
+  {
+   "peca": "p265-preflight-impacto-do-bypass.mjs",
+   "linha": 84,
+   "coluna": 117,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "falhas: FALHAS, assensoes_corridas: MEDIDOS, rede: 0, banco: 0, em: new Date().toISOString(), emissor_bytes: 0, emissor_"
+  },
+  {
+   "peca": "p265-preflight-impacto-do-bypass.mjs",
+   "linha": 196,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: '',"
+  },
+  {
+   "peca": "p266-pen51-fim-do-bypass-de-papel-preflight.mjs",
+   "linha": 314,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p267-pen52-estado-da-concessao-preflight.mjs",
+   "linha": 406,
+   "coluna": 28,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: eu.bytes, emissor_md5: eu.md5,"
+  },
+  {
+   "peca": "p268-pen53-quem-pode-escrever-concessoes.mjs",
+   "linha": 225,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(eu),"
+  },
+  {
+   "peca": "p269-pen53-cadeia-de-administracao.mjs",
+   "linha": 217,
+   "coluna": 133,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "superficie_de_escrita_vinda_do_p268: { registo: 'evidence/p268-pen53-superficie-de-escrita-sm140f.json', veredito: p268."
+  },
+  {
+   "peca": "p269-pen53-cadeia-de-administracao.mjs",
+   "linha": 228,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(eu),"
+  },
+  {
+   "peca": "p270-pen55-escalada-do-papel.mjs",
+   "linha": 208,
+   "coluna": 121,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "escalada_lida_do_p269: { registo: 'evidence/p269-pen53-cadeia-de-administracao-sm140h.json', veredito: p269.veredito, em"
+  },
+  {
+   "peca": "p270-pen55-escalada-do-papel.mjs",
+   "linha": 219,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(eu),"
+  },
+  {
+   "peca": "p271-pen55-graus-de-escrita-de-papel-preflight.mjs",
+   "linha": 267,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p271-pen55-graus-de-escrita-de-papel-preflight.mjs",
+   "linha": 420,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: ler(FICHAS.preflight).md5,"
+  },
+  {
+   "peca": "p271-pen55-graus-de-escrita-de-papel-preflight.mjs",
+   "linha": 422,
+   "coluna": 107,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: 'evidence/p270-pen55-escalada-do-papel-sm141b.json', veredito: reg270.veredito, emissor_md5: reg"
+  },
+  {
+   "peca": "p272-contrato-do-painel-de-autorizacoes.mjs",
+   "linha": 176,
+   "coluna": 121,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p272-contrato-do-painel-de-autorizacoes.mjs', emissor_bytes: Buffer.byteLength(eu), em"
+  },
+  {
+   "peca": "p273-matriz-anonima-do-sec13.mjs",
+   "linha": 226,
+   "coluna": 110,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p273-matriz-anonima-do-sec13.mjs', emissor_bytes: Buffer.byteLength(eu), emissor_md5: "
+  },
+  {
+   "peca": "p274-pen54-graus-de-anon-preflight.mjs",
+   "linha": 195,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p274-pen54-graus-de-anon-preflight.mjs",
+   "linha": 340,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: ler(FICHAS.preflight).md5,"
+  },
+  {
+   "peca": "p274-pen54-graus-de-anon-preflight.mjs",
+   "linha": 342,
+   "coluna": 111,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: 'evidence/p268-pen53-superficie-de-escrita-sm140f.json', veredito: reg268.veredito, emissor_md5:"
+  },
+  {
+   "peca": "p275-quatro-ddl-aplica.mjs",
+   "linha": 304,
+   "coluna": 29,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: EU.length, emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs",
+   "linha": 259,
+   "coluna": 129,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p276-opcao-de-area-molde-do-feixe-e-o-que-falta.mjs', emissor_bytes: Buffer.byteLength"
+  },
+  {
+   "peca": "p277-derivador-da-v149-area-do-email.mjs",
+   "linha": 317,
+   "coluna": 118,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p277-derivador-da-v149-area-do-email.mjs', emissor_bytes: Buffer.byteLength(eu), emiss"
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 307,
+   "coluna": 35,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "pegaDoProdutor({ instrumento: { emissor_md5: 'ab12cd', emissor_bytes: 34, ficheiro: 'scripts/p272-contrato-do-painel-de-"
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 308,
+   "coluna": 35,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "(() => { try { pegaDoProdutor({ emissor_md5: 'ab12cd', ficheiro: 'scripts/p272-x.mjs' }); return false; } catch (e) { re"
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 338,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 446,
+   "coluna": 100,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: FICHAS.procedencia.replace(REPO + '/', ''), veredito: reg272.veredito, emissor_md5: pin272.md5, "
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 448,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 705,
+   "coluna": 98,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: FICHAS.procedencia.replace(REPO + '/', ''), veredito: reg272.veredito, emissor_md5: pin272.md5, "
+  },
+  {
+   "peca": "p278-pen56-historico-preflight.mjs",
+   "linha": 717,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(emissorDesta),"
+  },
+  {
+   "peca": "p279-pen56-historico-aplica.mjs",
+   "linha": 239,
+   "coluna": 131,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p279-pen56-historico-aplica.mjs', selfteste: true, em: new Date().toISOString(), emissor_bytes: EU.le"
+  },
+  {
+   "peca": "p279-pen56-historico-aplica.mjs",
+   "linha": 255,
+   "coluna": 98,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpo = { programa: 'scripts/p279-pen56-historico-aplica.mjs', emissor_bytes: EU.length, emissor_md5: md5(EU), pec"
+  },
+  {
+   "peca": "p279-pen56-historico-aplica.mjs",
+   "linha": 313,
+   "coluna": 82,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p279-pen56-historico-aplica.mjs', emissor_bytes: EU.length, emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p280-pen56-conferencia-pos-aplicacao.mjs",
+   "linha": 380,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(Buffer.from(EU)),"
+  },
+  {
+   "peca": "p282-gera-bundle-da-v149.mjs",
+   "linha": 139,
+   "coluna": 502,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "reg: { tipo: 'candidata_area_do_email', peca: 'scripts/p277-derivador-da-v149-area-do-email.mjs', veredito: 'P277_V149_D"
+  },
+  {
+   "peca": "p282-gera-bundle-da-v149.mjs",
+   "linha": 352,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(join(REPO, PECA))), emissor_bytes: Bf(join(REPO, PECA)),"
+  },
+  {
+   "peca": "p282-gera-bundle-da-v149.mjs",
+   "linha": 388,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: reguas.emissor_md5, emissor_bytes: reguas.emissor_bytes,"
+  },
+  {
+   "peca": "p284-derivador-da-v150-painel-de-autorizacoes.mjs",
+   "linha": 560,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(fonteDaPeca),"
+  },
+  {
+   "peca": "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+   "linha": 231,
+   "coluna": 108,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs', emissor_bytes: 0, emissor_md5: 'a"
+  },
+  {
+   "peca": "p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs",
+   "linha": 265,
+   "coluna": 135,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "registo.instrumento = { ficheiro: 'scripts/p286-censo-das-opcoes-no-ar-e-das-linhas-vivas.mjs', emissor_bytes: Buffer.by"
+  },
+  {
+   "peca": "p287-pen58-marcador-de-area-preflight.mjs",
+   "linha": 307,
+   "coluna": 112,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p287-pen58-marcador-de-area-preflight.mjs', emissor_bytes: bytes(texto), emissor_md5: "
+  },
+  {
+   "peca": "p287-pen58-marcador-de-area-preflight.mjs",
+   "linha": 413,
+   "coluna": 119,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p287-pen58-marcador-de-area-preflight.mjs', emissor_bytes: bytes(textoPreflight), emis"
+  },
+  {
+   "peca": "p288-pen59-censo-das-linhas-do-fixture.mjs",
+   "linha": 198,
+   "coluna": 80,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const registo = { instrumento: { ficheiro: EU, emissor_bytes: EMISSOR.bytes, emissor_md5: EMISSOR.md5 }, modo: 'selftest"
+  },
+  {
+   "peca": "p288-pen59-censo-das-linhas-do-fixture.mjs",
+   "linha": 353,
+   "coluna": 118,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const registo = { peca: EU, modo: 'censo', sufixo: SUF, instrumento: { ficheiro: EU, emissor_bytes: EMISSOR.bytes, emiss"
+  },
+  {
+   "peca": "p292-derivador-da-v151-autorizacao-so-por-email.mjs",
+   "linha": 379,
+   "coluna": 129,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { ficheiro: 'scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs', emissor_bytes: Buffer.byteLength"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 53,
+   "coluna": 101,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "ok('positivo_par_de_topo_e_casado', 'topo:par:emissor_bytes', emissorPegadas({ emissor_bytes: 10, emissor_md5: 'a' }).jo"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 57,
+   "coluna": 56,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissorPegadas({ instrumento: { emissor_bytes: 10, emissor_md5: 'a' } }).join('|'));"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 58,
+   "coluna": 93,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "ok('negativo_par_incompleto_de_topo_nao_inventa', '', emissorPegadas({ emissor_bytes: 10, emissor_md5: 7 }).join('|'));"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 61,
+   "coluna": 72,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissorPegadas({ emissor: { bytes: 10, md5: 'a', emissor_bytes: 3, emissor_md5: 'b' } }).join('|'));"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 64,
+   "coluna": 25,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: 1, emissor_md5: 'a', produtor: { bytes: 2, md5: 'b' },"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 65,
+   "coluna": 40,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { emissor_bytes: 3, emissor_md5: 'c' }, premissa: { emissor_bytes: 4, emissor_md5: 'd' },"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 65,
+   "coluna": 90,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "instrumento: { emissor_bytes: 3, emissor_md5: 'c' }, premissa: { emissor_bytes: 4, emissor_md5: 'd' },"
+  },
+  {
+   "peca": "p293-censo-das-grafias-da-pegada.mjs",
+   "linha": 70,
+   "coluna": 23,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: 0, emissor_md5: '' };"
+  },
+  {
+   "peca": "p294-pen58-marcador-de-area-aplica.mjs",
+   "linha": 316,
+   "coluna": 138,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p294-pen58-marcador-de-area-aplica.mjs', selfteste: true, em: new Date().toISOString(), emissor_bytes"
+  },
+  {
+   "peca": "p294-pen58-marcador-de-area-aplica.mjs",
+   "linha": 333,
+   "coluna": 105,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpo = { programa: 'scripts/p294-pen58-marcador-de-area-aplica.mjs', emissor_bytes: EU.length, emissor_md5: md5(E"
+  },
+  {
+   "peca": "p294-pen58-marcador-de-area-aplica.mjs",
+   "linha": 393,
+   "coluna": 89,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p294-pen58-marcador-de-area-aplica.mjs', emissor_bytes: EU.length, emissor_md5: md5(EU),"
+  },
+  {
+   "peca": "p295-gera-bundle-da-v151.mjs",
+   "linha": 165,
+   "coluna": 114,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "reg284: { tipo: 'derivador_de_candidata', peca: 'scripts/p284-derivador-da-v150-painel-de-autorizacoes.mjs', emissor_md5"
+  },
+  {
+   "peca": "p295-gera-bundle-da-v151.mjs",
+   "linha": 166,
+   "coluna": 633,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "reg292: { tipo: 'candidata_autorizacao_so_por_email', peca: 'scripts/p292-derivador-da-v151-autorizacao-so-por-email.mjs"
+  },
+  {
+   "peca": "p295-gera-bundle-da-v151.mjs",
+   "linha": 406,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(readFileSync(join(REPO, PECA))), emissor_bytes: Bf(join(REPO, PECA)),"
+  },
+  {
+   "peca": "p295-gera-bundle-da-v151.mjs",
+   "linha": 442,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: reguas.emissor_md5, emissor_bytes: reguas.emissor_bytes,"
+  },
+  {
+   "peca": "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs",
+   "linha": 209,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs",
+   "linha": 390,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: ler(FICHAS.preflight).md5,"
+  },
+  {
+   "peca": "p298-pen57-graus-de-anon-na-mesa-do-historico-preflight.mjs",
+   "linha": 392,
+   "coluna": 115,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: 'evidence/p280-pen56-conferencia-pos-aplicacao-sm161d.json', veredito: reg280.veredito, emissor_"
+  },
+  {
+   "peca": "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs",
+   "linha": 455,
+   "coluna": 128,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs', tipo: 'selfteste', emissor_bytes: EU.lengt"
+  },
+  {
+   "peca": "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs",
+   "linha": 486,
+   "coluna": 123,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpo = { programa: 'scripts/p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs', emissor_bytes: EU.length, "
+  },
+  {
+   "peca": "p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs",
+   "linha": 542,
+   "coluna": 107,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p299-pen57-graus-de-anon-na-mesa-do-historico-aplica.mjs', emissor_bytes: EU.length, emissor_md5: md5"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 293,
+   "coluna": 27,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "chamadas_de_escrita: 0, emissor_md5: EMISSOR_AMOSTRA.md5, emissor_bytes: EMISSOR_AMOSTRA.bytes,"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 316,
+   "coluna": 44,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "correPino(Object.assign(pinoAmostra(), { emissor_md5: 'x'.repeat(32) })).verde === false &&"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 337,
+   "coluna": 5,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: md5(aqui),"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 587,
+   "coluna": 3,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_md5: ler(FICHAS.preflight).md5,"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 589,
+   "coluna": 98,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "procedencia: { registo: FICHAS.procedencia.replace(REPO + '/', ''), veredito: reg291.veredito, emissor_md5: (reg291.emis"
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 590,
+   "coluna": 161,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "metade_do_historico: { registo: 'evidence/' + reg299escolhido.ficheiro, familia_de_registos: reg299familia.map((x) => x."
+  },
+  {
+   "peca": "p301-pen60-letra-de-apagar-do-anon-nos-municipios-preflight.mjs",
+   "linha": 591,
+   "coluna": 99,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "superficie_anonima: { registo: 'evidence/' + p273escolhido.ficheiro, veredito: reg273.veredito, emissor_md5: (reg273.ins"
+  },
+  {
+   "peca": "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+   "linha": 794,
+   "coluna": 55,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "veredito: 'P302_DDL_APLICADA_E_CONFERIDA PEN-60', emissor_md5: md5(EU), emissor_bytes: EU.length,"
+  },
+  {
+   "peca": "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+   "linha": 882,
+   "coluna": 113,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', emissor_bytes: EU.length, emissor_md5:"
+  },
+  {
+   "peca": "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+   "linha": 921,
+   "coluna": 143,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpo = { tipo: 'recusa', programa: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', emisso"
+  },
+  {
+   "peca": "p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs",
+   "linha": 1050,
+   "coluna": 111,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "programa: 'scripts/p302-pen60-letra-de-apagar-do-anon-nos-municipios-aplica.mjs', emissor_bytes: EU.length, emissor_md5:"
+  },
+  {
+   "peca": "p303-pen59-face-a-aplica.mjs",
+   "linha": 714,
+   "coluna": 95,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const corpo = Object.assign({ tipo: 'recusa', programa: reg.peca, emissor_bytes: EU.length, emissor_md5: md5(EU), peca: "
+  },
+  {
+   "peca": "p307-contrato-do-digesto-declarado-posterior.cjs",
+   "linha": 445,
+   "coluna": 61,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "const pegada = { emissor_bytes: Buffer.byteLength(emissor), emissor_md5: crypto.createHash('md5').update(emissor).digest"
+  },
+  {
+   "peca": "pacote-municipal-confere-pecas.mjs",
+   "linha": 617,
+   "coluna": 41,
+   "forma": "digesto_inteiro",
+   "comprimento": "32",
+   "texto": "emissor_bytes: Buffer.byteLength(EU), emissor_md5: md5(EU),"
+  }
+ ],
+ "emissor_bytes": 31743,
+ "emissor_md5": "cb338df6c108d2466a05d9f720388fd1",
+ "portoes": [
+  {
+   "id": "as_quatro_marcas_sao_lidas",
+   "verde": true,
+   "valor": {
+    "lidas": 4,
+    "esperadas": 4,
+    "faltam": []
+   }
+  },
+  {
+   "id": "nenhuma_marca_casa_nas_linhas_de_antes",
+   "verde": true,
+   "valor": {
+    "linhas_de_antes": 4,
+    "marcas_que_casam": []
+   }
+  },
+  {
+   "id": "todo_o_nome_do_censo_anterior_esta_localizado_hoje",
+   "verde": true,
+   "valor": {
+    "nomes": 4,
+    "por_rumo": {
+     "a_peca_declara_agora_noutro_lugar": 1,
+     "mesma_linha_declara_agora": 2,
+     "mesma_linha_nao_e_declaracao": 1
+    },
+    "sem_rumo": []
+   }
+  },
+  {
+   "id": "o_selfteste_bate_todo",
+   "verde": true,
+   "valor": {
+    "corridos": 35,
+    "batidas": 35,
+    "maus": []
+   }
+  },
+  {
+   "id": "as_truncadas_que_ficam_estao_nomeadas",
+   "verde": true,
+   "valor": {
+    "contagem": 2,
+    "nomes": [
+     "p134-rotulos-da-secretaria-no-ar.mjs:115:3",
+     "p167-vocabulario-das-acoes-nomeadas.mjs:339:3"
+    ]
+   }
+  },
+  {
+   "id": "cada_truncada_nomeada_resolve_no_fonte",
+   "verde": true,
+   "valor": {
+    "nomeadas": 2,
+    "confirmadas": 2,
+    "faltam": []
+   }
+  },
+  {
+   "id": "o_censo_anterior_e_do_mesmo_directorio",
+   "verde": true,
+   "valor": {
+    "directorio": "scripts/",
+    "fichas_de_antes": 824,
+    "fichas_de_agora": 825
+   }
+  },
+  {
+   "id": "a_turma_ampla_tem_as_duas_faces_no_selfteste",
+   "verde": true,
+   "valor": {
+    "casos": 10,
+    "positivos": 6,
+    "negativos": 4,
+    "cortes_por_comprimento": {
+     "8": 5,
+     "10": 1,
+     "12": 8,
+     "14": 1
+    }
+   }
+  },
+  {
+   "id": "as_ordens_fora_da_agulha_confirmam_se_na_segunda_leitura",
+   "verde": true,
+   "valor": [
+    {
+     "id": "comprimento_no_nome",
+     "ocorrencias": 18,
+     "nomes_distintos": 11,
+     "nao_confirmadas": []
+    },
+    {
+     "id": "ordem_invertida",
+     "ocorrencias": 288,
+     "nomes_distintos": 113,
+     "nao_confirmadas": []
+    }
+   ]
+  },
+  {
+   "id": "as_ordens_fora_da_agulha_tem_as_duas_faces_no_selfteste",
+   "verde": true,
+   "valor": {
+    "casos": 9,
+    "positivos": 4,
+    "negativos": 5
+   }
+  },
+  {
+   "id": "nenhum_nome_de_digesto_e_contado_em_duas_familias",
+   "verde": true,
+   "valor": [
+    {
+     "id": "comprimento_no_nome",
+     "comuns_com_a_ampla": []
+    },
+    {
+     "id": "ordem_invertida",
+     "comuns_com_a_ampla": []
+    }
+   ]
+  }
+ ],
+ "veredicto": "P307_CONTRATO_OK 11/0"
+}

@@ -199,7 +199,8 @@ function causaDoDelta(delta, caminhosDoIndice, sufixoA) {
 function pegadasResumidas(mapa) {
   if (!mapa) return 'sem_pegada';
   return Object.keys(mapa).sort().map((k) => k + '=' + mapa[k].bytes + ':' + String(mapa[k].md5).slice(0, 8)
-    + '@' + (mapa[k].caminho_lido || 'sem_caminho') + ':bate_com_o_disco=' + (typeof mapa[k].bate_com_o_disco === 'boolean' ? mapa[k].bate_com_o_disco : 'n_dado')).join(' ');
+    + '@' + (mapa[k].caminho_lido || 'sem_caminho') + ':bate_com_o_disco=' + (typeof mapa[k].bate_com_o_disco === 'boolean' ? mapa[k].bate_com_o_disco
+      : (mapa[k].bate_com_o_disco == null ? 'n_dado' : mapa[k].bate_com_o_disco))).join(' ');
 }
 function emissorResumido(lado) {
   if (!lado) return 'sem_emissor';
@@ -334,6 +335,8 @@ function resolveFonte(raiz, caminho, nome) {
 }
 // Cada pegada declarada e confrontada com o ficheiro que ela mesma nomeia: `emissor` pode ser la pieza (p211) ou um
 // fonte que ela le (p125), e dizer «a declaracao esta velha» sem saber de quem e a cifra seria inventar a causa.
+// Tres veredictos e nao dois: uma pieza que declare so um prefixo do digesto (o p133 ate ao §SM.131) fazia o
+// `false` acusar de fonte mudado o que era apenas declaracao mais curta, e esse predicado nao tinha positivo.
 function confrontaPegadasNoDisco(raiz, mapa, nome) {
   for (const k of Object.keys(mapa)) {
     const e = mapa[k];
@@ -341,9 +344,28 @@ function confrontaPegadasNoDisco(raiz, mapa, nome) {
     const f = resolveFonte(raiz, e.caminho_lido, nome + ' pegada ' + k);
     e.caminho_resolvido = f.absoluto;
     e.no_disco = f.no_disco;
-    e.bate_com_o_disco = (f.no_disco.bytes === e.bytes && f.no_disco.md5 === e.md5);
+    const bytesBatem = f.no_disco.bytes === e.bytes;
+    const declarada = typeof e.md5 === 'string' ? e.md5 : '';
+    e.bate_com_o_disco = bytesBatem && f.no_disco.md5 === declarada ? true
+      : bytesBatem && declarada !== '' && f.no_disco.md5.startsWith(declarada)
+        ? 'so_prefixo_de_' + declarada.length
+        : false;
   }
   return mapa;
+}
+// A mesma funcao de confronto, corrida contra o ficheiro desta pieza para que as tres caras do veredicto tenham
+// fixture. `inteira` declara o digesto todo, `prefixo` so as oito primeiras letras, `estranho` um digesto alheio e
+// `bytes` o digesto certo com os bytes trocados. O caminho absoluto nao passa por `raiz` porque e o ficheiro da
+// propia pieza, e um caminho absoluto ja resolve tal como esta declarado.
+function caraDaPegadaNoDisco(cara) {
+  const aqui = fileURLToPath(import.meta.url);
+  const t = readFileSync(aqui, 'utf8');
+  const bytes = Buffer.byteLength(t, 'utf8');
+  const inteiro = createHash('md5').update(t).digest('hex');
+  const md5 = cara === 'prefixo' ? inteiro.slice(0, 8)
+    : cara === 'estranho' ? createHash('md5').update('pegada-de-outro-ficheiro').digest('hex') : inteiro;
+  const mapa = confrontaPegadasNoDisco('.', { emissor: { caminho_lido: aqui, bytes: cara === 'bytes' ? bytes - 1 : bytes, md5: md5 } }, 'fixture');
+  return String(mapa.emissor.bate_com_o_disco);
 }
 function compararPar(id, nomeA, regA, nomeB, regB, opts, carimbos, selos, duracoes, emitentes) {
   if (carimbos.size === 0) {
@@ -836,6 +858,15 @@ function fixtures() {
   ok('negativo_a_pegada_sem_caminho_e_sem_emissor_nao_inventa', 'null+null',
     lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa', produtor: { caminho: 'C:/p169.mjs', bytes: 5, md5: 'b' } }).emissor.caminho_lido + '+' +
       (lePegadasDoRegisto({ emissor_bytes: 100, emissor_md5: 'aa' }).produtor || 'null'));
+  // As tres caras de `bate_com_o_disco`, medidas no ficheiro desta propia pieza. A do meio e a que o p133 produzia:
+  // oito letras certas num campo chamado emissor_md5. Devolver `false` para ela nao tinha positivo possivel --
+  // nenhuma declaracao truncada poderia jamais bater com o digesto inteiro -- e acusava de fonte mudado o que era
+  // apenas declaracao mais curta. As letras declaradas passam a dizer-se na cara, e o `false` fica só para o
+  // digesto que nao e o do ficheiro nomeado ou para os bytes que nao batem.
+  ok('positivo_a_pegada_declarada_inteira_bate_com_o_disco', 'true', caraDaPegadaNoDisco('inteira'));
+  ok('positivo_a_pegada_declarada_so_em_prefixo_e_nomeia_as_letras', 'so_prefixo_de_8', caraDaPegadaNoDisco('prefixo'));
+  ok('negativo_a_pegada_que_nao_e_o_fonte_nomeado_devolve_false', 'false', caraDaPegadaNoDisco('estranho'));
+  ok('negativo_os_bytes_que_nao_batem_devolve_false_mesmo_com_digesto_bom', 'false', caraDaPegadaNoDisco('bytes'));
   return casos;
 }
 

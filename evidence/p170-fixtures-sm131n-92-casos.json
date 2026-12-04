@@ -1,0 +1,626 @@
+{
+ "modo": "fixtures",
+ "casos": [
+  {
+   "nome": "positivo_diverge_apenas_o_selo",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_selo_e_classe_carimbo",
+   "esperado": "carimbo_de_corrida",
+   "obtido": "carimbo_de_corrida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_uma_grandeza_de_zero",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_caminho_do_par_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_selo_alheio_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_prosa_que_nomeia_a_ronda_e_espelho",
+   "esperado": "espelho_da_ronda",
+   "obtido": "espelho_da_ronda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_zero_grandezas_no_espelho",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_grandeza_declarada_diverge_uma",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "positivo_os_nove_portoes_verdes_neste_par",
+   "esperado": "9/9",
+   "obtido": "9/9",
+   "bate": true
+  },
+  {
+   "nome": "negativo_grandeza_sem_declaracao_chumba_o_cinco",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_declaracao_que_nao_divergiu_chumba_o_seis",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_ronda_sem_folha_numeric_divergente_nao_exige_causa",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_ramo_de_zero_folhas_e_impresso_com_a_lista",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_folha_numeric_divergente_sem_causa_chumba_o_sete",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_ramo_de_causa_por_declarar_nomeia_a_folha",
+   "esperado": "p3/contagens.no_indice",
+   "obtido": "p3/contagens.no_indice",
+   "bate": true
+  },
+  {
+   "nome": "negativo_folha_so_num_lado_chumba_o_dois",
+   "esperado": 1,
+   "obtido": 1,
+   "bate": true
+  },
+  {
+   "nome": "negativo_produtor_sem_carimbo_aborta",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "negativo_valor_nao_iso_nao_e_carimbo",
+   "esperado": "grandeza_medida",
+   "obtido": "grandeza_medida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_causa_bate_contagem_igual",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_com_outro_sufixo_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_contagem_menor_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_contagem_maior_nao_bate",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_leitura_de_carimbo_da_fonte",
+   "esperado": "em",
+   "obtido": "em",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duas_chaves_na_mesma_linha_fica_a_do_selo",
+   "esperado": "em",
+   "obtido": "em",
+   "bate": true
+  },
+  {
+   "nome": "negativo_linha_sem_chave_antes_do_selo_nao_inventa",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_fonte_sem_carimbo_da_conjunto_vazio",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_nome_de_registo_interpretado",
+   "esperado": "125|sm56d",
+   "obtido": "125|sm56d",
+   "bate": true
+  },
+  {
+   "nome": "negativo_txt_nao_e_registo",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "positivo_nome_de_familia_declarada_e_pareado",
+   "esperado": "pacote|sm56d",
+   "obtido": "pacote|sm56d",
+   "bate": true
+  },
+  {
+   "nome": "negativo_familia_nao_declarada_deixa_o_nome_fora_da_ronda",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "negativo_familia_declarada_com_sufixo_impossivel_nao_entra",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "negativo_nome_so_com_a_familia_nao_pareia_consigo",
+   "esperado": null,
+   "obtido": null,
+   "bate": true
+  },
+  {
+   "nome": "positivo_ordem_dos_ids_numericos_e_por_valor",
+   "esperado": "p9,p10,p125",
+   "obtido": "p9,p10,p125",
+   "bate": true
+  },
+  {
+   "nome": "positivo_ordem_das_familias_e_por_nome_depois_dos_numericos",
+   "esperado": "p9,p10,pacote",
+   "obtido": "p9,p10,pacote",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_regra_lexicografica_nao_e_a_dos_numericos",
+   "esperado": "diferem",
+   "obtido": "diferem",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_tempo_divergente_nao_e_grandeza_medida",
+   "esperado": "tempo_da_corrida",
+   "obtido": "tempo_da_corrida",
+   "bate": true
+  },
+  {
+   "nome": "positivo_zero_grandezas_no_tempo_da_corrida",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_tempo_da_corrida_nao_exige_declaracao_nem_causa",
+   "esperado": "9/9",
+   "obtido": "9/9",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_portao_oito_imprime_a_folha_e_os_dois_valores",
+   "esperado": "p8/ms=3->2",
+   "obtido": "p8/ms=3->2",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_que_nao_e_numero_chumba_o_oito",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_portao_oito_e_o_unico_vermelho_desse_par",
+   "esperado": "portao_8_todo_tempo_de_corrida_divergente_e_numero",
+   "obtido": "portao_8_todo_tempo_de_corrida_divergente_e_numero",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_que_o_produtor_nao_declara_vira_grandeza",
+   "esperado": "grandeza_medida",
+   "obtido": "grandeza_medida",
+   "bate": true
+  },
+  {
+   "nome": "negativo_duracao_nao_declarada_pelo_produtor_chumba_o_cinco",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_dois_pontos",
+   "esperado": "duracao_ms",
+   "obtido": "duracao_ms",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_atribuicao",
+   "esperado": "ms",
+   "obtido": "ms",
+   "bate": true
+  },
+  {
+   "nome": "positivo_duracao_da_fonte_lida_com_espaco_antes_do_operador",
+   "esperado": "ms",
+   "obtido": "ms",
+   "bate": true
+  },
+  {
+   "nome": "negativo_relogio_sem_subtracao_nao_e_duracao",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_chamada_de_relogio_sem_chave_antes_nao_inventa",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_carimbo_iso_nao_e_lido_como_duracao",
+   "esperado": 0,
+   "obtido": 0,
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_carrega_a_causa_medida",
+   "esperado": "p241/emissor_bytes|1454|1|false",
+   "obtido": "p241/emissor_bytes|1454|1|false",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_carrega_a_pegada_do_emissor",
+   "esperado": "39604|ec225e",
+   "obtido": "39604|ec225e",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_so_persiste_os_portoes_vermelhos",
+   "esperado": "portao_7",
+   "obtido": "portao_7",
+   "bate": true
+  },
+  {
+   "nome": "negativo_causa_por_declarar_e_null_e_a_chave_nao_desaparece",
+   "esperado": "null|2",
+   "obtido": "null|2",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_divergencia_com_pegada_igual_e_atribuida_a_regua_nao_ao_mundo",
+   "esperado": "p11=emissor_igual:g1:p0",
+   "obtido": "p11=emissor_igual:g1:p0",
+   "bate": true
+  },
+  {
+   "nome": "negativo_pegada_faltante_de_um_lado_chumba_o_nove",
+   "esperado": false,
+   "obtido": false,
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_sem_pegada_nomeia_o_par",
+   "esperado": "p12",
+   "obtido": "p12",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_emissor_divergente_e_nomeado_na_lista",
+   "esperado": "p13=emissor_diverge:g1:p2(emissor.bytes+emissor.md5)",
+   "obtido": "p13=emissor_diverge:g1:p2(emissor.bytes+emissor.md5)",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_divergente_nao_pede_declaracao",
+   "esperado": "true|2",
+   "obtido": "true|2",
+   "bate": true
+  },
+  {
+   "nome": "negativo_uma_medida_dentro_do_objecto_da_pegada_nao_fica_isenta",
+   "esperado": "grandeza_medida",
+   "obtido": "grandeza_medida",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_medida_do_objecto_da_pegada_chumba_o_cinco_e_nomeia_a_folha",
+   "esperado": "p14/emissor.registas",
+   "obtido": "p14/emissor.registas",
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_portao_nove_ve_a_mesma_folha_como_grandeza",
+   "esperado": "p14=emissor_igual:g1:p0",
+   "obtido": "p14=emissor_igual:g1:p0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_as_folhas_do_mapa_de_pegadas_nao_sao_grandezas",
+   "esperado": "4|1",
+   "obtido": "4|1",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_mapa_de_pegadas_e_nomeado_na_lista_do_nove",
+   "esperado": "p15=emissor_diverge:g1:p4(emissor_bytes+emissor_md5+fichas.preflight.bytes+fichas.preflight.md5)",
+   "obtido": "p15=emissor_diverge:g1:p4(emissor_bytes+emissor_md5+fichas.preflight.bytes+fichas.preflight.md5)",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_folha_do_mundo_dentro_do_mesmo_mapa_chumba_o_cinco",
+   "esperado": "p15/fichas.contagens.lidos",
+   "obtido": "p15/fichas.contagens.lidos",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_folha_do_mundo_dentro_do_mesmo_mapa_pede_causa_no_sete",
+   "esperado": "p15/fichas.contagens.lidos",
+   "obtido": "p15/fichas.contagens.lidos",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_classe_de_zero_folhas_e_impressa_com_a_contagem",
+   "esperado": "0|0",
+   "obtido": "0|0",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_atribuicao_do_par_vive_no_registo_vermelho",
+   "esperado": "peca scripts/p211-x.mjs no_disco=19711:f229006a|peca scripts/p211-x.mjs no_disco=23838:fce2c8d5|true|emissor=19711:f229006a@scripts/p211-x.mjs:bate_com_o_disco=false|emissor=23838:fce2c8d5@scripts/p211-x.mjs:bate_com_o_disco=true",
+   "obtido": "peca scripts/p211-x.mjs no_disco=19711:f229006a|peca scripts/p211-x.mjs no_disco=23838:fce2c8d5|true|emissor=19711:f229006a@scripts/p211-x.mjs:bate_com_o_disco=false|emissor=23838:fce2c8d5@scripts/p211-x.mjs:bate_com_o_disco=true",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_corpo_vermelho_nomeia_os_portoes_verdes",
+   "esperado": "portao_9_toda_divergencia_de_grandeza_ou_de_pegada_pede_a_pegada_do_emissor_dos_dois_lados",
+   "obtido": "portao_9_toda_divergencia_de_grandeza_ou_de_pegada_pede_a_pegada_do_emissor_dos_dois_lados",
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_portao_verde_nao_se_mistura_com_os_vermelhos",
+   "esperado": "portao_2",
+   "obtido": "portao_2",
+   "bate": true
+  },
+  {
+   "nome": "negativo_o_par_sem_emissor_lido_declara_o_que_nao_ha",
+   "esperado": "sem_emissor|n_dado|emissor=100:aa@sem_caminho:bate_com_o_disco=n_dado",
+   "obtido": "sem_emissor|n_dado|emissor=100:aa@sem_caminho:bate_com_o_disco=n_dado",
+   "bate": true
+  },
+  {
+   "nome": "positivo_as_duas_grafias_de_identidade_sao_lidas",
+   "esperado": "programa+peca",
+   "obtido": "programa+peca",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_terceira_via_e_o_id_lido_do_nome_do_registo",
+   "esperado": "nome_do_registo+scripts/p196-x.mjs",
+   "obtido": "nome_do_registo+scripts/p196-x.mjs",
+   "bate": true
+  },
+  {
+   "nome": "negativo_um_objecto_de_produtor_nao_e_tomado_como_emissor",
+   "esperado": "scripts/p196-x.mjs",
+   "obtido": "scripts/p196-x.mjs",
+   "bate": true
+  },
+  {
+   "nome": "negativo_registo_sem_grafia_de_produtor_aborta_com_as_chaves",
+   "esperado": "aborda",
+   "obtido": "aborda",
+   "bate": true
+  },
+  {
+   "nome": "negativo_identidade_que_nao_e_texto_nao_e_lida_como_caminho",
+   "esperado": "aborda",
+   "obtido": "aborda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_derivacao_do_nome_resolve_neste_repo",
+   "esperado": true,
+   "obtido": true,
+   "bate": true
+  },
+  {
+   "nome": "negativo_id_sem_peza_aborta_com_a_lista",
+   "esperado": "aborda",
+   "obtido": "aborda",
+   "bate": true
+  },
+  {
+   "nome": "negativo_familia_sem_id_numerico_aborta_em_vez_de_adivinhar",
+   "esperado": "aborda",
+   "obtido": "aborda",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_em_par_de_chaves_e_lida",
+   "esperado": "emissor:100:aa/par",
+   "obtido": "emissor:100:aa/par",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_em_objecto_e_lida",
+   "esperado": "emissor:100:aa/objecto",
+   "obtido": "emissor:100:aa/objecto",
+   "bate": true
+  },
+  {
+   "nome": "negativo_par_incompleto_de_pegada_nao_inventa",
+   "esperado": "",
+   "obtido": "",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_em_par_dentro_dum_objecto_e_lida",
+   "esperado": "instrumento.emissor:100:aa/par",
+   "obtido": "instrumento.emissor:100:aa/par",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_par_dentro_dum_objecto_nomeia_as_quatro_folhas_chatadas",
+   "esperado": "instrumento.emissor_arquivo|instrumento.emissor_bytes|instrumento.emissor_caminho|instrumento.emissor_md5",
+   "obtido": "instrumento.emissor_arquivo|instrumento.emissor_bytes|instrumento.emissor_caminho|instrumento.emissor_md5",
+   "bate": true
+  },
+  {
+   "nome": "positivo_o_objecto_de_bytes_md5_dentro_dum_objecto_e_lida",
+   "esperado": "emissor.produto:100:aa/objecto",
+   "obtido": "emissor.produto:100:aa/objecto",
+   "bate": true
+  },
+  {
+   "nome": "negativo_par_incompleto_dentro_dum_objecto_nao_inventa",
+   "esperado": "",
+   "obtido": "",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_objecto_nomeia_o_ficheiro_que_declara",
+   "esperado": "scripts/portao-indice.mjs",
+   "obtido": "scripts/portao-indice.mjs",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_de_par_sem_caminho_recaiu_no_emissor",
+   "esperado": "C:/repo/scripts/p211-x.mjs",
+   "obtido": "C:/repo/scripts/p211-x.mjs",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_pegada_sem_caminho_e_sem_emissor_nao_inventa",
+   "esperado": "null+null",
+   "obtido": "null+null",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_declarada_inteira_bate_com_o_disco",
+   "esperado": "true",
+   "obtido": "true",
+   "bate": true
+  },
+  {
+   "nome": "positivo_a_pegada_declarada_so_em_prefixo_e_nomeia_as_letras",
+   "esperado": "so_prefixo_de_8",
+   "obtido": "so_prefixo_de_8",
+   "bate": true
+  },
+  {
+   "nome": "negativo_a_pegada_que_nao_e_o_fonte_nomeado_devolve_false",
+   "esperado": "false",
+   "obtido": "false",
+   "bate": true
+  },
+  {
+   "nome": "negativo_os_bytes_que_nao_batem_devolve_false_mesmo_com_digesto_bom",
+   "esperado": "false",
+   "obtido": "false",
+   "bate": true
+  }
+ ],
+ "portoes": [
+  {
+   "portao": "fixture_todos_os_casos_batiram",
+   "verde": true,
+   "valor": {
+    "corridos": 92,
+    "batidas": 92,
+    "maus": []
+   }
+  },
+  {
+   "portao": "fixture_ha_positivos_e_negativos",
+   "verde": true,
+   "valor": {
+    "positivos": 48,
+    "negativos": 44
+   }
+  },
+  {
+   "portao": "fixture_as_quatro_faces_da_causa_estao_las",
+   "verde": true,
+   "valor": 4
+  },
+  {
+   "portao": "fixture_os_cinco_casos_das_faces_dos_portoes_estao_las",
+   "verde": true,
+   "valor": 5
+  },
+  {
+   "portao": "fixture_o_tempo_da_corrida_tem_positivo_e_negativo",
+   "verde": true,
+   "valor": 13
+  },
+  {
+   "portao": "fixture_a_ausencia_de_causa_tem_as_duas_faces",
+   "verde": true,
+   "valor": 4
+  },
+  {
+   "portao": "fixture_o_corpo_vermelho_persiste_o_achado",
+   "verde": true,
+   "valor": {
+    "casos": 8,
+    "faltam": []
+   }
+  },
+  {
+   "portao": "fixture_a_leitura_da_fonte_e_o_nome_do_registo_disparam",
+   "verde": true,
+   "valor": 10
+  },
+  {
+   "portao": "fixture_a_ordem_dos_pares_tem_positivo_e_negativo",
+   "verde": true,
+   "valor": 3
+  },
+  {
+   "portao": "fixture_a_atribuicao_por_emissor_tem_as_faces_e_o_leitor_las",
+   "verde": true,
+   "valor": {
+    "casos": 24,
+    "faltam": []
+   }
+  }
+ ],
+ "veredicto": "P170_FIXTURES_OK 10/0 · 92 casos",
+ "emissor_bytes": 78981,
+ "emissor_md5": "3e7066c37ab0a78666d4cda8f7be1290",
+ "em": "2026-12-04T03:53:35.359Z"
+}

@@ -43,7 +43,10 @@ const PRODUTOR = REPO + '/scripts/p133-inventario-das-pendencias-abertas.mjs';
 const REGUA_DUO = REPO + '/scripts/p168-prova-de-edicao-sem-corte.mjs';
 const EU = readFileSync(fileURLToPath(import.meta.url), 'utf8');
 const EMISSOR = { bytes: Buffer.byteLength(EU, 'utf8'), md5: createHash('md5').update(EU).digest('hex') };
-const md5_8 = (s) => createHash('md5').update(s).digest('hex').slice(0, 8);
+// A identidade do produtor e conferida pelo digesto inteiro e nao por um prefixo dele: p133 declarava oito
+// letras num campo chamado emissor_md5, e por isso o p170, que compara o digesto todo, chamava falsa a uma
+// declaracao honesta. A casa declara os 32: dezanove das vinte e quatro formas classificaveis do censo p306.
+const md5 = (s) => createHash('md5').update(s).digest('hex');
 const FACES = ['so_familia_de_ok', 'familia_de_ok_e_acao_nomeada', 'so_acao_nomeada', 'nenhuma_das_duas'];
 
 function blocoDeArray(fonte, nomeConst) {
@@ -72,7 +75,7 @@ function leVocabulario(caminhoProdutor) {
     acao: nomesDoBloco(fonte, 'ACAO_NOMEADA', 2),
     nenhum: etiquetaDeNenhum(fonte),
     bytes: Buffer.byteLength(fonte, 'utf8'),
-    md5_8: md5_8(fonte),
+    md5: md5(fonte),
   };
 }
 
@@ -80,8 +83,12 @@ const temFamiliaDeOk = (i, nenhum) => i.ok.some((o) => o.exigido !== nenhum);
 
 function classifica(registro, vocab) {
   if (registro.peca !== 'p133-inventario-das-pendencias-abertas.mjs') throw new Error('ABORTA: o registro nao se declara do p133, declara peca=' + registro.peca);
-  if (registro.emissor_bytes !== vocab.bytes || registro.emissor_md5 !== vocab.md5_8) {
-    throw new Error('ABORTA: identidade do produtor nao conferida: o registro declara emissor_bytes=' + registro.emissor_bytes + ' emissor_md5=' + registro.emissor_md5 + ' e a fonte de que li o vocabulario da ' + vocab.bytes + ' / ' + vocab.md5_8 + '; as etiquetas contadas viriam de outro codigo');
+  const declarada = String(registro.emissor_md5 || '');
+  if (registro.emissor_bytes !== vocab.bytes || declarada !== vocab.md5) {
+    const por = declarada !== '' && vocab.md5.startsWith(declarada)
+      ? 'o registro declara so ' + declarada.length + ' das ' + vocab.md5.length + ' letras do digesto, pelo que a identidade fica por provar'
+      : 'o digesto declarado nao e o da fonte de que li o vocabulario';
+    throw new Error('ABORTA: identidade do produtor nao conferida (' + por + '): o registro declara emissor_bytes=' + registro.emissor_bytes + ' emissor_md5=' + declarada + ' e a fonte de que li o vocabulario da ' + vocab.bytes + ' / ' + vocab.md5 + '; as etiquetas contadas viriam de outro codigo');
   }
   const abertas = registro.abertas;
   const foraDoVocab = [];
@@ -135,7 +142,7 @@ function corpo(r, vocab, caminhoRegistro, registro) {
   const L = [];
   L.push('alvo=' + caminhoRegistro);
   L.push('emissor_bytes=' + EMISSOR.bytes + ' emissor_md5=' + EMISSOR.md5);
-  L.push('produtor_bytes=' + vocab.bytes + ' produtor_md5_8=' + vocab.md5_8 + ' registro_md5_8=' + registro.emissor_md5);
+  L.push('produtor_bytes=' + vocab.bytes + ' produtor_md5=' + vocab.md5 + ' registro_md5=' + registro.emissor_md5 + ' letras_da_pegada_declarada=' + String(registro.emissor_md5).length);
   L.push('registro_rotulo=' + registro.rotulo + ' registro_em=' + registro.em);
   L.push('vocabulario_lido_do_produtor ok=' + vocab.ok.length + ' acao=' + vocab.acao.length + ' etiqueta_de_nenhum_lida=true');
   L.push('linhas_pen=' + registro.linhas_pen + ' classes=' + JSON.stringify(registro.contagem_por_classe));
@@ -153,7 +160,7 @@ function corpo(r, vocab, caminhoRegistro, registro) {
   L.push('faces_do_produtor_lidas=' + (r.produtorFace ? 'sim' : 'nao'));
   for (const p of ps) L.push('portao_' + p.nome + '=' + (p.ok ? 'OK' : 'VERMELHO') + ' obtido=' + JSON.stringify(p.obtido) + ' esperado=' + JSON.stringify(p.esperado));
   L.push('portoes=' + ps.length + ' vermelhos=' + vermelhos.length + ' lista_de_vermelhos=' + JSON.stringify(vermelhos));
-  L.push('o_que_prova=' + JSON.stringify('agrupamento das abertas por face e por familia de OK, com o vocabulario lido do ficheiro do produtor e a identidade desse produtor conferida por bytes e md5 contra o registro'));
+  L.push('o_que_prova=' + JSON.stringify('agrupamento das abertas por face e por familia de OK, com o vocabulario lido do ficheiro do produtor e a identidade desse produtor conferida por bytes e pelo digesto md5 inteiro do fonte contra o registro'));
   L.push('o_que_NAO_prova=' + JSON.stringify('que as familias de OK sejam a unica via de fecho, que a classe ABERTA esteja certa (vem do p133 e esta peca so le o que ele registou), nem quanto cada linha custa em horas ou em risco'));
   L.push('P171_AGRUPAMENTO_MEDIDO abertas=' + r.abertas.length + ' faces=' + FACES.map((f) => f + ':' + r.porFace[f].length).join(','));
   return { texto: L.join('\n') + '\n', vermelhos };
@@ -164,8 +171,8 @@ function guardaDeSobrescrita(caminho) {
 }
 
 if (process.argv.includes('--fixtures')) {
-  const vocab = { ok: ['OK de publicacao', 'OK de aplicacao de DDL', 'OK de mint ou rotacao de senha', 'decisao humana (produto ou aparelho)'], acao: ['candidata', 'escrita', 'nova_versao'], nenhum: 'nenhum_familia_de_ok_lida', bytes: 100, md5_8: 'abc12345' };
-  const mkReg = (abertas, particao) => ({ peca: 'p133-inventario-das-pendencias-abertas.mjs', rotulo: 'f', em: 't', emissor_bytes: 100, emissor_md5: 'abc12345', linhas_pen: 48, contagem_por_classe: { ABERTA: abertas.length }, abertas, vocabulario_de_acao_nomeada: particao ? { particao_das_quatro_faces: particao } : undefined });
+  const vocab = { ok: ['OK de publicacao', 'OK de aplicacao de DDL', 'OK de mint ou rotacao de senha', 'decisao humana (produto ou aparelho)'], acao: ['candidata', 'escrita', 'nova_versao'], nenhum: 'nenhum_familia_de_ok_lida', bytes: 100, md5: 'abc12345'.repeat(4) };
+  const mkReg = (abertas, particao) => ({ peca: 'p133-inventario-das-pendencias-abertas.mjs', rotulo: 'f', em: 't', emissor_bytes: 100, emissor_md5: 'abc12345'.repeat(4), linhas_pen: 48, contagem_por_classe: { ABERTA: abertas.length }, abertas, vocabulario_de_acao_nomeada: particao ? { particao_das_quatro_faces: particao } : undefined });
   const mkItem = (id, ok, acao) => ({ id, pri: 'M', ok: ok.map((e) => ({ exigido: e, gatilho: 'x' })), acao: acao.map((nome) => ({ nome, ocorrencias: 1, gatilho: 'y' })), registo: null });
   const base = [mkItem('PEN-01', ['nenhum_familia_de_ok_lida'], ['escrita']), mkItem('PEN-02', ['OK de publicacao'], []), mkItem('PEN-03', ['OK de publicacao', 'OK de aplicacao de DDL'], ['candidata']), mkItem('PEN-04', ['nenhum_familia_de_ok_lida'], [])];
   const particaoBase = { so_familia_de_ok: ['PEN-02'], familia_de_ok_e_acao_nomeada: ['PEN-03'], so_acao_nomeada: ['PEN-01'], nenhuma_das_duas: ['PEN-04'] };
@@ -178,7 +185,11 @@ if (process.argv.includes('--fixtures')) {
   };
   roda('positivo_as_quatro_faces_e_as_duas_rotas', () => soEstes(classifica(mkReg(base, particaoBase), vocab), []), false);
   roda('aborta_se_o_registro_nao_for_do_p133', () => { const x = mkReg(base, particaoBase); x.peca = 'outra.cjs'; classifica(x, vocab); }, true, 'nao se declara do p133');
-  roda('aborta_se_a_identidade_do_produtor_divergir', () => { const x = mkReg(base, particaoBase); x.emissor_md5 = 'ffff0000'; classifica(x, vocab); }, true, 'identidade do produtor nao conferida');
+  roda('aborta_se_a_identidade_do_produtor_divergir', () => { const x = mkReg(base, particaoBase); x.emissor_md5 = 'ffff0000'.repeat(4); classifica(x, vocab); }, true, 'identidade do produtor nao conferida');
+  // O caso que o p133 produzia ate ao §SM.131: oito letras certas num campo chamado emissor_md5. Aceita-lo como
+  // identidade provada seria o verde que nao media nada; rejeita-lo sem nomear a causa acusaria o registro de
+  // mentir quando e a declaracao que so promete um prefixo. A mensagem tem de dizer as duas coisas.
+  roda('aborta_e_nomeia_o_prefixo_quando_a_pegada_declarada_e_truncada', () => { const x = mkReg(base, particaoBase); x.emissor_md5 = 'abc12345'; classifica(x, vocab); }, true, 'declara so 8 das 32 letras');
   // Um portao vermelho nao aborta a peca: nestes casos o que se espera e que a lista de portoes vermelhos seja
   // exactamente a nomeada no fixture, e nenhures mais. Contar estes casos na prosa era uma cifra que envelhecia ao
   // primeiro fixture novo, por isso o que os nomeia e o comportamento, nao o numero.

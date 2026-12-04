@@ -75,14 +75,25 @@ const PALAVRAS_DE_FECHO = 'FECHAD[OA]S?|APLICAD[OA]S?|PUBLICAD[OA]S?|CANCELAD[OA
 // dois caracteres (`: `) e um so com palavra de fecho a seguir. Dois era o minimo que servia o corpus; seis e a
 // margem que ainda deixa o fixture de doze caracteres Fora da familia, o unico modo de esta janela poder falhar.
 const JANELA_ADENDO = 6;
+// A banda de dias governa quais datas a regua reconhece. Era `1[0-9]|2[0-9]` (dias 10 a 29), medida no corpus de
+// 22/11, quando nenhuma data fora dessa banda existia. Medida de novo por scripts/p305-sonda-dias-da-banda-de-data.cjs
+// (saida em evidence/p305-dias-da-banda-de-data-sm131f.json): 1097 ocorrencias da forma DD/1M no corpus, 28 dias
+// distintos, 113 ocorrencias em 8 dias fora da banda velha — entre elas 42 em `02/12` e 8 em `03/12`, que sao as
+// datas das aplicacoes deste ciclo, e por isso as celulas aplicadas continuavam a ser lidas como ABERTA. O dia `00`
+// aparece 1 vez e nao e dia nenhum: vem de `6400/12800` (escada de bytes) e de `07:00:00/07:00:00/11:30:00` (hora),
+// lidos do contexto impresso pela sonda. A banda nova admite 01 a 31 e recusa 00, com fixture nos dois sentidos.
+const DIAS_DA_BANDA = '(?:0[1-9]|[12][0-9]|3[01])';
+const FIXTURES_BANDA_ADMITE = ['01/11', '02/12', '03/12', '04/12', '09/12', '10/11', '29/12', '30/11', '31/12'];
+const FIXTURES_BANDA_RECUSA = ['00/12', '32/11', '1/12', '/11'];
+const RE_BANDA = new RegExp('^' + DIAS_DA_BANDA + '\\/1[12]$');
 const IDIOMAS = [
-  { fam: 'FECHO', nome: 'fecho datado', re: new RegExp('\\b(?:' + PALAVRAS_DE_FECHO + ')\\b[^.]{0,' + JANELA_FECHO + '}(?:1[0-9]|2[0-9])\\/1[12]') },
-  { fam: 'FECHO', nome: 'fecho em adendo com a data antes da palavra', re: new RegExp('[Aa]dendo\\b[^|\\n]{0,24}?\\((?:1[0-9]|2[0-9])\\/1[12]\\)[^A-Za-z0-9\\u00C0-\\u00FF]{0,' + JANELA_ADENDO + '}(?:' + PALAVRAS_DE_FECHO + ')\\b') },
+  { fam: 'FECHO', nome: 'fecho datado', re: new RegExp('\\b(?:' + PALAVRAS_DE_FECHO + ')\\b[^.]{0,' + JANELA_FECHO + '}' + DIAS_DA_BANDA + '\\/1[12]') },
+  { fam: 'FECHO', nome: 'fecho em adendo com a data antes da palavra', re: new RegExp('[Aa]dendo\\b[^|\\n]{0,24}?\\(' + DIAS_DA_BANDA + '\\/1[12]\\)[^A-Za-z0-9\\u00C0-\\u00FF]{0,' + JANELA_ADENDO + '}(?:' + PALAVRAS_DE_FECHO + ')\\b') },
   { fam: 'ABERTO', nome: 'continua + estado', re: /\bcontinua (?:abert|pendente|por|sem prova|em aberto|nao|sem)/ },
   { fam: 'ABERTO', nome: 'esta linha nao se fecha', re: /n[ãa]o se fecha/ },
   { fam: 'ABERTO', nome: 'por provar', re: /por provar/ },
   { fam: 'ABERTO', nome: 'palavra de estado no inicio da celula', re: /^(?:\*\*)?(?:Abert[oa]|Criada?)[\s—-]/ },
-  { fam: 'ABERTO', nome: 'palavra de estado seguida de data', re: /\b(?:Abert[oa]|Criada)\s+(?:1[0-9]|2[0-9])\/1[12]/ },
+  { fam: 'ABERTO', nome: 'palavra de estado seguida de data', re: new RegExp('\\b(?:Abert[oa]|Criada)\\s+' + DIAS_DA_BANDA + '\\/1[12]') },
   { fam: 'ABERTO', nome: 'abreviatura da legenda', re: new RegExp('\\b(?:' + OUTROS_CODIGOS.join('|') + ')\\b(?:\\*\\*)?\\s*(?:por|—|=|-)') },
   { fam: 'FECHO', nome: 'abreviatura IF da legenda', re: /\bIF\b(?:\*\*)?\s*(?:por|—|=|-)/ },
 ];
@@ -350,7 +361,7 @@ const idiomasSemUso = Object.keys(usoPorIdioma).filter((k) => usoPorIdioma[k] ==
 // primeiro ponto). Publica-se e governa a JANELA_FECHO: e a unica forma de a janela deixar de servir sem que eu
 // de conta do aviso.
 const PALAVRA_DE_FECHO = new RegExp('\\b(?:' + PALAVRAS_DE_FECHO + ')\\b', 'g');
-const DATA_DE_FECHO = /(?:1[0-9]|2[0-9])\/1[12]/;
+const DATA_DE_FECHO = new RegExp(DIAS_DA_BANDA + '\\/1[12]');
 const intervalosDeFecho = (textos) => {
   const histograma = {};
   let ocorrencias = 0;
@@ -376,7 +387,7 @@ const intervalosFixtures = intervalosDeFecho(FIXTURES.map((f) => f.celula));
 // adendo ate a palavra de fecho. O regex da familia poe-lhe o limite; esta contagem nao poe, para que se veja o
 // que ficaria Fora sem que eu de por isso. A classe do grupo capturado nao tem letras nem digitos, por isso o
 // backtracking nao pode inventar uma palavra que nao comece no fim da corrida.
-const RE_ADENDO_SEM_LIMITE = new RegExp('[Aa]dendo\\b[^|\\n]{0,24}?\\((?:1[0-9]|2[0-9])\\/1[12]\\)([^A-Za-z0-9\\u00C0-\\u00FF]*)(?:' + PALAVRAS_DE_FECHO + ')\\b', 'g');
+const RE_ADENDO_SEM_LIMITE = new RegExp('[Aa]dendo\\b[^|\\n]{0,24}?\\(' + DIAS_DA_BANDA + '\\/1[12]\\)([^A-Za-z0-9\\u00C0-\\u00FF]*)(?:' + PALAVRAS_DE_FECHO + ')\\b', 'g');
 const intervalosDeAdendo = (textos) => {
   const histograma = {};
   let ocorrencias = 0;
@@ -569,6 +580,9 @@ gate('a_janela_do_fecho_cobre_o_maior_intervalo_medido_no_corpus',
   [intervalosCorpus.maior_intervalo <= JANELA_FECHO, intervalosFixtures.maior_intervalo > JANELA_FECHO], [true, true]);
 gate('a_janela_do_adendo_cobre_o_maior_intervalo_medido_no_corpus',
   [adendoCorpus.maior_intervalo <= JANELA_ADENDO, adendoFixtures.maior_intervalo > JANELA_ADENDO], [true, true]);
+gate('a_banda_de_dias_admite_os_dias_reais_e_recusa_o_que_nao_e_dia',
+  [FIXTURES_BANDA_ADMITE.filter((d) => !RE_BANDA.test(d)), FIXTURES_BANDA_RECUSA.filter((d) => RE_BANDA.test(d)), RE_BANDA.test('04/12'), RE_BANDA.test('00/12')],
+  [[], [], true, false]);
 gate('as_duas_legendas_da_seccao_12_foram_lidas_e_deram_codigos', [LEGENDA_STATUS_LINHA ? 1 : 0, LEGENDA_PRIORIDADE_LINHA ? 1 : 0, CODIGOS_STATUS.length > 0 ? 1 : 0, CODIGOS_PRIORIDADE.length > 0 ? 1 : 0], [1, 1, 1, 1]);
 gate('todo_codigo_usado_no_inicio_de_celula_consta_na_legenda_de_status', Object.keys(codigosNoInicio).filter((c) => !CODIGOS_STATUS.includes(c)).sort(), []);
 gate('toda_prioridade_lida_bate_com_a_legenda_de_prioridade', Object.keys(prioridadesForaDaLegenda).sort(), []);
@@ -614,8 +628,11 @@ const saida = {
   em: new Date().toISOString(),
   pergunta: 'quais pendencias estao mesmo abertas, por que classe medida, e que OK cada uma exige?',
   metodo: `todas as linhas PEN lidas com a predica do produtor (pipes escapados nao separam celulas, sete partes por split); classe = os dois veredictos da celula (ultimo sinal por posicao e sinal com a data mais recente) quando concordam, DIVERGENTE quando divergem, SEM_DECLARACAO quando a celula nao tem nenhum idiom; os idioms sao as formas medidas no corpus (p133-sonda-idiomas.cjs, p133-sonda-prefixos.cjs, p135-sonda-adendos-de-fecho.cjs, que leem esta mesma fonte em vez de re-dactilografar as predicas), com as abreviaturas lidas da propria linha da legenda de status e nao dactilografadas; a palavra solta «abert» esta fora das familias porque tres das suas ocorrencias descrevem superficie e nao estado; a janela entre a palavra de fecho e a data e a const JANELA_FECHO, contada no corpus (${intervalosCorpus.ocorrencias} ocorrencias, histograma publicado em janela_de_fecho) e vigiada pelo portao do mesmo nome; ha uma segunda janela, JANELA_ADENDO, para a forma em que a data vem ANTES da palavra («Adendo §SM.28 (21/11): FECHADA», ${adendoCorpus.ocorrencias} ocorrencia no corpus, corrida de pontuacao medida em ${JSON.stringify(adendoCorpus.histograma)} pela sonda p135), tambem ela vigiada por portao proprio com fixture nos dois sentidos; registro de aplicacao lido com o filtro do portao do pacote (modo=aplicacao e escrito_no_banco=true); seccao 13 e o censo PEN contados pelos produtores versionados por execFile, nao por reimplementacao; ha um segundo vocabulario, ACAO_NOMEADA, com ${ACAO_NOMEADA.length} familias que leem na prosa da celula um passo que nao pertence a nenhuma das quatro familias de OK — cada familia com fixture proprio e um controlo negativo comum, e a classe sem familia de OK partida nas duas faces publicadas (acao nomeada / passo nenhum). A etiqueta de fallback diz agora apenas o que a regua media: nenhum OK foi lido, e nao que a linha se fecha por leitura.`,
+  // O digesto vai inteiro, como na restante casa: um campo chamado emissor_md5 com so oito letras faz o leitor
+  // que compara o digesto todo (p170, porta das pegadas) chamar falsa a uma declaracao valida, e isso e um
+  // predicado sem positivo possivel, nao um achado sobre o registo.
   emissor_bytes: Buffer.byteLength(emissor),
-  emissor_md5: createHash('md5').update(emissor).digest('hex').slice(0, 8),
+  emissor_md5: createHash('md5').update(emissor).digest('hex'),
   fontes: { ledger: LEDGER, painel: PAINEL, registro_diretorio: 'evidence', censo_rm: 'scripts/censo-pendencias.mjs' },
   legendas_lidas: {
     status: { linha: LEGENDA_STATUS_LINHA, byte: Buffer.byteLength(LEGENDA_STATUS_LINHA), codigos: CODIGOS_STATUS, codigo_de_fecho: CODIGO_DE_FECHO },
