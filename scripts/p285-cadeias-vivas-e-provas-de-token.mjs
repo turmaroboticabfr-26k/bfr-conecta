@@ -140,6 +140,25 @@ const mascara = (e) => { const s = String(e); const arroba = s.indexOf('@'); ret
 const mascarado = mascara(ENDERECO_PLANTADO);
 FIX('a_mascara_de_endereco_nao_devolve_o_texto_claro', [JSON.stringify(mascarado).includes('maria.silva'), mascarado.dominio, Object.keys(mascarado).sort()], [false, 'dominio.teste', ['comprimento', 'dominio', 'md5_12']]);
 FIX('a_mascara_de_endereco_e_estavel_e_curta', [mascarado.md5_12.length, mascara(ENDERECO_PLANTADO).md5_12 === mascarado.md5_12], [12, true]);
+// Regua do grau anonimo no historico. A forma antiga EXIGIA que o grau existisse sem politica que o nomeasse,
+// que era a anomalia que a PEN-54 encontrou; no dia em que o REVOKE a acabou, a linha passou a rebater vermelho
+// contra um mundo corrigido. O invariante e o inverso e tem positivo nos tres ramos: sem grau, com grau e
+// politica, e so dispara no ramo em que o grau existe sem politica, que e o caso que abriu a pendencia.
+const grauDeAnonSemPolitica = (graus, politicas) => graus.length > 0 && politicas === 0;
+FIX('o_invariante_do_grau_de_anon_dispara_so_no_ramo_ilegitimo', [
+  grauDeAnonSemPolitica(['INSERT', 'SELECT'], 0),
+  grauDeAnonSemPolitica([], 0),
+  grauDeAnonSemPolitica(['SELECT'], 2),
+  grauDeAnonSemPolitica([], 1),
+], [true, false, false, false]);
+// O campo portoes_que_julgam_o_texto e uma lista dactilografada no fonte, pelo que so vale se houver uma linha a
+// bate-la contra os nomes que a corrida executou. A comparacao e a que essa linha usa e tem de ter positivo.
+const declaracaoBateComExecucao = (declarados, corridos) => JSON.stringify(declarados.slice().sort()) === JSON.stringify(corridos.slice().sort());
+FIX('a_comparacao_de_declaracao_com_execucao_tem_positivo', [
+  declaracaoBateComExecucao(['a', 'b'], ['a', 'b', 'c']),
+  declaracaoBateComExecucao(['b', 'a'], ['a', 'b']),
+  declaracaoBateComExecucao(['a'], ['a', 'a']),
+], [false, true, false]);
 
 if (SELF) {
   const vermelhos = fx.filter((f) => !f.verde).map((f) => f.nome);
@@ -332,11 +351,11 @@ gate('o_histograma_das_quatro_classes_de_cadeia_soma_as_entradas_da_ficha', [Obj
 gate('nenhuma_cadeia_viva_para_a_coluna_autenticada', histogramaDeCadeia.CADEIA_VIVA, 0, { fichas_fora_do_repo: porCadeia.length, contas_vivas: vivos.length, dominios_vivos: dominiosVivos });
 gate('cada_conta_viva_sem_credencial_e_lista_por_hash', [semCredencial.length, vivos.filter((v) => hashesDaFicha.has(String(v.hash_email).toLowerCase())).length], [vivos.length, 0], semCredencial);
 gate('o_anon_nao_tem_grau_na_mesa_das_concessoes', grausDeAnon.bfr_municipal_access_grants || [], [], { lido_por_aclexplode: graus.map((g) => g.mesa + ':' + g.papel) });
-gate('o_grau_de_anon_no_historico_existe_sem_politica_que_o_nomeie', [
-  (grausDeAnon.bfr_municipal_grant_history || []).length > 0,
-  politicas.filter((p) => p.mesa === 'bfr_municipal_grant_history' && String(p.papeis).includes('anon')).length,
+const politicasDeAnonNoHistorico = politicas.filter((p) => p.mesa === 'bfr_municipal_grant_history' && String(p.papeis).includes('anon')).length;
+gate('o_grau_de_anon_no_historico_nunca_e_sem_politica_que_o_nomeie', [
+  grauDeAnonSemPolitica(grausDeAnon.bfr_municipal_grant_history || [], politicasDeAnonNoHistorico),
   controloMesaAusente.classe,
-], [true, 0, 'CONTROLO_OK'], { graus_de_anon_no_historico: grausDeAnon.bfr_municipal_grant_history || [], politicas_por_mesa: politicas.map((p) => p.mesa + '/' + p.nome + '/' + p.cmd + '/' + p.papeis) });
+], [false, 'CONTROLO_OK'], { graus_de_anon_no_historico: grausDeAnon.bfr_municipal_grant_history || [], politicas_de_anon_no_historico: politicasDeAnonNoHistorico, mundo_lido: (grausDeAnon.bfr_municipal_grant_history || []).length === 0 ? 'sem_grau_depois_do_revoke' : 'grau_presente', nota: 'a forma antiga desta linha pedia o grau EXISTENTE e deu VERMELHO em sm132d porque o mundo tinha sido corrigido, nao porque houvesse acesso aberto' });
 gate('todo_token_forjado_e_recusado_e_recusa_diz_jwt_ou_chave', [recusados, celulas.filter((c) => c.espera === 'recusado' && !['jwt', 'chave', 'gateway'].includes(c.mecanismo)).map((c) => c.variante + '@' + c.mesa + '=' + c.mecanismo)], [[], []], celulas.filter((c) => c.espera === 'recusado').map((c) => c.variante + '@' + c.mesa + '=' + c.status + '/' + c.mecanismo));
 gate('nenhuma_celula_devolve_linhas_de_dado', comLinhas, [], { celulas: celulas.length, linhas_somadas: celulas.reduce((a, c) => a + (c.linhas || 0), 0) });
 gate('nenhum_corpo_de_resposta_contem_um_endereco', comArroba, [], { corpos_varridos: celulas.length });
@@ -393,7 +412,7 @@ const saida = {
   },
   portoes,
   falhas,
-  o_que_prova: 'que nenhum token que o servidor nao emitiu le uma linha das duas mesas municipais nem de profiles pela REST do backend: as ' + celulas.length + ' celulas de ' + VARIANTES.length + ' variantes por ' + MESAS.length + ' mesas dao zero linhas, nenhuma delas devolve um endereco e as variantes de token forjado saem recusadas com mecanismo de jwt ou de chave; que a regua que da esses veredictos distingue os tres estados na mesma corrida; e que nenhum dos ' + candidatasLegiveis.length + ' objetos que o catalogo declara legiveis por anon devolve uma linha pela REST, o que e a resposta do backend a regra de que uma conta comum nao ve informacao municipal. Prova ainda que a porta anonima da mesa das concessoes esta fechada por grau (PEN-54) e que o historico novo (PEN-56) tem grau de anon sem politica que o nomeie, ou seja, a PEN-57 medida ao vivo.',
+  o_que_prova: 'que nenhum token que o servidor nao emitiu le uma linha das duas mesas municipais nem de profiles pela REST do backend: as ' + celulas.length + ' celulas de ' + VARIANTES.length + ' variantes por ' + MESAS.length + ' mesas dao zero linhas, nenhuma delas devolve um endereco e as variantes de token forjado saem recusadas com mecanismo de jwt ou de chave; que a regua que da esses veredictos distingue os tres estados na mesma corrida; e que nenhum dos ' + candidatasLegiveis.length + ' objetos que o catalogo declara legiveis por anon devolve uma linha pela REST, o que e a resposta do backend a regra de que uma conta comum nao ve informacao municipal. Prova ainda que a porta anonima da mesa das concessoes esta fechada por grau (PEN-54) e que o historico novo (PEN-56) nao tem nenhum grau de anon sem politica que o nomeie, ou seja, a PEN-57 aplicada medida ao vivo.',
   o_que_NAO_prova: 'a coluna AUTENTICADA da matriz do §13: nao existe nenhuma cadeia viva - as entradas da ficha de credenciais dao ' + histogramaDeCadeia.CADEIA_MORTA + ' cadeias mortas e as ' + vivos.length + ' contas do banco dao ' + semCredencial.length + ' contas sem credencial do lado desta maquina, o que e o estado depois da FASE 15, ja registado no diario de corrida. Uma passada autenticada real exige mint, e mint nao esta neste OK. Também nao prova o que um token valido de uma conta com concessao veria: a mesa das concessoes tem ' + (linhasAntes.find((l) => l.mesa === 'bfr_municipal_access_grants') || {}).n + ' linhas, logo nao ha linha visivel para medir filtragem por escopo.',
   o_que_este_verde_nao_autoriza: 'mint de contas de teste, rotacao de senha de conta viva, DDL nova (incluida a PEN-57), publicacao da candidata v150 do painel, bundle, push. Cada um precisa de OK literal próprio.',
   zeros: { ddl: 0, escrita_no_banco: 0, publicacao: 0, bundle: 0, mint: 0, rotacao: 0, push: 0, chamadas_ao_endpoint_de_autenticacao: 0, delete_na_tela: 0, bytes_do_ar_alterados: 0, linhas_devolvidas_por_token_forjado: celulas.reduce((a, c) => a + (c.linhas || 0), 0) },
@@ -401,10 +420,15 @@ const saida = {
 const serial = JSON.stringify(saida, null, 2);
 // Os tres portaes seguintes julgam o texto ja serializado: acrescentar campo ao registo mudaria o texto que
 // eles inspeccionam, por isso o veredicto sai pelo codigo de saida e pelo stdout e nao por campo.
-gate('a_chave_publishable_nao_se_escreve_no_registo', CHAVE ? serial.includes(CHAVE) : false, false);
-gate('nenhum_token_forjado_se_escreve_no_registo', /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.test(serial), false);
-gate('o_registo_declara_o_emissor', typeof saida.emissor.md5 === 'string' && saida.emissor.md5.length === 32, true);
+const nomesDosPortoesDeTexto = [];
+const gateTexto = (nome, ...resto) => { nomesDosPortoesDeTexto.push(nome); return gate(nome, ...resto); };
+gateTexto('a_chave_publishable_nao_se_escreve_no_registo', CHAVE ? serial.includes(CHAVE) : false, false);
+gateTexto('nenhum_token_forjado_se_escreve_no_registo', /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.test(serial), false);
+gateTexto('o_registo_declara_o_emissor', typeof saida.emissor.md5 === 'string' && saida.emissor.md5.length === 32, true);
+if (!declaracaoBateComExecucao(saida.portoes_que_julgam_o_texto, nomesDosPortoesDeTexto)) {
+  throw new Error('ABORTA: o registo declara ' + JSON.stringify(saida.portoes_que_julgam_o_texto) + ' mas a corrida executou ' + JSON.stringify(nomesDosPortoesDeTexto) + ' - a lista dactilografada passou a mentir sobre o que a peca julga');
+}
 writeFileSync(OUT, serial);
-console.log('P285_ESCRITO em=' + OUT + ' portoes=' + portoes + ' vermes=' + falhas.length + ' cadeias_vivas=' + histogramaDeCadeia.CADEIA_VIVA + ' celulas=' + celulas.length + ' linhas_devolvidas=' + saida.zeros.linhas_devolvidas_por_token_forjado);
+console.log('P285_ESCRITO em=' + OUT + ' portoes_de_dado=' + saida.portoes + ' portoes_de_texto=' + nomesDosPortoesDeTexto.length + ' portoes_corridos=' + portoes + ' vermes=' + falhas.length + ' cadeias_vivas=' + histogramaDeCadeia.CADEIA_VIVA + ' celulas=' + celulas.length + ' linhas_devolvidas=' + saida.zeros.linhas_devolvidas_por_token_forjado);
 process.exit(falhas.length ? 1 : 0);
 

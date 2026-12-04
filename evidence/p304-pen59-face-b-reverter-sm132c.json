@@ -1,0 +1,348 @@
+{
+  "peca": "scripts/p304-pen59-face-b-aplica.mjs",
+  "emissor": {
+    "bytes": 42350,
+    "md5": "fcc56881894e595d429661bbfeffe773"
+  },
+  "modo": "reverter",
+  "sufixo": "sm132c",
+  "frase": {
+    "modo": "reverter",
+    "literal_do_modo": "repoe as duas linhas do fixture que a face B apagou",
+    "dada": "apaga a linha ef4647c2 do municipio do fixture e a linha 8b075951 da concessao",
+    "aceita": false,
+    "ok_origem": "nenhuma frase recebida: a face B pede OK por linha e a linha ainda nao o tem (medido na volta sm194b)"
+  },
+  "preflight": {
+    "caminho": "evidence/p291-pen59-limpeza-preflight-sm132a.json",
+    "bytes": 18387,
+    "md5": "679d074dc792af38c73692198fb92757",
+    "peca": "scripts/p291-pen59-limpeza-preflight.mjs",
+    "emissor": {
+      "bytes": 47619,
+      "md5": "9fe309f73c1a725cfcc2729e9b05eac4"
+    },
+    "pagina": "p290",
+    "modo": "--candidata",
+    "veredito": "19/0",
+    "vermelhos": [],
+    "pagina_julgada": {
+      "caminho": "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-candidata.sql",
+      "bytes": 7470,
+      "md5": "c75213de835836eef475038d2aff51d5",
+      "escritas": [
+        "DELETE FROM public.bfr_municipal_access_grants",
+        "DELETE FROM public.bfr_municipalities"
+      ]
+    },
+    "regua_viva": {
+      "linhas_alvo": 2,
+      "vinculos_do_municipio": 2,
+      "cascata": 1,
+      "cascata_medida": 1,
+      "linhas_apontando_bloqueiam": 0,
+      "escolas_do_fixture": 0,
+      "gatilhos_de_escrever": 3,
+      "linhas_no_historico": 2,
+      "linhas_no_historico_antes": 2,
+      "politicas_de_delete": 0,
+      "politicas_de_apagar_o_historico": 0,
+      "saltadores_de_rls": 2,
+      "unidades_fora_do_alvo": 0,
+      "contas_no_alvo": 0,
+      "contas_afectadas": 1,
+      "colunas_postas": 0,
+      "linhas_postas": 0,
+      "colunas_cobertas_pelo_snapshot": 0,
+      "colunas_cobertas_pela_leitura_viva": 0,
+      "linhas_de_historico_acrescentadas": 1,
+      "linhas_de_historico_acrescentadas_por_volta": 1,
+      "colunas_escritas": 0,
+      "sequencia_nao_repete_seq": true
+    },
+    "leituras": 17,
+    "escritas_tentadas": 0
+  },
+  "censo": {
+    "caminho": "evidence/p288-censo-das-linhas-do-fixture-sm192a.json",
+    "md5": "d5e367442481eb3f07f2135ea7d8d416",
+    "alvo": {
+      "linhas_por_mesa": {
+        "public.bfr_municipalities": 1,
+        "public.bfr_municipal_access_grants": 1,
+        "public.bfr_municipal_grant_history": 2
+      },
+      "total": 4,
+      "chaves": [
+        "public.bfr_municipalities::ef4647c2-80a8-466a-810d-2a1579c20a95",
+        "public.bfr_municipal_access_grants::8b075951-64ae-4ac7-b6f8-32bcd593df67",
+        "public.bfr_municipal_grant_history::1",
+        "public.bfr_municipal_grant_history::2"
+      ]
+    },
+    "vermelho_herdado": [
+      "nenhum_gatilho_de_apagamento_escreve_linha_fora_do_snapshot"
+    ]
+  },
+  "pagina": {
+    "caminho": "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-reversao.sql",
+    "bytes": 8077,
+    "md5": "d9ed0c80e5f9abc70592addcf5070d1d"
+  },
+  "portoes": [
+    {
+      "nome": "o_ok_e_a_frase_literal_do_modo",
+      "verde": false,
+      "detalhe": {
+        "modo": "reverter",
+        "motivos": [
+          "a frase dada pertence ao outro modo: reverter nao autoriza apagar"
+        ],
+        "frase_dada": "apaga a linha ef4647c2 do municipio do fixture e a linha 8b075951 da concessao"
+      }
+    },
+    {
+      "nome": "o_preflight_citado_e_lido_do_disco",
+      "verde": true,
+      "detalhe": {
+        "caminho": "evidence/p291-pen59-limpeza-preflight-sm132a.json",
+        "bytes": 18387
+      }
+    },
+    {
+      "nome": "o_emissor_do_preflight_bate_com_o_fonte_no_disco",
+      "verde": true,
+      "detalhe": {
+        "ficheiro": "scripts/p291-pen59-limpeza-preflight.mjs",
+        "no_disco": "47619 9fe309f73c1a725cfcc2729e9b05eac4",
+        "no_registo": "47619 9fe309f73c1a725cfcc2729e9b05eac4"
+      }
+    },
+    {
+      "nome": "o_preflight_julga_a_pagina_deste_modo",
+      "verde": false,
+      "detalhe": {
+        "pagina": "p290",
+        "modo": "--candidata",
+        "pedido": "--reversao"
+      }
+    },
+    {
+      "nome": "a_pagina_julgada_e_a_mesma_no_disco",
+      "verde": false,
+      "detalhe": {
+        "no_registo": "c75213de835836eef475038d2aff51d5",
+        "no_disco": "d9ed0c80e5f9abc70592addcf5070d1d",
+        "caminho_no_registo": "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-candidata.sql",
+        "caminho_julgado": "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-reversao.sql"
+      }
+    },
+    {
+      "nome": "o_pre_voo_do_modo_nao_tem_vermelho",
+      "verde": true,
+      "detalhe": {
+        "vermelhos": [],
+        "veredito": "19/0"
+      }
+    },
+    {
+      "nome": "o_pre_voo_tentou_zero_escritas",
+      "verde": true,
+      "detalhe": {
+        "escritas_tentadas": 0,
+        "leituras": 17
+      }
+    },
+    {
+      "nome": "o_censo_pinado_bate_com_a_pegada",
+      "verde": true,
+      "detalhe": {
+        "caminho": "evidence/p288-censo-das-linhas-do-fixture-sm192a.json",
+        "no_disco": "d5e367442481eb3f07f2135ea7d8d416",
+        "no_registo": "d5e367442481eb3f07f2135ea7d8d416"
+      }
+    },
+    {
+      "nome": "as_chaves_do_alvo_sao_lidas_do_censo",
+      "verde": true,
+      "detalhe": {
+        "chaves": 4,
+        "municipio": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+        "concessao": "8b075951-64ae-4ac7-b6f8-32bcd593df67"
+      }
+    },
+    {
+      "nome": "a_pagina_escreve_so_nas_mesas_do_alvo",
+      "verde": true,
+      "detalhe": {
+        "escritas": [
+          "INSERT INTO public.bfr_municipalities",
+          "INSERT INTO public.bfr_municipal_access_grants"
+        ],
+        "fora": []
+      }
+    },
+    {
+      "nome": "a_pagina_do_modo_escreve_so_com_o_verbo_do_modo",
+      "verde": true,
+      "detalhe": {
+        "esperado": "INSERT INTO",
+        "medidas": [
+          "INSERT INTO public.bfr_municipalities",
+          "INSERT INTO public.bfr_municipal_access_grants"
+        ]
+      }
+    },
+    {
+      "nome": "a_chave_de_escrita_e_a_que_o_censo_nomeia",
+      "verde": true,
+      "detalhe": {
+        "escritas": [
+          "ef4647c2-80a8-466a-810d-2a1579c20a95",
+          "8b075951-64ae-4ac7-b6f8-32bcd593df67"
+        ],
+        "nomeadas_do_censo": [
+          "ef4647c2-80a8-466a-810d-2a1579c20a95",
+          "8b075951-64ae-4ac7-b6f8-32bcd593df67"
+        ],
+        "fora_do_censo": [],
+        "erradas": []
+      }
+    },
+    {
+      "nome": "os_uuids_fora_do_alvo_tem_procedencia_lida",
+      "verde": true,
+      "detalhe": {
+        "uuids_fora": [
+          "ef318170-22ab-463d-a14b-0271fcebf335",
+          "4236bf9a-ca99-4fed-b862-1d73912c3784"
+        ],
+        "registos_lidos": [
+          "evidence/p288-censo-das-linhas-do-fixture-sm192a.json",
+          "evidence/p303-pen59-face-a-conferencia-20261203T234234Z.json"
+        ],
+        "sem_procedencia": []
+      }
+    },
+    {
+      "nome": "a_pagina_e_transaccao_unica_sem_rollback",
+      "verde": true,
+      "detalhe": {
+        "inicios": 1,
+        "fins": 1,
+        "rollback": 0,
+        "ordem": true
+      }
+    },
+    {
+      "nome": "a_guarda_vem_antes_da_escrita",
+      "verde": true,
+      "detalhe": {
+        "tem_do": true,
+        "tem_raise": true,
+        "antes_da_escrita": true
+      }
+    },
+    {
+      "nome": "o_municipio_a_preservar_e_lido_do_censo",
+      "verde": true,
+      "detalhe": {
+        "lidos": 2,
+        "nao_marcados": [
+          "cde2740e"
+        ],
+        "marcados": 1
+      }
+    },
+    {
+      "nome": "o_estado_vivo_e_o_do_modo_pedido",
+      "verde": false,
+      "detalhe": {
+        "modo": "reverter",
+        "concessao_presente": true,
+        "status": "revogado",
+        "municipio_presente": true,
+        "concessoes_na_mesa": 1,
+        "linhas_no_historico": 2
+      }
+    },
+    {
+      "nome": "nenhuma_escola_aponta_para_o_municipio_do_fixture",
+      "verde": true,
+      "detalhe": {
+        "escolas_do_fixture": 0,
+        "cascata_medida_no_pre_voo": 1
+      }
+    },
+    {
+      "nome": "as_contas_estao_fora_do_alvo",
+      "verde": true,
+      "detalhe": {
+        "contas_na_base": 11,
+        "chaves_do_alvo_que_sao_conta": 0,
+        "contas_no_alvo_no_pre_voo": 0,
+        "conta_da_concessao": "ef318170-22ab-463d-a14b-0271fcebf335"
+      }
+    },
+    {
+      "nome": "o_rasto_antes_tem_as_linhas_lidas_do_censo",
+      "verde": true,
+      "detalhe": {
+        "no_banco": 2,
+        "no_censo": 2
+      }
+    }
+  ],
+  "escreveu_banco": false,
+  "recus_antes_da_escrita": true,
+  "estado_antes": {
+    "municipios": 2,
+    "concessoes": 1,
+    "historico": 2,
+    "contas": 11,
+    "municipio_do_fixture": {
+      "presente": true,
+      "nome": "Sao Paulo (SM8 fixture — apagar)",
+      "uf": "SP",
+      "escolas": 0
+    },
+    "escolas_do_fixture": 0,
+    "municipio_legitimo": true,
+    "escolas_legitimas": 4,
+    "concessao": {
+      "presente": true,
+      "status": "revogado",
+      "role": "equipe_administrativa",
+      "municipio": "ef4647c2-80a8-466a-810d-2a1579c20a95",
+      "conta": "ef318170-22ab-463d-a14b-0271fcebf335"
+    },
+    "linhas_no_historico": 2,
+    "operacao_ultima": "update",
+    "cadeia": {
+      "linhas": 2,
+      "quebras": [],
+      "hashes_fora_de_64": 0
+    }
+  },
+  "estado_depois": null,
+  "motivos_da_recusa": [
+    "o_ok_e_a_frase_literal_do_modo",
+    "o_preflight_julga_a_pagina_deste_modo",
+    "a_pagina_julgada_e_a_mesma_no_disco",
+    "o_estado_vivo_e_o_do_modo_pedido"
+  ],
+  "erro": null,
+  "o_que_prova": "que a peça recusou escrever: os portões pré-escrita estão nomeados com o detalhe medido e nenhuma frase DML foi enviada",
+  "o_que_NAO_prova": "nada foi apagado nem reposto: 0 DELETE, 0 INSERT, 0 DDL. A face B pede OK por linha e este registo não é esse OK.",
+  "vermelhos": [
+    "o_ok_e_a_frase_literal_do_modo",
+    "o_preflight_julga_a_pagina_deste_modo",
+    "a_pagina_julgada_e_a_mesma_no_disco",
+    "o_estado_vivo_e_o_do_modo_pedido"
+  ],
+  "veredito": "16/4",
+  "leituras": 9,
+  "escritas_tentadas": 0,
+  "em": "2026-12-04T07:03:50.383Z",
+  "ms": 10624
+}
