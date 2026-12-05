@@ -428,7 +428,6 @@ async function faceViva(modo) {
   if (M.ficha === F_DDL_GRAU || M.ficha === F_REV_GRAU) {
     reg.o_que_prova.push('que os dois predicados tem (fechado) ou nao tem (aberto) EXECUTE de anon e de PUBLIC, lido pelo aclexplode com left join que mostra o grantee 0');
     reg.o_que_prova.push('que o authenticated mantem EXECUTE nos dois predicados - o fecho nao tira o acesso pela qual a p325 foi aplicada');
-    reg.o_que_NAO_prova.push('que mais nenhuma funcao da base tem o mesmo buraco: as tres que a varredura de sessao achou abertas fora do alvo estao registadas como achado, nao fechadas por esta peca');
   }
   reg.o_que_NAO_prova = [
     'que a listagem da Portaria passa a mostrar nome e turma ao Porteiro - isso e a passada autenticada, nao esta peca',
@@ -436,6 +435,9 @@ async function faceViva(modo) {
     'que o PostgREST ja re-leu o schema - o NOTIFY esta na pagina, a exposicao do embed ve-se na chamada autenticada',
     'que o corpo gravado e identico letra a letra da pagina: o catalogo deparseia funcoes `sql`, por isso a régua e de referencias e nao de texto',
   ];
+  if (M.ficha === F_DDL_GRAU || M.ficha === F_REV_GRAU) {
+    reg.o_que_NAO_prova.push('que mais nenhuma funcao da base tenha o mesmo buraco: as funcoes abertas fora dos dois predicados ficaram registadas como achado no cabecalho da pagina julgada, nao sao fechadas por esta peca');
+  }
   if (envio) reg.envio = { bytes: Buffer.byteLength(envio, 'utf8'), md5: md5(envio) };
   if (resposta) reg.resposta = resposta;
   reg.registo = escreveRegisto(modo, reg);
