@@ -370,6 +370,42 @@ const DECISOES = [
         tocam: ['bundle_do_app_publicar'],
         custo: 'reaproveita a classe que ja esta na css servida em vez de escrever regra nova; o que muda e o markup do modulo, e publicacao continua a ser o ultimo degrau, com o risco de o selo se ler como aviso de aluno com restricao trocado pela ausencia de mudanca na folha de estilo' },
     ] },
+  { id: 'PEN-53', pergunta: 'O painel de autorizações entra no ar agora, ou só depois da prova no navegador e dos testes negativos?',
+    opcoes: [
+      { rotulo: 'a prova no navegador da candidata', ancora: { tipo: 'celula' },
+        tocam: ['trafego_no_ar'],
+        custo: 'primeiro o aparelho com sessao real e as contas reais a chamar o backend: e leitura no ar, nao escreve nada, e da a prova que o dono pediu como orientacao literal' },
+      { rotulo: 'publicar painel é entregar a porta', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'a escolha contraria e o publicar do feixe com a opcao de area, e o risco esta escrito na propria linha: enquanto o papel for autodeclaravel, o painel novo da a porta a quem se declara' },
+    ] },
+  { id: 'PEN-59', pergunta: 'As linhas do fixture municipal saem do banco por apagamento, ou ficam?',
+    opcoes: [
+      { rotulo: 'falta a peça de aplicação de DML', ancora: { tipo: 'celula' },
+        tocam: ['banco_ddl_ou_dml'],
+        custo: 'o apagamento e escrita no banco com trilha propria e so sai com a frase literal do dono; se alguma destas linhas for dado legitimo de gente real, a perda nao se desfaz sem re-insercao' },
+      { rotulo: 'Repor as duas linhas é decisão do dono', ancora: { tipo: 'celula' },
+        tocam: ['banco_ddl_ou_dml'],
+        custo: 'a via contraria ao apagamento: re-inserir o que foi tirado custa frase propria e deixa a trilha do apagamento no banco, porque repor dados nao e volta atras do estado' },
+    ] },
+  { id: 'PEN-62', pergunta: 'A metade que falta desta linha fecha por credencial dos dois perfis ou por publicação do feixe?',
+    opcoes: [
+      { rotulo: 'mintar uma cadeia de Porteiro e uma de Monitor', ancora: { tipo: 'celula' },
+        tocam: ['auth_mint_ou_rotacao'],
+        custo: 'sem cadeia viva destes dois papeis o teste real que o brief exige fica por cumprir; dar-lhes numero e escrita em auth, com frase propria e sem tocar em produto' },
+      { rotulo: 'o ar continua na `v151`', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'a metade do feixe so fecha com o publicar do pacote derivado que ja esta em disco, e o que hoje se serve e a versao anterior; a escolha e do dono porque muda o que toda a gente ve' },
+    ] },
+  { id: 'PEN-63', pergunta: 'Os trinta nomes trocados no repo acertam-se no banco ou no ficheiro?',
+    opcoes: [
+      { rotulo: 'criar no banco os `30` objetos com os nomes novos', ancora: { tipo: 'celula' },
+        tocam: ['banco_ddl_ou_dml'],
+        custo: 'e renomeio com impacto em todas as policies e vistas que citam os nomes velhos, com preflight e reversao proprios antes de qualquer escrita' },
+      { rotulo: 'repor `app/index.html` no estado anterior', ancora: { tipo: 'celula' },
+        tocam: ['bundle_do_app_publicar'],
+        custo: 'a via curta mexe no fonte do pacote e mantem a marca visivel que o comite trouxe; o que muda e a copia versionada de que a proxima tirada do repo sairia' },
+    ] },
 ];
 
 function lePredicasDoProdutor() {
