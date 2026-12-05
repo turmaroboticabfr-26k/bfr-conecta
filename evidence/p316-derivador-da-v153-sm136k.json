@@ -1,0 +1,137 @@
+{
+  "em": "2026-12-05T01:53:14.496Z",
+  "peca": "scripts/p316-derivador-da-v153-monitor-na-portaria.mjs",
+  "emissor_bytes": 19184,
+  "emissor_md5": "9905013f108b1c3fe35f7252a7601122",
+  "modo": "escreve",
+  "sufixo": "sm136k",
+  "entrada": {
+    "ficheiro": "bfr-candidata-v152-portaria-sem-turno/index.html",
+    "md5": "0fc7bfb780b3922885199f8d3c641457",
+    "bytes": 3627025
+  },
+  "pino_de": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p310-derivador-da-v152-sm135d.json",
+  "pino_declurado_por": "scripts/p310-derivador-da-v152-portaria-sem-turno.mjs",
+  "produto": {
+    "diretoria": "bfr-candidata-v153-monitor-na-portaria",
+    "md5": "d6c59c963dccb278b67fcd62e63fd6ec",
+    "bytes": 3627266
+  },
+  "veredito": "CANDIDATA_ESCRITA",
+  "blocos_tocados": {
+    "entrada": [
+      {
+        "nome": "A_lista_de_seccoes_do_monitor_ganha_gate",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "B_setRole_deixaria_o_monitor_entrar_na_vista_gatekeeper",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "C_rota_da_seccao_gate_pelo_molde_do_aee",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "D_enterApp_mostra_o_botao_da_Portaria_ao_monitor",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "E_permitido_do_modulo_da_Portaria_aceita_monitor",
+        "veredicto": "ok",
+        "atributos": " type=\"text/plain\" data-uniesco-auth-deferred"
+      }
+    ],
+    "produto": [
+      {
+        "nome": "A_lista_de_seccoes_do_monitor_ganha_gate",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "B_setRole_deixaria_o_monitor_entrar_na_vista_gatekeeper",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "C_rota_da_seccao_gate_pelo_molde_do_aee",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "D_enterApp_mostra_o_botao_da_Portaria_ao_monitor",
+        "veredicto": "ok",
+        "atributos": " id=\"uniesco-core-runtime\" type=\"text/plain\" data-uniesco-core"
+      },
+      {
+        "nome": "E_permitido_do_modulo_da_Portaria_aceita_monitor",
+        "veredicto": "ok",
+        "atributos": " type=\"text/plain\" data-uniesco-auth-deferred"
+      }
+    ],
+    "blocos_script_antes": 105,
+    "blocos_script_depois": 105
+  },
+  "preservacao": {
+    "linhas_entrada": 29672,
+    "linhas_produto": 29673,
+    "bytes_entrada": 3627025,
+    "bytes_produto": 3627266,
+    "delta_bytes": 241,
+    "soma_dos_deltas": 241,
+    "igual_a_soma": true,
+    "reversao_byte_a_byte": true,
+    "casos_do_selfteste": 24,
+    "vermelhos_do_selfteste": []
+  },
+  "operacoes": [
+    {
+      "nome": "A_lista_de_seccoes_do_monitor_ganha_gate",
+      "ancora_bytes": 117,
+      "novo_bytes": 124,
+      "posicao_no_instante_da_leitura": 1084846,
+      "motivo": "syncRoleNavigation (linha 11506) esconde todo o .nav-item cujo data-section nao esta em roleSectionAccess[accountRole]; sem o nome o botao da Portaria nao aparece para a conta monitor."
+    },
+    {
+      "nome": "B_setRole_deixaria_o_monitor_entrar_na_vista_gatekeeper",
+      "ancora_bytes": 81,
+      "novo_bytes": 91,
+      "posicao_no_instante_da_leitura": 1188096,
+      "motivo": "o mapa de setRole (linha 10022) e a porta de troca de vista; devolve sem allowed, e o resto da funcao nao corre."
+    },
+    {
+      "nome": "C_rota_da_seccao_gate_pelo_molde_do_aee",
+      "ancora_bytes": 233,
+      "novo_bytes": 436,
+      "posicao_no_instante_da_leitura": 1199794,
+      "motivo": "precedente medido nas linhas 10162-10164 (aee/psychology/multiprofissional): a seccao que vive noutro invólucro troca de vista e re-entra, antes do fallback allowedSections da linha 10165."
+    },
+    {
+      "nome": "D_enterApp_mostra_o_botao_da_Portaria_ao_monitor",
+      "ancora_bytes": 114,
+      "novo_bytes": 124,
+      "posicao_no_instante_da_leitura": 1239276,
+      "motivo": "enterApp (linha 10547) e a outra das duas regras que escondem o botao; as duas tenhem de concordar ou a visibilidade fica dependente da ordem dos chamamentos."
+    },
+    {
+      "nome": "E_permitido_do_modulo_da_Portaria_aceita_monitor",
+      "ancora_bytes": 103,
+      "novo_bytes": 114,
+      "posicao_no_instante_da_leitura": 3088963,
+      "motivo": "linha 25599: ensure() sai antes de montar a central se o papel da conta nao estiver aqui; o segundo membro da conjuncao (role() === gatekeeper) mantem-se, pelo que a vista continua fechada a qualquer outro papel."
+    }
+  ],
+  "o_que_prova": [
+    "os bytes da v153 são os da v152 com cinco trocas únicas, cada âncora lida do disco e não dactilografada, e a inversão devolve byte a byte o pino 0fc7bfb780b3922885199f8d3c641457 que está no campo `entrada` deste mesmo registo",
+    "o reconhecimento de papel que fechava a vista da Portaria ao Monitor passa a aceitar monitor em syncRoleNavigation, setRole, enterApp e no allowed() do módulo, mais a rota de seccão pelo molde do aee"
+  ],
+  "o_que_NAO_prova": [
+    "que o registro saia no banco pelo Monitor - exige a corrida de browser com a cadeia viva",
+    "que a candidata esteja publicada - esta peça não toca no ar nem no bundle; só escreve na diretoria da candidata e em evidence/",
+    "que o Monitor leia alunos e turmas: se a RLS de students/classes recusar, o módulo mostra erro e isto não remedia"
+  ]
+}

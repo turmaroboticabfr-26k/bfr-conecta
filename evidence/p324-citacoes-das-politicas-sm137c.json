@@ -1,0 +1,278 @@
+{
+  "peca": "scripts/p324-citacoes-das-politicas-do-registo.mjs",
+  "em": "2026-12-05T05:15:36.569Z",
+  "sufixo": "sm137c",
+  "emissor_bytes": 9311,
+  "emissor_md5": "e8735b730d7b8edb1577788f2a9550fe",
+  "mesas_no_esquema": 184,
+  "politicas": [
+    {
+      "tablename": "classes",
+      "policyname": "classes_family_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1 FROM (students s JOIN guardian_students gs ON ((gs.student_id = s.id))) WHERE ((s.class_id = classes.id) AND (gs.profile_id = auth.uid()))))",
+      "verificacao": "",
+      "citacoes": [
+        "guardian_students",
+        "students"
+      ]
+    },
+    {
+      "tablename": "classes",
+      "policyname": "classes_monitor_read",
+      "cmd": "SELECT",
+      "qual": "is_monitor()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "classes",
+      "policyname": "classes_municipal_read",
+      "cmd": "SELECT",
+      "qual": "bfr_school_in_municipal_scope(school_id)",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "classes",
+      "policyname": "classes_read",
+      "cmd": "SELECT",
+      "qual": "(((\"current_role\"())::text = ANY (ARRAY['aee'::text, 'developer'::text])) OR (((\"current_role\"())::text = 'pedagogical'::text) AND (EXISTS ( SELECT 1 FROM bfr_teacher_class_subjects t WHERE ((t.profile_id = auth.uid()) AND (t.class_id = classes.id) AND t.active)))))",
+      "verificacao": "",
+      "citacoes": [
+        "bfr_teacher_class_subjects"
+      ]
+    },
+    {
+      "tablename": "classes",
+      "policyname": "classes_select_secretary",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = 'secretary'::account_role)))) AND bfr_school_in_own_school_scope(school_id))",
+      "verificacao": "",
+      "citacoes": [
+        "profiles"
+      ]
+    },
+    {
+      "tablename": "classes",
+      "policyname": "classes_supervisor_read",
+      "cmd": "SELECT",
+      "qual": "bfr_is_education_supervisor()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "classes",
+      "policyname": "coordinators read classes",
+      "cmd": "SELECT",
+      "qual": "(((\"current_role\"())::text = ANY (ARRAY['coordinator'::text, 'developer'::text])) OR (((\"current_role\"())::text = 'pedagogical'::text) AND (EXISTS ( SELECT 1 FROM bfr_teacher_class_subjects t WHERE ((t.profile_id = auth.uid()) AND (t.class_id = classes.id) AND t.active)))))",
+      "verificacao": "",
+      "citacoes": [
+        "bfr_teacher_class_subjects"
+      ]
+    },
+    {
+      "tablename": "classes",
+      "policyname": "director_dashboard_read_classes",
+      "cmd": "SELECT",
+      "qual": "(((\"current_role\"())::text = 'director'::text) AND bfr_school_in_own_school_scope(school_id))",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "gate_checkins",
+      "policyname": "coordinators read gate checkins",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'pedagogical'::account_role, 'developer'::account_role])))))",
+      "verificacao": "",
+      "citacoes": [
+        "profiles"
+      ]
+    },
+    {
+      "tablename": "gate_checkins",
+      "policyname": "gate_checkins_family_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1 FROM guardian_students gs WHERE ((gs.student_id = gate_checkins.student_id) AND (gs.profile_id = auth.uid()))))",
+      "verificacao": "",
+      "citacoes": [
+        "guardian_students"
+      ]
+    },
+    {
+      "tablename": "gate_checkins",
+      "policyname": "gate_checkins_gatekeeper_read",
+      "cmd": "SELECT",
+      "qual": "is_gatekeeper()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "gate_checkins",
+      "policyname": "gate_checkins_monitor_read",
+      "cmd": "SELECT",
+      "qual": "is_monitor()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "gate_checkins",
+      "policyname": "gate_checkins_staff_read",
+      "cmd": "SELECT",
+      "qual": "is_staff()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "bfr_students_directory_insert",
+      "cmd": "INSERT",
+      "qual": "",
+      "verificacao": "bfr_can_manage_student_directory()",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "bfr_students_directory_update",
+      "cmd": "UPDATE",
+      "qual": "bfr_can_manage_student_directory()",
+      "verificacao": "bfr_can_manage_student_directory()",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "director_dashboard_read_students",
+      "cmd": "SELECT",
+      "qual": "(((\"current_role\"())::text = 'director'::text) AND bfr_school_in_own_school_scope(school_id))",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "staff manage student records",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))",
+      "verificacao": "(EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))",
+      "citacoes": [
+        "profiles"
+      ]
+    },
+    {
+      "tablename": "students",
+      "policyname": "students_monitor_read",
+      "cmd": "SELECT",
+      "qual": "is_monitor()",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "students_municipal_read",
+      "cmd": "SELECT",
+      "qual": "bfr_school_in_municipal_scope(school_id)",
+      "verificacao": "",
+      "citacoes": []
+    },
+    {
+      "tablename": "students",
+      "policyname": "students_read",
+      "cmd": "SELECT",
+      "qual": "((((\"current_role\"())::text = 'aee'::text) AND (EXISTS ( SELECT 1 FROM aee_student_roster r WHERE ((r.student_id = students.id) AND r.active)))) OR ((\"current_role\"())::text = 'developer'::text) OR (((\"current_role\"())::text = 'pedagogical'::text) AND bfr_pedagogical_can_manage_student(id)) OR (EXISTS ( SELECT 1 FROM guardian_students gs WHERE ((gs.student_id = students.id) AND (gs.profile_id = auth.uid())))))",
+      "verificacao": "",
+      "citacoes": [
+        "aee_student_roster",
+        "guardian_students"
+      ]
+    },
+    {
+      "tablename": "students",
+      "policyname": "students_select_secretary",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = 'secretary'::account_role)))) AND bfr_school_in_own_school_scope(school_id))",
+      "verificacao": "",
+      "citacoes": [
+        "profiles"
+      ]
+    },
+    {
+      "tablename": "students",
+      "policyname": "students_supervisor_read",
+      "cmd": "SELECT",
+      "qual": "bfr_is_education_supervisor()",
+      "verificacao": "",
+      "citacoes": []
+    }
+  ],
+  "contagem_por_mesa": {
+    "classes": 8,
+    "gate_checkins": 5,
+    "students": 9
+  },
+  "gate_checkins_cita_students": [],
+  "gate_checkins_cita_classes": [],
+  "funcoes_casas": [
+    {
+      "nome": "bfr_can_manage_student_directory",
+      "definidor": true,
+      "configuracao": "search_path=public",
+      "sobrecargas": 1
+    },
+    {
+      "nome": "bfr_pedagogical_can_manage_student",
+      "definidor": true,
+      "configuracao": "search_path=public",
+      "sobrecargas": 1
+    },
+    {
+      "nome": "bfr_school_in_own_school_scope",
+      "definidor": true,
+      "configuracao": "search_path=public",
+      "sobrecargas": 1
+    },
+    {
+      "nome": "is_gatekeeper",
+      "definidor": true,
+      "configuracao": "search_path=\"\"",
+      "sobrecargas": 1
+    },
+    {
+      "nome": "is_monitor",
+      "definidor": true,
+      "configuracao": "search_path=\"\"",
+      "sobrecargas": 1
+    },
+    {
+      "nome": "is_staff",
+      "definidor": true,
+      "configuracao": "search_path=\"\"",
+      "sobrecargas": 1
+    }
+  ],
+  "nomes_novos_encontrados": [],
+  "fixtura": {
+    "texto": "(EXISTS ( SELECT 1 FROM guardian_students gs JOIN students s ON ((s.id = gs.student_id)) WHERE (s.class_id = classes.id)))",
+    "nomes": [
+      "classes",
+      "gate_checkins",
+      "guardian_students",
+      "students"
+    ],
+    "esperado": [
+      "classes",
+      "guardian_students"
+    ],
+    "obtido": [
+      "classes",
+      "guardian_students"
+    ]
+  },
+  "leitura": {
+    "statements": 3,
+    "fora_da_leitura": []
+  },
+  "portoes": 7,
+  "lista_de_vermelhos": [],
+  "veredito": "P324_CITACOES_MEDIDAS",
+  "o_que_prova": "quantas politicas tem cada uma das tres mesas e, para cada politica, que outras mesas do esquema aparecem no seu qual ou no seu with_check como token inteiro; se alguma politica de gate_checkins cita students ou classes, lido do catalogo no instante da corrida; o prosecdef e o proconfig dos seis predicados da casa que a candidata imita; que os dois nomes de funcao que a candidata PEN-64 pretende criar ainda nao existem no esquema public",
+  "o_que_NAO_prova": "nenhuma chamada como authenticated e nenhum INSERT/SELECT real - a peca so le o catalogo; que a via inline seja segura para os outros papeis: o que se julga aqui e a cadeia de citacao entre as tres mesas, e uma politica nova de outra mesa pode mudar a resposta amanha; se o dono quer a forma (a), (b) ou (c) - a p323 conta os alcances, a decisao e dele"
+}

@@ -1,0 +1,38 @@
+emissor_chars=11251 emissor_bytes=11265 emissor_md5=d3c6f63fd737afe9c6c2bcb37e219ff0
+HOST=https://yyzqoxlkcvqpessypfjo.supabase.co modo=APLICAR em=2026-12-05T01:09:03.880Z
+alvos=gatekeeper_sm136:gatekeeper:ah2-gatekeeper-sm136@bfr-conecta.test monitor_sm136:monitor:ah2-monitor-sm136@bfr-conecta.test
+shell_bytes=3628259 shell_md5=9b62977a1ec2503820fbc38b47714939 anon_lida=sim anon_chars=46
+BASELINE_ANTES={"contas_auth":11,"perfis":11,"vinculos":2,"registros":272,"turnos":1,"dias":365}
+ESCOLA_ALVO=1 id=08ebef62 nome_chars=22
+STAFF_SCHOOLS_ROLES=[{"role":"director","n":1},{"role":"secretary","n":1}]
+CHECK staff_schools_role_check :: CHECK ((role = ANY (ARRAY['director'::text, 'coordinator'::text, 'secretary'::text, 'education_supervisor'::text])))
+POLITICAS_DE_INSERCAO_em_staff_schools=2
+EMAILS_JA_EXISTEM=0
+CONTAS_DOS_DOIS_PAPEIS_NO_AR=[{"role":"monitor","n":1},{"role":"gatekeeper","n":1}]
+ENUM_TEM_OS_DOIS_PAPEIS=2
+credenciais_chaves_antes=14 colisiones=0
+credenciais_que_ainda_resolvem_em_auth_users=0 de 14
+cadeias_ficheiro_existe=false
+CRIACAO chave=gatekeeper_sm136 http=200 uid=e93b7f7c email_confirmado=sim
+CRIACAO chave=monitor_sm136 http=200 uid=ee45d508 email_confirmado=sim
+LOGIN chave=gatekeeper_sm136 http=200 chain=sim access_chars=886 expira_em=1796436558
+LOGIN chave=monitor_sm136 http=200 chain=sim access_chars=883 expira_em=1796436558
+PERFIL chave=gatekeeper_sm136 acao=papel_alterado de=parent para=gatekeeper
+VINCULO chave=gatekeeper_sm136 criado=0 — o CHECK da coluna role nao aceita gatekeeper nem monitor, ver staff_schools_role_check acima
+PERFIL chave=monitor_sm136 acao=papel_alterado de=parent para=monitor
+VINCULO chave=monitor_sm136 criado=0 — o CHECK da coluna role nao aceita gatekeeper nem monitor, ver staff_schools_role_check acima
+CONFERENCIA uid=e93b7f7c papel=gatekeeper vinculos=0
+CONFERENCIA uid=ee45d508 papel=monitor vinculos=0
+BASELINE_DEPOIS={"contas_auth":13,"perfis":13,"vinculos":2,"registros":272}
+CADEIAS_ESCRITAS chaves=gatekeeper_sm136,monitor_sm136 bytes=5311
+CREDENCIAIS_ESCRITAS chaves_depois=16 backup=existe
+VERDE   duas_contas_criadas dado=2 esperado=2
+VERDE   duas_cadeias_vivas dado=2 esperado=2
+VERDE   dois_papeis_distintos dado="gatekeeper,monitor" esperado="gatekeeper,monitor"
+VERDE   zero_vinculos_criados dado="0,0" esperado="0,0"
+VERDE   emails_distintos dado=2 esperado=2
+VERDE   nada_de_registo_apagado dado=true esperado=true
+VERDE   crecimento_de_contas dado=2 esperado=2
+PORTOES=7/7 vermelhos=[]
+MINT_FEITO_VERDE
+uids_completos=gatekeeper_sm136=e93b7f7c-8215-4f25-b0ba-9dc5eab86767 monitor_sm136=ee45d508-d86f-40fb-aa05-b15122e38403

@@ -13,7 +13,8 @@
 //
 // Porque o corpo NAO se dactilografa: a definicao viva tem 3 873 B (md5 f43e20be8633b52a1d29cf130eddd2d8)
 // e reescreve-la a mao e por-la errada sem que nenhum portao dê conta. Aqui o corpo le-se do catalogo,
-// substituem-se duas ancora com ocorrencia declarada e a reversao devolve os bytes exactos lidos - a
+// substitui-se a ancora do guard, com ocorrencia declarada e contada pela peca, e a reversao devolve os
+// bytes exactos lidos - a
 // igualdade md5 antes/depois e portao, nao promessa.
 //
 // Additivo por desenho, porque o brief diz "Nao remover mecanismos de seguridad e existentes":
@@ -22,10 +23,20 @@
 //   (2) nasce can_register_gate_entry() = is_gatekeeper() OR is_monitor(), com GRANT EXECUTE a
 //       authenticated (precedente: o GRANT dos predicados de escopo, sem o qual a RLS rebate);
 //   (3) o guard do RPC passa a usar o predicado novo;
-//   (4) a perna do monitor ganha escopo de escola, lido do molde da politica
-//       gate_badges_staff_manage (staff_schools.profile_id / students.school_id), porque o corpo do RPC
-//       nao tem NENHUM predicado de escola - alargar o papel sem escopo alargaria a exposicao;
-//   (5) politica nova gate_checkins_monitor_read, PERMISSIVE, ao lado das quatro existentes.
+//   (4) a perna do monitor e de PAPEL, nao de vinculo de escola. O desenho primeiro pedia um
+//       staff_schools pelo molde de gate_badges_staff_manage, e foi medido contra o catalogo (captura
+//       qr-escopo-vivo-sm136i.txt, de 2026-12-05T01:15:48.660Z, 4 033 B / e3efce0bb5e99b29db9d1adc87049df3,
+//       e qr-escopo-monitor-sm136j.txt, de 2026-12-05T01:16:38.740Z, 6 893 B / 79d9a7ce0c2e0c0ef0b1b22c5e009388):
+//       os quatro profissionais de portaria tem zero vinculos, a CHECK staff_schools_role_check so aceita
+//       director, coordinator, secretary e education_supervisor, e o feixe servido nao contem nenhuma
+//       insercao nessa mesa - a clausula nao teria como ser satisfeita por nenhum Monitor existente, e a
+//       DDL autorizaria o papel para o recusar logo a seguir. As 14 politicas vivas que citam o Monitor sao
+//       todas de papel (students_monitor_read, classes_monitor_read, gate_entry_alerts_monitor_read), e a
+//       leitura de gate_checkins pelo Porteiro tambem e: gate_checkins_gatekeeper_read USING is_gatekeeper().
+//       O escopo por escola do Monitor passa a linha propria do ledger, com o custo escrito, e nao se
+//       resolve por DDL que se auto-recusa;
+//   (5) politica nova gate_checkins_monitor_read, PERMISSIVE, ao lado das quatro existentes, pelo molde da
+//       do Porteiro.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,29 +52,13 @@ const REF = 'yyzqoxlkcvqpessypfjo';
 
 // O acento compoe-se por codepoint: a palavra vai para o ficheiro SQL gerado, e o varredor de escrita
 // deste repo nao perdoaria um glifo injectado pela minha propria edicao.
-const VINCULO = 'v' + String.fromCharCode(0xED) + 'nculo';
-const ESCOLA_MSG = 'Monitor sem ' + VINCULO + ' com a escola deste aluno';
-
+const CRASE = String.fromCharCode(0xE0); // a com crase da preposicao, composto e nao dactilografado
 const GUARD_ANTES = "if not public.is_gatekeeper() then raise exception 'Acesso restrito ao porteiro'; end if;";
-const GUARD_DEPOIS = "if not public.can_register_gate_entry() then raise exception 'Acesso restrito a Portaria (Porteiro ou Monitor)'; end if;";
-// Ancora do ponto onde o aluno ja esta resolvido: e aqui, e so aqui, que o escopo de escola pode ser
-// julgado - antes de badge_student ter valor, o predicado nao tem sobre o que bater. As duas palavras
-// acentuadas do texto vivo compoe-se tambem por codepoint, senao a ancora nao casa e o aborto diria
-// que o catalogo mudou quando foi a minha dactilografia que mudou.
-const CRACHA = 'Crach' + String.fromCharCode(0xE1) + ' n' + String.fromCharCode(0xE3) + 'o encontrado ou inativo';
-const APOS_BADGE = "if badge_student is null then raise exception '" + CRACHA + "'; end if;";
-const ESCOPO_MONITOR = APOS_BADGE + "\n" +
-  "if public.is_monitor() and not public.is_gatekeeper() then\n" +
-  "  if not exists (select 1 from public.staff_schools ss join public.students st on st.school_id = ss.school_id" +
-  " where ss.profile_id = auth.uid() and st.id = badge_student) then\n" +
-  "    raise exception '" + ESCOLA_MSG + "';\n" +
-  "  end if;\n" +
-  "end if;";
+const GUARD_DEPOIS = "if not public.can_register_gate_entry() then raise exception 'Acesso restrito " + CRASE + " Portaria (Porteiro ou Monitor)'; end if;";
 
 const md5 = (s) => createHash('md5').update(s, 'utf8').digest('hex');
 const PREDS = [
   { id: 'guard', antes: GUARD_ANTES, depois: GUARD_DEPOIS },
-  { id: 'escopo', antes: APOS_BADGE, depois: ESCOPO_MONITOR },
 ];
 
 function deriva(corpo) {
@@ -88,7 +83,7 @@ const inverte = (corpo) => {
 };
 
 const CAB = [
-  '-- PEN-62 candidata: registro de entrada por QR pelo perfil Monitor, sem turno e com escopo de escola.',
+  '-- PEN-62 candidata: registro de entrada por QR pelo perfil Monitor, pelo papel, sem pedir turno.',
   '-- NAO APLICADA: gerada por scripts/p311-gerador-da-candidata-pen62.mjs. Apply exige OK literal do dono.',
   '-- Additivo: nenhuma politica existente se apaga, nenhum grant se retira, is_gatekeeper() nao se mexe.',
   '',
@@ -104,14 +99,11 @@ function ddlDoCorpo(corpoNovo) {
     '$function$;\n\n' +
     '-- (2) sem este grant a RLS e o RPC rebentam para authenticated (precedente: GRANT dos predicados de escopo).\n' +
     'GRANT EXECUTE ON FUNCTION public.can_register_gate_entry() TO authenticated;\n\n' +
-    '-- (3) o caminho de escrita passa a aceitar o Monitor, com o escopo da (4) logo a seguir ao cracha.\n' +
+    '-- (3) o caminho de escrita passa a aceitar o Monitor; os demais guardas do corpo ficam como estao.\n' +
     corpoNovoTerminado + '\n\n' +
-    '-- (5) leitura do proprio registro para o Monitor, pelo molde de gate_badges_staff_manage.\n' +
+    '-- (4) leitura do proprio registro para o Monitor, pelo molde de gate_checkins_gatekeeper_read.\n' +
     'CREATE POLICY gate_checkins_monitor_read ON public.gate_checkins\n' +
-    " FOR SELECT TO authenticated USING (\n" +
-    '  public.is_monitor() AND EXISTS (SELECT 1 FROM public.staff_schools ss\n' +
-    '    JOIN public.students st ON st.school_id = ss.school_id\n' +
-    '    WHERE ss.profile_id = auth.uid() AND st.id = gate_checkins.student_id));\n';
+    ' FOR SELECT TO authenticated USING (public.is_monitor());\n';
 }
 
 // pg_get_functiondef devolve o corpo sem ';' no fim do bloco. Manda-lo num script com mais frases a
@@ -164,27 +156,34 @@ function glifosProibidos(s) {
   }
   return out;
 }
-function acentos0ED(s) {
+function acentosDe(s, codepoint) {
   let n = 0;
-  for (const ch of s) if (ch.codePointAt(0) === 0xED) n++;
+  for (const ch of s) if (ch.codePointAt(0) === codepoint) n++;
   return n;
 }
 
 if (SELFTESTE) {
-  const FALSO = GUARD_ANTES + "\n" + APOS_BADGE + "\n-- resto\n";
+  const FALSO = GUARD_ANTES + "\n" + "-- resto do corpo tal como o catalogo o devolve\n";
   const casos = [];
   const g = (nome, dado, esperado) => { casos.push([nome, dado, esperado]); };
   g('a_deriva_troca_o_guard', deriva(FALSO).includes(GUARD_DEPOIS), true);
-  g('a_deriva_insere_o_escopo', deriva(FALSO).includes(ESCOLA_MSG), true);
   g('a_deriva_nao_duplica_o_guard', deriva(FALSO).split(GUARD_DEPOIS).length - 1, 1);
   g('a_inversao_devolve_os_bytes', inverte(deriva(FALSO)) === FALSO, true);
   g('a_ilha_do_guard_nao_tem_positivo_vivo', (() => { try { deriva('select 1;'); return 'NAO_ABORTOU'; } catch (e) { return /^ABORTA: ANCORA guard/.test(e.message) ? 'aborta' : 'OUTRO:' + e.message.slice(0, 40); } })(), 'aborta');
-  g('a_ilha_do_escopo_nao_tem_positivo_vivo', (() => { try { deriva(GUARD_ANTES); return 'NAO_ABORTOU'; } catch (e) { return /^ABORTA: ANCORA escopo/.test(e.message) ? 'aborta' : 'OUTRO:' + e.message.slice(0, 40); } })(), 'aborta');
-  g('a_mensagem_fala_do_monitor', ESCOLA_MSG.indexOf('Monitor') === 0, true);
+  g('a_mensagem_fala_dos_dois_papeis', GUARD_DEPOIS.includes('Porteiro') && GUARD_DEPOIS.includes('Monitor'), true);
+  // A perna de vinculo de escola foi retirada do desenho (ver (4) no cabecalho). A regua que a nao-
+  // existencia julga tem de ter positivo, senao e a assercao vazia de sempre. O positivo vem de um
+  // fixture escrito aqui, nao do produto: dar-lhe o produto como positivo era prometer que ele ainda
+  // contem a mesa, que e exactamente o que as duas assercoes abaixo negam.
+  const FIXTURE_COM_MESA = ddlDoCorpo(deriva(FALSO)) + "\n  insert into public.staff_schools (profile_id, school_id, role) values ('p','s','monitor');\n";
+  const contemMesa = (t) => t.split('\n').filter((l) => !l.trim().startsWith('--')).some((l) => l.includes('staff_schools'));
+  g('a_regua_de_vinculo_tem_positivo_no_fixture', contemMesa(FIXTURE_COM_MESA), true);
+  g('nenhuma_frase_da_ddl_pede_staff_schools', contemMesa(ddlDoCorpo(deriva(FALSO))), false);
+  g('nenhuma_frase_da_reversao_pede_staff_schools', contemMesa(reversaoDoCorpo(FALSO)), false);
   // Sem indice lembrado: o que se mede e o numero de ocorrencias do codepoint, com o controlo
   // negativo escrito no mesmo folego - senao a assercao nao teria positivo possivel.
-  g('o_acento_do_vinculo_ocorre_uma_veze', acentos0ED(ESCOLA_MSG), 1);
-  g('a_falta_do_acento_dispara_na_regua', acentos0ED('Monitor sem vinculo com a escola deste aluno'), 0);
+  g('a_crase_da_mensagem_ocorre_uma_vez', acentosDe(GUARD_DEPOIS, 0xE0), 1);
+  g('a_falta_da_crase_dispara_na_regua', acentosDe('Acesso restrito a Portaria (Porteiro ou Monitor)', 0xE0), 0);
   g('nenhum_glifo_proibido_na_ddl', glifosProibidos(ddlDoCorpo(deriva(FALSO))), []);
   g('nenhum_glifo_proibido_na_reversao', glifosProibidos(reversaoDoCorpo(FALSO)), []);
   g('a_regua_de_glifos_tem_positivo', glifosProibidos('x' + String.fromCharCode(0x957F) + 'y'), ['957F']);
@@ -197,6 +196,7 @@ if (SELFTESTE) {
   g('o_termina_e_idempotente', termina(termina('a ' + FECHO + ' b ' + FECHO)), 'a ' + FECHO + ' b ' + FECHO + ';');
   g('o_ddl_declara_o_predicado_novo', ddlDoCorpo('CORPO').includes('can_register_gate_entry'), true);
   g('o_ddl_declara_o_grant', ddlDoCorpo('CORPO').includes('GRANT EXECUTE ON FUNCTION public.can_register_gate_entry() TO authenticated'), true);
+  g('a_politica_nova_e_de_papel_pelo_molde_do_porteiro', /CREATE POLICY gate_checkins_monitor_read[\s\S]*USING \(public\.is_monitor\(\)\);/.test(ddlDoCorpo('CORPO')), true);
   g('a_reversao_apaga_a_politica', reversaoDoCorpo('CORPO').includes('DROP POLICY IF EXISTS gate_checkins_monitor_read'), true);
   g('nenhum_objecto_existente_se_apaga', /DROP FUNCTION IF EXISTS public\.register_gate_checkin|DROP POLICY.*gate_checkins_gatekeeper_read/.test(ddlDoCorpo('CORPO')), false);
   // Replay do vermelho sm135e: o wrapper do catalogo abre em $function$ e fecha sem ';', e ha frase a
@@ -218,7 +218,11 @@ if (!SUF) throw new Error('ABORTA: P311_SUF e obrigatorio - sobrescrever o regis
 const DDL = join(SQL_DIR, 'pen-62-monitor-registro-qr-ddl.sql');
 const REV = join(SQL_DIR, 'pen-62-monitor-registro-qr-reversao.sql');
 const REG = join(EV_DIR, 'p311-gerador-da-candidata-pen62-' + SUF + '.json');
-for (const f of [DDL, REV, REG]) if (existsSync(f)) throw new Error('ABORTA: a captura ja existe - ' + f + ' tem ' + (existsSync(f) ? readFileSync(f).length : 0) + ' bytes');
+// As duas fichas de SQL podem ser re-emitidas (foi o que a medicao do escopo pediu), o registo nunca:
+// sobrescrever o registo e apagar a corrida que os portoes ja citam.
+const SOBRESCREVE = process.argv.includes('--permite-sobrescrever');
+for (const f of [DDL, REV]) if (existsSync(f) && !SOBRESCREVE) throw new Error('ABORTA: a ficha ja existe - ' + f + ' tem ' + readFileSync(f).length + ' bytes; re-emiti-la apaga a candidata que um OK pode ja nomear, por isso a peca exige --permite-sobrescrever');
+if (existsSync(REG)) throw new Error('ABORTA: a captura ja existe - ' + REG + ' tem ' + readFileSync(REG).length + ' bytes');
 
 const PAT = readFileSync('C:/Users/pcmac/.supabase-pat', 'utf8').trim();
 const r = await fetch('https://api.supabase.com/v1/projects/' + REF + '/database/query', {
@@ -256,8 +260,8 @@ const reg = {
   ancora: PREDS.map(p => ({ id: p.id, ocorrencias_no_vivo: corpoVivo.split(p.antes).length - 1, ocorrencias_no_candidato: corpoNovo.split(p.depois).length - 1 })),
   ficheiros: { ddl: 'sql/' + DDL.split(/[\\/]/).pop(), ddl_bytes: readFileSync(DDL).length, ddl_md5: md5(readFileSync(DDL, 'utf8')), reversao: 'sql/' + REV.split(/[\\/]/).pop(), reversao_bytes: readFileSync(REV).length, reversao_md5: md5(readFileSync(REV, 'utf8')) },
   emissor: { bytes: Buffer.byteLength(emissor, 'utf8'), md5: md5(emissor) },
-  o_que_prova: 'a candidata substitui exactamente duas ancora dum corpo lido do catalogo neste instante, e a reversao devolve byte a byte o corpo lido (ainda_vivo_igual_ao_lido=true).',
-  o_que_NAO_prova: 'nao prova que a DDL funcione: nada foi executado. Nao prova que o Monitor consiga registar - isso exige aplicar e uma cadeia viva do papel, que hoje nao existe. Nao prova quantas linhas do brief isso fecha.',
+  o_que_prova: 'a candidata substitui ' + PREDS.length + ' ancora (contadas, nao lembradas) dum corpo lido do catalogo neste instante, e a reversao devolve byte a byte o corpo lido (ainda_vivo_igual_ao_lido=true).',
+  o_que_NAO_prova: 'nao prova que a DDL funcione: nada foi executado. Nao prova que o Monitor registe com sucesso - isso exige aplicar; a cadeia viva do papel existe desde a captura qr-mint-aplicado-sm136e.txt, mas com ela o RPC hoje rebate no guard is_gatekeeper(). Nao prova quantas linhas do brief isso fecha.',
 };
 if (!reg.ainda_vivo_igual_ao_lido) throw new Error('ABORTA: a inversao nao devolve o corpo lido - a reversao nao seria confiavel');
 mkdirSync(EV_DIR, { recursive: true });

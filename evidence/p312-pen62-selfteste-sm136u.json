@@ -1,0 +1,163 @@
+{
+ "modo": "selfteste",
+ "em": "2026-12-05T01:28:51.979Z",
+ "sufixo": "sm136u",
+ "casos": [
+  {
+   "nome": "a_regua_de_dml_tem_positivo",
+   "dado": 1,
+   "esperado": 1,
+   "verde": true
+  },
+  {
+   "nome": "a_regua_de_dml_nao_ve_dml_dentro_do_corpo",
+   "dado": 0,
+   "esperado": 0,
+   "verde": true
+  },
+  {
+   "nome": "a_fecho_impar_aborta_na_regua",
+   "dado": "aborta",
+   "esperado": "aborta",
+   "verde": true
+  },
+  {
+   "nome": "o_drop_de_objecto_vivo_tem_positivo",
+   "dado": 2,
+   "esperado": 2,
+   "verde": true
+  },
+  {
+   "nome": "o_drop_if_exists_de_outra_mesa_rebenta",
+   "dado": 2,
+   "esperado": 2,
+   "verde": true
+  },
+  {
+   "nome": "o_drop_dos_dois_objectos_novos_nao_e_contado",
+   "dado": 0,
+   "esperado": 0,
+   "verde": true
+  },
+  {
+   "nome": "a_montagem_do_envio_acrescenta_o_par",
+   "dado": true,
+   "esperado": true,
+   "verde": true
+  },
+  {
+   "nome": "o_ficheiro_com_begin_nao_se_monta",
+   "dado": "aborta",
+   "esperado": "aborta",
+   "verde": true
+  },
+  {
+   "nome": "a_frase_exata_passa",
+   "dado": true,
+   "esperado": true,
+   "verde": true
+  },
+  {
+   "nome": "a_frase_do_outro_modo_rebenta",
+   "dado": false,
+   "esperado": false,
+   "verde": true
+  },
+  {
+   "nome": "a_frase_vazia_rebenta",
+   "dado": false,
+   "esperado": false,
+   "verde": true
+  },
+  {
+   "nome": "as_duas_frases_sao_diferentes",
+   "dado": true,
+   "esperado": true,
+   "verde": true
+  },
+  {
+   "nome": "as_duas_faces_julgam_estados_opostos",
+   "dado": true,
+   "esperado": true,
+   "verde": true
+  },
+  {
+   "nome": "a_diferenca_de_estado_tem_positivo",
+   "dado": 2,
+   "esperado": 2,
+   "verde": true
+  },
+  {
+   "nome": "a_diferenca_de_estado_calada_no_estado_cierto",
+   "dado": 0,
+   "esperado": 0,
+   "verde": true
+  },
+  {
+   "nome": "o_censo_diferente_tem_positivo",
+   "dado": 1,
+   "esperado": 1,
+   "verde": true
+  },
+  {
+   "nome": "o_censo_igual_nao_inventa_diferenca",
+   "dado": [],
+   "esperado": [],
+   "verde": true
+  },
+  {
+   "nome": "o_pin_incompleto_aborta",
+   "dado": "aborta",
+   "esperado": "aborta",
+   "verde": true
+  },
+  {
+   "nome": "o_pin_sem_a_prova_da_reversao_aborta",
+   "dado": "aborta",
+   "esperado": "aborta",
+   "verde": true
+  },
+  {
+   "nome": "o_pin_completo_passa",
+   "dado": "passa",
+   "esperado": "passa",
+   "verde": true
+  },
+  {
+   "nome": "a_esperanca_da_aplicacao_acrescenta_so_a_nova",
+   "dado": "aaaa,gate_checkins_monitor_read,zzzz",
+   "esperado": "aaaa,gate_checkins_monitor_read,zzzz",
+   "verde": true
+  },
+  {
+   "nome": "a_esperanca_da_reversao_tira_so_a_nova",
+   "dado": "aaaa,zzzz",
+   "esperado": "aaaa,zzzz",
+   "verde": true
+  },
+  {
+   "nome": "a_politica_primeira_por_ordem_nao_parte_a_regra",
+   "dado": "zzzz",
+   "esperado": "zzzz",
+   "verde": true
+  },
+  {
+   "nome": "a_perda_duma_politica_legitima_rebenta_na_regua",
+   "dado": true,
+   "esperado": true,
+   "verde": true
+  }
+ ],
+ "contagem": {
+  "casos": 24,
+  "vermelhos": 0
+ },
+ "veredito": "SELFTESTE_VERDE",
+ "o_que_prova": "as 24 predicoes desta peca foram corridas com os fixtures delas; o registo guarda o dado e o esperado de cada uma, por isso a cifra do print nao e lembrada.",
+ "o_que_NAO_prova": "nada do banco: o selfteste nao envia frase nenhuma nem le estado vivo, e nao prova que a candidata funcione.",
+ "emissor": {
+  "bytes": 35500,
+  "md5": "f8dfe6ebb1e02e19a139d8f0077309e3"
+ },
+ "peca": "scripts/p312-aplicador-da-pen62-pelo-papel.mjs"
+}

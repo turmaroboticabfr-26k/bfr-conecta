@@ -1,0 +1,93 @@
+{
+  "em": "2026-12-05T04:21:55.299Z",
+  "peca": "scripts/p319-derivador-da-v154-nav-da-portaria-alcancavel.mjs",
+  "emissor_bytes": 18306,
+  "emissor_md5": "36a54bf36c4b23efa66235787f65aa6d",
+  "modo": "escreve",
+  "sufixo": "sm136q",
+  "entrada": {
+    "ficheiro": "bfr-candidata-v153-monitor-na-portaria/index.html",
+    "md5": "d6c59c963dccb278b67fcd62e63fd6ec",
+    "bytes": 3627266
+  },
+  "pino_de": "evidence/p316-derivador-da-v153-sm136k.json",
+  "pino_declurado_por": "scripts/p316-derivador-da-v153-monitor-na-portaria.mjs",
+  "pino_em": "2026-12-05T01:53:14.496Z",
+  "produto": {
+    "diretoria": "bfr-candidata-v154-nav-da-portaria-alcancavel",
+    "md5": "91bde9992c60c22ed279241ef9f0884c",
+    "bytes": 3627280
+  },
+  "veredito": "CANDIDATA_ESCRITA",
+  "blocos_tocados": {
+    "entrada": [
+      {
+        "nome": "A_contentor_da_legacy_nav_deixa_de_poder_ser_esmagado",
+        "bloco": "uniesco-platform-style",
+        "contido": true,
+        "chavetas": {
+          "abre": 138,
+          "fecha": 138,
+          "equilibradas": true
+        }
+      }
+    ],
+    "produto": [
+      {
+        "nome": "A_contentor_da_legacy_nav_deixa_de_poder_ser_esmagado",
+        "bloco": "uniesco-platform-style",
+        "contido": true,
+        "chavetas": {
+          "abre": 138,
+          "fecha": 138,
+          "equilibradas": true
+        }
+      }
+    ],
+    "blocos_style_antes": 49,
+    "blocos_style_depois": 49,
+    "blocos_script_antes": 110,
+    "blocos_script_depois": 110
+  },
+  "regras_do_contentor_no_produto": [
+    ".uniesco-legacy-nav { display:none !important; }",
+    ".uniesco-legacy-nav{display:none!important}",
+    ".uniesco-legacy-nav { display:none; }",
+    ".uniesco-legacy-nav { display:none; }",
+    ".uniesco-legacy-nav { display:none; }",
+    ".uniesco-legacy-nav { display:none; }",
+    ".uniesco-legacy-nav{max-height:315px;overflow:auto;padding-right:2px;flex-shrink:0}",
+    ".uniesco-legacy-nav{display:none!important}",
+    ".uniesco-legacy-nav{display:none!important}"
+  ],
+  "preservacao": {
+    "linhas_entrada": 29673,
+    "linhas_produto": 29673,
+    "bytes_entrada": 3627266,
+    "bytes_produto": 3627280,
+    "delta_bytes": 14,
+    "soma_dos_deltas": 14,
+    "igual_a_soma": true,
+    "reversao_byte_a_byte": true,
+    "casos_do_selfteste": 28,
+    "vermelhos_do_selfteste": []
+  },
+  "operacoes": [
+    {
+      "nome": "A_contentor_da_legacy_nav_deixa_de_poder_ser_esmagado",
+      "ancora_bytes": 69,
+      "novo_bytes": 83,
+      "posicao_no_instante_da_leitura": 1611728,
+      "motivo": "item de flex column com overflow:auto tem automatic min size 0, pelo que o sidebar o encolhe ate altura 0 e o botao da Portaria fica recortado; flex-shrink:0 devolve-lhe a altura do conteudo, que o max-height:315px ja limita."
+    }
+  ],
+  "o_que_prova": [
+    "os bytes da v154 sao os da v153 com uma troca unica dentro do bloco <style> cujo id esta neste registo, e a inversao devolve byte a byte o pino d6c59c963dccb278b67fcd62e63fd6ec que esta no campo `entrada` deste mesmo registo",
+    "o reconhecimento de papel e as cinco trocas da v153 continuam intactos: nada de JavaScript ou de permissoes foi tocado, so a declaracao de encolhimento do contentor"
+  ],
+  "o_que_NAO_prova": [
+    "que o registro saia no banco pelo Monitor - exige a corrida de browser com a cadeia viva",
+    "que a candidata esteja publicada - esta peca nao toca no ar nem no bundle; so escreve na diretoria da candidata e em evidence/",
+    "que o conserto cubra todas as larguras: a regra mobile que esconde .sidebar > .uniesco-legacy-nav nao foi tocada e nao foi re-medida"
+  ]
+}

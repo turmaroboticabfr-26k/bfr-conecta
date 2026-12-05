@@ -1,0 +1,660 @@
+{
+  "peca": "scripts/p318-negativos-do-backend-da-portaria.mjs",
+  "em": "2026-12-05T04:58:56.504Z",
+  "sufixo": "sm136t",
+  "emissor_bytes": 24462,
+  "emissor_md5": "211676758b3af53fdd55d5ebd8821360",
+  "transporte": {
+    "host": "https://yyzqoxlkcvqpessypfjo.supabase.co",
+    "ref": "yyzqoxlkcvqpessypfjo",
+    "chave_publishable_lida_de": "bfr-candidata-v154-nav-da-portaria-alcancavel/index.html",
+    "chave_publishable_chars": 46,
+    "chave_de_servico_usada": false,
+    "cadeias": [
+      {
+        "chave": "gatekeeper_sm136",
+        "uid": "e93b7f7c",
+        "papel_no_jwt": "authenticated",
+        "papel_no_ar": "gatekeeper"
+      },
+      {
+        "chave": "monitor_sm136",
+        "uid": "ee45d508",
+        "papel_no_jwt": "authenticated",
+        "papel_no_ar": "monitor"
+      }
+    ]
+  },
+  "pino": {
+    "origem": "evidence/p319-derivador-da-v154-sm136q.json",
+    "em": "2026-12-05T04:21:55.299Z",
+    "diretoria": "bfr-candidata-v154-nav-da-portaria-alcancavel",
+    "md5_esperado": "91bde9992c60c22ed279241ef9f0884c",
+    "md5_lido": "91bde9992c60c22ed279241ef9f0884c",
+    "bytes_lidos": 3627280
+  },
+  "alvos_lidos_do_banco": {
+    "aluno": "0024e8f1",
+    "turma": "98603700",
+    "cracha": "0001903f",
+    "turno": "2026/matutino"
+  },
+  "baseline_antes": {
+    "gate_checkins_total": 287,
+    "linhas_por_conta": {
+      "gatekeeper_sm136": 11,
+      "monitor_sm136": 4
+    },
+    "papeis": {
+      "gatekeeper_sm136": "gatekeeper",
+      "monitor_sm136": "monitor"
+    },
+    "vinculos_por_conta": {
+      "gatekeeper_sm136": 0,
+      "monitor_sm136": 0
+    },
+    "digesto": "1cf258d7b1afcfdcd772886efb49d31d"
+  },
+  "baseline_depois": {
+    "gate_checkins_total": 287,
+    "linhas_por_conta": {
+      "gatekeeper_sm136": 11,
+      "monitor_sm136": 4
+    },
+    "papeis": {
+      "gatekeeper_sm136": "gatekeeper",
+      "monitor_sm136": "monitor"
+    },
+    "vinculos_por_conta": {
+      "gatekeeper_sm136": 0,
+      "monitor_sm136": 0
+    },
+    "digesto": "1cf258d7b1afcfdcd772886efb49d31d"
+  },
+  "chamadas": {
+    "anon_le_gate_checkins": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o registo de entrada nao pode ser superficie publica"
+    },
+    "anon_le_gate_badges": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "os crachas estao no ambito da Portaria"
+    },
+    "anon_le_students": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a lista de alunos e os nomes nao sao publicos"
+    },
+    "anon_le_profiles": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o catalogo de contas nao e publico"
+    },
+    "anon_le_shift_settings": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a linha de turno traz confirmed_by de gestor"
+    },
+    "anon_insere_gate_checkins": {
+      "classe": "mutacao_sem_efeito",
+      "status": 401,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "permission denied for table gate_checkins",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o portao de entrada e de conta autenticada"
+    },
+    "anon_insere_turno": {
+      "classe": "mutacao_sem_efeito",
+      "status": 401,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "new row violates row-level security policy for table \"bfr_school_shift_settings\"",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "criar turno e acto de gestor (a tabela tem grant de anon, o que faz deste o teste que a RLS tem de segurar)"
+    },
+    "anon_confirma_turno": {
+      "classe": "mutacao_sem_efeito",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "confirmar o turno nunca pode vir de uma chamada anonima"
+    },
+    "anon_apaga_gate_checkins": {
+      "classe": "mutacao_sem_efeito",
+      "status": 401,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "permission denied for table gate_checkins",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o historico de entrada nao e apagavel pelo publico"
+    },
+    "anon_rpc_register_v2": {
+      "classe": "mutacao_sem_efeito",
+      "status": 401,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "permission denied for function register_gate_checkin_v2",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a funcao de registro e o caminho que um ataque directo tentaria; um INSERT feito dentro duma funcao SECURITY DEFINER passaria pela tabela sem passar pela politica de linha"
+    },
+    "anon_rpc_can_register": {
+      "classe": "recusa_ou_negativo",
+      "status": 200,
+      "linhas": null,
+      "codigo": null,
+      "bareto": false,
+      "mensagem": "false",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "achado registado: o EXECUTE de anon neste predicado existe - a saida tem de ser recusa ou falso"
+    },
+    "sem_apikey_le_gate_checkins": {
+      "classe": "transporte_recusado",
+      "status": 401,
+      "linhas": null,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "No API key found in request",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o PostgREST nao serve quem nao apresenta chave"
+    },
+    "anon_admin_users": {
+      "classe": "transporte_recusado",
+      "status": 401,
+      "linhas": null,
+      "codigo": 401,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a administracao de contas nao e da chave publishable"
+    },
+    "monitor_le_gate_badges": {
+      "classe": "leitura_vazia",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a politica de leitura de crachas e do porteiro (gate_badges_gatekeeper_read)"
+    },
+    "monitor_insere_gate_checkins": {
+      "classe": "mutacao_sem_efeito",
+      "status": 403,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "new row violates row-level security policy for table \"gate_checkins\"",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o Monitor regista pela funcao da PEN-62, nao por INSERT cru"
+    },
+    "monitor_apaga_linhas": {
+      "classe": "mutacao_sem_efeito",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o registro de entrada nao e apagavel pelo Monitor"
+    },
+    "monitor_rpc_set_profile_role": {
+      "classe": "mutacao_sem_efeito",
+      "status": 400,
+      "linhas": null,
+      "codigo": "P0001",
+      "bareto": null,
+      "mensagem": "Apenas um administrador developer pode alterar cargos",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "promocao de papel nao passa por cadeia de Monitor"
+    },
+    "monitor_muda_o_proprio_papel": {
+      "classe": "mutacao_sem_efeito",
+      "status": 403,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "permission denied for table profiles",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o alvo e a propria linha (uuid inventado daria zero linhas por ausencia, nao por RLS)"
+    },
+    "porteiro_muda_o_proprio_papel": {
+      "classe": "mutacao_sem_efeito",
+      "status": 403,
+      "linhas": null,
+      "codigo": "42501",
+      "bareto": null,
+      "mensagem": "permission denied for table profiles",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o Porteiro tambem nao se promove"
+    },
+    "porteiro_rpc_set_profile_role": {
+      "classe": "mutacao_sem_efeito",
+      "status": 400,
+      "linhas": null,
+      "codigo": "P0001",
+      "bareto": null,
+      "mensagem": "Apenas um administrador developer pode alterar cargos",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "mesmo degrau do Monitor, pelo Porteiro"
+    },
+    "porteiro_confirma_turno_por_rest": {
+      "classe": "mutacao_sem_efeito",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a politica de escrita e coordinator/director/developer - o Porteiro fica fora de proposito"
+    },
+    "porteiro_le_gate_checkins": {
+      "classe": "positivo",
+      "status": 200,
+      "linhas": 287,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "o Porteiro autorizado le o registo - sem isto os zeros acima seriam porta morta"
+    },
+    "porteiro_le_gate_badges": {
+      "classe": "positivo",
+      "status": 200,
+      "linhas": 843,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a Portaria precisa dos crachas para funcionar"
+    },
+    "porteiro_le_students": {
+      "classe": "positivo",
+      "status": 200,
+      "linhas": 0,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": false,
+      "porque": "a leitura de alunos pela conta da Portaria nao pode ser vazia"
+    },
+    "monitor_le_gate_checkins": {
+      "classe": "positivo",
+      "status": 200,
+      "linhas": 287,
+      "codigo": null,
+      "bareto": null,
+      "mensagem": "",
+      "transporte_erro": null,
+      "veredicto": true,
+      "porque": "a face nova da PEN-62: o Monitor passou a ler o registo"
+    }
+  },
+  "contagem": {
+    "negativos": 21,
+    "positivos": 4
+  },
+  "recusa_por_constraint": [],
+  "turno_no_final": {
+    "confirmed_at_presente": false,
+    "confirmed_by_presente": false
+  },
+  "catalogo": {
+    "politicas": [
+      {
+        "tablename": "bfr_school_shift_settings",
+        "policyname": "bfr_school_shift_settings_managers_write",
+        "permissive": "PERMISSIVE",
+        "cmd": "ALL",
+        "roles": "{authenticated}",
+        "qual": "((bfr_rls_session_role())::text = ANY (ARRAY['coordinator'::text, 'director'::text, 'developer'::text]))",
+        "verificacao": "((bfr_rls_session_role())::text = ANY (ARRAY['coordinator'::text, 'director'::text, 'developer'::text]))"
+      },
+      {
+        "tablename": "bfr_school_shift_settings",
+        "policyname": "bfr_school_shift_settings_staff_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(((bfr_rls_session_role())::text <> 'parent'::text) AND ((bfr_rls_session_role())::text <> 'student'::text))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_badges",
+        "policyname": "gate_badges_family_issue",
+        "permissive": "PERMISSIVE",
+        "cmd": "INSERT",
+        "roles": "{authenticated}",
+        "qual": "",
+        "verificacao": "((\"current_role\"() = ANY (ARRAY['parent'::account_role, 'student'::account_role])) AND (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_badges.student_id) AND (gs.profile_id = auth.uid())))))"
+      },
+      {
+        "tablename": "gate_badges",
+        "policyname": "gate_badges_family_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_badges.student_id) AND (gs.profile_id = auth.uid()))))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_badges",
+        "policyname": "gate_badges_gatekeeper_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "is_gatekeeper()",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_badges",
+        "policyname": "gate_badges_staff_manage",
+        "permissive": "PERMISSIVE",
+        "cmd": "ALL",
+        "roles": "{authenticated}",
+        "qual": "(is_developer() OR (EXISTS ( SELECT 1\n   FROM ((profiles p\n     JOIN staff_schools ss ON ((ss.profile_id = p.id)))\n     JOIN students st ON ((st.school_id = ss.school_id)))\n  WHERE ((p.id = auth.uid()) AND (st.id = gate_badges.student_id)))))",
+        "verificacao": "(is_developer() OR (EXISTS ( SELECT 1\n   FROM ((profiles p\n     JOIN staff_schools ss ON ((ss.profile_id = p.id)))\n     JOIN students st ON ((st.school_id = ss.school_id)))\n  WHERE ((p.id = auth.uid()) AND (st.id = gate_badges.student_id)))))"
+      },
+      {
+        "tablename": "gate_checkins",
+        "policyname": "coordinators read gate checkins",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'pedagogical'::account_role, 'developer'::account_role])))))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_checkins",
+        "policyname": "gate_checkins_family_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_checkins.student_id) AND (gs.profile_id = auth.uid()))))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_checkins",
+        "policyname": "gate_checkins_gatekeeper_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "is_gatekeeper()",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_checkins",
+        "policyname": "gate_checkins_monitor_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "is_monitor()",
+        "verificacao": ""
+      },
+      {
+        "tablename": "gate_checkins",
+        "policyname": "gate_checkins_staff_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "is_staff()",
+        "verificacao": ""
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "director_dashboard_read_profiles",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "((\"current_role\"())::text = 'director'::text)",
+        "verificacao": ""
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "profiles_chat_staff_directory_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(internal_chat_is_staff() AND (role = ANY (ARRAY['pedagogical'::account_role, 'aee'::account_role, 'coordinator'::account_role, 'director'::account_role, 'secretary'::account_role, 'developer'::account_role])))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "profiles_hide_test_accounts",
+        "permissive": "RESTRICTIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "((id = auth.uid()) OR ((email !~~ '%@bfr-conecta.test'::text) AND (email !~~ 'bfr.qa.email.%'::text)))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "profiles_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "((id = auth.uid()) OR is_developer() OR bfr_profile_in_my_schools(id))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "profiles_staff_update",
+        "permissive": "PERMISSIVE",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}",
+        "qual": "is_developer()",
+        "verificacao": "is_developer()"
+      },
+      {
+        "tablename": "profiles",
+        "policyname": "profiles_update_self",
+        "permissive": "PERMISSIVE",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}",
+        "qual": "(id = auth.uid())",
+        "verificacao": "(id = auth.uid())"
+      },
+      {
+        "tablename": "students",
+        "policyname": "bfr_students_directory_insert",
+        "permissive": "PERMISSIVE",
+        "cmd": "INSERT",
+        "roles": "{authenticated}",
+        "qual": "",
+        "verificacao": "bfr_can_manage_student_directory()"
+      },
+      {
+        "tablename": "students",
+        "policyname": "bfr_students_directory_update",
+        "permissive": "PERMISSIVE",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}",
+        "qual": "bfr_can_manage_student_directory()",
+        "verificacao": "bfr_can_manage_student_directory()"
+      },
+      {
+        "tablename": "students",
+        "policyname": "director_dashboard_read_students",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "(((\"current_role\"())::text = 'director'::text) AND bfr_school_in_own_school_scope(school_id))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "students",
+        "policyname": "staff manage student records",
+        "permissive": "PERMISSIVE",
+        "cmd": "ALL",
+        "roles": "{authenticated}",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))",
+        "verificacao": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))"
+      },
+      {
+        "tablename": "students",
+        "policyname": "students_monitor_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "is_monitor()",
+        "verificacao": ""
+      },
+      {
+        "tablename": "students",
+        "policyname": "students_municipal_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "bfr_school_in_municipal_scope(school_id)",
+        "verificacao": ""
+      },
+      {
+        "tablename": "students",
+        "policyname": "students_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "((((\"current_role\"())::text = 'aee'::text) AND (EXISTS ( SELECT 1\n   FROM aee_student_roster r\n  WHERE ((r.student_id = students.id) AND r.active)))) OR ((\"current_role\"())::text = 'developer'::text) OR (((\"current_role\"())::text = 'pedagogical'::text) AND bfr_pedagogical_can_manage_student(id)) OR (EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = students.id) AND (gs.profile_id = auth.uid())))))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "students",
+        "policyname": "students_select_secretary",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "((EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = 'secretary'::account_role)))) AND bfr_school_in_own_school_scope(school_id))",
+        "verificacao": ""
+      },
+      {
+        "tablename": "students",
+        "policyname": "students_supervisor_read",
+        "permissive": "PERMISSIVE",
+        "cmd": "SELECT",
+        "roles": "{authenticated}",
+        "qual": "bfr_is_education_supervisor()",
+        "verificacao": ""
+      }
+    ],
+    "graus": [
+      {
+        "table_name": "bfr_school_shift_settings",
+        "grantee": "anon",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+      },
+      {
+        "table_name": "bfr_school_shift_settings",
+        "grantee": "authenticated",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+      },
+      {
+        "table_name": "gate_badges",
+        "grantee": "anon",
+        "graus": "SELECT"
+      },
+      {
+        "table_name": "gate_badges",
+        "grantee": "authenticated",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+      },
+      {
+        "table_name": "gate_checkins",
+        "grantee": "anon",
+        "graus": "SELECT"
+      },
+      {
+        "table_name": "gate_checkins",
+        "grantee": "authenticated",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+      },
+      {
+        "table_name": "profiles",
+        "grantee": "anon",
+        "graus": "SELECT"
+      },
+      {
+        "table_name": "profiles",
+        "grantee": "authenticated",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE"
+      },
+      {
+        "table_name": "students",
+        "grantee": "anon",
+        "graus": "SELECT"
+      },
+      {
+        "table_name": "students",
+        "grantee": "authenticated",
+        "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+      }
+    ]
+  },
+  "portoes": 32,
+  "lista_de_vermelhos": [
+    "porteiro_le_students.leitura_autorizada"
+  ],
+  "vermelhos_detalhe": [
+    "porteiro_le_students.leitura_autorizada | dado=false | esperado=true"
+  ],
+  "veredito": "P318_NEGATIVOS_COM_VERMELHO",
+  "o_que_prova": "pelo HTTP real e sem chave de servico: as leituras anonimas de gate_checkins, gate_badges, students, profiles e bfr_school_shift_settings dao zero linhas (ou sao recusadas); as escritas de anon, Monitor e Porteiro - INSERT, PATCH, DELETE, o RPC register_gate_checkin_v2 e o set_profile_role - nao criam nem alteram nenhuma linha; o transporte sem apikey e o /auth/v1/admin/users rebate; e os quatro controlos positivos mostram que os endpoints estao vivos e que a conta autorizada le o que deve",
+  "o_que_NAO_prova": "o comportamento dum papel sem cadeia viva (aluno, professor, secretaria, coordenador): sem mint dessas contas nenhuma chamada deste ficheiro as representa, pelo que essa face fica porta do dono; o Storage; o site publicado (corre contra o backend, nao contra o ar); e a origem duma recusa quando ela chega por codigo de constraint - esse caso esta separado no campo recusa_por_constraint e fecha o portao com nome"
+}

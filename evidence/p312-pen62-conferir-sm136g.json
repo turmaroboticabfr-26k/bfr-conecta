@@ -1,0 +1,94 @@
+{
+ "modo": "conferir",
+ "em": "2026-12-05T01:35:39.297Z",
+ "sufixo": "sm136g",
+ "pino": {
+  "origem": "evidence/p311-gerador-da-candidata-pen62-sm136s.json",
+  "em": "2026-12-05T01:21:47.379Z",
+  "vivo_md5": "f43e20be8633b52a1d29cf130eddd2d8",
+  "vivo_bytes": 3873,
+  "candidato_md5": "0cc8b18619347c31c1e7ef5d5da4782a",
+  "ddl_md5": "c4058637be0a661ec2abef157c53ed5c",
+  "ddl_bytes": 5052,
+  "reversao_md5": "cf228264849dc60671aa4639bc9535ed",
+  "reversao_bytes": 4483,
+  "emissor_do_pin": {
+   "bytes": 18768,
+   "md5": "0eb193b61ea34b93d79bc539eb5b738c"
+  }
+ },
+ "conferido_de": {
+  "caminho": "evidence/p312-pen62-aplicar-sm136x.json",
+  "bytes": 5116,
+  "md5": "8079f6da3e7714d02e5c00f376a516e7"
+ },
+ "estado": {
+  "corpo": {
+   "bytes": 3905,
+   "md5": "0cc8b18619347c31c1e7ef5d5da4782a"
+  },
+  "alvo": {
+   "predicado": 1,
+   "politica_nova": true
+  },
+  "politicas": [
+   {
+    "nome": "coordinators read gate checkins",
+    "letra": "r",
+    "comando": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'pedagogical'::account_role, 'developer'::account_role])))))"
+   },
+   {
+    "nome": "gate_checkins_family_read",
+    "letra": "r",
+    "comando": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_checkins.student_id) AND (gs.profile_id = auth.uid()))))"
+   },
+   {
+    "nome": "gate_checkins_gatekeeper_read",
+    "letra": "r",
+    "comando": "SELECT",
+    "qual": "is_gatekeeper()"
+   },
+   {
+    "nome": "gate_checkins_monitor_read",
+    "letra": "r",
+    "comando": "SELECT",
+    "qual": "is_monitor()"
+   },
+   {
+    "nome": "gate_checkins_staff_read",
+    "letra": "r",
+    "comando": "SELECT",
+    "qual": "is_staff()"
+   }
+  ],
+  "censo": {
+   "registros": 272,
+   "alertas": 1,
+   "perfis": 13,
+   "crachas_vivos": 843
+  },
+  "grants": {
+   "rls": true,
+   "forca": false,
+   "execute_no_rpc": "authenticated,postgres,service_role",
+   "execute_no_predicado": "anon,authenticated,postgres,service_role"
+  },
+  "wrapper_v2": 1
+ },
+ "politicas_por_nome": "coordinators read gate checkins[select] gate_checkins_family_read[select] gate_checkins_gatekeeper_read[select] gate_checkins_monitor_read[select] gate_checkins_staff_read[select]",
+ "portoes_julgados": 11,
+ "vermelhos": [],
+ "veredito": "CONFERENCIA_VERDE",
+ "leituras_de_estado": 6,
+ "escritas_tentadas": 0,
+ "escreveu_banco": false,
+ "o_que_prova": "o estado vivo deste instante bate, campo a campo, com o que a corrida de aplicacao registou e com os digestos do pino.",
+ "o_que_NAO_prova": "nao prova a passada de navegador dos dois perfis nem a publicacao de candidata alguma.",
+ "emissor": {
+  "bytes": 37769,
+  "md5": "cb2a781054e813a65d7bc1f2fd693b0c"
+ },
+ "peca": "scripts/p312-aplicador-da-pen62-pelo-papel.mjs"
+}

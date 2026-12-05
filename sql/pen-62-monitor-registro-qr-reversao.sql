@@ -1,4 +1,4 @@
--- PEN-62 candidata: registro de entrada por QR pelo perfil Monitor, sem turno e com escopo de escola.
+-- PEN-62 candidata: registro de entrada por QR pelo perfil Monitor, pelo papel, sem pedir turno.
 -- NAO APLICADA: gerada por scripts/p311-gerador-da-candidata-pen62.mjs. Apply exige OK literal do dono.
 -- Additivo: nenhuma politica existente se apaga, nenhum grant se retira, is_gatekeeper() nao se mexe.
 -- Reversao: devolve o corpo vivo lido no pre-vo, apaga a politica e o predicado novos.

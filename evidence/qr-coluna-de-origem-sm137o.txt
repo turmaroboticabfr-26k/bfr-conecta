@@ -1,0 +1,43 @@
+em=2026-12-05T05:57:40.174Z
+emissor_bytes=10154 emissor_md5=ce4fbf8d416c8bfb312230b9e95bcc58
+COLS_DA_MESA=16
+ COL id tipo=uuid null=NO default=gen_random_uuid()
+ COL student_id tipo=uuid null=NO default=NULL
+ COL class_id tipo=uuid null=NO default=NULL
+ COL gatekeeper_id tipo=uuid null=NO default=NULL
+ COL direction tipo=text null=NO default='entry'::text
+ COL checked_at tipo=timestamp with time zone null=NO default=now()
+ COL source tipo=text null=NO default='qr'::text
+ COL entry_status tipo=text null=NO default='allowed'::text
+ COL restriction_reason tipo=text null=YES default=NULL
+ COL guardian_present tipo=boolean null=NO default=false
+ COL guardian_confirmed_by tipo=uuid null=YES default=NULL
+ COL guardian_confirmed_at tipo=timestamp with time zone null=YES default=NULL
+ COL school_date tipo=date null=YES default=NULL
+ COL intake_source tipo=text null=YES default=NULL
+ COL target_shift tipo=text null=YES default=NULL
+ COL exception_reason tipo=text null=YES default=NULL
+COLUNAS_DE_ORIGEM=[{"column_name":"source","data_type":"text","is_nullable":"NO","column_default":"'qr'::text"},{"column_name":"intake_source","data_type":"text","is_nullable":"YES","column_default":null}]
+DEFAULT_COM_QR=true
+ RPC register_gate_checkin args=target_badge_token uuid, gate_direction text DEFAULT 'entry'::text, visual_confirmation boolean DEFAULT false, intake_source text DEFAULT NULL::text, target_shift text DEFAULT NULL::text, exception_reason text DEFAULT NULL::text
+ RPC register_gate_checkin_v2 args=target_badge_token uuid, gate_direction text DEFAULT 'entry'::text, visual_confirmation boolean DEFAULT false, intake_source text DEFAULT NULL::text, target_shift text DEFAULT NULL::text, exception_reason text DEFAULT NULL::text
+VALORES_DE_SOURCE=[{"source":"qr","n":272},{"source":"manual","n":15}]
+POR_SOURCE_ESTADO_DIRECAO=[{"source":"manual","entry_status":"allowed","direction":"entry","n":10},{"source":"manual","entry_status":"allowed","direction":"exit","n":5},{"source":"qr","entry_status":"allowed","direction":"entry","n":271},{"source":"qr","entry_status":"blocked","direction":"entry","n":1}]
+POR_SOURCE_INTAKE_NULO=[{"source":"manual","intake_nulo":false,"n":15},{"source":"qr","intake_nulo":false,"n":95},{"source":"qr","intake_nulo":true,"n":177}]
+VALORES_DE_INTAKE=[{"intake_source":null,"source":"qr","n":177},{"intake_source":"qr","source":"qr","n":95},{"intake_source":"manual","source":"manual","n":15}]
+POR_CONTA_E_SOURCE=[{"conta":"23aa58c7-2099-4a2a-9cab-110a12479980","source":"qr","n":272,"primeira":"2026-09-03 07:33:41.117918+00","ultima":"2026-11-18 19:38:43.349678+00"},{"conta":"e93b7f7c-8215-4f25-b0ba-9dc5eab86767","source":"manual","n":11,"primeira":"2026-12-05 03:23:33.723139+00","ultima":"2026-12-05 04:45:49.437381+00"},{"conta":"ee45d508-d86f-40fb-aa05-b15122e38403","source":"manual","n":4,"primeira":"2026-12-05 04:30:31.772878+00","ultima":"2026-12-05 04:47:47.007724+00"}]
+ CORPO register_gate_checkin bytes=3899 linhas_com_origem=["CREATE OR REPLACE FUNCTION public.register_gate_checkin(target_badge_token uuid, gate_direction text DEFAULT 'entry'::text, visual_confirmation boolean DEFAULT false, intake_source text DEFAULT NULL::text, target_shift text DEFAULT NULL::text, exception_reason text DEFAULT NULL::text)","insert into public.gate_checkins(student_id,class_id,gatekeeper_id,direction,source,entry_status,restriction_reason,intake_source,target_shift,exception_reason) values(badge_student,badge_class,auth.uid(),gate_direction,case when lower(btrim(coalesce(intake_source,'')))='manual' then 'manual' else 'qr' end,'blocked',restriction_reason_value,intake_source,target_shift,exception_reason) returning * into existing_checkin;","insert into public.gate_checkins(student_id,class_id,gatekeeper_id,direction,source,intake_source,target_shift,exception_reason) values(badge_student,badge_class,auth.uid(),gate_direction,case when lower(btrim(coalesce(intake_source,'')))='manual' then 'manual' else 'qr' end,intake_source,target_shift,exception_reason) returning * into existing_checkin;"]
+ CORPO register_gate_checkin_v2 bytes=1096 linhas_com_origem=["CREATE OR REPLACE FUNCTION public.register_gate_checkin_v2(target_badge_token uuid, gate_direction text DEFAULT 'entry'::text, visual_confirmation boolean DEFAULT false, intake_source text DEFAULT NULL::text, target_shift text DEFAULT NULL::text, exception_reason text DEFAULT NULL::text)","intake_source => intake_source,"]
+ INSERCOES register_gate_checkin total=3 na_mesa=2
+  INSERT register_gate_checkin :: insert into public.gate_checkins(student_id,class_id,gatekeeper_id,direction,source,entry_status,restriction_reason,intake_source,target_shift,exception_reason) values(badge_student,badge_class,auth.uid(),gate_direction,case when lower(btrim(coalesce(intake_source,'')))='manual' then 'manual' else 'qr' end,'blocked',restriction_reason_value,intake_source,target_shift,exception_reason) returning * into existing_checkin;
+  INSERT register_gate_checkin :: insert into public.gate_checkins(student_id,class_id,gatekeeper_id,direction,source,intake_source,target_shift,exception_reason) values(badge_student,badge_class,auth.uid(),gate_direction,case when lower(btrim(coalesce(intake_source,'')))='manual' then 'manual' else 'qr' end,intake_source,target_shift,exception_reason) returning * into existing_checkin;
+ INSERCOES register_gate_checkin_v2 total=0 na_mesa=0
+FIXTURA={"entrada":["source character varying default manual","intake_source text default null","official_name text"],"nomes":["source","intake_source"]} obtido=["source","intake_source"] dispara=true
+CORPO_DA_V2=CREATE OR REPLACE FUNCTION public.register_gate_checkin_v2(target_badge_token uuid, gate_direction text DEFAULT 'entry'::text, visual_confirmation boolean DEFAULT false, intake_source text DEFAULT NULL::text, target_shift text DEFAULT NULL::text, exception_reason text DEFAULT NULL::text) RETURNS TABLE(checkin_id uuid, student_id uuid, official_name text, class_label text, direction text, checked_at timestamp with time zone, entry_status text, entry_allowed boolean, restriction_reason text, alert_id uuid, photo_path text) LANGUAGE sql SECURITY DEFINER SET search_path TO '' AS $function$ SELECT c.checkin_id, c.student_id, c.official_name, c.class_label, c.direction, c.checked_at, c.entry_status, c.entry_allowed, c.restriction_reason, c.alert_id, c.photo_path FROM public.register_gate_checkin( target_badge_token => target_badge_token, gate_direction => gate_direction, visual_confirmation => visual_confirmation, intake_source => intake_source, target_shift => target_shift, exception_reason => exception_reason ) c; $function$
+V2_CHAMADAS_DA_V1=1 delega=true insercoes_na_mesa_da_v2=0
+MANUAL_SEM_ORIGEM=0
+FIXTURA_DA_DELEGACAO=["insere","delega"] esperado=insere,delega
+PORTOES=13/0 vermelhos=[]
+P327_COLUNA_MEDIDA_VERDE
+O_QUE_PROVA="o default lido do catalogo, os valores da mesa e os corpos das duas RPC, donde se le se a origem gravada vem do argumento passado ou do default da coluna"
+O_QUE_NAO_PROVA="nenhuma chamada de browser e nenhuma escrita; a origem duma linha nova so se sabe comparando o default com o valor gravado, e isso e campo desta saida"

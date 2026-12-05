@@ -1,0 +1,114 @@
+{
+  "peca": "scripts/p323-graus-e-alcance-das-formas-de-leitura-da-portaria.mjs",
+  "em": "2026-12-05T05:09:51.228Z",
+  "sufixo": "sm137a",
+  "emissor_bytes": 10332,
+  "emissor_md5": "52a347e925fe787d013758b65ab8a3f1",
+  "graus": [
+    {
+      "table_name": "classes",
+      "grantee": "anon",
+      "graus": "SELECT"
+    },
+    {
+      "table_name": "classes",
+      "grantee": "authenticated",
+      "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    },
+    {
+      "table_name": "students",
+      "grantee": "anon",
+      "graus": "SELECT"
+    },
+    {
+      "table_name": "students",
+      "grantee": "authenticated",
+      "graus": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    }
+  ],
+  "papeis": [
+    {
+      "papel": "gatekeeper",
+      "contas": 2,
+      "linhas_de_vinculo": 0,
+      "escolas_lidas": 0
+    },
+    {
+      "papel": "monitor",
+      "contas": 2,
+      "linhas_de_vinculo": 0,
+      "escolas_lidas": 0
+    }
+  ],
+  "gate_checkins": {
+    "linhas": 287,
+    "com_porteiro": 287,
+    "porteiros_distintos": 3,
+    "alunos_distintos": 133
+  },
+  "total_alunos": 848,
+  "alcance": {
+    "gatekeeper_sm136": {
+      "uid": "e93b7f7c-8215-4f25-b0ba-9dc5eab86767",
+      "papel": "gatekeeper",
+      "por_papel": 848,
+      "por_vinculo": 0,
+      "por_registro": 11,
+      "linhas_do_porteiro": 11
+    },
+    "monitor_sm136": {
+      "uid": "ee45d508-d86f-40fb-aa05-b15122e38403",
+      "papel": "monitor",
+      "por_papel": 848,
+      "por_vinculo": 0,
+      "por_registro": 4,
+      "linhas_do_porteiro": 4
+    }
+  },
+  "formas": {
+    "a_so_papel": {
+      "predicado": "public.is_gatekeeper()",
+      "alcance_alunos": 848,
+      "custo": "qualquer conta gatekeeper le a rede inteira de alunos e turmas, sem concessao e sem escola"
+    },
+    "b_papel_mais_vinculo": {
+      "predicado": "public.is_gatekeeper() and public.bfr_school_in_own_school_scope(school_id)",
+      "alcance_por_conta": [
+        {
+          "chave": "gatekeeper_sm136",
+          "alunos": 0
+        },
+        {
+          "chave": "monitor_sm136",
+          "alunos": 0
+        }
+      ],
+      "custo": "igual ao molde aplicado na PEN-41 (director/secretary); sem linha em staff_schools nao abre nome nenhum"
+    },
+    "c_so_o_que_registou": {
+      "predicado": "public.is_gatekeeper() and exists (select 1 from public.gate_checkins gc where gc.student_id = students.id and gc.gatekeeper_id = auth.uid())",
+      "alcance_por_conta": [
+        {
+          "chave": "gatekeeper_sm136",
+          "alunos": 11,
+          "linhas": 11
+        },
+        {
+          "chave": "monitor_sm136",
+          "alunos": 4,
+          "linhas": 4
+        }
+      ],
+      "custo": "o nome so aparece no registro que a propria conta escreveu; nao alcansa alunos nunca registrados por ela"
+    }
+  },
+  "leitura": {
+    "statements": 9,
+    "fora_da_leitura": []
+  },
+  "portoes": 7,
+  "lista_de_vermelhos": [],
+  "veredito": "P323_FORMAS_MEDIDAS",
+  "o_que_prova": "os graus de students e classes para anon e authenticated lidos em information_schema; quantas contas ha em cada papel da Portaria e quantas linhas de staff_schools e escolas distintas cada papel tem; as linhas, os portes com gatekeeper_id preenchido, os porteiros e os alunos distintos de gate_checkins; para cada conta da cadeia o numero de alunos que cada uma das tres formas lhe daria",
+  "o_que_NAO_prova": "nada no browser e nenhuma chamada como authenticated - os alcances foram contados pelo privilegio do operador do preflight, pela definicao de cada predicado, e nao pela sessao do papel; que alguma das tres formas seja a desejada (a peca conta, o dono decide); o ar continua nos mesmos bytes, nenhuma politica ou grant foi criado, alterado ou apagado por esta corrida"
+}

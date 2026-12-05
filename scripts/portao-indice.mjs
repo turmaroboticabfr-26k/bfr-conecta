@@ -223,6 +223,66 @@ const EXCECOES = [
     arquivo: 'scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs', classe: 'senha', n: 1, comprimentos: '24',
     motivo: 'casado entre aspas do console.log da linha 43: o rotulo duma coluna de comprimento e a expressao de concatenacao que o segue, com o alcance a cruzar a quebra de linha, pelo que os 24 caracteres medidos sao codigo e nao dado. Localizado por posicao e nunca por valor, com o marcador de atravessar quebras a fechar a classe (medida scripts/qr-posicao-dos-casamentos-do-emissor.mjs, registo evidence/qr-posicao-do-casamento-da-sonda-sm135ei.txt). Editar a linha mudaria os bytes da sonda que o adendo do diario carimba como produtora da medicao do NULL.',
   },
+  // A Portaria dos dois perfis (05/12, §SM.136): treze ficheiros casam no padrao e nenhum deles traz senha.
+  // A classe e provada por peca versionada e nunca por leitura minha: `scripts/p329-classificador-dos-casamentos-
+  // da-classe-chave.mjs` le esta linha de definicao do fonte (aborta se nao a ler), le a lista de contas do fonte
+  // do mint (aborta se nao ler duas), e classifica os 24 casamentos em tres rotulos com fixtures nos dois sentidos
+  // -- inclusive o negativo: uma cadeia de 16 caracteres fora das tres classes sai como por_classificar e da
+  // vermelho. Corrida: evidence/p329-classes-dos-casamentos-da-classe-chave-sm138b.json (8 portoes, 0 vermelhos,
+  // 9 data_iso + 8 rotulo_de_conta + 7 fragmento_codigo, nenhum valor impresso). As cinco passadas intermedias
+  // substituidas ficaram assinadas porque o diario nomeia a cadeia de vermelho como prova preservada.
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136h.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'o casado e o valor do campo que nomeia o dia do modulo no objecto dia_do_modulo: dez caracteres na forma quatro-algarismos, traco, dois, traco, dois, ou seja a chave dum dia do calendario letivo lida do banco e nao credencial de conta (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136m.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe da entrada anterior: a chave dum dia do calendario no objecto que nomeia o dia do modulo, com os dez caracteres medidos e nao escritos (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136n.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe das duas entradas anteriores; este e o registo da corrida de 39 portoes e 6 vermelhos que o bloco do diario nomeia na linha da cadeia preservada (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136v.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe das entradas anteriores: a chave dum dia do calendario no objecto que nomeia o dia do modulo (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136w.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe das entradas anteriores: a chave dum dia do calendario no objecto que nomeia o dia do modulo (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136x.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe das entradas anteriores: a chave dum dia do calendario no objecto que nomeia o dia do modulo (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p317-passada-da-portaria-v153-sm136y.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe das entradas anteriores: a chave dum dia do calendario no objecto que nomeia o dia do modulo (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p320-passada-da-portaria-v154-sm136b.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe da primeira entrada deste bloco: a chave dum dia do calendario no objecto que nomeia o dia do modulo, na passada da v154 que o diario nomeia como vermelho intermedio (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p321-passada-da-portaria-v154-sm136o.json', classe: 'senha', n: 1, comprimentos: '10',
+    motivo: 'mesma classe da primeira entrada deste bloco, no registo dos 60 portoes provados: o campo que nomeia o dia do modulo traz a data de calendario, com 10 caracteres medidos por sonda e nunca impressos (medida p329, classe data_iso, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p318-negativos-do-backend-sm136t.json', classe: 'senha', n: 2, comprimentos: '16,13',
+    motivo: 'os dois casados sao os nomes com que o registo agrupa as duas contas de teste no array de alcance por conta; os mesmos dois valores resolvem na lista do fonte do mint, cada um com o papel que nomeia (medida p329, classe rotulo_de_conta, pool lida do fonte e nao dactilografada, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p323-formas-de-leitura-sm137a.json', classe: 'senha', n: 4, comprimentos: '16,13,16,13',
+    motivo: 'mesma classe da entrada anterior, repetida em dois blocos de alcance por conta: os dois nomes das contas de teste, cada um duas vezes, ambos na pool lida do fonte do mint pela medida p329 (registo sm138b).',
+  },
+  {
+    arquivo: 'scripts/qr-mint-das-duas-contas-de-portaria-sm136c.mjs', classe: 'senha', n: 8, comprimentos: '16,13,16,13,13,13,13,13',
+    motivo: 'agregado de duas classes medidas: os dois primeiros sao os proprios nomes da lista de contas desta peca (16 e 13, lidos da linha da lista pela medida p329), os seis restantes sao expressoes de concatenacao das linhas de registo, em que a aspa que fecha o rotulo do campo e a que abre o literal seguinte deixam o codigo entre elas (classe fragmento_codigo). A peca nao tem literal de senha: foi a peca do §SM.107 que tirou a chave dactilografada dos fontes de mint.',
+  },
+  {
+    arquivo: 'scripts/qr-preflight-das-portas-g-e-j-sm136a.mjs', classe: 'senha', n: 1, comprimentos: '18',
+    motivo: 'os 18 caracteres casados sao codigo de programa duma linha de registo: o rotulo duma coluna de comprimento e a expressao de concatenacao que o segue, entre a aspa que fecha o rotulo e a que abre o literal seguinte (medida p329, classe fragmento_codigo, registo sm138b).',
+  },
 ];
 
 const lista = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);

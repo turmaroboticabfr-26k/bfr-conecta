@@ -1,0 +1,113 @@
+{
+ "peca": "scripts/p313-vocabulario-de-polcmd-no-catalogo.mjs",
+ "em": "2026-12-05T01:31:11.936Z",
+ "sufixo": "sm136z",
+ "autorizacao": "0 DDL, 0 escrita: as tres frases enviadas sao SELECT, e a peca aborta se alguma nao comecar por SELECT",
+ "letras_do_polcmd": [
+  {
+   "letra": "*",
+   "n": 114
+  },
+  {
+   "letra": "a",
+   "n": 89
+  },
+  {
+   "letra": "d",
+   "n": 32
+  },
+  {
+   "letra": "r",
+   "n": 248
+  },
+  {
+   "letra": "w",
+   "n": 68
+  }
+ ],
+ "soma_das_letras": 551,
+ "total_de_politicas": 551,
+ "a_soma_bate_com_o_total": true,
+ "uma_politica_por_letra": [
+  {
+   "letra": "*",
+   "nome": "access_requests_manage",
+   "mesa": "access_requests"
+  },
+  {
+   "letra": "a",
+   "nome": "access_requests_insert",
+   "mesa": "access_requests"
+  },
+  {
+   "letra": "d",
+   "nome": "attendance_staff_delete",
+   "mesa": "attendance"
+  },
+  {
+   "letra": "r",
+   "nome": "access_requests_read",
+   "mesa": "access_requests"
+  },
+  {
+   "letra": "w",
+   "nome": "aee_messages_update",
+   "mesa": "aee_messages"
+  }
+ ],
+ "politicas_da_mesa": [
+  {
+   "nome": "coordinators read gate checkins",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'pedagogical'::account_role, 'developer'::account_role])))))"
+  },
+  {
+   "nome": "gate_checkins_family_read",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "(EXISTS ( SELECT 1\n   FROM guardian_students gs\n  WHERE ((gs.student_id = gate_checkins.student_id) AND (gs.profile_id = auth.uid()))))"
+  },
+  {
+   "nome": "gate_checkins_gatekeeper_read",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "is_gatekeeper()"
+  },
+  {
+   "nome": "gate_checkins_monitor_read",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "is_monitor()"
+  },
+  {
+   "nome": "gate_checkins_staff_read",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "is_staff()"
+  }
+ ],
+ "a_nossa_politica": [
+  {
+   "nome": "gate_checkins_monitor_read",
+   "mesa": "gate_checkins",
+   "letra": "r",
+   "qual": "is_monitor()"
+  }
+ ],
+ "letra_da_nossa_politica": "r",
+ "frase_que_a_criou": {
+  "caminho": "sql/pen-62-monitor-registro-qr-ddl.sql",
+  "bytes": 5052,
+  "md5": "c4058637be0a661ec2abef157c53ed5c",
+  "linha_com_FOR": [
+   51
+  ]
+ },
+ "o_que_prova": "o conjunto de letras que polcmd devolve neste catalogo, a quantidade de politicas por letra, uma politica-exemplo por letra e a letra da politica que a DDL pinada criou como FOR SELECT. A soma das letras bate com count(*) de pg_policy: 551.",
+ "o_que_NAO_prova": "nao prova o nome humano de cada letra alem da que tem construcao conhecida: so a letra da nossa politica esta ancorada numa frase FOR SELECT lida do ficheiro pinado. As restantes ficam como letras, nao como rotulos.",
+ "emissor": {
+  "bytes": 5729,
+  "md5": "e41b726b11077546620e917d1726f813"
+ }
+}

@@ -1,0 +1,144 @@
+{
+  "peca": "scripts/p317-passada-da-portaria-no-browser-v153.mjs",
+  "em": "2026-12-05T02:52:35.315Z",
+  "sufixo": "sm136v",
+  "emissor_bytes": 37906,
+  "emissor_md5": "ae69d51e6841f1cedc59ed8d94df8bb6",
+  "pino": {
+    "origem": "evidence/p316-derivador-da-v153-sm136k.json",
+    "em": "2026-12-05T01:53:14.496Z",
+    "diretoria": "bfr-candidata-v153-monitor-na-portaria",
+    "md5_esperado": "d6c59c963dccb278b67fcd62e63fd6ec",
+    "md5_lido": "d6c59c963dccb278b67fcd62e63fd6ec",
+    "bytes_lidos": 3627266
+  },
+  "servidor_local": {
+    "url": "http://127.0.0.1:8791/",
+    "porta": 8791,
+    "cdp": 9355,
+    "ficheiro_de_pedidos": "qr-p317-pedidos-sm136v.jsonl",
+    "pedidos_servidos": 253,
+    "stub": "/sw-v4.js (virtual do worker; local e stub declarado)"
+  },
+  "contas": [
+    {
+      "papel": "monitor",
+      "uid": "ee45d508-d86f-40fb-aa05-b15122e38403"
+    },
+    {
+      "papel": "gatekeeper",
+      "uid": "e93b7f7c-8215-4f25-b0ba-9dc5eab86767"
+    }
+  ],
+  "baseline": {
+    "gate_checkins_total_antes": 272,
+    "linhas_das_contas_antes": 0,
+    "md5_das_alheias_antes": "cc6031c7a7435160ec96a441679eb181"
+  },
+  "depois": {
+    "gate_checkins_total": 272,
+    "linhas_das_contas": 0,
+    "md5_das_alheias_depois": "cc6031c7a7435160ec96a441679eb181"
+  },
+  "linhas_escritas_nesta_passada": [],
+  "crachas": [
+    {
+      "prefixo_token": "ef047cdc",
+      "nome_prefixo": "ABIGAIL",
+      "nome_chars": 25,
+      "ano": 9,
+      "turma": "A",
+      "turno": "matutino"
+    },
+    {
+      "prefixo_token": "dfc3a18c",
+      "nome_prefixo": "ADRIELI",
+      "nome_chars": 26,
+      "ano": 6,
+      "turma": "G",
+      "turno": "vespertino"
+    },
+    {
+      "prefixo_token": "1f3023cd",
+      "nome_prefixo": "ADRYAN",
+      "nome_chars": 22,
+      "ano": 7,
+      "turma": "C",
+      "turno": "matutino"
+    },
+    {
+      "prefixo_token": "9289af22",
+      "nome_prefixo": "ADRYAN",
+      "nome_chars": 32,
+      "ano": 6,
+      "turma": "B",
+      "turno": "matutino"
+    },
+    {
+      "prefixo_token": "1beab0ad",
+      "nome_prefixo": "AGATHA",
+      "nome_chars": 25,
+      "ano": 6,
+      "turma": "A",
+      "turno": "matutino"
+    },
+    {
+      "prefixo_token": "ddeda8ce",
+      "nome_prefixo": "AILTON",
+      "nome_chars": 36,
+      "ano": 6,
+      "turma": "E",
+      "turno": "vespertino"
+    },
+    {
+      "prefixo_token": "2ebd4fad",
+      "nome_prefixo": "ÁKILAH",
+      "nome_chars": 31,
+      "ano": 6,
+      "turma": "A",
+      "turno": "matutino"
+    },
+    {
+      "prefixo_token": "659ca214",
+      "nome_prefixo": "ALANA",
+      "nome_chars": 25,
+      "ano": 8,
+      "turma": "A",
+      "turno": "matutino"
+    }
+  ],
+  "dia_do_modulo": {
+    "chave": "2026-12-04",
+    "inicio_iso": "2026-12-04T03:00:00.000Z",
+    "criterio": "alunos sem nenhuma linha de gate_checkins desde a meia-noite local (-03:00), a fronteira que o produtor usa"
+  },
+  "uuid_invalido_usado": "28c04f08-eabb-43a1-b7ab-9f4f48373c28",
+  "perfis": {
+    "gatekeeper_sm136": {
+      "boot": {
+        "papel": "gatekeeper",
+        "tem_perfil": true,
+        "shell_ready": true
+      },
+      "erro": "sem botao de Portaria clicavel dentro do ecra"
+    },
+    "monitor_sm136": {
+      "boot": {
+        "papel": "monitor",
+        "tem_perfil": true,
+        "shell_ready": true
+      },
+      "erro": "sem botao de Portaria clicavel dentro do ecra"
+    }
+  },
+  "portoes": 10,
+  "lista_de_vermelhos": [
+    "gatekeeper_sm136.botao_da_Portaria_visivel_no_menu | dado=false | esperado=true",
+    "monitor_sm136.botao_da_Portaria_visivel_no_menu | dado=false | esperado=true",
+    "as_linhas_sao_dos_dois_papeis | dado=\"\" | esperado=\"e93b7f7c,ee45d508\"",
+    "a_aritmetica_bate | dado=0 | esperado=4"
+  ],
+  "veredito": "P317_PASSADA_COM_VERMELHO",
+  "o_que_prova": "cliques e teclado reais da candidata v153 nos dois perfis, com a linha a nascer em public.gate_checkins atribuida ao auth.uid() de cada conta, sem turno activo confirmado, e a contagem do proprio modulo (cartoes e tabela de presentes) a mexer +1 na entrada e +1 na saida",
+  "o_que_NAO_prova": "que o nome do aluno saia na tabela para cada um dos dois perfis: o select embutido students(official_name) corre sob RLS de students, o catalogo lido em pg_policies nao tem politica cujo qual seja o papel do porteiro (a do monitor e is_monitor), pelo que o nome aparece como observacao registada linha a linha e nunca como portao; a vista da Coordenacao/historico (reservada a canAudit = developer, e nenhuma cadeia desse papel esta viva), o ramo de entrada bloqueada (zero restricoes activas no ar), um terceiro papel, e nada do que esta publicado - o ar continua nos mesmos bytes"
+}
