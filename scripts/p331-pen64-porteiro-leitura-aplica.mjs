@@ -255,9 +255,9 @@ function portoesDaFicha(txt, modo, pino) {
   const disco = { caminho: pino.caminho, bytes: Buffer.byteLength(txt, 'utf8'), md5: md5(txt) };
   const r = [];
   const g = (nome, verde, detalhe) => r.push({ nome, verde, detalhe });
-  if (modo === 'fechar-grau' || modo === 'reverter-grau') {
+  if (modo === 'fechar-grau' || modo === 'reverter-grau' || modo === 'preflight-grau' || modo === 'conferir-grau') {
     const alvos = alvosDeGrant(txt);
-    const fechar = modo === 'fechar-grau';
+    const fechar = modo !== 'reverter-grau';
     g('a_pagina_bate_com_a_comitada', disco.md5 === pino.comitado_md5 && disco.bytes === pino.comitado_bytes, JSON.stringify(disco) + ' vs comitada ' + pino.comitado_md5.slice(0, 12) + '/' + pino.comitado_bytes);
     g('nenhuma_linha_de_escrita_fora_dos_blocos', p.insert === 0 && p.update === 0 && p.delete === 0, JSON.stringify({ insert: p.insert, update: p.update, delete: p.delete }));
     g('a_pagina_nao_escreve_corpos_nem_politicas', p.create_function === 0 && p.create_policy === 0 && p.drop === 0 && p.palavras_policy === 0 && p.ocorrencias_do_fecho === 0, JSON.stringify({ create_function: p.create_function, create_policy: p.create_policy, drop: p.drop, palavras_policy: p.palavras_policy, ocorrencias_do_fecho: p.ocorrencias_do_fecho }));
@@ -488,6 +488,10 @@ function selfteste() {
   empurra('a_pagina_de_grau_sem_o_public_rebenta', false, () => portoesDaFicha(txtFechar.replace(/FROM PUBLIC, anon;/, 'FROM anon;'), 'fechar-grau', pinoFechar));
   empurra('a_pagina_de_grau_com_uma_politica_rebenta', false, () => portoesDaFicha(txtFechar + '\nCREATE POLICY alunos_totais ON public.students FOR SELECT TO authenticated USING (true);\n', 'fechar-grau', pinoFechar));
   empurra('a_restauracao_com_um_revoke_a_mais_rebenta', false, () => portoesDaFicha(txtDevolver + '\nREVOKE EXECUTE ON FUNCTION public.bfr_gate_registered_student(uuid) FROM authenticated;\n', 'reverter-grau', pinoDevolver));
+  // os dois modos de leitura da face de grau julgam a pagina de grau, nao a de criacao: sem estes tres o ramo caia no `else` e dava vermelho da sonda
+  empurra('o_preflight_de_grau_julga_a_pagina_de_grau', true, () => portoesDaFicha(txtFechar, 'preflight-grau', pinoFechar));
+  empurra('a_conferencia_de_grau_julga_a_pagina_de_grau', true, () => portoesDaFicha(txtFechar, 'conferir-grau', pinoFechar));
+  empurra('a_pagina_de_criacao_rebenta_no_preflight_de_grau', false, () => portoesDaFicha(txt, 'preflight-grau', pino));
   const antesOk = portoesDoEstado(estadoDeMentira('ausentes', refsFicha), 'ausentes', {});
   const depoisOk = portoesDoEstado(estadoDeMentira('presentes', refsFicha), 'presentes', refsFicha);
   empurra('o_estado_de_objectos_ausentes_passa_no_modo_ausentes', true, () => antesOk);
