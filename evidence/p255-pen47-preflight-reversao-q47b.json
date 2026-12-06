@@ -1,0 +1,449 @@
+{
+  "em": "2026-12-06T10:02:51.113Z",
+  "instrumento": "scripts/p255-pen47-politicas-de-negacao-preflight.mjs",
+  "emissor_bytes": 26606,
+  "emissor_md5": "f52aa4e5b2ad74d324c0b4a1b5ec9284",
+  "modo": "reversao",
+  "sufixo": "-q47b",
+  "host_prefixo": "https://",
+  "escrita_no_banco": false,
+  "chamadas_de_escrita": 0,
+  "premissa": {
+    "registo": "evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+    "em": "2026-12-01T06:36:45.331Z",
+    "instrumento": "scripts/p254-exposicao-anonima-das-doze-01-12.mjs",
+    "emissor_bytes": 25388,
+    "emissor_md5": "1db19fa6b5a2480b32ec2ad07ca2c9a5"
+  },
+  "ficheiros": {
+    "candidata": "scripts/p255-pen47-politicas-de-negacao-ddl-candidata.sql",
+    "reversao": "scripts/p255-pen47-politicas-de-negacao-ddl-reversao.sql"
+  },
+  "seis_mesas_lidas_do_registo": [
+    "push_notify_throttle",
+    "student_location_notify_throttle",
+    "student_location_report_throttle",
+    "student_locations",
+    "student_pairing_attempts",
+    "student_pairing_codes"
+  ],
+  "kpi_no_vivo": {
+    "tabelas_no_publico": 185,
+    "mesas_do_publico_com_policy": 184,
+    "politicas_no_publico": 507
+  },
+  "deltas": {
+    "politicas_das_seis_antes": {
+      "push_notify_throttle": 1,
+      "student_location_notify_throttle": 1,
+      "student_location_report_throttle": 1,
+      "student_locations": 1,
+      "student_pairing_attempts": 1,
+      "student_pairing_codes": 1
+    },
+    "politicas_p_anon_das_seis_antes": {
+      "push_notify_throttle": 1,
+      "student_location_notify_throttle": 1,
+      "student_location_report_throttle": 1,
+      "student_locations": 1,
+      "student_pairing_attempts": 1,
+      "student_pairing_codes": 1
+    },
+    "esperado_depois_de_aplicar": {
+      "push_notify_throttle": 1,
+      "student_location_notify_throttle": 1,
+      "student_location_report_throttle": 1,
+      "student_locations": 1,
+      "student_pairing_attempts": 1,
+      "student_pairing_codes": 1
+    },
+    "mesas_com_policy_esperado_depois": 178
+  },
+  "portoes": 12,
+  "portoes_lidos": [
+    {
+      "nome": "pecas_lidas_e_emissor_do_produtor_fixado_em_disco",
+      "verde": true,
+      "detalhe": {
+        "registo": "evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+        "registo_bytes": 15343,
+        "registo_md5": "11fe49ea2535",
+        "candidata": {
+          "nome": "scripts/p255-pen47-politicas-de-negacao-ddl-candidata.sql",
+          "bytes": 5044,
+          "md5": "0b08d33adbfc"
+        },
+        "reversao": {
+          "nome": "scripts/p255-pen47-politicas-de-negacao-ddl-reversao.sql",
+          "bytes": 1601,
+          "md5": "893d6286e714"
+        },
+        "preflight": {
+          "bytes": 26606,
+          "md5": "f52aa4e5b2ad"
+        },
+        "produtor": "scripts/p254-exposicao-anonima-das-doze-01-12.mjs",
+        "produtor_resolve_em_disco": true,
+        "emissor_bytes": 25388,
+        "emissor_md5": "1db19fa6b5a2",
+        "origem_dos_nomes_do_produtor": "evidence/p253-colunas-politicas-e-graus-dos-alvos-01-12-sm117c.json"
+      }
+    },
+    {
+      "nome": "as_seis_mesas_do_registo_existem_no_vivo_com_as_policies_do_modo",
+      "verde": true,
+      "detalhe": {
+        "modo": "reversao",
+        "espera_por_mesa": {
+          "push_notify_throttle": 1,
+          "student_location_notify_throttle": 1,
+          "student_location_report_throttle": 1,
+          "student_locations": 1,
+          "student_pairing_attempts": 1,
+          "student_pairing_codes": 1
+        },
+        "rota_do_registo": "push_notify_throttle,student_location_notify_throttle,student_location_report_throttle,student_locations,student_pairing_attempts,student_pairing_codes",
+        "rota_do_catalogo": "push_notify_throttle,student_location_notify_throttle,student_location_report_throttle,student_locations,student_pairing_attempts,student_pairing_codes",
+        "rota_do_vivo": "push_notify_throttle,student_location_notify_throttle,student_location_report_throttle,student_locations,student_pairing_attempts,student_pairing_codes",
+        "politicas_por_mesa_no_vivo": {
+          "push_notify_throttle": 1,
+          "student_location_notify_throttle": 1,
+          "student_location_report_throttle": 1,
+          "student_locations": 1,
+          "student_pairing_attempts": 1,
+          "student_pairing_codes": 1
+        },
+        "politicas_por_mesa_no_registo": {
+          "push_notify_throttle": 0,
+          "student_location_notify_throttle": 0,
+          "student_location_report_throttle": 0,
+          "student_locations": 0,
+          "student_pairing_attempts": 0,
+          "student_pairing_codes": 0
+        }
+      }
+    },
+    {
+      "nome": "rls_activa_e_sem_forca_nas_seis_por_duas_rotas",
+      "verde": true,
+      "detalhe": {
+        "vivo": {
+          "push_notify_throttle": "rls=true forca=false",
+          "student_location_notify_throttle": "rls=true forca=false",
+          "student_location_report_throttle": "rls=true forca=false",
+          "student_locations": "rls=true forca=false",
+          "student_pairing_attempts": "rls=true forca=false",
+          "student_pairing_codes": "rls=true forca=false"
+        },
+        "registo": {
+          "push_notify_throttle": "rls=true forca=false",
+          "student_location_notify_throttle": "rls=true forca=false",
+          "student_location_report_throttle": "rls=true forca=false",
+          "student_locations": "rls=true forca=false",
+          "student_pairing_attempts": "rls=true forca=false",
+          "student_pairing_codes": "rls=true forca=false"
+        },
+        "tipos_lidos_no_registo": {
+          "push_notify_throttle": "string",
+          "student_location_notify_throttle": "string",
+          "student_location_report_throttle": "string",
+          "student_locations": "string",
+          "student_pairing_attempts": "string",
+          "student_pairing_codes": "string"
+        },
+        "rls_sem_activar": [],
+        "rls_com_forca": []
+      }
+    },
+    {
+      "nome": "anon_sem_grau_nas_seis_por_duas_rotas_e_sem_entrada_de_public",
+      "verde": true,
+      "detalhe": {
+        "aclexplode_por_mesa": {
+          "push_notify_throttle": "",
+          "student_location_notify_throttle": "",
+          "student_location_report_throttle": "",
+          "student_locations": "",
+          "student_pairing_attempts": "",
+          "student_pairing_codes": ""
+        },
+        "anon_no_texto_do_acl": {
+          "push_notify_throttle": "nao_tem",
+          "student_location_notify_throttle": "nao_tem",
+          "student_location_report_throttle": "nao_tem",
+          "student_locations": "nao_tem",
+          "student_pairing_attempts": "nao_tem",
+          "student_pairing_codes": "nao_tem"
+        },
+        "entradas_de_public": [],
+        "linhas_de_anon_no_vivo": 0,
+        "valores_de_anon_no_registo": {
+          "push_notify_throttle": "le=false(string) escreve=false",
+          "student_location_notify_throttle": "le=false(string) escreve=false",
+          "student_location_report_throttle": "le=false(string) escreve=false",
+          "student_locations": "le=false(string) escreve=false",
+          "student_pairing_attempts": "le=false(string) escreve=false",
+          "student_pairing_codes": "le=false(string) escreve=false"
+        }
+      }
+    },
+    {
+      "nome": "graus_de_bypass_lidos_por_duas_rotas",
+      "verde": true,
+      "detalhe": {
+        "vivo": {
+          "anon": "bypass=false super=false",
+          "authenticated": "bypass=false super=false",
+          "postgres": "bypass=true super=false",
+          "service_role": "bypass=true super=false"
+        },
+        "registo": {
+          "anon": "bypass=false super=false",
+          "authenticated": "bypass=false super=false",
+          "postgres": "bypass=true super=false",
+          "service_role": "bypass=true super=false"
+        }
+      }
+    },
+    {
+      "nome": "default_acl_hera_grau_do_anon_para_objectos_futuros",
+      "verde": true,
+      "detalhe": {
+        "linhas": 27,
+        "anon_por_tipo": {
+          "f": [
+            "X"
+          ],
+          "r": [
+            "arwdDxtm"
+          ],
+          "S": [
+            "rwU"
+          ]
+        },
+        "tipos_lidos": [
+          "S",
+          "f",
+          "r"
+        ],
+        "papel_alvo_das_linhas_com_anon": [
+          "postgres",
+          "supabase_admin"
+        ]
+      }
+    },
+    {
+      "nome": "candidata_tem_as_seis_na_forma_exigida",
+      "verde": true,
+      "detalhe": {
+        "lidas": 6,
+        "nomes": [
+          "bfr_negar_anon_push_notify_throttle",
+          "bfr_negar_anon_student_location_notify_throttle",
+          "bfr_negar_anon_student_location_report_throttle",
+          "bfr_negar_anon_student_locations",
+          "bfr_negar_anon_student_pairing_attempts",
+          "bfr_negar_anon_student_pairing_codes"
+        ],
+        "fora_da_forma": [],
+        "nomes_fora_da_regra": [],
+        "mesas_faltantes": []
+      }
+    },
+    {
+      "nome": "nada_fora_das_seis_mesas_nem_dos_licitos",
+      "verde": true,
+      "detalhe": {
+        "frases_lidas": 10,
+        "frases_fora_de_forma": [],
+        "mesas_fora_das_seis": [],
+        "papeis_fora_do_anon": [],
+        "mesas_mencionadas": [
+          "push_notify_throttle",
+          "student_location_notify_throttle",
+          "student_location_report_throttle",
+          "student_locations",
+          "student_pairing_attempts",
+          "student_pairing_codes"
+        ]
+      }
+    },
+    {
+      "nome": "reversao_bate_por_nome_e_mesas_e_nao_cria_nada",
+      "verde": true,
+      "detalhe": {
+        "da_candidata": [
+          "bfr_negar_anon_push_notify_throttle@push_notify_throttle",
+          "bfr_negar_anon_student_location_notify_throttle@student_location_notify_throttle",
+          "bfr_negar_anon_student_location_report_throttle@student_location_report_throttle",
+          "bfr_negar_anon_student_locations@student_locations",
+          "bfr_negar_anon_student_pairing_attempts@student_pairing_attempts",
+          "bfr_negar_anon_student_pairing_codes@student_pairing_codes"
+        ],
+        "da_reversao": [
+          "bfr_negar_anon_push_notify_throttle@push_notify_throttle",
+          "bfr_negar_anon_student_location_notify_throttle@student_location_notify_throttle",
+          "bfr_negar_anon_student_location_report_throttle@student_location_report_throttle",
+          "bfr_negar_anon_student_locations@student_locations",
+          "bfr_negar_anon_student_pairing_attempts@student_pairing_attempts",
+          "bfr_negar_anon_student_pairing_codes@student_pairing_codes"
+        ],
+        "parecem_diferentes_em": [],
+        "cria_na_reversao": [],
+        "frases_fora": []
+      }
+    },
+    {
+      "nome": "transacao_e_prazos_nas_duas_paginas",
+      "verde": true,
+      "detalhe": {
+        "candidata": {
+          "comeca_em_begin": true,
+          "begins": 1,
+          "commits": 1,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10
+        },
+        "reversao": {
+          "comeca_em_begin": true,
+          "begins": 1,
+          "commits": 1,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10
+        },
+        "valores_iguais_nas_duas": true,
+        "bandas": {
+          "statement_timeout_s": [
+            5,
+            300
+          ],
+          "lock_timeout_s": [
+            1,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "nome": "as_seis_estao_no_banco_com_a_forma_descrita_e_nada_mais",
+      "verde": true,
+      "detalhe": {
+        "no_vivo": [
+          "bfr_negar_anon_push_notify_throttle",
+          "bfr_negar_anon_student_location_notify_throttle",
+          "bfr_negar_anon_student_location_report_throttle",
+          "bfr_negar_anon_student_locations",
+          "bfr_negar_anon_student_pairing_attempts",
+          "bfr_negar_anon_student_pairing_codes"
+        ],
+        "da_candidata": [
+          "bfr_negar_anon_push_notify_throttle",
+          "bfr_negar_anon_student_location_notify_throttle",
+          "bfr_negar_anon_student_location_report_throttle",
+          "bfr_negar_anon_student_locations",
+          "bfr_negar_anon_student_pairing_attempts",
+          "bfr_negar_anon_student_pairing_codes"
+        ],
+        "faltam_no_vivo": [],
+        "total_nas_seis": 6
+      }
+    },
+    {
+      "nome": "nenhum_dado_pessoal_no_registo_nas_paginas_e_no_preflight",
+      "verde": true,
+      "detalhe": {
+        "por_documento": {
+          "registo_254": 0,
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0
+        },
+        "padroes_contados": 4
+      }
+    }
+  ],
+  "falhas": 0,
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "ler_pec_a_inexistente_rebate_alto_e_as_tres_necessarias_existem",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "espera_de_policies_por_mesa_nao_empresta_o_zero_do_modo_oposto",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "leitura_de_anon_no_acl_dispara_na_forma_com_anon_e_nao_na_sem_anon",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "leitura_de_public_no_acl_dispara_na_entrada_sem_papel_e_nao_na_com_papel",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "normalizador_de_booleans_do_registo_aceita_texto_e_recusa_o_contrario",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "letras_do_anon_no_default_acl_sao_lidas_por_nome_e_nao_por_lista",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "using_verdadeiro_chumba_na_mesma_funcao_que_a_candidata_passa",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "policy_para_outro_papel_chumba_na_mesma_funcao",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "frase_fora_dos_licitos_dispara_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papel_fora_do_anon_dispara_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "pagina_sem_commit_chumba_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_email_e_nao_num_nome_de_ficheiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_digesto_de_onze_digitos_e_nao_noutro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_jwt_de_forma_completa",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "as seis mesas existem no vivo como tabelas comuns e cada uma com a contagem de policies do modo (zero no candidata, as que a pagina declara no reversao), tem RLS activa sem forcamento, o anon nao tem grau nelas por duas rotas, os papeis com bypass sao os do registo, o default_acl volta a dar grau ao anon em objectos futuros, e as duas paginas tem a forma declarada, batem por nome e nao mencionam mais nada.",
+  "o_que_NAO_prova": "que depois de aplicado o HTTP anonimo devolva as mesmas respostas - isso e a conferencia de aplicacao, que re-corre o p254 com nome de corrida novo e exige corpo identico; nem que a ausencia de privilegio seja a unica causa do que hoje se recusa; nem efeito sobre authenticated ou service_role; nem que ninguem tenha criado entretanto uma policy noutra das mesas do publico.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P255_PEN47_PREFLIGHT_VERDE_REVERSAO 12/0"
+}

@@ -3,7 +3,8 @@
 // re-meude o estado de antes, o raio de impacto (funcoes, ganchos, vistas que citam as seis) e a forma das duas
 // paginas, e recusa a candidata se algo tiver mudado desde a corrida que a justifica. Nada escreve no banco.
 // modos: (default) = candidata antes de aplicar; --reversao = confere que o banco ja esta no estado da candidata,
-// para que a pagina de reversao seja a inversa medida e nao uma reconstrucao lembrada.
+// para que a pagina de reversao seja a inversa medida e nao uma reconstrucao lembrada. Nos dois modos a expectativa de
+// grau sai do modo (funcoes puras logo depois do censo vivo): no candidata o vivo contem o anon, no reversao nao.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { HOST, sql } from 'file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/c2-lib.mjs';
@@ -134,52 +135,99 @@ for (const v of vivo) {
   };
 }
 const rotasBatem = ordem(SEIS) === ordem(seisDoRegisto254) && ordem(SEIS) === ordem(Object.keys(porMesa).sort());
-const letrasIguais = SEIS.every((m) => porMesa[m].letras === String(((reg256.estado_antes_por_mesa.find((x) => x.mesa === m) || {}).letras || '')));
+// Quatro portoes desta peca comparam o vivo com a pagina, e no modo candidata o vivo e exactamente o estado de antes
+// que a pagina descreve. Depois da escrita o anon nao tem nenhuma entrada nas seis, pelo que uma expectativa
+// emprestada do censo de 01/12 deixa de ter positivo possivel: foi isso que deu os quatro vermelhos do q50, com o
+// portao 11 (o unico que ja sabia o modo) verde na mesma corrida. As expectativas passam a sair do modo por funcoes
+// puras, que os fixtures exercitam nas duas faces sem depender do mundo; o que e estavel nos dois modos fica sendo a
+// identidade das seis mesas, a classe de cada grau, a RLS e a forma das duas paginas.
+const letrasEsperadas = (antes, revogada, modo) => (modo === 'candidata' || !revogada ? String(antes || '') : '');
+const palavrasEsperadasNaPagina = (antes, vivo, modo) => (modo === 'candidata' ? vivo : antes);
+const mesasComInsercaoEsperadas = (listaDoRegisto, modo) => (modo === 'candidata' ? listaDoRegisto.slice() : []);
+const somaDeListas = (listas) => listas.reduce((a, p) => a + p.length, 0);
+const somaDePalavrasEsperadas = (listasDoVivo, listasDoRegisto, modo) => somaDeListas(modo === 'candidata' ? listasDoVivo : listasDoRegisto);
+const antesDoRegisto = (mesa) => {
+  const e = (Array.isArray(reg256.estado_antes_por_mesa) ? reg256.estado_antes_por_mesa : []).find((x) => x.mesa === mesa) || {};
+  return { letras: String(e.letras || ''), palavras: Array.isArray(e.palavras) ? e.palavras.slice().sort() : [] };
+};
+const revogacoes = parsesRevogacoes(cand.texto);
+const revogadasPorAnon = revogacoes.filter((r) => r.papel === 'anon').map((r) => r.mesa);
+fx('letras_de_anon_esperadas_em_reversao_nao_emprestam_o_censo_de_antes',
+  letrasEsperadas('arwdDxtm', true, 'reversao') === '' && letrasEsperadas('arwdDxtm', false, 'reversao') === 'arwdDxtm',
+  letrasEsperadas('arwdDxtm', true, 'candidata') === 'arwdDxtm' && letrasEsperadas('', true, 'candidata') === '');
+fx('palavras_esperadas_na_pagina_em_reversao_vem_do_registo_e_nao_do_vivo_sem_grau',
+  palavrasEsperadasNaPagina(['MAINTAIN', 'SELECT'], [], 'reversao').join('|') === 'MAINTAIN|SELECT',
+  palavrasEsperadasNaPagina(['MAINTAIN', 'SELECT'], ['DELETE'], 'candidata').join('|') === 'DELETE');
+fx('mesas_com_insercao_esperadas_em_reversao_sao_zero_e_no_candidata_as_do_registo',
+  mesasComInsercaoEsperadas(['attendance', 'grades'], 'reversao').length === 0,
+  mesasComInsercaoEsperadas(['attendance', 'grades'], 'candidata').join(',') === 'attendance,grades');
+fx('soma_de_palavras_em_reversao_nao_leva_o_zero_do_vivo',
+  somaDePalavrasEsperadas([[], []], [['MAINTAIN', 'SELECT'], ['MAINTAIN', 'SELECT']], 'reversao') === 4,
+  somaDePalavrasEsperadas([['MAINTAIN', 'SELECT']], [['MAINTAIN', 'SELECT'], ['MAINTAIN', 'SELECT']], 'candidata') === 2 &&
+    somaDePalavrasEsperadas([[], []], [['MAINTAIN', 'SELECT']], 'candidata') === 0);
+const letrasDoModo = Object.fromEntries(SEIS.map((m) => [m, letrasEsperadas(antesDoRegisto(m).letras, revogadasPorAnon.includes(m), MODO)]));
+const letrasBatem = SEIS.every((m) => porMesa[m].letras === letrasDoModo[m]);
 g('as_seis_sao_as_mesas_por_tres_rotas_registo_vivo_paginas',
-  rotasBatem && letrasIguais && ordem(SEIS) === ordem(mesasMencionadas(cand.texto).filter((m) => SEIS.includes(m))) &&
+  rotasBatem && letrasBatem && ordem(SEIS) === ordem(mesasMencionadas(cand.texto).filter((m) => SEIS.includes(m))) &&
   doze.length === 12 && Array.isArray(reg256.outras_seis_sem_grau_de_anon) && reg256.outras_seis_sem_grau_de_anon.length === 6,
-  { do_registo_254: seisDoRegisto254, do_registo_256: SEIS, do_vivo: ordem(Object.keys(porMesa).sort()),
+  { modo: MODO, do_registo_254: seisDoRegisto254, do_registo_256: SEIS, do_vivo: ordem(Object.keys(porMesa).sort()),
     letras_do_vivo: Object.fromEntries(SEIS.map((m) => [m, porMesa[m].letras])),
-    letras_do_gerador: Object.fromEntries(SEIS.map((m) => [m, String((reg256.estado_antes_por_mesa.find((x) => x.mesa === m) || {}).letras || '')])),
+    letras_esperadas_no_modo: letrasDoModo,
+    letras_do_gerador: Object.fromEntries(SEIS.map((m) => [m, antesDoRegisto(m).letras])),
+    revogadas_na_pagina: ordem(revogadasPorAnon),
     mesas_fora_das_seis_nas_paginas: [...new Set(mesasMencionadas(cand.texto).concat(mesasMencionadas(rev.texto)))].filter((m) => !SEIS.includes(m)) });
 
-// 3) a reversao devolve as palavras do catalogo, letra a letra, e nenhuma lista sai da memoria
+// 3) a reversao devolve as palavras do catalogo, letra a letra, e nenhuma lista sai da memoria. A referencia e do modo:
+//    no candidata e o vivo (que ainda contem o grau), no reversao e o registo do gerador, porque a pagina nao pode
+//    ser conferida contra um grau que a peca acabou de apagar. Que o vivo esta sem grau e a clausula do portao 11.
 const outorgas = parsesOutorgas(rev.texto);
+const referenciaDe = (mesa) => palavrasEsperadasNaPagina(antesDoRegisto(mesa).palavras, porMesa[mesa] ? porMesa[mesa].palavras : [], MODO);
+const letrasDeReferencia = (mesa) => (MODO === 'candidata' ? (porMesa[mesa] ? porMesa[mesa].letras_contadas : -1) : antesDoRegisto(mesa).letras.length);
 const palavrasDivergem = outorgas.map((o) => {
-  const vivas = porMesa[o.mesa] ? porMesa[o.mesa].palavras : [];
+  const esperadas = referenciaDe(o.mesa);
   const daPagina = o.palavras;
-  const letras = porMesa[o.mesa] ? porMesa[o.mesa].letras_contadas : -1;
-  return daPagina.join('|') === vivas.join('|') && daPagina.length === letras ? null : o.mesa + ': pagina={' + daPagina.join(',') + '} vivo={' + vivas.join(',') + '} letras=' + letras;
+  const letras = letrasDeReferencia(o.mesa);
+  return daPagina.join('|') === esperadas.join('|') && daPagina.length === letras
+    ? null : o.mesa + ': pagina={' + daPagina.join(',') + '} esperado={' + esperadas.join(',') + '} vivo={' + (porMesa[o.mesa] ? porMesa[o.mesa].palavras.join(',') : '') + '} letras=' + letras;
 }).filter((x) => x !== null);
 fx('palavras_a_mais_na_pagina_chumbam_neste_predicado',
-  parsesOutorgas('GRANT SELECT, INSERT ON TABLE public.' + SEIS[0] + ' TO anon;').some((o) => o.palavras.join('|') !== porMesa[SEIS[0]].palavras.join('|')),
-  outorgas.every((o) => o.palavras.join('|') === porMesa[o.mesa].palavras.join('|')));
+  parsesOutorgas('GRANT SELECT, INSERT ON TABLE public.' + SEIS[0] + ' TO anon;').some((o) => o.palavras.join('|') !== referenciaDe(o.mesa).join('|')),
+  outorgas.every((o) => o.palavras.join('|') === referenciaDe(o.mesa).join('|')));
 g('reversao_devolve_as_palavras_medidas_por_aclexplode',
   outorgas.length === 6 && palavrasDivergem.length === 0 && ordem(outorgas.map((o) => o.mesa)) === ordem(SEIS) &&
   outorgas.every((o) => o.papel === 'anon') && frases(rev.texto).filter((s) => /^REVOKE/i.test(s)).length === 0,
-  { por_mesa: Object.fromEntries(outorgas.map((o) => [o.mesa, o.palavras.join(',') + ' (' + o.palavras.length + '/' + porMesa[o.mesa].letras_contadas + ')'])),
+  { modo: MODO,
+    por_mesa: Object.fromEntries(outorgas.map((o) => [o.mesa, o.palavras.join(',') + ' (' + o.palavras.length + '/' + letrasDeReferencia(o.mesa) + ')'])),
+    esperadas_por_mesa: Object.fromEntries(outorgas.map((o) => [o.mesa, referenciaDe(o.mesa).join(',')])),
+    vivas_por_mesa: Object.fromEntries(outorgas.map((o) => [o.mesa, (porMesa[o.mesa] ? porMesa[o.mesa].palavras : []).join(',')])),
     divergem: palavrasDivergem, revoke_na_reversao: frases(rev.texto).filter((s) => /^REVOKE/i.test(s)) });
 
-// 4) o que o anon pode fazer hoje, medido: as quatro mesas de `rm` nao dao INSERT, so attendance e grades dao
+// 4) o que o anon pode fazer hoje, medido por classe: no mundo de antes as quatro mesas rm nao dao INSERT, so
+//    attendance e grades dao; no mundo de depois da escrita nenhuma das seis da, e e isso que a candidata promete.
 const comInsercao = SEIS.filter((m) => porMesa[m].pode_inserir);
 const semInsercao = SEIS.filter((m) => !porMesa[m].pode_inserir);
 const letrasDoRegisto = (r) => { const m = temAnonNoAcl(r.acl_texto); return m ? m[1] : ''; };
 const comInsercaoNoRegisto = doze.filter((r) => SEIS.includes(r.mesa) && /a/.test(letrasDoRegisto(r))).map((r) => r.mesa).sort();
 const grantables = SEIS.filter((m) => porMesa[m].grantable);
 const publicas = SEIS.filter((m) => porMesa[m].entrada_de_public);
-const palavrasEsperadas = SEIS.reduce((a, m) => a + porMesa[m].palavras.length, 0);
+const palavrasNoVivo = SEIS.map((m) => porMesa[m].palavras);
+const palavrasNoRegisto = SEIS.map((m) => antesDoRegisto(m).palavras);
+const insercaoEsperada = mesasComInsercaoEsperadas(comInsercaoNoRegisto, MODO);
+const palavrasEsperadas = somaDePalavrasEsperadas(palavrasNoVivo, palavrasNoRegisto, MODO);
 const reconhecidas = reg256.palavras_reconhecidas_pelo_executor || {};
 fx('letra_de_insercao_dispara_no_texto_da_acl_e_nao_no_rm', /a/.test('arwdDxtm') === true, /a/.test('rm') === false);
 fx('normalizador_de_booleans_do_registo_aceita_texto_e_recusa_o_contrario', sim('true') === true && nao('false') === true && nao('true') === false, sim('false') === false && nao('1') === false);
 g('graus_de_escrita_e_de_opcao_lidos_por_classe_nao_por_lista',
-  ordem(comInsercao) === ordem(comInsercaoNoRegisto) && comInsercaoNoRegisto.length === 2 && semInsercao.length === 4 &&
+  ordem(comInsercao) === ordem(insercaoEsperada) && comInsercaoNoRegisto.length === 2 &&
+  semInsercao.length === SEIS.length - insercaoEsperada.length &&
   grantables.length === 0 && publicas.length === 0 &&
   SEIS.every((m) => sim(porMesa[m].rls_on)) && Object.keys(reconhecidas).length === palavrasEsperadas &&
   Object.values(reconhecidas).every((v) => v === 'true') && String(reg256.sonda_de_reconhecimento_rebate_em_nome_inventado).length > 0,
-  { com_insert_no_vivo: comInsercao, com_insert_no_registo: comInsercaoNoRegisto, sem_insert: semInsercao,
+  { modo: MODO, com_insert_no_vivo: comInsercao, com_insert_esperada_no_modo: insercaoEsperada, com_insert_no_registo: comInsercaoNoRegisto, sem_insert: semInsercao,
     grant_option_em_alguma: grantables, entradas_de_public: publicas,
     rls_por_mesa: Object.fromEntries(SEIS.map((m) => [m, porMesa[m].rls_on])),
-    palavras_esperadas_pela_soma: palavrasEsperadas, palavras_reconhecidas_no_gerador: Object.keys(reconhecidas).length,
+    palavras_esperadas_pela_soma: palavrasEsperadas, soma_no_vivo: somaDeListas(palavrasNoVivo), soma_no_registo: somaDeListas(palavrasNoRegisto),
+    palavras_reconhecidas_no_gerador: Object.keys(reconhecidas).length,
     todas_verdadeiras: Object.values(reconhecidas).every((v) => v === 'true'),
     sonda_de_reconhecimento_rebate: String(reg256.sonda_de_reconhecimento_rebate_em_nome_inventado).slice(0, 40) });
 
@@ -223,20 +271,26 @@ g('ganchos_e_vistas_sobre_as_seis_lidos_no_vivo',
   { ganchos: ganchos.map((x) => x.mesa + '.' + x.gancho + ' -> ' + x.funcao + ' definer=' + x.definer + ' dono=' + x.dono),
     ganchos_fora_da_forma_segura: ganchosForaDoDono, vistas_publicas: vistas.length, vistas_que_citam_as_seis: vistasQueCitam });
 
-// 7) a conferencia de aplicacao tem de vir do registo, nao de uma frase: o que cada uma das seis devolve hoje
+// 7) a conferencia de aplicacao tem de vir do registo, nao de uma frase: o que cada uma das seis devolve hoje. As duas
+//    listas comparadas sao ambas lidas de discos anteriores a esta corrida (as chamadas do p254 e a classe de INSERT do
+//    p254), porque esta portao se declara lido do registo: preso ao vivo, ele deixava de ter positivo depois da escrita.
 const chamadas = (reg254.chamadas || []).filter((c) => SEIS.includes(c.mesa));
 const recusadas = chamadas.filter((c) => c.recusa === true).map((c) => c.mesa);
 const vazias200 = chamadas.filter((c) => c.recusa === false && c.status === 200 && c.corpo_vazio === true && c.bytes === 2).map((c) => c.mesa);
 const esperaDiverge = chamadas.filter((c) => !(c.status === 401 || (c.status === 200 && c.corpo_vazio === true))).map((c) => c.mesa + '=' + c.status);
+const conferenciaBate = ordem(recusadas) === ordem(comInsercaoNoRegisto);
+fx('conferencia_de_aplicacao_compara_registo_com_registo_e_nao_com_o_vivo',
+  ordem(['grades', 'attendance']) !== ordem(mesasComInsercaoEsperadas(['attendance', 'grades'], 'reversao')),
+  conferenciaBate === true && ordem(recusadas) === ordem(comInsercaoNoRegisto));
 g('conferencia_de_aplicacao_lida_do_registo_do_p254',
-  chamadas.length === 6 && ordem(recusadas) === ordem(comInsercao) && recusadas.length === 2 && vazias200.length === 4 && esperaDiverge.length === 0 &&
+  chamadas.length === 6 && conferenciaBate && recusadas.length === 2 && vazias200.length === 4 && esperaDiverge.length === 0 &&
   (reg254.chamadas || []).length === 12,
   { lidas: chamadas.length, das_doze: (reg254.chamadas || []).length, ja_recusadas_hoje: recusadas, corpo_vazio_a_200_hoje: vazias200,
+    classe_de_insercao_do_registo: comInsercaoNoRegisto, vivas_com_insert_no_modo: comInsercao, modo: MODO,
     por_mesas: Object.fromEntries(chamadas.map((c) => [c.mesa, 'http=' + c.status + ' bytes=' + c.bytes + ' recusa=' + c.recusa + ' causa=' + (c.causa ? String(c.causa.code) + '/' + String(c.causa.mensagem).slice(0, 44) : 'null')])),
     formas_fora_do_esperado: esperaDiverge });
 
 // 8) a candidata: exactamente seis revogacoes, so o papel anon, nenhum grant dentro dela
-const revogacoes = parsesRevogacoes(cand.texto);
 const grantsNaCandidata = frases(cand.texto).filter((s) => /^GRANT/i.test(s));
 g('candidata_tem_as_seis_revogacoes_na_forma_exigida',
   revogacoes.length === 6 && ordem(revogacoes.map((r) => r.mesa)) === ordem(SEIS) && revogacoes.every((r) => r.papel === 'anon') &&
@@ -321,7 +375,7 @@ const saida = {
     natureza_do_esperado: 'previsao derivada da pagina, nao medicao - a conferencia re-corre esta peca em modo --reversao e o p254 com nome novo',
   },
   portoes: portoesLidos.length, portoes_lidos: portoesLidos, falhas: vermelhos.length, vermelhos, fixtures,
-  o_que_prova: 'as seis mesas sao as mesmas por tres rotas, a reversao devolve exactamente as palavras que o catalogo lista e nenhuma mais, nenhuma entrada e grantable nem de PUBLIC, nenhuma funcao que cita as seis pode ser executada pelo anon, os ganchos das seis sao todos DEFINER de postgres, nenhuma vista publica as cita, e as duas paginas tem a forma e os prazos declarados.',
+  o_que_prova: 'as seis mesas sao as mesmas por tres rotas, a reversao devolve exactamente as palavras que o catalogo lista e nenhuma mais, nenhuma entrada e grantable nem de PUBLIC, nenhuma funcao que cita as seis pode ser executada pelo anon, os ganchos das seis sao todos DEFINER de postgres, nenhuma vista publica as cita, e as duas paginas tem a forma e os prazos declarados. A referencia de grau e do modo: no candidata e a lista viva (que ainda contem o anon), no reversao e a lista que o registo do gerador mediu antes da escrita, porque depois de aplicar nao ha grau vivo com que conferir.',
   o_que_NAO_prova: 'que o produto nao le estas mesas como anonimo - o que esta medido e o HTTP de uma chamada minha (quatro devolvem lista vazia a 200 e duas sao recusadas a 401); depois de aplicar, as quatro passam a recusar tambem, o que e mudanca visivel de codigo de estado e e isso que a conferencia tem de registar; nem objectos futuros, que o default_acl continua a entregar ao anon; nem authenticated nem service_role; nem que um caminho novo do app criado depois desta corrida nao venha a precisar de um destes graus.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'escrever no banco', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P256_PEN50_PREFLIGHT_VERDE_' + MODO.toUpperCase() + ' ' + portoesLidos.length + '/0'

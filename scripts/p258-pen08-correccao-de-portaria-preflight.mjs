@@ -118,6 +118,14 @@ const papeisNasFrases = (texto) => unicos(frases(texto).filter((s) => /^(GRANT|R
 const papeisRevogadosDaFuncao = (texto, funcao) => unicos(frases(texto)
   .filter((s) => /^REVOKE/i.test(s) && new RegExp('FUNCTION (?:public\\.)?' + guarda(funcao, 'nome de funcao'), 'i').test(s))
   .flatMap((s) => beneficiarios(s)));
+// Os graus tem dois eixos -- a funcao e a mesa -- e cada um e julgado pela lista que a pagina declara para ELE. A
+// primeira versao emprestava a lista da funcao ao eixo da mesa, o que nenhuma pagina desta familia pode satisfazer:
+// a candidata nao outorga leitura da mesa porque o bundle so chama a RPC (comentario na propria pagina).
+const papeisDaMesaNaPagina = (texto, mesa, verbo) => unicos(frases(texto)
+  .filter((s) => new RegExp('^' + verbo + '\\s', 'i').test(s) && /\bON\s+TABLE\b/i.test(s)
+    && new RegExp('\\b' + guarda(mesa, 'nome de mesa') + '\\b', 'i').test(s))
+  .flatMap((s) => beneficiarios(s)));
+const eixoDeGrausBate = (medidos, outorgados, papeis, prefixo) => papeis.every((p) => sim(medidos[prefixo + p]) === (outorgados.indexOf(p) !== -1));
 const mesaDaPortariaPelaCheck = (nomeDaRestricao) => {
   const m = /^(.*)_status_check$/i.exec(String(nomeDaRestricao));
   return m ? m[1].toLowerCase() : '';
@@ -173,6 +181,10 @@ fx('limites_do_motivo_le_os_dois_numeros', limitesDeMotivo('CHECK (length(btrim(
 fx('assinatura_da_pagina_le_os_nomes_dos_argumentos', assinaturaDaPagina('CREATE OR REPLACE FUNCTION public.f_a(t_x uuid, t_y date)', 'f_a').argumentos.join(',') === 't_x,t_y', assinaturaDaPagina('SELECT 1;', 'f_a').lida === false);
 fx('papeis_nas_frases_le_os_beneficiarios_e_deixa_public', papeisNasFrases('GRANT EXECUTE ON FUNCTION public.f_a(uuid) TO authenticated;').join(',') === 'authenticated', papeisNasFrases('SELECT 1;').length === 0 && papeisNasFrases('REVOKE ALL ON TABLE public.t FROM PUBLIC;').length === 0);
 fx('papeis_revogados_da_funcao_so_le_os_dessa_funcao', papeisRevogadosDaFuncao('REVOKE ALL ON FUNCTION public.f_a(uuid) FROM anon, service_role;\nGRANT EXECUTE ON FUNCTION public.f_b() TO anon;', 'f_a').join(',') === 'anon,service_role', papeisRevogadosDaFuncao('REVOKE ALL ON FUNCTION public.f_b() FROM anon;', 'f_a').length === 0);
+fx('papeis_da_mesa_le_a_mesa_e_nao_a_funcao_de_mesmo_nome', papeisDaMesaNaPagina('REVOKE ALL ON TABLE public.bfr_m FROM anon, authenticated;\nGRANT EXECUTE ON FUNCTION public.bfr_m(uuid) TO anon;', 'bfr_m', 'REVOKE').join(',') === 'anon,authenticated', papeisDaMesaNaPagina('GRANT EXECUTE ON FUNCTION public.bfr_m(uuid) TO service_role;', 'bfr_m', 'REVOKE').length === 0);
+fx('papeis_da_mesa_separa_as_duas_margens', papeisDaMesaNaPagina('GRANT SELECT ON TABLE public.bfr_m TO anon;\nREVOKE ALL ON TABLE public.bfr_m FROM authenticated;', 'bfr_m', 'GRANT').join(',') === 'anon', papeisDaMesaNaPagina('GRANT SELECT ON TABLE public.bfr_m TO anon;', 'bfr_m', 'REVOKE').length === 0);
+fx('o_eixo_de_graus_compara_a_margem_que_lhe_pertence', eixoDeGrausBate({ anon: false, authenticated: false }, [], ['anon', 'authenticated'], 't_') === true, eixoDeGrausBate({ anon: false, authenticated: false }, ['authenticated'], ['anon', 'authenticated'], 't_') === false);
+fx('o_eixo_da_funcao_bate_com_a_lista_da_funcao', eixoDeGrausBate({ anon: false, authenticated: true }, ['authenticated'], ['anon', 'authenticated'], '') === true, eixoDeGrausBate({ anon: true, authenticated: true }, ['authenticated'], ['anon', 'authenticated'], '') === false);
 fx('mesa_da_portaria_deriva_do_nome_da_restricao', mesaDaPortariaPelaCheck('bfr_aula_status_check') === 'bfr_aula', mesaDaPortariaPelaCheck('bfr_aula_key_check') === '');
 fx('papel_excluido_le_da_clausura_viva', papelExcluidoDaPoliticaViva("(fn(a) AND ((b())::text <> 'secretary'::text))") === 'secretary', papelExcluidoDaPoliticaViva('(fn(a))') === '');
 fx('aridade_da_chamada_le_um_e_dois', chamadaComArgumentos('IF NOT fn(a) THEN;\nIF fn(a, b) THEN;', 'fn').join(',') === '1,2', chamadaComArgumentos('SELECT 1;', 'fn').length === 0);
@@ -399,22 +411,30 @@ if (MODO === 'reversao') {
   const colunasVivas = await vivo('select column_name as coluna, is_nullable as anula, data_type as tipo, coalesce(column_default, \'sem padrao\') as padrao from information_schema.columns ' +
     "where table_schema = 'public' and table_name = '" + MESA + "' order by ordinal_position");
   const colunasDaPagina = colunasDaMesaNaPagina(cand.texto, MESA);
-  const grausPedidos = unicos(revogadosDaFuncao.concat(outorgadosDaFuncao));
+  const outorgadosDaMesa = papeisDaMesaNaPagina(cand.texto, MESA, 'GRANT');
+  const revogadosDaMesa = papeisDaMesaNaPagina(cand.texto, MESA, 'REVOKE');
+  const grausPedidos = unicos(revogadosDaFuncao.concat(outorgadosDaFuncao, revogadosDaMesa, outorgadosDaMesa));
   const pode = (grausPedidos.length === 0 || fn.length !== 1) ? [] : await vivo('select ' + grausPedidos.map((p) =>
     "has_function_privilege('" + guarda(p, 'nome de papel') + "', " + fn[0].oid + ", 'EXECUTE') as " + guarda(p, 'nome de papel')).join(', ') +
     ", " + grausPedidos.map((p) => "has_table_privilege('" + guarda(p, 'nome de papel') + "', '" + MESA + "', 'SELECT') as t_" + guarda(p, 'nome de papel')).join(', '));
+  const eixoFuncaoBate = fn.length === 1 && pode.length === 1 && eixoDeGrausBate(pode[0] || {}, outorgadosDaFuncao, grausPedidos, '');
+  const eixoMesaBate = fn.length === 1 && pode.length === 1 && eixoDeGrausBate(pode[0] || {}, outorgadosDaMesa, grausPedidos, 't_');
   formaViva = { funcao: fn, tabela: tb[0] || null, politicas_da_mesa: politicas.map((p) => String(p.nome)),
     colunas_vivas: colunasVivas.map((c) => String(c.coluna) + ':' + c.tipo + '/' + c.anula + '/' + c.padrao),
     colunas_da_pagina: colunasDaPagina, graus: pode[0] || null, papeis_conferidos: grausPedidos,
+    outorgados_da_funcao_lidos_da_pagina: outorgadosDaFuncao, revogados_da_funcao_lidos_da_pagina: revogadosDaFuncao,
+    outorgados_da_mesa_lidos_da_pagina: outorgadosDaMesa, revogados_da_mesa_lidos_da_pagina: revogadosDaMesa,
+    eixo_funcao_bate: eixoFuncaoBate, eixo_mesa_bate: eixoMesaBate,
     graus_conferidos_porque_a_funcao_resolve: fn.length === 1 };
-  const grausBatem = fn.length === 1 && pode.length === 1 && grausPedidos.every((p) => sim(pode[0][p]) === (outorgadosDaFuncao.indexOf(p) !== -1)) &&
-    grausPedidos.every((p) => sim(pode[0]['t_' + p]) === (outorgadosDaFuncao.indexOf(p) !== -1));
+  const grausBatem = eixoFuncaoBate && eixoMesaBate;
   g('a_funcao_viva_tem_a_assinatura_os_graus_e_a_mesa_que_a_pagina_declara', fn.length === 1 &&
     esperados.every((a) => String(fn[0].argumentos).indexOf(a) !== -1) && sim(fn[0].definer) && grausBatem &&
     sim((tb[0] || {}).rls) === true && sim((tb[0] || {}).forca) === false && politicas.length === 0 &&
     colunasDaPagina.length > 0 && colunasDaPagina.join(',') === unicos(colunasVivas.map((c) => String(c.coluna))).join(','),
     { forma: formaViva, esperados_do_bundle: esperados, outorgados_pela_pagina: outorgadosDaFuncao,
-      revogados_pela_pagina: revogadosDaFuncao, argumentos_vivos: String((fn[0] || {}).argumentos || '') });
+      revogados_pela_pagina: revogadosDaFuncao, outorgados_da_mesa_pela_pagina: outorgadosDaMesa,
+      eixo_funcao_bate: eixoFuncaoBate, eixo_mesa_bate: eixoMesaBate,
+      argumentos_vivos: String((fn[0] || {}).argumentos || '') });
 }
 
 // --- 15 varredura de pessoal em tudo o que esta peca le e escre ---
@@ -452,7 +472,7 @@ const saida = {
   esperado_depois_de_aplicar: { ocorrencias_da_funcao: 1, mesa_existe: true, politicas_da_mesa: 0, anon_a_executar_a_funcao: false,
     natureza: 'previsao derivada da pagina, nao medicao - a conferencia re-corre esta peca em modo --reversao com nome novo' },
   portoes: portoes.length, portoes_lidos: portoes, falhas: vermelhos.length, vermelhos, fixtures,
-  o_que_prova: 'a candidata cria exactamente os dois objetos que o censo declarou inexistentes, com a assinatura que o bundle chama, o vocabulario do check vivo, os limites do markup e o carimbo das mesas vivas; a porta do corpo e o predicado vivo da politica de update, com a ajuda de escopo chamada de um argumento e as duas ajudas existentes no esquema lido; a forma do RLS e a das mesas tocadas; o dono da funcao bypassa o RLS, por isso a porta nao pode ser so politica; nenhum grau sai para o anon e as revogacoes por nome pagam o default medido; a reversao abandona os mesmos dois objetos e nao cria nada; as duas paginas tem transacao, prazos e nenhuma frase fora das familias; nenhum dado pessoal em nenhum dos quatro documentos; nenhuma chamada de escrita sai desta peca.',
+  o_que_prova: 'a candidata cria exactamente os dois objetos que o censo declarou inexistentes, com a assinatura que o bundle chama, o vocabulario do check vivo, os limites do markup e o carimbo das mesas vivas; a porta do corpo e o predicado vivo da politica de update, com a ajuda de escopo chamada de um argumento e as duas ajudas existentes no esquema lido; a forma do RLS e a das mesas tocadas; o dono da funcao bypassa o RLS, por isso a porta nao pode ser so politica; nenhum grau sai para o anon e as revogacoes por nome pagam o default medido; no modo reversao os graus do vivo batem em dois eixos separados, cada um julgado pela lista que a pagina declara para o seu objeto (a funcao e a mesa), e as duas listas sao persistidas com o veredicto de cada eixo; a reversao abandona os mesmos dois objetos e nao cria nada; as duas paginas tem transacao, prazos e nenhuma frase fora das familias; nenhum dado pessoal em nenhum dos quatro documentos; nenhuma chamada de escrita sai desta peca.',
   o_que_NAO_prova: 'que o banco esteja assim no instante de aplicar - a premissa e do momento desta corrida; o que o produto quer quando nao ha linha de frequencia no dia nem quando o estado ja e o pedido (as duas recusas sao escolha minha, nomeadas na pagina); o efeito no browser, que e o criterio de fecho da linha; nem a decisao de expor o historico a leitura, que nao tem caminho no bundle e por isso nao tem politica.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'escrever no banco', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P258_PEN08_PREFLIGHT_VERDE_' + MODO.toUpperCase() + ' ' + portoes.length + '/0'

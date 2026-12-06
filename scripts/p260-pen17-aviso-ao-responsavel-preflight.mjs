@@ -219,11 +219,33 @@ const g = (nome, verde, detalhe) => {
 const fx = (nome, dispara, naoDispara) => {
   fixtures.push({ nome, dispara: !!dispara, nao_dispara: !!naoDispara });
 };
+// A varredura do vivo nao conhece a propria peca: no modo reversao os ganchos que esta pagina instalou voltam na
+// lista e a regra do que ja vivia passa a contar o objeto novo como estranho. A dupla mesa e nome da pagina e o
+// quadro que separa os dois conjuntos, e cada conjunto e julgado pela sua regra.
+const chaveDoGancho = (r) => String(r.mesa) + '::' + String(r.gancho);
+const divideGanchos = (vivos, declarados) => ({ da_peca: vivos.filter((r) => declarados.indexOf(chaveDoGancho(r)) !== -1),
+  de_fora: vivos.filter((r) => declarados.indexOf(chaveDoGancho(r)) === -1) });
+// conjunto ordenado: o catalogo devolve por mesa e nome, a pagina declara pela ordem do pareamento, e a igualdade
+// dos dois conjuntos nao pode depender de nenhuma das duas ordens.
+const conjunto = (a) => a.slice().sort().join(',');
+const pecaNoEstadoDoModo = (daPeca, declarados, modo) => (modo === 'candidata' ? daPeca.length === 0
+  : conjunto(daPeca.map(chaveDoGancho)) === conjunto(declarados));
 // --- 0 os leitores provam-se em execucao, com o negativo e o positivo na mesma corrida ---
 const AMOSTRA_C = "CREATE TRIGGER trg_x AFTER INSERT ON public.attendance\n    FOR EACH ROW WHEN (new.a IS NULL)\n    EXECUTE FUNCTION public.f_a();";
 fx('ganchos_criados_le_mesa_nome_evento_e_funcao', ganchosCriados(AMOSTRA_C).length === 1 && ganchosCriados(AMOSTRA_C)[0].mesa === 'attendance' && ganchosCriados(AMOSTRA_C)[0].func === 'f_a',
   ganchosCriados('-- CREATE TRIGGER trg_x AFTER INSERT ON public.attendance EXECUTE FUNCTION public.f_a();').length === 0);
 fx('ganchos_abandonados_le_a_dupla_mesasobre_nome', ganchosAbandonados('DROP TRIGGER IF EXISTS trg_x ON public.grades;').join(',') === 'grades::trg_x', ganchosAbandonados('CREATE TRIGGER trg_x AFTER INSERT ON public.grades EXECUTE FUNCTION public.f_a();').length === 0);
+// os dois leitores novos que a varredura do vivo passou a usar: um separa a peca do que e de fora pela dupla e nao
+// pelo nome sozinho; o outro so distingue os dois mundos pelo modo, pelo que tem de dar os dois pares de faces.
+const dG = divideGanchos([{ mesa: 'attendance', gancho: 'trg_x' }, { mesa: 'grades', gancho: 'trg_x' }], ['attendance::trg_x']);
+fx('divide_ganchos_separa_pela_dupla_mesasobre_nome_e_nao_pelo_nome', dG.da_peca.length === 1 && dG.da_peca[0].mesa === 'attendance' && dG.de_fora.length === 1 && dG.de_fora[0].mesa === 'grades',
+  divideGanchos([{ mesa: 'attendance', gancho: 'trg_x' }], []).da_peca.length === 0 && divideGanchos([{ mesa: 'attendance', gancho: 'trg_x' }], []).de_fora.length === 1 &&
+    divideGanchos([], ['attendance::trg_x']).de_fora.length === 0);
+fx('peca_no_estado_do_modo_inverte_as_faces_com_o_modo', pecaNoEstadoDoModo([], [], 'candidata') === true &&
+  pecaNoEstadoDoModo([{ mesa: 'grades', gancho: 'trg_y' }, { mesa: 'attendance', gancho: 'trg_x' }], ['attendance::trg_x', 'grades::trg_y'], 'reversao') === true,
+  pecaNoEstadoDoModo([{ mesa: 'attendance', gancho: 'trg_x' }], ['attendance::trg_x'], 'candidata') === false &&
+    pecaNoEstadoDoModo([], ['attendance::trg_x'], 'reversao') === false &&
+    pecaNoEstadoDoModo([{ mesa: 'attendance', gancho: 'trg_outra' }], ['attendance::trg_x'], 'reversao') === false);
 fx('colunas_adicionadas_le_mesa_coluna_tipo_e_o_resto', colunasAdicionadas('ALTER TABLE public.attendance ADD COLUMN IF NOT EXISTS notified_at timestamptz;').length === 1 &&
   colunasAdicionadas('ALTER TABLE public.attendance ADD COLUMN IF NOT EXISTS notified_at timestamptz;')[0].tipo === 'timestamptz',
   colunasAdicionadas('ALTER TABLE public.attendance ENABLE ROW LEVEL SECURITY;').length === 0);
@@ -567,21 +589,33 @@ g('as_duas_fontes_e_o_canal_sao_chamados_no_feixe_por_duas_rotas_que_batem_e_o_b
     sitios_por_rota_unica: sitios, censo_canal: chaveCenso(reg, 'canal.sitios_no_bundle'), censo_notifications: chaveCenso(reg, 'canal.sitios_de_notifications'),
     pagina_nomeia_o_upsert_como_limitacao: /upsert\(/.test(cand.texto) });
 
-// --- 14 o gancho que ja vive nas duas mesas nao escreve o marcador e tem a guarda de identidade ---
+// --- 14 os ganchos de fora nao escrevem o marcador e o de insercao tem a guarda; os desta peca batem com o modo ---
 const ganchosVivos = await vivo('select t.tgname as gancho, cls.relname as mesa, p.proname as funcao, pg_get_triggerdef(t.oid) as forma from pg_trigger t ' +
   'join pg_class cls on cls.oid = t.tgrelid join pg_namespace n on n.oid = cls.relnamespace join pg_proc p on p.oid = t.tgfoid where not t.tgisinternal and n.nspname = ' + lit('public') +
   ' and cls.relname in (' + lista(MESAS_FONTE) + ') order by 2, 1');
-const ganchosDeInsercao = ganchosVivos.filter((r) => /\bINSERT\b/i.test(String(r.forma)));
-const corDosVivos = await vivo('select p.proname as funcao, pg_get_functiondef(p.oid) as corpo from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = ' + lit('public') +
-  ' and p.proname in (' + lista(unicos(ganchosVivos.map((r) => String(r.funcao)))) + ')');
+const divididos = divideGanchos(ganchosVivos, unicos(nomesDaPagina.esperados_pelo_censo));
+const ganchosDeFora = divididos.de_fora;
+const ganchosDaPeca = divididos.da_peca;
+const ganchosDeInsercao = ganchosDeFora.filter((r) => /\bINSERT\b/i.test(String(r.forma)));
+const corDosVivos = ganchosDeFora.length === 0 ? [] : await vivo('select p.proname as funcao, pg_get_functiondef(p.oid) as corpo from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = ' + lit('public') +
+  ' and p.proname in (' + lista(unicos(ganchosDeFora.map((r) => String(r.funcao)))) + ')');
 const comGuarda = corDosVivos.filter((c) => /is distinct from new\.id/i.test(String(c.corpo))).map((c) => String(c.funcao));
 const marcamColunaNova = corDosVivos.filter((c) => new RegExp('set[\\s\\S]{0,60}notification_status', 'i').test(String(c.corpo))).map((c) => String(c.funcao));
-const colidemNomes = GANCHOS.filter((n) => ganchosVivos.some((r) => String(r.gancho) === n));
-g('os_ganchos_que_ja_vivem_nas_duas_mesas_nao_escrevem_o_marcador_e_o_de_insercao_e_idempotente',
-  marcamColunaNova.length === 0 && colidemNomes.length === 0 && comGuarda.length === ganchosDeInsercao.length &&
-    unicos(ganchosVivos.map((r) => String(r.mesa) + '::' + String(r.gancho))).length === ganchosVivos.length,
-  { vivos: ganchosVivos.map((r) => r.mesa + '::' + r.gancho + '->' + r.funcao + ' | ' + String(r.forma).slice(0, 140)),
-    de_insercao: ganchosDeInsercao.map((r) => r.mesa + '::' + r.gancho), funcoes_lidas: corDosVivos.map((c) => String(c.funcao)),
+const colidemNomes = ganchosDeFora.filter((r) => GANCHOS.indexOf(String(r.gancho)) !== -1).map(chaveDoGancho);
+// o que a regra governa e a funcao de cada gancho de insercao de fora, pelo que a guarda se lhe pede por nome de
+// funcao e nao por igualdade de comprimentos entre duas listas de especies diferentes (ganchos contam linhas, funcoes contam objetos).
+const funcoesDeInsercaoFora = unicos(ganchosDeInsercao.map((r) => String(r.funcao)));
+const guardaEmFalta = funcoesDeInsercaoFora.filter((f) => comGuarda.indexOf(f) === -1);
+const pecaViveNoEstadoDoModo = pecaNoEstadoDoModo(ganchosDaPeca, unicos(nomesDaPagina.esperados_pelo_censo), MODO);
+g('os_ganchos_de_fora_nao_escrevem_o_marcador_e_o_de_insercao_tem_a_guarda_e_esta_peca_vive_no_estado_do_modo',
+  marcamColunaNova.length === 0 && colidemNomes.length === 0 && guardaEmFalta.length === 0 &&
+    pecaViveNoEstadoDoModo &&
+    unicos(ganchosVivos.map(chaveDoGancho)).length === ganchosVivos.length,
+  { vivos: ganchosVivos.map((r) => chaveDoGancho(r) + '->' + r.funcao + ' | ' + String(r.forma).slice(0, 140)),
+    de_fora: ganchosDeFora.map(chaveDoGancho), da_peca: ganchosDaPeca.map(chaveDoGancho),
+    declarados_pela_pagina: unicos(nomesDaPagina.esperados_pelo_censo), modo: MODO, peca_no_estado_do_modo: pecaViveNoEstadoDoModo,
+    de_insercao_fora: ganchosDeInsercao.map(chaveDoGancho), funcoes_lidas: corDosVivos.map((c) => String(c.funcao)),
+    funcoes_de_insercao_fora: funcoesDeInsercaoFora, guarda_em_falta: guardaEmFalta,
     com_guarda_de_identidade: comGuarda, escrevem_o_marcador: marcamColunaNova, colidem_com_o_nome_novo: colidemNomes });
 
 // --- 15 a reversao e a inversa medida da candidata ---
@@ -668,9 +702,10 @@ const saida = {
     modelo: chaveCenso(reg, 'modelo.graus_por_predicado'), padroes: padroes },
   irmas: { pen50_interseccao: inter, pen50_mesas: pen50Mesas, pen50_bytes_censo: chaveCenso(reg, 'paginas_irmas.pen50_bytes'), sitios_do_feixe: sitios },
   ganchos_ja_vivos: ganchosVivos.map((r) => String(r.mesa) + '::' + String(r.gancho) + '->' + String(r.funcao)),
+  ganchos_da_peca: ganchosDaPeca.map(chaveDoGancho), ganchos_de_fora: ganchosDeFora.map(chaveDoGancho),
   forma_viva: formaViva,
   portoes: portoes.length, portoes_lidos: portoes, falhas: vermelhos.length, vermelhos, fixtures,
-  o_que_prova: 'os nomes que a pagina usa sao os que o censo props e o catalogo vivo deu como livres no instante desta corrida, com cada gancho pareado a uma mesa pelo proprio nome e nao pela ordem das listas; as quatro colunas tem o tipo canonico lido do censo com o apelido da casa resolvido, sao anulaveis e sem default, ao contrario do marcador do modelo, que e NOT NULL com default numa mesa de zero linhas; os rotulos do check da pagina batem com o check vivo do modelo pelas duas pontas; os ganchos tem a forma do modelo (AFTER INSERT, FOR EACH ROW, WHEN) com a clausula a cobrir o nulo e o rotulo, e o volume das tres mesas e o medido no censo; o corpo so cita colunas que existem vivas e uma coluna propria de uma mesa nunca aparece fora do ramo que a nomeia, com a janela cortada pelo elsif seguinte; o aviso escreve so em colunas vivas do canal, cobre todas as obrigatorias sem default e usa o rotulo que o check vivo do canal admite; o papel que escreve tem SELECT na mesa do vinculo, e o que lhe fecha a linha e a condicao das politicas de leitura, cujo conjunto de papeis admitidos nao inclui o papel de quem lanca; o dono da funcao-modelo bypassa o RLS; a coluna do autor nunca e nula nos dados vivos; a guarda do modelo esta replicada; nenhum grau sai para o anon nem sobre as mesas, a revogacao e por nome e a maioria medida e a copiada; a PEN-50, cujo caminho se le do fonte do censo, cobre as duas mesas com os bytes que dao no registo; o feixe, cujo caminho se le do fonte do censo, e o bundle do portao do canal por bytes e digesto e chama as duas fontes e o canal por duas rotas que batem, com zero sitios de notifications; os ganchos que ja vivem nas duas mesas nao escrevem o marcador e o de insercao tem a guarda de identidade; a reversao abandona exactamente os objetos que a candidata cria e nao toca no canal; nada fora das familias nem das bandas de prazo; nenhum dado pessoal no censo, nas duas paginas, na pagina irma da PEN-50 e no preflight; nenhuma chamada de escrita sai desta peca.',
+  o_que_prova: 'os nomes que a pagina usa sao os que o censo props e o catalogo vivo deu como livres no instante desta corrida, com cada gancho pareado a uma mesa pelo proprio nome e nao pela ordem das listas; as quatro colunas tem o tipo canonico lido do censo com o apelido da casa resolvido, sao anulaveis e sem default, ao contrario do marcador do modelo, que e NOT NULL com default numa mesa de zero linhas; os rotulos do check da pagina batem com o check vivo do modelo pelas duas pontas; os ganchos tem a forma do modelo (AFTER INSERT, FOR EACH ROW, WHEN) com a clausula a cobrir o nulo e o rotulo, e o volume das tres mesas e o medido no censo; o corpo so cita colunas que existem vivas e uma coluna propria de uma mesa nunca aparece fora do ramo que a nomeia, com a janela cortada pelo elsif seguinte; o aviso escreve so em colunas vivas do canal, cobre todas as obrigatorias sem default e usa o rotulo que o check vivo do canal admite; o papel que escreve tem SELECT na mesa do vinculo, e o que lhe fecha a linha e a condicao das politicas de leitura, cujo conjunto de papeis admitidos nao inclui o papel de quem lanca; o dono da funcao-modelo bypassa o RLS; a coluna do autor nunca e nula nos dados vivos; a guarda do modelo esta replicada; nenhum grau sai para o anon nem sobre as mesas, a revogacao e por nome e a maioria medida e a copiada; a PEN-50, cujo caminho se le do fonte do censo, cobre as duas mesas com os bytes que dao no registo; o feixe, cujo caminho se le do fonte do censo, e o bundle do portao do canal por bytes e digesto e chama as duas fontes e o canal por duas rotas que batem, com zero sitios de notifications; os ganchos das duas mesas dividem-se pela dupla mesa e nome que esta pagina declara: os de fora nao escrevem o marcador e cada funcao de insercao de fora tem a guarda de identidade, e os desta peca estao ausentes no modo candidata e presentes por inteiro no modo reversao; a reversao abandona exactamente os objetos que a candidata cria e nao toca no canal; nada fora das familias nem das bandas de prazo; nenhum dado pessoal no censo, nas duas paginas, na pagina irma da PEN-50 e no preflight; nenhuma chamada de escrita sai desta peca.',
   o_que_NAO_prova: 'que o banco esteja assim no instante de aplicar - a premissa e do momento desta corrida; o aviso entregue a ninguem hoje, porque o unico vinculo lido e de um aluno sem falta nem nota e o feixe nunca escreve o rotulo pendente; a correcao por upsert, que cai no ramo UPDATE e por isso nao avisa; que o pedido feito como o papel autenticado devolva zero linhas do vinculo - mediu-se a condicao das politicas e o papel de quem lanca, nao se exerceu a sessao dele, que e o eixo do browser; o que o produto quer quando o autor e nulo; os graus de anon do default_acl, citados como agregado lido do censo e nao re-medidos por rota igual aqui; o bundle nao varrido pela regua de pessoal; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'escrever no banco', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P260_PEN17_PREFLIGHT_VERDE_' + MODO.toUpperCase() + ' ' + portoes.length + '/0'

@@ -112,9 +112,23 @@ for (const r of polVivo) {
 }
 for (const m of SEIS) if (!porMesa[m]) porMesa[m] = { rls_on: '<mesa ausente>', rls_forca: '<mesa ausente>', relkind: '<ausente>', politicas: -1, p_anon: -1, nomes: [] };
 const nomesVivos = Object.keys(porMesa).sort();
-g('seis_nomes_do_registo_existem_no_vivo_com_zero_policies',
-  nomesVivos.length === 6 && ordem(nomesVivos) === ordem(SEIS) && SEIS.every((m) => porMesa[m].politicas === 0 && porMesa[m].relkind === 'r'),
-  { rota_do_registo: ordem(SEIS), rota_do_catalogo: ordem(SEIS_DO_CATALOGO), rota_do_vivo: ordem(nomesVivos),
+// A contagem zero e medida pelo censo de 01/12 e vale no mundo em que a candidata ainda nao foi aplicada. No modo
+// reversao a decima primeira regra exige seis policies, pelo que as duas regras nunca podiam dar verde na mesma
+// corrida: depois da escrita a regra do zero nao tinha positivo possivel. O que e estavel nos dois modos e a
+// identidade e o tipo das seis mesas; a contagem por mesa passa a esperar o que a pagina declara no modo em que a
+// peca ja vive.
+const criadas = parsesCandidata(cand.texto);
+const MOCK_DECL = [{ mesa: 'mesa_a', nome: 'bfr_negar_anon_mesa_a' }, { mesa: 'mesa_b', nome: 'bfr_negar_anon_mesa_b' }];
+const esperaDePorMesa = (declaradas, mesa, modo) => (modo === 'candidata' ? 0 : declaradas.filter((p) => p.mesa === mesa).length);
+fx('espera_de_policies_por_mesa_nao_empresta_o_zero_do_modo_oposto',
+  esperaDePorMesa(MOCK_DECL, 'mesa_a', 'reversao') === 1 && esperaDePorMesa(MOCK_DECL, 'mesa_b', 'reversao') === 1,
+  esperaDePorMesa(MOCK_DECL, 'mesa_a', 'candidata') === 0 && esperaDePorMesa(MOCK_DECL, 'mesa_fora', 'reversao') === 0 &&
+    esperaDePorMesa([], 'mesa_a', 'reversao') === 0);
+g('as_seis_mesas_do_registo_existem_no_vivo_com_as_policies_do_modo',
+  nomesVivos.length === 6 && ordem(nomesVivos) === ordem(SEIS) && SEIS.every((m) => porMesa[m].relkind === 'r') &&
+    SEIS.every((m) => porMesa[m].politicas === esperaDePorMesa(criadas, m, MODO)),
+  { modo: MODO, espera_por_mesa: Object.fromEntries(SEIS.map((m) => [m, esperaDePorMesa(criadas, m, MODO)])),
+    rota_do_registo: ordem(SEIS), rota_do_catalogo: ordem(SEIS_DO_CATALOGO), rota_do_vivo: ordem(nomesVivos),
     politicas_por_mesa_no_vivo: Object.fromEntries(SEIS.map((m) => [m, porMesa[m].politicas])),
     politicas_por_mesa_no_registo: Object.fromEntries(SEIS.map((m) => [m, ((reg254.catalogo || []).find((x) => x.mesa === m) || {}).politicas_total])) });
 
@@ -173,7 +187,6 @@ g('default_acl_hera_grau_do_anon_para_objectos_futuros', Object.keys(porTipo).le
     papel_alvo_das_linhas_com_anon: [...new Set(dflt.filter((d) => letrasDoAnon(d.graus) !== null).map((d) => d.papel_alvo))].sort() });
 
 // 7) a candidata tem exatamente as seis, na forma exigida, com o nome derivado do nome da mesa
-const criadas = parsesCandidata(cand.texto);
 const foraDaForma = criadas.filter((p) => !formaExigida(p)).map((p) => [p.nome, p.papel, p.comando, p.using, p.withcheck].join(':'));
 const nomesForaDaRegra = criadas.filter((p) => p.nome !== 'bfr_negar_anon_' + p.mesa).map((p) => p.nome);
 const faltam = SEIS.filter((m) => !criadas.some((p) => p.mesa === m));
@@ -269,7 +282,7 @@ const saida = {
     mesas_com_policy_esperado_depois: MODO === 'candidata' ? totalDePoliciesNoPublico[0].mesas + 6 : totalDePoliciesNoPublico[0].mesas - 6,
   },
   portoes: portoes.length, portoes_lidos: portoes, falhas: vermelhos.length, vermelhos, fixtures,
-  o_que_prova: 'as seis mesas existem no vivo, tem RLS activa sem forcamento e zero policies, o anon nao tem grau nelas por duas rotas, os papeis com bypass sao os do registo, o default_acl volta a dar grau ao anon em objectos futuros, e as duas paginas tem a forma declarada, batem por nome e nao mencionam mais nada.',
+  o_que_prova: 'as seis mesas existem no vivo como tabelas comuns e cada uma com a contagem de policies do modo (zero no candidata, as que a pagina declara no reversao), tem RLS activa sem forcamento, o anon nao tem grau nelas por duas rotas, os papeis com bypass sao os do registo, o default_acl volta a dar grau ao anon em objectos futuros, e as duas paginas tem a forma declarada, batem por nome e nao mencionam mais nada.',
   o_que_NAO_prova: 'que depois de aplicado o HTTP anonimo devolva as mesmas respostas - isso e a conferencia de aplicacao, que re-corre o p254 com nome de corrida novo e exige corpo identico; nem que a ausencia de privilegio seja a unica causa do que hoje se recusa; nem efeito sobre authenticated ou service_role; nem que ninguem tenha criado entretanto uma policy noutra das mesas do publico.',
   o_que_este_verde_nao_autoriza: ['aplicar este DDL', 'publicar', 'escrever no banco', 'mint ou rotacao de credenciais', 'git push'],
   conclusao: verde ? 'P255_PEN47_PREFLIGHT_VERDE_' + MODO.toUpperCase() + ' ' + portoes.length + '/0'
