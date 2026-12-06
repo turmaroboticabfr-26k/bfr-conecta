@@ -28,32 +28,43 @@ if (process.argv.includes('--saida') && !SAIDA) throw new Error('ABORTA: --saida
 
 // Marcadores: nomes de ficheiro que, num registo, dizem que houve escrita no banco. A lista e constante
 // desta peca e o seu positivo prova-se em fixture e no corpus (aborta se nada no corpus casar).
-const MARCADORES = ['aplicacao', 'aplica-', 'aplicado', 'revoke', 'grant'];
+// A forma infinitiva entrou medida: o censo p342 da corrida sm265b deu a linha PEN-64 sem sinal de
+// aplicacao enquanto a pasta tem o registo do dia em que ela foi aplicada, com o verbo no infinitivo.
+const MARCADORES = ['aplicacao', 'aplica-', 'aplicar', 'aplicado', 'revoke', 'grant'];
 
 const pos = process.argv.slice(2);
 const [p133, aplicador] = pos.filter((a, i) => a !== '--selfteste' && a !== '--saida' && pos[i - 1] !== '--saida');
 if (process.argv.includes('--selfteste')) {
   const tmp = mkdtempSync(join(tmpdir(), 'p226-'));
   writeFileSync(join(tmp, 'p73-municipal-aplicacao-PEN-90-20261130T000000Z.json'), '{}');
+  writeFileSync(join(tmp, 'p73-municipal-aplicar-PEN-92.json'), '{}');
   writeFileSync(join(tmp, 'p73-municipal-candidata-PEN-91.json'), '{}');
   const lidos = readdirSync(tmp);
-  const positivo = sinalMaisRecenteEm(tmp, lidos, 'PEN-90');
-  const negativa = sinalMaisRecenteEm(tmp, lidos, 'PEN-91');
-  const idAusente = sinalMaisRecenteEm(tmp, lidos, 'PEN-77');
+  // Os casos vivem numa lista, nao num digito dactilografado no veredicto: a conta do selfteste e o
+  // comprimento dos casos, senao adicionar um fixture deixaria o verde afirmar o numero do anterior.
+  const casos = [
+    { nome: 'positivo', id: 'PEN-90', deve: 'casar', obtido: sinalMaisRecenteEm(tmp, lidos, 'PEN-90') },
+    { nome: 'positivo_do_infinitivo', id: 'PEN-92', deve: 'casar', obtido: sinalMaisRecenteEm(tmp, lidos, 'PEN-92') },
+    { nome: 'negativa', id: 'PEN-91', deve: 'nada', obtido: sinalMaisRecenteEm(tmp, lidos, 'PEN-91') },
+    { nome: 'id_ausente', id: 'PEN-77', deve: 'nada', obtido: sinalMaisRecenteEm(tmp, lidos, 'PEN-77') },
+  ];
   rmSync(tmp, { recursive: true, force: true });
-  console.log('P226_FIXTURE positivo=' + JSON.stringify(positivo) + ' negativa=' + JSON.stringify(negativa) + ' id_ausente=' + JSON.stringify(idAusente));
+  console.log('P226_FIXTURE ' + casos.map((c) => c.nome + '=' + JSON.stringify(c.obtido)).join(' '));
   const falhas = [];
-  if (!positivo || !positivo.ficheiro.includes('PEN-90')) falhas.push('o marcador de aplicacao nao casou o ficheiro que o nomeia');
-  if (negativa) falhas.push('uma candidata foi contada como aplicacao');
-  if (idAusente) falhas.push('um id sem ficheiro devolveu sinal');
-  console.log(falhas.length ? 'P226_SELFTESTE_VERMELHO ' + JSON.stringify(falhas) : 'P226_SELFTESTE 3/0');
+  for (const c of casos) {
+    if (c.deve === 'casar' && (!c.obtido || !c.obtido.ficheiro.includes(c.id))) falhas.push('o marcador nao casou o fixture que o nomeia: ' + c.nome);
+    if (c.deve === 'nada' && c.obtido) falhas.push('caso contado como sinal de aplicacao sem o ser: ' + c.nome);
+  }
+  const veredito = 'P226_SELFTESTE ' + casos.length + '/' + falhas.length;
+  console.log(falhas.length ? 'P226_SELFTESTE_VERMELHO ' + JSON.stringify(falhas) : veredito);
   gravaRegisto(SAIDA, {
     tipo: 'selfteste',
-    veredito: falhas.length ? 'P226_SELFTESTE_VERMELHO' : 'P226_SELFTESTE 3/0',
+    veredito: falhas.length ? 'P226_SELFTESTE_VERMELHO' : veredito,
     falhas,
-    fixtures: { positivo, negativa, id_ausente: idAusente },
+    casos_fixture: casos.length,
+    fixtures: Object.fromEntries(casos.map((c) => [c.nome, c.obtido])),
     marcadores: MARCADORES,
-    o_que_NAO_prova: 'que o corpus do repo case; os tres nomes vivem num directorio temporario apagado antes desta linha',
+    o_que_NAO_prova: 'que o corpus do repo case; os nomes do fixture vivem num directorio temporario apagado antes desta linha',
   });
   process.exit(falhas.length ? 1 : 0);
 }
