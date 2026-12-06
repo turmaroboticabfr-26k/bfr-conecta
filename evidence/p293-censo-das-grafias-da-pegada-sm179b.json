@@ -1,0 +1,84 @@
+{
+ "modo": "censo",
+ "em": "2026-12-02T23:58:33.327Z",
+ "directorio": "evidence",
+ "leitor": "scripts/p170-conferencia-de-duas-corridas.mjs",
+ "veredicto": "P293_CENSO 4/0",
+ "registos_json": 2871,
+ "ilegiveis": 6,
+ "registos_com_pegada": 1309,
+ "ocasioes": 1340,
+ "grafias": {
+  "topo:par:emissor_bytes": 771,
+  "objecto:bytesmd5:emissor": 475,
+  "objecto:par:instrumento.emissor_bytes": 30,
+  "objecto:bytesmd5:emissor_identidade": 22,
+  "objecto:par:premissa.emissor_bytes": 11,
+  "objecto:bytesmd5:emissor_p192": 8,
+  "objecto:par:fonte_censo.emissor_bytes": 6,
+  "objecto:par:fonte_diff.emissor_bytes": 6,
+  "objecto:par:emissor.peca_bytes": 3,
+  "objecto:par:emissor.anexo_bytes": 2,
+  "objecto:par:emissor.base_bytes": 1,
+  "objecto:par:emissor.bloco_bytes": 1,
+  "objecto:par:emissor.fixture_bytes": 1,
+  "objecto:par:emissor.posdiario_bytes": 1,
+  "objecto:par:portao_do_pre_voo.emissor_bytes": 1,
+  "objecto:par:reguas.emissor_bytes": 1
+ },
+ "objectos": {
+  "(topo)": 1276,
+  "instrumento": 30,
+  "premissa": 11,
+  "emissor": 9,
+  "fonte_censo": 6,
+  "fonte_diff": 6,
+  "portao_do_pre_voo": 1,
+  "reguas": 1
+ },
+ "o_que_NAO_prova": [
+  "que cada pegada nomeie um ficheiro que existe - isso mede o portao 9 do p170, nao esta censo",
+  "que o denominador se mantenha: corre-se sobre o disco do instante, pelo que a cifra de registos e deste momento",
+  "que a isencao do leitor esteja certa para nomes que nao contenham a palavra emissor - o filtro daqui e por essa palavra"
+ ],
+ "portoes": [
+  {
+   "portao": "o_leitor_lido_e_o_que_procura_as_grafias",
+   "verde": true,
+   "valor": {
+    "marcas": 4,
+    "faltam": []
+   }
+  },
+  {
+   "portao": "a_soma_por_objecto_bate_com_as_ocasioes",
+   "verde": true,
+   "valor": {
+    "por_objecto": 1340,
+    "ocasioes": 1340
+   }
+  },
+  {
+   "portao": "registos_com_pegada_nao_ultrapassam_as_ocasioes",
+   "verde": true,
+   "valor": {
+    "registos_com_pegada": 1309,
+    "ocasioes": 1340
+   }
+  },
+  {
+   "portao": "ha_registos_com_pegada",
+   "verde": true,
+   "valor": {
+    "registos_json": 2871,
+    "com_pegada": 1309
+   }
+  }
+ ],
+ "leitor_caminho": "scripts/p170-conferencia-de-duas-corridas.mjs",
+ "leitor_bytes": 75730,
+ "leitor_md5": "3fe6bc60025851340a97979506e5f303",
+ "emissor_caminho": "scripts/p293-censo-das-grafias-da-pegada.mjs",
+ "emissor_bytes": 10206,
+ "emissor_md5": "0a73ca013ec71021c57b4da21ce4e4e4"
+}
