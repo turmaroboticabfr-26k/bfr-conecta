@@ -238,3 +238,12 @@ evidence/p115-*
 evidence/ah1-*
 evidence/p175-*
 /worker-deploy-v146-cracha-uniesco-ANTERIOR-*/
+
+# 05/12 PEN-63 — a copia solta `app/index.html.backup-bfr` (3 491 749 B, md5 e2cf589d93beb2821831d7db68494f47,
+# mtime 2026-11-30T06:30:29.219Z) foi medida por `scripts/p333-pen63-alcance-do-renome-ponta-a-ponta.mjs` como
+# byte-a-byte igual ao blob `a29e2de^:app/index.html` (mesmos bytes, mesmo digesto, `uniesco=0`, `bfr=99`), e o
+# portao `o_backup_solto_bate_com_o_blob_antes_do_renome` da mesma peça fecha VERDE sobre ela. O corpo ja vive no
+# indice como blob desse comite, pelo que a via (b) da celula nao precisa deste ficheiro: `git show a29e2de^:app/index.html`
+# chega. Sera a segunda copia do mesmo corpo no indice, a mesma regla do bloco de 18/11 para as candidatas deixadas
+# de lado. NADA FOI APAGADO DO DISCO: o ficheiro continua la, com os bytes, para quem o quiser reabrir.
+/app/index.html.backup-bfr

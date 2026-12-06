@@ -1,0 +1,444 @@
+{
+ "modo": "selfteste",
+ "em": "2026-12-05T22:19:53.676Z",
+ "sufixo": "sm150x",
+ "portao_por_nome": 43,
+ "por_pagina": {
+  "aplicar": {
+   "insert": 0,
+   "update": 0,
+   "delete": 0,
+   "begin": 1,
+   "commit": 1,
+   "drop": 0,
+   "create_policy": 2,
+   "create_function": 2,
+   "grant_execute": 2,
+   "revoke_execute": 0,
+   "palavras_policy": 2,
+   "ocorrencias_do_fecho": 4
+  },
+  "reverter": {
+   "insert": 0,
+   "update": 0,
+   "delete": 0,
+   "begin": 1,
+   "commit": 1,
+   "drop": 4,
+   "create_policy": 0,
+   "create_function": 0,
+   "grant_execute": 0,
+   "revoke_execute": 0,
+   "palavras_policy": 2,
+   "ocorrencias_do_fecho": 0
+  },
+  "fechar-grau": {
+   "insert": 0,
+   "update": 0,
+   "delete": 0,
+   "begin": 1,
+   "commit": 1,
+   "drop": 0,
+   "create_policy": 0,
+   "create_function": 0,
+   "grant_execute": 0,
+   "revoke_execute": 2,
+   "palavras_policy": 0,
+   "ocorrencias_do_fecho": 0
+  },
+  "reverter-grau": {
+   "insert": 0,
+   "update": 0,
+   "delete": 0,
+   "begin": 1,
+   "commit": 1,
+   "drop": 0,
+   "create_policy": 0,
+   "create_function": 0,
+   "grant_execute": 2,
+   "revoke_execute": 0,
+   "palavras_policy": 0,
+   "ocorrencias_do_fecho": 0
+  }
+ },
+ "alvos_de_grau_lidos_da_pagina": [
+  {
+   "verbo": "revoke",
+   "func": "bfr_gate_registered_student",
+   "lado": "from",
+   "graus": [
+    "anon",
+    "public"
+   ]
+  },
+  {
+   "verbo": "revoke",
+   "func": "bfr_gate_registered_class",
+   "lado": "from",
+   "graus": [
+    "anon",
+    "public"
+   ]
+  }
+ ],
+ "alvos_devolucao_lidos_da_pagina": [
+  {
+   "verbo": "grant",
+   "func": "bfr_gate_registered_student",
+   "lado": "to",
+   "graus": [
+    "anon",
+    "public"
+   ]
+  },
+  {
+   "verbo": "grant",
+   "func": "bfr_gate_registered_class",
+   "lado": "to",
+   "graus": [
+    "anon",
+    "public"
+   ]
+  }
+ ],
+ "nomes_lidos_da_pagina": {
+  "politicas": [
+   "classes_gatekeeper_registro_read",
+   "students_gatekeeper_registro_read"
+  ],
+  "funcoes": [
+   "bfr_gate_registered_class",
+   "bfr_gate_registered_student"
+  ]
+ },
+ "referencias_lidas_da_ficha": {
+  "bfr_gate_registered_student": [
+   "auth.uid",
+   "gc.gatekeeper_id",
+   "gc.student_id",
+   "public.gate_checkins"
+  ],
+  "bfr_gate_registered_class": [
+   "auth.uid",
+   "gc.class_id",
+   "gc.gatekeeper_id",
+   "public.gate_checkins"
+  ]
+ },
+ "casos": [
+  {
+   "nome": "a_pagina_real_passa",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_pagina_com_um_delete_a_mais_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7688,\\\"md5\\\":\\\"0474d66baf"
+  },
+  {
+   "nome": "a_pagina_com_outra_mesa_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7648,\\\"md5\\\":\\\"63c32ce4de"
+  },
+  {
+   "nome": "a_pagina_com_um_grant_a_menos_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7566,\\\"md5\\\":\\\"e307ba8a54"
+  },
+  {
+   "nome": "a_pagina_com_to_anon_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7630,\\\"md5\\\":\\\"34fafe568a"
+  },
+  {
+   "nome": "a_pagina_com_drop_extra_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7705,\\\"md5\\\":\\\"2e9bc32055"
+  },
+  {
+   "nome": "a_pagina_com_um_nome_de_politica_trocado_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\\\",\\\"bytes\\\":7654,\\\"md5\\\":\\\"4400b028c6"
+  },
+  {
+   "nome": "a_reversao_real_passa",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_reversao_com_drop_a_mais_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-reversao.sql\\\",\\\"bytes\\\":2750,\\\"md5\\\":\\\"6f5f0fb1394"
+  },
+  {
+   "nome": "a_pagina_de_grau_real_passa",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_restauracao_real_passa",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_pagina_de_grau_com_um_grant_a_mais_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p332-pen64-fechar-execute-anon-public-ddl.sql\\\",\\\"bytes\\\":4227,\\\"md5\\\":\\\"07f418e0b49d26d9795bae52101b4e"
+  },
+  {
+   "nome": "a_pagina_de_grau_com_uma_funcao_trocada_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p332-pen64-fechar-execute-anon-public-ddl.sql\\\",\\\"bytes\\\":4213,\\\"md5\\\":\\\"813c27244c098dbb65f571a6df6a6c"
+  },
+  {
+   "nome": "a_pagina_de_grau_sem_o_public_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p332-pen64-fechar-execute-anon-public-ddl.sql\\\",\\\"bytes\\\":4221,\\\"md5\\\":\\\"4a152fc8e717334c3a854c42591aee"
+  },
+  {
+   "nome": "a_pagina_de_grau_com_uma_politica_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p332-pen64-fechar-execute-anon-public-ddl.sql\\\",\\\"bytes\\\":4319,\\\"md5\\\":\\\"e0eadf044bed5a24052e4fa28f5261"
+  },
+  {
+   "nome": "a_restauracao_com_um_revoke_a_mais_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_bate_com_a_comitada :: {\\\"caminho\\\":\\\"scripts/p332-pen64-fechar-execute-anon-public-restauracao.sql\\\",\\\"bytes\\\":2304,\\\"md5\\\":\\\"2c93cf394fd0ffdc05f01c"
+  },
+  {
+   "nome": "o_preflight_de_grau_julga_a_pagina_de_grau",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_conferencia_de_grau_julga_a_pagina_de_grau",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_pagina_de_criacao_rebenta_no_preflight_de_grau",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"a_pagina_nao_escreve_corpos_nem_politicas :: {\\\"create_function\\\":2,\\\"create_policy\\\":2,\\\"drop\\\":0,\\\"palavras_policy\\\":2,\\\"ocorrencias_do_fecho\\\":4}\",\"os_revo"
+  },
+  {
+   "nome": "o_estado_de_objectos_ausentes_passa_no_modo_ausentes",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "o_estado_de_objectos_presentes_passa_no_modo_presentes",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "o_modo_presentes_com_objectos_ausentes_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"os_quatro_objectos_estao_no_grau_do_modo :: viv=0 esperado=4 grau=presentes politicas=0 funcoes=0\",\"as_politicas_sao_select_de_authenticated :: []\",\"os_predic"
+  },
+  {
+   "nome": "o_modo_ausentes_com_objectos_ja_criados_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"os_quatro_objectos_estao_no_grau_do_modo :: viv=4 esperado=0 grau=ausentes politicas=2 funcoes=2\"]"
+  },
+  {
+   "nome": "uma_politica_de_anon_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"as_politicas_sao_select_de_authenticated :: [{\\\"nome\\\":\\\"students_gatekeeper_registro_read\\\",\\\"mesa\\\":\\\"students\\\",\\\"comando\\\":\\\"SELECT\\\",\\\"graus\\\":\\\"anon,aut"
+  },
+  {
+   "nome": "um_corpo_sem_a_referencia_da_ficha_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_corpo_vivo_contem_as_referencias_lidas_da_ficha :: {\\\"faltantes\\\":[\\\"bfr_gate_registered_student:auth.uid\\\",\\\"bfr_gate_registered_student:gc.gatekeeper_id\\\""
+  },
+  {
+   "nome": "a_ficha_sem_referencias_lidas_rebenta_em_vez_de_passar_por_vazio",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_corpo_vivo_contem_as_referencias_lidas_da_ficha :: {\\\"faltantes\\\":[\\\"bfr_gate_registered_student:A-FICHA-NAO-DEOU-REFERENCIAS\\\",\\\"bfr_gate_registered_class:"
+  },
+  {
+   "nome": "um_predicado_sem_security_definer_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"os_predicados_tem_security_definer :: [{\\\"nome\\\":\\\"bfr_gate_registered_student\\\",\\\"definer\\\":false},{\\\"nome\\\":\\\"bfr_gate_registered_class\\\",\\\"definer\\\":true}]"
+  },
+  {
+   "nome": "um_execute_de_anon_no_predicado_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"nenhum_predicado_tem_execute_de_anon_ou_public :: [{\\\"nome\\\":\\\"bfr_gate_registered_student\\\",\\\"anon\\\":true,\\\"public\\\":false},{\\\"nome\\\":\\\"bfr_gate_registered_c"
+  },
+  {
+   "nome": "um_execute_do_public_no_predicado_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"nenhum_predicado_tem_execute_de_anon_ou_public :: [{\\\"nome\\\":\\\"bfr_gate_registered_student\\\",\\\"anon\\\":false,\\\"public\\\":true},{\\\"nome\\\":\\\"bfr_gate_registered_c"
+  },
+  {
+   "nome": "um_predicado_sem_execute_de_authenticated_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_authenticated_tem_execute_em_todos_os_predicados :: [{\\\"nome\\\":\\\"bfr_gate_registered_student\\\",\\\"graus\\\":\\\"anon-EXECUTE postgres-EXECUTE\\\"},{\\\"nome\\\":\\\"bfr_"
+  },
+  {
+   "nome": "a_cara_aberta_passa_com_o_buraco_vivo",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_cara_aberta_rebenta_com_o_buraco_ja_fechado",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_buraco_do_execute_e_vivo_em_todos_os_predicados :: [{\\\"nome\\\":\\\"bfr_gate_registered_student\\\",\\\"anon\\\":false,\\\"public\\\":false},{\\\"nome\\\":\\\"bfr_gate_register"
+  },
+  {
+   "nome": "a_cara_fechada_passa_com_o_molde_lido_do_is_gatekeeper",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "uma_politica_na_mesa_errada_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"as_politicas_sao_select_de_authenticated :: [{\\\"nome\\\":\\\"students_gatekeeper_registro_read\\\",\\\"mesa\\\":\\\"profiles\\\",\\\"comando\\\":\\\"SELECT\\\",\\\"graus\\\":\\\"authenti"
+  },
+  {
+   "nome": "uma_politica_alheia_aparecendo_e_vista",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_conjunto_de_politicas_que_ja_existiam_mudou\"]"
+  },
+  {
+   "nome": "uma_politica_alheia_desaparecendo_e_vista",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"o_conjunto_de_politicas_que_ja_existiam_mudou\"]"
+  },
+  {
+   "nome": "um_grau_de_mesa_novo_e_visto",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"os_graus_de_mesa_mudaram\"]"
+  },
+  {
+   "nome": "o_mesmo_instante_nao_rebenta",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "uma_linha_movida_e_vista_pela_peca",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"registros: 287 -> 288\"]"
+  },
+  {
+   "nome": "nenhuma_linha_movida_nao_rebenta",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "a_frase_errada_rebenta",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"frase\"]"
+  },
+  {
+   "nome": "a_frase_certa_passa",
+   "verde_esperado": true,
+   "obtido": true,
+   "bate": true,
+   "nota": "[]"
+  },
+  {
+   "nome": "as_duas_frases_nao_sao_intercambiaveis",
+   "verde_esperado": false,
+   "obtido": false,
+   "bate": true,
+   "nota": "[\"frase\"]"
+  }
+ ],
+ "vermelhos": [],
+ "veredito": "P331_SELFTESTE_VERDE 43/0",
+ "o_que_prova": [
+  "cada portao julgado tem um fixture que o faz verde e outro que o faz vermelho"
+ ],
+ "o_que_NAO_prova": [
+  "nada do banco: o selfteste nao abre ligacao"
+ ],
+ "emissor": {
+  "bytes": 45542,
+  "md5": "fb251bc31f0a68498a925d718a4abd3b"
+ },
+ "peca": "scripts/p331-pen64-porteiro-leitura-aplica.mjs"
+}

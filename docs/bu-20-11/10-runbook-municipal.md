@@ -1719,6 +1719,26 @@ exactamente a que FALTA-2 existia para não ficar ao arbítrio de quem cola SQL.
     `f50d3643…`): `P125_PORTADORES_FORA_DO_INDICE_OK 11/0`, com o mesmo portador declarado pelas três vias — o
     veredicto de um portão vale no instante em que é tirado, e o ritual do `add` volta a corri-lo com nome novo.
 
+16. **O portador do registo de negativos da volta de 05/12 (§SM.151): declarado com a classe provada pela peça que
+    já classificara o do §SM.136.** A varredura pré-`add` (`evidence/p125-portadores-fora-do-indice-21-11-sm154b.json`,
+    `41 925` bytes e `00766538…`, ignorada pela regra versionada da linha 227 do `.gitignore`, vermelho preservado:
+    `1 de 11 portoes`) deixou um nome: `evidence/p318-negativos-do-backend-sm151a.json` (`23 271` bytes e
+    `fce712e…`), com dois casamentos de 16 e 13 caracteres. A classe não vem de eu reler a linha:
+    `scripts/p329-classificador-dos-casamentos-da-classe-chave.mjs` foi corrido com este nome na sua lista, e a corrida
+    `evidence/p329-classes-dos-casamentos-da-classe-chave-sm154a.json` (`9 165` bytes e `994392ca…`) fecha
+    `P329_PORTOES 6/0` com `lista_de_vermelhos=[]` sobre `14` portadores e `26` casamentos. **os dois casamentos do
+    registo de negativos da volta de 05/12 resolvem, por hash, nos dois nomes da lista do fonte do mint e estão
+    assinados no portão do índice**: a peça lê a régua da linha de definição do portão e aborta se não a ler, lê a
+    lista de contas do fonte do mint e aborta se não resolver duas, e imprime para cada casamento só o comprimento e
+    os doze primeiros caracteres do digesto — os dois do nome desta volta são `76f53984e75c` e `ae3a47b74f49`, os
+    mesmos dois digestos que a corrida do §SM.136 dera para o registo irmão, pelo que são os rótulos com que o
+    registo agrupa o alcance por conta e não cadeias que autentiquem chamada nenhuma. Não editei o registo: as `32`
+    linhas de portões com `negativos=21` e `chave_de_servico_usada=false` são a corrida que o diário cita, e apagar
+    duas linhas por medo do padrão trocaria a prova por um verde. A assinatura vive em `EXCECOES` de
+    `scripts/portao-indice.mjs` com os `2` casamentos e os comprimentos medidos, e vale pela mesma razão das listas
+    13, 14 e 15: cai a frase desta lista, muda um comprimento, ou falta a assinatura no emissor, e a peneira volta a
+    dar vermelho por nome.
+
 
 ## 6 · Índice das peças nomeadas
 

@@ -100,3 +100,31 @@ COMMIT;
 --   * não dá nada a `anon` nem a `public`, e não retira grau de mesa a ninguém;
 --   * não aplica: é uma ficha. Antes de correr no banco é preciso o pré-voo em leitura e o aplicador próprios, e
 --     nenhum dos dois existe ainda — nomeio a peça que falta em vez de prometer o que não está escrito.
+--
+-- ADENDO (05/12) — duas linhas acima eram verdadeiras no instante em que foram escritas e hoje não são; ficam
+-- registadas, não apagadas.
+--   * A cláusula «não dá nada a `anon` nem a `public`» é verdadeira na letra desta página, que não contém nenhum
+--     `GRANT` a `anon`, e era falsa no efeito medido logo depois da aplicação: o `pg_default_acl` do projecto concede
+--     `EXECUTE` a `anon` nas funções novas e o Postgres mantém a entrada implícita de `PUBLIC` (o `aclexplode` devolve
+--     `grantee` zero para ela), pelo que os dois predicados nasceram executáveis por `anon`. O que o diz não é a minha
+--     leitura da página, é o vermelho do registo da aplicação dela:
+--     `evidence/p331-pen64-aplicar-sm150f.json` (`14 917` B, `e27dd8a5d5f1c9a91108ef5e32305463`,
+--     `em 2026-12-05T21:19:52.441Z`), `P331_VERMELHO 16/1` com o portão
+--     `depois::os_predicados_sao_definer_e_so_authenticated_tem_execute` a mostrar `anon-EXECUTE` nos dois nomes.
+--     O fecho pertence a outra página: `scripts/p332-pen64-fechar-execute-anon-public-ddl.sql` (`4 229` B,
+--     `c2c819c9afd0dd8470c77767670fb8de`), aplicada em `evidence/p331-pen64-fechar-grau-sm150s.json` (`18 076` B,
+--     `da5e598782e6a0f49b8a6a2cc17a41df`, `em 2026-12-05T21:47:18.426Z`, `P331_VERDE 24/0`) e conferida em
+--     `evidence/p331-pen64-conferir-grau-sm150y.json` (`10 583` B, `97bb46133fa20c8e28853a2aa4076a73`,
+--     `em 2026-12-05T22:20:05.336Z`, `P331_VERDE 16/0`). A régua desta casa passou a ser o catálogo lido, não a letra
+--     da página: uma página sem `GRANT` não prova um grau ausente quando o default do banco o dá.
+--   * «CANDIDATA, NÃO APLICADA» (linha 1) e «nenhum dos dois existe ainda» (linhas acima) envelheceram: o aplicador
+--     existe como `scripts/p331-pen64-porteiro-leitura-aplica.mjs` e esta página foi aplicada com o `ok para todos` do
+--     dono de 05/12 sobre a lista de portas do ciclo anterior. A conferência da aplicação, corrida sobre o registo
+--     escrito e não sobre o que o banco mostra agora, está em `evidence/p331-pen64-conferir-sm150z.json` (`10 051` B,
+--     `217613ab7b511c9fc1f84e67eab26e8d`, `em 2026-12-05T22:20:47.301Z`, `P331_VERDE 15/0`, `escritas_enviadas=0`);
+--     o efeito vivo no backend está em `evidence/p318-negativos-do-backend-sm151a.json` (`23 270` B,
+--     `fce712ead24caa53e4e70f2521adba54`, `em 2026-12-05T22:21:41.599Z`), com `PORTOES=32` e `lista_de_vermelhos=[]`,
+--     onde a chamada `porteiro_le_students` devolve `200` com `11` linhas pela conta de Porteiro, os `21` negativos
+--     continuam recusados e `chave_de_servico_usada=false`.
+--   * O que nada disto prova: a passada no navegador da listagem da Portaria. Essa continua a pedir as contas do mint
+--     e não foi corrida neste ciclo.

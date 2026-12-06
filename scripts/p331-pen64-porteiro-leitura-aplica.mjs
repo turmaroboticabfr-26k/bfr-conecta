@@ -200,10 +200,11 @@ function pinoDoGit(rel) {
 }
 
 // =====================================================================
-// leitura viva: so frases SELECT, com contador que prova que nenhuma escrita foi tentada
+// leitura viva: so frases SELECT - o leitor aborta antes de mandar qualquer outra forma;
+// as escritas reais sao contadas no unico sitio onde acontecem (reg.escritas_enviadas)
 function fazLeitor(reg) {
   return async function le(q, rotulo) {
-    if (!/^\s*(select|with)\b/i.test(q)) { reg.escritas_tentadas++; throw new Error('ABORTA: o modo de leitura pediu uma frase que nao e SELECT (' + rotulo + ')'); }
+    if (!/^\s*(select|with)\b/i.test(q)) throw new Error('ABORTA: o modo de leitura pediu uma frase que nao e SELECT (' + rotulo + ')');
     const r = await sql(q);
     const linhas = Array.isArray(r) ? r : (r && Array.isArray(r.result) ? r.result : null);
     if (linhas === null) throw new Error('ABORTA: forma de saida inesperada em ' + rotulo + ': ' + JSON.stringify(r).slice(0, 160));
@@ -343,7 +344,7 @@ function escreveRegisto(modo, obj) {
 async function faceViva(modo) {
   const M = MODOS[modo];
   if (!M) throw new Error('ABORTA: modo sem entrada na tabela: ' + modo);
-  const reg = { modo, em: new Date().toISOString(), leituras_de_estado: 0, escritas_tentadas: 0 };
+  const reg = { modo, em: new Date().toISOString(), leituras_de_estado: 0, escritas_enviadas: 0 };
   const le = fazLeitor(reg);
   const relFicha = M.ficha;
   const txt = leTxt(relFicha);
@@ -400,6 +401,7 @@ async function faceViva(modo) {
   if (M.depois) {
     if (vermelhos.length === 0) {
       envio = txt;
+      reg.escritas_enviadas++;
       const r = await sql(envio);
       resposta = { forma: Array.isArray(r) ? 'array' : typeof r, bytes_enviados: Buffer.byteLength(envio, 'utf8'), md5_enviado: md5(envio), corpo: JSON.stringify(r).slice(0, 400) };
       const est2 = await leEstado(le);
@@ -441,7 +443,7 @@ async function faceViva(modo) {
   if (envio) reg.envio = { bytes: Buffer.byteLength(envio, 'utf8'), md5: md5(envio) };
   if (resposta) reg.resposta = resposta;
   reg.registo = escreveRegisto(modo, reg);
-  console.log(reg.veredito + ' · leituras=' + reg.leituras_de_estado + ' escritas=' + reg.escritas_tentadas + ' · ' + reg.registo.caminho);
+  console.log(reg.veredito + ' · leituras=' + reg.leituras_de_estado + ' escritas_enviadas=' + reg.escritas_enviadas + ' · ' + reg.registo.caminho);
   for (const x of portoes) console.log('  ' + (x.verde ? 'COBERTO ' : 'VERMELHO ') + x.nome + '  ' + String(x.detalhe).slice(0, 200));
   for (const v of vermelhos) console.log('  vermelho: ' + v.slice(0, 220));
   if (vermelhos.length) process.exitCode = 1;

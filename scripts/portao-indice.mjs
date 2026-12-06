@@ -223,14 +223,19 @@ const EXCECOES = [
     arquivo: 'scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs', classe: 'senha', n: 1, comprimentos: '24',
     motivo: 'casado entre aspas do console.log da linha 43: o rotulo duma coluna de comprimento e a expressao de concatenacao que o segue, com o alcance a cruzar a quebra de linha, pelo que os 24 caracteres medidos sao codigo e nao dado. Localizado por posicao e nunca por valor, com o marcador de atravessar quebras a fechar a classe (medida scripts/qr-posicao-dos-casamentos-do-emissor.mjs, registo evidence/qr-posicao-do-casamento-da-sonda-sm135ei.txt). Editar a linha mudaria os bytes da sonda que o adendo do diario carimba como produtora da medicao do NULL.',
   },
-  // A Portaria dos dois perfis (05/12, §SM.136): treze ficheiros casam no padrao e nenhum deles traz senha.
+  // A Portaria dos dois perfis (05/12, §SM.136, e a volta do §SM.151 no mesmo dia): catorze ficheiros casam no
+  // padrao e nenhum deles traz credencial.
   // A classe e provada por peca versionada e nunca por leitura minha: `scripts/p329-classificador-dos-casamentos-
   // da-classe-chave.mjs` le esta linha de definicao do fonte (aborta se nao a ler), le a lista de contas do fonte
-  // do mint (aborta se nao ler duas), e classifica os 24 casamentos em tres rotulos com fixtures nos dois sentidos
+  // do mint (aborta se nao ler duas), e classifica os casamentos em tres rotulos com fixtures nos dois sentidos
   // -- inclusive o negativo: uma cadeia de 16 caracteres fora das tres classes sai como por_classificar e da
-  // vermelho. Corrida: evidence/p329-classes-dos-casamentos-da-classe-chave-sm138b.json (8 portoes, 0 vermelhos,
-  // 9 data_iso + 8 rotulo_de_conta + 7 fragmento_codigo, nenhum valor impresso). As cinco passadas intermedias
-  // substituidas ficaram assinadas porque o diario nomeia a cadeia de vermelho como prova preservada.
+  // vermelho. Duas corridas, ambas com lista_de_vermelhos vazia: evidence/p329-classes-dos-casamentos-da-classe-
+  // chave-sm138b.json (8 portoes, 9 data_iso + 8 rotulo_de_conta + 7 fragmento_codigo sobre 13 portadores, 24
+  // casamentos) e a re-corrida que acresceu o registo da volta do §SM.151, evidence/p329-classes-dos-casamentos-
+  // da-classe-chave-sm154a.json (6 portoes, 9 data_iso + 10 rotulo_de_conta + 7 fragmento_codigo sobre 14
+  // portadores, 26 casamentos, nenhum valor impresso). As cinco passadas intermedias substituidas ficaram
+  // assinadas porque o diario nomeia a cadeia de vermelho como prova preservada. Este fonte e varrido pelo proprio
+  // portao, pelo que as classes se nomeiam por descricao e nunca pela etiqueta seguida de dois-pontos e aspas.
   {
     arquivo: 'evidence/p317-passada-da-portaria-v153-sm136h.json', classe: 'senha', n: 1, comprimentos: '10',
     motivo: 'o casado e o valor do campo que nomeia o dia do modulo no objecto dia_do_modulo: dez caracteres na forma quatro-algarismos, traco, dois, traco, dois, ou seja a chave dum dia do calendario letivo lida do banco e nao credencial de conta (medida p329, classe data_iso, registo sm138b).',
@@ -270,6 +275,10 @@ const EXCECOES = [
   {
     arquivo: 'evidence/p318-negativos-do-backend-sm136t.json', classe: 'senha', n: 2, comprimentos: '16,13',
     motivo: 'os dois casados sao os nomes com que o registo agrupa as duas contas de teste no array de alcance por conta; os mesmos dois valores resolvem na lista do fonte do mint, cada um com o papel que nomeia (medida p329, classe rotulo_de_conta, pool lida do fonte e nao dactilografada, registo sm138b).',
+  },
+  {
+    arquivo: 'evidence/p318-negativos-do-backend-sm151a.json', classe: 'senha', n: 2, comprimentos: '16,13',
+    motivo: 'mesma classe da entrada anterior, na volta de 05/12 do mesmo negativo: os dois casados sao os nomes com que o registo agrupa as duas contas de teste, ambos na pool lida do fonte do mint pela medida p329, com os dois digestos iguais aos do registo irmao e nenhum valor impresso (classe rotulo_de_conta, registo sm154a).',
   },
   {
     arquivo: 'evidence/p323-formas-de-leitura-sm137a.json', classe: 'senha', n: 4, comprimentos: '16,13,16,13',

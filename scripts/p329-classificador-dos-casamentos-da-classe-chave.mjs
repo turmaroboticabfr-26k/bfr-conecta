@@ -30,6 +30,7 @@ const ONZE = [
   'evidence/p317-passada-da-portaria-v153-sm136x.json',
   'evidence/p317-passada-da-portaria-v153-sm136y.json',
   'evidence/p318-negativos-do-backend-sm136t.json',
+  'evidence/p318-negativos-do-backend-sm151a.json',
   'evidence/p320-passada-da-portaria-v154-sm136b.json',
   'evidence/p321-passada-da-portaria-v154-sm136o.json',
   'evidence/p323-formas-de-leitura-sm137a.json',
@@ -95,7 +96,7 @@ gate('os_rotulos_foram_lidos_do_mint', [poolHashes.length, poolHashes.map((p) =>
 gate('nenhum_casamento_fica_por_classificar', Object.keys(contagem.por_classe).sort(), ['data_iso', 'fragmento_codigo', 'rotulo_de_conta']);
 gate('os_quatro_fixtures_tem_o_verdicto_esperado', fix.map((f) => f.ok), [true, true, true, true]);
 gate('o_controlo_negativo_nao_e_classificado_como_inofensivo', [fix[3].obtido === 'por_classificar', DATA_ISO.test(segredoFalso), pool.has(segredoFalso), ehCodigo(segredoFalso)], [true, false, false, false]);
-gate('os_tres_rotulos_tem_membros', [portadores.length, new Set(portadores.flatMap((p) => p.classes.map((c) => c.classe))).size], [13, 3]);
+gate('os_tres_rotulos_tem_membros', [portadores.length, new Set(portadores.flatMap((p) => p.classes.map((c) => c.classe))).size], [14, 3]);
 if (conferir) {
   const j = JSON.parse(readFileSync(conferir, 'utf8'));
   const doLado = (m) => new Map([...m].map(([f, v]) => [f, [...v].sort((a, b) => a - b).join(',')]));

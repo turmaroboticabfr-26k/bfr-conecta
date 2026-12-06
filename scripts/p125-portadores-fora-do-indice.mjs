@@ -80,6 +80,12 @@ const DECLARADOS = [
   // comprimento e imprime zero valores. A frase vive no item 15 do runbook; a assinatura em EXCECOES do emissor é a
   // segunda cobertura e o nome nesta lista é a terceira — a peneira vê o ficheiro antes do add, o portão vê-o depois.
   { arquivo: 'scripts/qr-sonda-da-senha-e-da-sessao-viva-sm135cw.mjs', a_prosa_diz: 'o casamento da sonda viva dos dois perfis é o rótulo duma coluna de comprimento, com o alcance a cruzar a quebra de linha, e está assinado no portão do índice' },
+  // O registo de negativos da volta de 05/12 (§SM.151): a classe vem da mesma peça que classificara o registo
+  // irmão do §SM.136 — scripts/p329-classificador-dos-casamentos-da-classe-chave.mjs, corrido com este nome na sua
+  // lista e com a corrida evidence/p329-classes-dos-casamentos-da-classe-chave-sm154a.json a fechar 6 portões e 0
+  // vermelhos sobre 14 portadores. A frase vive no item 16 do runbook; a assinatura em EXCECOES do emissor é a
+  // segunda cobertura e o nome nesta lista é a terceira.
+  { arquivo: 'evidence/p318-negativos-do-backend-sm151a.json', a_prosa_diz: 'os dois casamentos do registo de negativos da volta de 05/12 resolvem, por hash, nos dois nomes da lista do fonte do mint e estão assinados no portão do índice' },
   // O script de mint do SM.103 saiu desta lista no §SM.107: a varredura `sm107e` mediu-lhe zero casamentos depois
   // de a chave dactilografada ter passado a ler-se dos bytes servidos, e um nome sem casamento no sweep nao e um
   // portador declarado — e um ficheiro comum, que entrou no indice. A frase correspondente do runbook (item 11)
