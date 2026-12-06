@@ -1,0 +1,1034 @@
+{
+  "em": "2026-12-06T05:34:24.721Z",
+  "instrumento": "scripts/p260-pen17-aviso-ao-responsavel-preflight.mjs",
+  "emissor_bytes": 68318,
+  "emissor_md5": "e092a8381eea41ee931c3762f2a5b8d9",
+  "modo": "candidata",
+  "sufixo": "-sm230b",
+  "host_prefixo": "https://",
+  "escrita_no_banco": "nenhuma",
+  "chamadas_de_escrita": 0,
+  "consultas_de_leitura": 16,
+  "premissa": {
+    "registo_259": "evidence/p259-pen17-o-que-a-peca-precisa-saber-sm121b.json",
+    "em_259": "2026-12-01T08:49:29.129Z",
+    "emissor_259": "32074/19cc38ccdbdd",
+    "pg": 170006,
+    "bundle": "app/index.html 3539737/576b73916c57"
+  },
+  "ficheiros": {
+    "candidata": "scripts/p260-pen17-aviso-ao-responsavel-ddl-candidata.sql",
+    "reversao": "scripts/p260-pen17-aviso-ao-responsavel-ddl-reversao.sql",
+    "pen50": "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+    "bundle": "app/index.html"
+  },
+  "identidade_das_fichas": {
+    "candidata": "12407/c425b537dc69",
+    "reversao": "1742/4612299d91ba",
+    "censo": "26567/300a6961c9ca"
+  },
+  "objetos": {
+    "funcao": "bfr_notify_guardian_on_record_change",
+    "ganchos": [
+      "trg_attendance_notify_guardian",
+      "trg_grades_notify_guardian"
+    ],
+    "ganchos_pareados": [
+      "attendance::trg_attendance_notify_guardian",
+      "grades::trg_grades_notify_guardian"
+    ],
+    "mesas": [
+      "attendance",
+      "grades"
+    ],
+    "canal": "student_messages",
+    "mesa_do_modelo": "route_incidents",
+    "vinculo": "guardian_students",
+    "vivo": {
+      "funcao": 0,
+      "ganchos": 0,
+      "colunas": 0,
+      "restricoes": 0
+    }
+  },
+  "marcador": {
+    "pagina": [
+      "attendance.notification_status:text",
+      "attendance.notified_at:timestamptz",
+      "grades.notification_status:text",
+      "grades.notified_at:timestamptz"
+    ],
+    "censo": {
+      "notification_status": {
+        "tipo": "text",
+        "null": "NO",
+        "def": "'pending_guardian'::text"
+      },
+      "notified_at": {
+        "tipo": "timestamp with time zone",
+        "null": "YES",
+        "def": ""
+      }
+    },
+    "rotulos_pagina": [
+      "pending_guardian",
+      "sent"
+    ],
+    "rotulos_censo": [
+      "pending_guardian",
+      "sent"
+    ],
+    "rotulos_vivos": [
+      "pending_guardian",
+      "sent"
+    ],
+    "volumes_censo": {
+      "route_incidents": 0,
+      "attendance": 25,
+      "grades": 112
+    },
+    "volumes_vivos": {
+      "attendance": 25,
+      "grades": 112,
+      "route_incidents": 0
+    }
+  },
+  "corpo": {
+    "referencias": [
+      "c.class_code",
+      "c.id",
+      "c.year",
+      "gs.profile_id",
+      "gs.student_id",
+      "new.assessment",
+      "new.attendance_date",
+      "new.entered_by",
+      "new.id",
+      "new.score",
+      "new.status",
+      "new.student_id",
+      "new.subject",
+      "new.term",
+      "s.class_id",
+      "s.id",
+      "s.official_name"
+    ],
+    "aliases": {
+      "c": "classes",
+      "gs": "guardian_students",
+      "s": "students"
+    },
+    "orfas_alias": [],
+    "orfas_new": [],
+    "fora_dos_ramos": [],
+    "insert": {
+      "mesa": "student_messages",
+      "colunas": [
+        "body",
+        "category",
+        "recipient_id",
+        "sender_id",
+        "student_id"
+      ]
+    },
+    "coluna_do_autor": [
+      "entered_by"
+    ],
+    "exception": true,
+    "diagnostics": true
+  },
+  "definer": {
+    "papeis_que_escrevem": [
+      "authenticated"
+    ],
+    "admitidos": [
+      "aee",
+      "developer",
+      "monitor"
+    ],
+    "papeis_autores": [
+      "pedagogical"
+    ],
+    "grant_de_leitura_existe": {
+      "u_authenticated": true,
+      "i_authenticated": true,
+      "g_authenticated": true
+    },
+    "politicas": [
+      "guardian_students_monitor_read :: is_monitor()",
+      "guardian_students_read :: ((profile_id = auth.uid()) OR ((\"current_role\"())::text = ANY (ARRAY['aee'::text, 'developer'::text])))"
+    ],
+    "dono_do_modelo": "postgres"
+  },
+  "graus": {
+    "da_pagina": [
+      "REVOKE ALL ON FUNCTION public.bfr_notify_guardian_on_record_change() FROM PUBLIC, anon",
+      "GRANT EXECUTE ON FUNCTION public.bfr_notify_guardian_on_record_change() TO authenticated, service_role"
+    ],
+    "revogados": [
+      "anon",
+      "public"
+    ],
+    "outorgados": [
+      "authenticated",
+      "service_role"
+    ],
+    "sobre_mesas": [],
+    "maioria_medida": "anon=false aut=true svc=true definer=true",
+    "modelo": {
+      "anon": false,
+      "authenticated": false,
+      "service_role": true,
+      "postgres": true
+    },
+    "padroes": {
+      "anon=false aut=true svc=true definer=true": 14,
+      "anon=false aut=false svc=true definer=true": 4,
+      "anon=false aut=true svc=true definer=false": 2
+    }
+  },
+  "irmas": {
+    "pen50_interseccao": [
+      "attendance",
+      "grades"
+    ],
+    "pen50_mesas": [
+      "attendance",
+      "gate_checkins",
+      "grades",
+      "guardian_students",
+      "route_incidents",
+      "student_messages"
+    ],
+    "pen50_bytes_censo": 1955,
+    "sitios_do_feixe": {
+      "attendance": 21,
+      "grades": 25,
+      "student_messages": 17
+    }
+  },
+  "ganchos_ja_vivos": [
+    "grades::bfr_prevent_duplicate_grade->bfr_prevent_duplicate_grade"
+  ],
+  "forma_viva": null,
+  "portoes": 19,
+  "portoes_lidos": [
+    {
+      "nome": "censo_lido_e_emissor_do_produtor_fixado_em_disco_com_os_zeros_declarados",
+      "verde": true,
+      "detalhe": {
+        "registo": "evidence/p259-pen17-o-que-a-peca-precisa-saber-sm121b.json",
+        "em_censo": "2026-12-01T08:49:29.129Z",
+        "portoes_censo": 17,
+        "vermelho_censo": 0,
+        "escrita_no_banco": "nenhuma",
+        "chamadas_de_escrita": 0,
+        "pg": 170006,
+        "emissor_declarado": "32074/19cc38cc",
+        "emissor_no_disco": "32074/19cc38cc",
+        "bate": true
+      }
+    },
+    {
+      "nome": "os_nomes_da_pagina_sao_os_do_censo_e_o_catalogo_esta_no_estado_do_modo",
+      "verde": true,
+      "detalhe": {
+        "pagina": {
+          "funcoes_criadas": [
+            "bfr_notify_guardian_on_record_change"
+          ],
+          "ganchos_da_pagina": [
+            "attendance::trg_attendance_notify_guardian",
+            "grades::trg_grades_notify_guardian"
+          ],
+          "esperados_pelo_censo": [
+            "attendance::trg_attendance_notify_guardian",
+            "grades::trg_grades_notify_guardian"
+          ],
+          "ganchos_lividos_do_censo": [],
+          "funcoes_lividas_do_censo": [
+            "bfr_notify_guardian_on_route_incident"
+          ],
+          "colunas_adicionadas": [
+            "attendance.notification_status:text",
+            "attendance.notified_at:timestamptz",
+            "grades.notification_status:text",
+            "grades.notified_at:timestamptz"
+          ],
+          "restricoes_adicionadas": [
+            "attendance.attendance_notification_status_check",
+            "grades.grades_notification_status_check"
+          ],
+          "mesas_tocadas": [
+            "attendance",
+            "grades"
+          ]
+        },
+        "censo": {
+          "funcao_proposta": "bfr_notify_guardian_on_record_change",
+          "ganchos_propostos": [
+            "trg_attendance_notify_guardian",
+            "trg_grades_notify_guardian"
+          ],
+          "mesas_das_fontes": [
+            "attendance",
+            "grades"
+          ]
+        },
+        "vivo": {
+          "funcao": 0,
+          "ganchos": 0,
+          "colunas": 0,
+          "restricoes": 0
+        },
+        "ocupacao": 0,
+        "modo": "candidata",
+        "mesa_do_modelo": "route_incidents",
+        "canal": "student_messages"
+      }
+    },
+    {
+      "nome": "as_colunas_novas_sao_anulaveis_sem_default_e_o_marcador_do_modelo_e_o_contrario",
+      "verde": true,
+      "detalhe": {
+        "pagina_tipos": [
+          "attendance.notification_status:text=lido",
+          "attendance.notified_at:timestamptz=lido",
+          "grades.notification_status:text=lido",
+          "grades.notified_at:timestamptz=lido"
+        ],
+        "censo_marcador": {
+          "notification_status": {
+            "tipo": "text",
+            "null": "NO",
+            "def": "'pending_guardian'::text"
+          },
+          "notified_at": {
+            "tipo": "timestamp with time zone",
+            "null": "YES",
+            "def": ""
+          }
+        },
+        "pagina_sem_not_null_nem_default": true,
+        "colunas_ja_vivas": []
+      }
+    },
+    {
+      "nome": "os_rotulos_que_a_pagina_escreve_sao_os_do_check_vivo_do_modelo_pelos_dois_lados",
+      "verde": true,
+      "detalhe": {
+        "censo": [
+          "route_incidents_notification_status_check::CHECK ((notification_status = ANY (ARRAY['sent'::text, 'pending_guardian'::text])))"
+        ],
+        "censo_rotulos": [
+          "pending_guardian",
+          "sent"
+        ],
+        "pagina": [
+          "attendance_notification_status_check=pending_guardian,sent",
+          "grades_notification_status_check=pending_guardian,sent"
+        ],
+        "vivo_nome": "route_incidents_notification_status_check",
+        "vivo_rotulos": [
+          "pending_guardian",
+          "sent"
+        ],
+        "mesa_lida": "route_incidents"
+      }
+    },
+    {
+      "nome": "a_forma_do_gancho_da_pagina_e_a_do_modelo_e_o_volume_das_tres_mesas_e_o_medido_no_censo",
+      "verde": true,
+      "detalhe": {
+        "pagina_ganchos": [
+          "attendance::trg_attendance_notify_guardian AFTER INSERT | FOR EACH ROW WHEN (new.notification_status IS NULL OR new.notification_status = 'pending_guardian')",
+          "grades::trg_grades_notify_guardian AFTER INSERT | FOR EACH ROW WHEN (new.notification_status IS NULL OR new.notification_status = 'pending_guardian')"
+        ],
+        "modelo_vivo": {
+          "nome": "trg_route_incidents_notify_guardian",
+          "forma": "CREATE TRIGGER trg_route_incidents_notify_guardian AFTER INSERT ON public.route_incidents FOR EACH ROW WHEN ((new.notification_status = 'pending_guardian'::text)) EXECUTE FUNCTION bfr_notify_guardian_"
+        },
+        "modelo_com_as_tres_partes": {
+          "depois": true,
+          "row": true,
+          "when": true
+        },
+        "censo_volumes": {
+          "route_incidents": 0,
+          "attendance": 25,
+          "grades": 112
+        },
+        "vivo_por_linha": {
+          "attendance": 25,
+          "grades": 112,
+          "route_incidents": 0
+        }
+      }
+    },
+    {
+      "nome": "o_corpo_so_cita_colunas_que_existem_e_a_coluna_de_uma_mesa_so_aparece_no_ramo_que_a_nomeia",
+      "verde": true,
+      "detalhe": {
+        "aliases": {
+          "c": "classes",
+          "gs": "guardian_students",
+          "s": "students"
+        },
+        "referencias": [
+          "c.class_code",
+          "c.id",
+          "c.year",
+          "gs.profile_id",
+          "gs.student_id",
+          "new.assessment",
+          "new.attendance_date",
+          "new.entered_by",
+          "new.id",
+          "new.score",
+          "new.status",
+          "new.student_id",
+          "new.subject",
+          "new.term",
+          "s.class_id",
+          "s.id",
+          "s.official_name"
+        ],
+        "orfas_pelas_aliases": [],
+        "orfas_de_new": [],
+        "fora_dos_ramos": [],
+        "colunas_de_uma_soa_mesa": {
+          "attendance": [
+            "attendance_date",
+            "status"
+          ],
+          "grades": [
+            "subject",
+            "assessment",
+            "score",
+            "term",
+            "created_at",
+            "category"
+          ]
+        },
+        "mesas_lidas": [
+          "attendance",
+          "classes",
+          "grades",
+          "guardian_students",
+          "student_messages",
+          "students"
+        ]
+      }
+    },
+    {
+      "nome": "o_aviso_escreve_so_em_colunas_vivas_do_canal_cobre_as_obrigatorias_e_o_rotulo_ve_do_check_vivo",
+      "verde": true,
+      "detalhe": {
+        "pagina_insert": {
+          "mesa": "student_messages",
+          "colunas": [
+            "body",
+            "category",
+            "recipient_id",
+            "sender_id",
+            "student_id"
+          ]
+        },
+        "censo_canal": "student_messages",
+        "censo_colunas": [
+          "body",
+          "category",
+          "created_at",
+          "id",
+          "read_at",
+          "recipient_id",
+          "sender_id",
+          "student_id"
+        ],
+        "vivas_do_canal": [
+          "id",
+          "student_id",
+          "sender_id",
+          "recipient_id",
+          "category",
+          "body",
+          "created_at",
+          "read_at"
+        ],
+        "obrigatorias_sem_padrao": [
+          "student_id",
+          "sender_id",
+          "category",
+          "body"
+        ],
+        "em_falta": [],
+        "check_vivo_do_canal": "student_messages_category_check",
+        "rotulos_vivos": [
+          "food",
+          "general",
+          "medicine",
+          "trip_authorization"
+        ],
+        "rotulos_do_censo": [
+          "food",
+          "general",
+          "medicine",
+          "trip_authorization"
+        ],
+        "valores_no_dado": [
+          "general=1"
+        ]
+      }
+    },
+    {
+      "nome": "o_definer_e_preciso_por_a_condicao_das_politicas_e_a_pagina_nomeia_a_barreira_medida",
+      "verde": true,
+      "detalhe": {
+        "comentario_da_funcao_lido": "PEN-17: avisa o responsável por falta ou nota lançada e escreve em student_messages como o gancho da rota. SECURITY DEFINER não porque falte o SELECT (o papel autenticado tem-no na mesa guardian_students), mas porque a condição das duas políticas de leitura dessa mesa não admite quem lança: is_monitor aceita monitor e developer, guardian_students_read aceita o próprio profile_id e mais aee e developer, e o único papel medido nas duas fontes é pedagogical.",
+        "papeis_que_escrevem_no_canal": [
+          "authenticated"
+        ],
+        "politicas_de_leitura_vivas": [
+          {
+            "nome": "guardian_students_monitor_read",
+            "condicion": "is_monitor()"
+          },
+          {
+            "nome": "guardian_students_read",
+            "condicion": "((profile_id = auth.uid()) OR ((\"current_role\"())::text = ANY (ARRAY['aee'::text, 'developer'::text])))"
+          }
+        ],
+        "graus_vivos": {
+          "u_authenticated": true,
+          "i_authenticated": true,
+          "g_authenticated": true
+        },
+        "papeis_admitidos_por_politica_e_pelos_corpos": [
+          "aee",
+          "developer",
+          "monitor"
+        ],
+        "papeis_de_quem_lanca": [
+          "pedagogical"
+        ],
+        "autor_admitido": [],
+        "politica_sem_condicao": [],
+        "funcoes_de_papel": [
+          "current_role:215",
+          "is_monitor:224"
+        ],
+        "dono_do_modelo": "postgres",
+        "dono_bypassa": true,
+        "cabecalho_lido": "CREATE OR REPLACE FUNCTION public.bfr_notify_guardian_on_record_change() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS",
+        "censo_auth_uid": false
+      }
+    },
+    {
+      "nome": "a_coluna_do_autor_e_a_do_censo_e_no_dado_vivo_nao_ha_linha_sem_autor",
+      "verde": true,
+      "detalhe": {
+        "censo_fontes": [
+          {
+            "mesa": "attendance",
+            "coluna_lida": "entered_by",
+            "linhas": 25,
+            "com_autor": 25,
+            "sem_autor": 0
+          },
+          {
+            "mesa": "grades",
+            "coluna_lida": "entered_by",
+            "linhas": 112,
+            "com_autor": 112,
+            "sem_autor": 0
+          }
+        ],
+        "censo_vinculo": {
+          "linhas": 1,
+          "alunos": 1,
+          "responsaveis": 1
+        },
+        "vivo_autores": [
+          {
+            "mesa": "attendance",
+            "linhas": 25,
+            "com_autor": 25,
+            "sem_autor": 0
+          },
+          {
+            "mesa": "grades",
+            "linhas": 112,
+            "com_autor": 112,
+            "sem_autor": 0
+          }
+        ],
+        "pagina_aborta_em": [
+          "entered_by"
+        ],
+        "censo_coluna": [
+          "entered_by"
+        ]
+      }
+    },
+    {
+      "nome": "a_guarda_do_modelo_esta_replicada_na_candidata_e_o_destino_do_modelo_e_o_canal",
+      "verde": true,
+      "detalhe": {
+        "pagina_exception": true,
+        "pagina_diagnostics": true,
+        "censo": {
+          "exception": true,
+          "diagnostics": true,
+          "destinos": [
+            "public.student_messages"
+          ],
+          "caracteres": 1117
+        },
+        "disparo_sem_grau_aut": 0
+      }
+    },
+    {
+      "nome": "nenhum_grau_para_o_anon_nem_sobre_as_mesas_e_a_pagina_copia_a_maioria_medida",
+      "verde": true,
+      "detalhe": {
+        "grants_que_citam_anon": [],
+        "revogados_da_funcao": [
+          "anon",
+          "public"
+        ],
+        "outorgados_da_funcao": [
+          "authenticated",
+          "service_role"
+        ],
+        "frases_de_grau": [
+          "REVOKE ALL ON FUNCTION public.bfr_notify_guardian_on_record_change() FROM PUBLIC, anon",
+          "GRANT EXECUTE ON FUNCTION public.bfr_notify_guardian_on_record_change() TO authenticated, service_role"
+        ],
+        "graus_sobre_mesas": [],
+        "padroes_medidos": {
+          "anon=false aut=true svc=true definer=true": 14,
+          "anon=false aut=false svc=true definer=true": 4,
+          "anon=false aut=true svc=true definer=false": 2
+        },
+        "maioria": "anon=false aut=true svc=true definer=true",
+        "funcoes_distintas": 20,
+        "modelo_graus": {
+          "anon": false,
+          "authenticated": false,
+          "service_role": true,
+          "postgres": true
+        },
+        "divergencia_declarada_na_pagina": true,
+        "default_acl": {
+          "linhas": 27,
+          "com_grau_de_anon": 15
+        }
+      }
+    },
+    {
+      "nome": "a_pen50_cobre_as_mesas_tocadas_e_esta_nomeada_na_pagina_por_caminho_que_existe",
+      "verde": true,
+      "detalhe": {
+        "caminho_lido_do_produtor": "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+        "existe": true,
+        "pen50_bytes": {
+          "censo": 1955,
+          "lidos_agora": 1955
+        },
+        "pen50_mesas": [
+          "attendance",
+          "gate_checkins",
+          "grades",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ],
+        "interseccao_do_censo": [
+          "attendance",
+          "grades"
+        ],
+        "tocadas_por_ambas": [
+          "attendance",
+          "grades"
+        ],
+        "graus_de_mesa_na_pagina": []
+      }
+    },
+    {
+      "nome": "as_duas_fontes_e_o_canal_sao_chamados_no_feixe_por_duas_rotas_que_batem_e_o_bundle_e_o_do_censo",
+      "verde": true,
+      "detalhe": {
+        "feixe": "app/index.html",
+        "lido_de": "constante BUNDLE do fonte scripts/p259-pen17-o-que-a-peca-precisa-saber.mjs",
+        "bundle": "3539737/576b73916c57",
+        "feixe_agora": "3539737/576b73916c57",
+        "sitios_por_rota_unica": {
+          "attendance": 21,
+          "grades": 25,
+          "student_messages": 17
+        },
+        "censo_canal": 17,
+        "censo_notifications": 0,
+        "pagina_nomeia_o_upsert_como_limitacao": true
+      }
+    },
+    {
+      "nome": "os_ganchos_que_ja_vivem_nas_duas_mesas_nao_escrevem_o_marcador_e_o_de_insercao_e_idempotente",
+      "verde": true,
+      "detalhe": {
+        "vivos": [
+          "grades::bfr_prevent_duplicate_grade->bfr_prevent_duplicate_grade | CREATE TRIGGER bfr_prevent_duplicate_grade BEFORE INSERT OR UPDATE ON public.grades FOR EACH ROW EXECUTE FUNCTION bfr_prevent_duplicate_grad"
+        ],
+        "de_insercao": [
+          "grades::bfr_prevent_duplicate_grade"
+        ],
+        "funcoes_lidas": [
+          "bfr_prevent_duplicate_grade"
+        ],
+        "com_guarda_de_identidade": [
+          "bfr_prevent_duplicate_grade"
+        ],
+        "escrevem_o_marcador": [],
+        "colidem_com_o_nome_novo": []
+      }
+    },
+    {
+      "nome": "a_reversao_abandona_exactamente_o_que_a_candidata_cria_e_nao_toca_no_canal",
+      "verde": true,
+      "detalhe": {
+        "reversao": {
+          "ganchos": [
+            "attendance::trg_attendance_notify_guardian",
+            "grades::trg_grades_notify_guardian"
+          ],
+          "funcoes": [
+            "bfr_notify_guardian_on_record_change"
+          ],
+          "colunas": [
+            "attendance.notification_status",
+            "attendance.notified_at",
+            "grades.notification_status",
+            "grades.notified_at"
+          ],
+          "restricoes": [
+            "attendance.attendance_notification_status_check",
+            "grades.grades_notification_status_check"
+          ],
+          "cria_ganchos": 0,
+          "cria_funcoes": 0,
+          "adiciona_colunas": 0,
+          "toca_o_canal": []
+        },
+        "candidata": {
+          "ganchos": [
+            "attendance::trg_attendance_notify_guardian",
+            "grades::trg_grades_notify_guardian"
+          ],
+          "funcoes": [
+            "bfr_notify_guardian_on_record_change"
+          ],
+          "colunas": [
+            "attendance.notification_status",
+            "attendance.notified_at",
+            "grades.notification_status",
+            "grades.notified_at"
+          ],
+          "restricoes": [
+            "attendance.attendance_notification_status_check",
+            "grades.grades_notification_status_check"
+          ]
+        },
+        "total_de_objetos": 9
+      }
+    },
+    {
+      "nome": "nada_fora_das_familias_nem_das_bandas_de_prazo_em_ambas_as_paginas",
+      "verde": true,
+      "detalhe": {
+        "frases_fora_na_candidata": [],
+        "frases_fora_na_reversao": [],
+        "proibidos_candidata": [],
+        "proibidos_reversao": [],
+        "familias_candidata": {
+          "BEGIN": 1,
+          "SET LOCAL": 2,
+          "ALTER TABLE": 6,
+          "CREATE OR REPLACE FUNCTION": 1,
+          "CREATE TRIGGER": 2,
+          "REVOKE": 1,
+          "GRANT": 1,
+          "COMMENT ON": 5,
+          "NOTIFY": 1,
+          "COMMIT": 1
+        },
+        "familias_reversao": {
+          "BEGIN": 1,
+          "SET LOCAL": 2,
+          "DROP TRIGGER": 2,
+          "DROP FUNCTION": 1,
+          "ALTER TABLE": 6,
+          "NOTIFY": 1,
+          "COMMIT": 1
+        },
+        "candidata": {
+          "begins": 1,
+          "commits": 1,
+          "comeca_em_begin": true,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10,
+          "frases": 21
+        },
+        "reversao": {
+          "begins": 1,
+          "commits": 1,
+          "comeca_em_begin": true,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10,
+          "frases": 14
+        },
+        "bandas": {
+          "statement_timeout_s": [
+            5,
+            300
+          ],
+          "lock_timeout_s": [
+            1,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "nome": "o_estado_esperado_depois_de_aplicar_e_derivado_da_pagina_e_nao_medido_aqui",
+      "verde": true,
+      "detalhe": {
+        "vivo_agora": {
+          "funcao": 0,
+          "ganchos": 0,
+          "colunas": 0,
+          "restricoes": 0
+        },
+        "esperado_depois": {
+          "funcao": 1,
+          "ganchos": [
+            "attendance::trg_attendance_notify_guardian",
+            "grades::trg_grades_notify_guardian"
+          ],
+          "colunas": [
+            "attendance.notification_status",
+            "attendance.notified_at",
+            "grades.notification_status",
+            "grades.notified_at"
+          ],
+          "checks": [
+            "attendance_notification_status_check",
+            "grades_notification_status_check"
+          ]
+        },
+        "natureza": "previsao derivada da pagina, nao medicao - a conferencia re-corre esta peca em modo --reversao com nome novo"
+      }
+    },
+    {
+      "nome": "nenhum_dado_pessoal_no_censo_nas_paginas_na_pen50_e_no_preflight",
+      "verde": true,
+      "detalhe": {
+        "por_documento": {
+          "censo": 0,
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0,
+          "pen50": 0
+        },
+        "padroes_contados": 4,
+        "feixe_nao_varrido": "o bundle do produtivo nao varrido aqui, declarado em o_que_NAO_prova"
+      }
+    },
+    {
+      "nome": "cada_fixture_tem_positivo_e_negativo_na_mesma_corrida",
+      "verde": true,
+      "detalhe": {
+        "fixtures": 33,
+        "sem_as_duas_caras": []
+      }
+    }
+  ],
+  "falhas": 0,
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "ganchos_criados_le_mesa_nome_evento_e_funcao",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "ganchos_abandonados_le_a_dupla_mesasobre_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "colunas_adicionadas_le_mesa_coluna_tipo_e_o_resto",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_resto_de_add_column_mostra_not_null_e_default",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "colunas_abandonadas_le_a_dupla_mesa_ponto_coluna",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "restricoes_adicionadas_le_o_nome_e_a_lista",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "restricoes_abandonadas_le_o_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "insert_do_canal_le_a_mesa_e_a_lista_de_colunas",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "aliases_do_corpo_le_as_tabelas_apelidadas",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_janela_do_ramo_corta_no_elsif_e_nao_no_else_de_um_case",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_corpo_da_funcao_nao_fraseado_como_sql",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "frase_fora_dos_licitos_dispara",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "verbo_proibido_le_a_mudanca_de_donos_e_a_escrita_no_canal",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "familia_da_frase_nomeia_o_gancho_e_o_fora",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "graus_sobre_mesas_le_a_revogacao_de_mesa_e_nao_a_da_funcao_nova",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_frase_nao_se_corta_dentro_das_aspas",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cindidor_rebenta_alto_num_literal_sem_fecho",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_forma_da_pagina_le_begin_e_commit_uma_vez",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_de_leitura_passa_um_select_e_recusa_um_update",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_email_e_nao_num_nome_de_ficheiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_documento_de_onze_digitos",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_jwt_de_forma_completa",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "os_apelidos_resolvem_o_nome_canonico",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "pareia_ganchos_nomeia_a_mesa_por_igualdade_de_conjunto",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "le_marcador_vivo_resolve_null_e_default",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "rotulos_de_lista_le_os_itens_de_um_array_vivo",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "le_volumes_resolve_as_tres_mesas",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papeis_por_comando_le_a_politica_de_insercao",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_chave_do_censo_rebenta_alto_quando_nao_existe",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_leitor_de_constante_do_produtor_le_o_caminho",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "ler_rebate_alto_so_com_a_ficha_ausente",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_de_paridade_rebenta_com_aspa_a_mais",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_gramatica_recusa_nome_com_ponto_e_virgula",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "os nomes que a pagina usa sao os que o censo props e o catalogo vivo deu como livres no instante desta corrida, com cada gancho pareado a uma mesa pelo proprio nome e nao pela ordem das listas; as quatro colunas tem o tipo canonico lido do censo com o apelido da casa resolvido, sao anulaveis e sem default, ao contrario do marcador do modelo, que e NOT NULL com default numa mesa de zero linhas; os rotulos do check da pagina batem com o check vivo do modelo pelas duas pontas; os ganchos tem a forma do modelo (AFTER INSERT, FOR EACH ROW, WHEN) com a clausula a cobrir o nulo e o rotulo, e o volume das tres mesas e o medido no censo; o corpo so cita colunas que existem vivas e uma coluna propria de uma mesa nunca aparece fora do ramo que a nomeia, com a janela cortada pelo elsif seguinte; o aviso escreve so em colunas vivas do canal, cobre todas as obrigatorias sem default e usa o rotulo que o check vivo do canal admite; o papel que escreve tem SELECT na mesa do vinculo, e o que lhe fecha a linha e a condicao das politicas de leitura, cujo conjunto de papeis admitidos nao inclui o papel de quem lanca; o dono da funcao-modelo bypassa o RLS; a coluna do autor nunca e nula nos dados vivos; a guarda do modelo esta replicada; nenhum grau sai para o anon nem sobre as mesas, a revogacao e por nome e a maioria medida e a copiada; a PEN-50, cujo caminho se le do fonte do censo, cobre as duas mesas com os bytes que dao no registo; o feixe, cujo caminho se le do fonte do censo, e o bundle do portao do canal por bytes e digesto e chama as duas fontes e o canal por duas rotas que batem, com zero sitios de notifications; os ganchos que ja vivem nas duas mesas nao escrevem o marcador e o de insercao tem a guarda de identidade; a reversao abandona exactamente os objetos que a candidata cria e nao toca no canal; nada fora das familias nem das bandas de prazo; nenhum dado pessoal no censo, nas duas paginas, na pagina irma da PEN-50 e no preflight; nenhuma chamada de escrita sai desta peca.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar - a premissa e do momento desta corrida; o aviso entregue a ninguem hoje, porque o unico vinculo lido e de um aluno sem falta nem nota e o feixe nunca escreve o rotulo pendente; a correcao por upsert, que cai no ramo UPDATE e por isso nao avisa; que o pedido feito como o papel autenticado devolva zero linhas do vinculo - mediu-se a condicao das politicas e o papel de quem lanca, nao se exerceu a sessao dele, que e o eixo do browser; o que o produto quer quando o autor e nulo; os graus de anon do default_acl, citados como agregado lido do censo e nao re-medidos por rota igual aqui; o bundle nao varrido pela regua de pessoal; nem a decisao de aplicar, que e do dono com OK literal nomeando esta pagina.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P260_PEN17_PREFLIGHT_VERDE_CANDIDATA 19/0"
+}

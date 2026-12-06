@@ -1,0 +1,642 @@
+{
+  "em": "2026-12-06T05:34:04.439Z",
+  "instrumento": "scripts/p258-pen08-correccao-de-portaria-preflight.mjs",
+  "emissor_bytes": 44221,
+  "emissor_md5": "e73ad5d66b79e65fd8d61384c8f2e7b1",
+  "modo": "candidata",
+  "sufixo": "-sm230a",
+  "host_prefixo": "https://",
+  "escrita_no_banco": true,
+  "chamadas_de_escrita": 0,
+  "consultas_de_leitura": 5,
+  "premissa": {
+    "registo_257": "evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json",
+    "em_257": "2026-12-01T08:00:38.655Z",
+    "emissor_257": "51595/21039785ba8c",
+    "bundle_lido_pelo_censo": "app/index.html 3539737/576b73916c57"
+  },
+  "ficheiros": {
+    "candidata": "scripts/p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+    "reversao": "scripts/p258-pen08-correccao-de-portaria-ddl-reversao.sql"
+  },
+  "identidade_das_fichas": {
+    "candidata": "8947/b340a2022480",
+    "reversao": "1475/830394ea477f",
+    "censo": "41765/c12ef3e90ba4"
+  },
+  "objetos": {
+    "funcao": "correct_gate_attendance",
+    "mesa": "uniesco_gate_attendance_corrections",
+    "mesa_da_portaria": "attendance",
+    "mesa_da_auditoria_da_casa": "bfr_lesson_attendance_audit",
+    "vivo": {
+      "ocorrencias_da_funcao": 0,
+      "linhas_da_mesa": 0,
+      "linhas_da_auditoria": 1
+    }
+  },
+  "contrato": {
+    "pagina": {
+      "argumentos": [
+        "target_student",
+        "target_date",
+        "target_status",
+        "correction_reason"
+      ],
+      "lida": true
+    },
+    "bundle": [
+      "target_student",
+      "target_date",
+      "target_status",
+      "correction_reason"
+    ],
+    "limites_pagina": {
+      "coluna": "reason",
+      "minimo": 8,
+      "maximo": 500
+    },
+    "limites_bundle": {
+      "minimo": 8,
+      "maximo": 500
+    },
+    "rotulos_pagina_mesa": [
+      "absent",
+      "justified",
+      "late",
+      "present"
+    ],
+    "rotulos_pagina_corpo": [
+      "absent",
+      "justified",
+      "late",
+      "present"
+    ],
+    "rotulos_censo": [
+      "absent",
+      "justified",
+      "late",
+      "present"
+    ],
+    "rotulos_vivos": [
+      "absent",
+      "justified",
+      "late",
+      "present"
+    ],
+    "restricao_viva": "attendance_status_check",
+    "carimbo": "timestamp with time zone"
+  },
+  "porta_do_corpo": {
+    "politica_viva": "attendance_staff_update",
+    "papel_excluido": "secretary",
+    "ajuda_de_escopo": "bfr_staff_can_manage_student_scope",
+    "ajuda_do_papel": "bfr_rls_session_role",
+    "aridades": [
+      "1"
+    ],
+    "bypass_dos_papeis": [
+      "anon=false",
+      "authenticated=false",
+      "postgres=true",
+      "service_role=true"
+    ]
+  },
+  "forma_da_casa": {
+    "rls_das_mesas": [
+      "attendance{rls=true,forca=false,dono=postgres}",
+      "bfr_lesson_attendance_audit{rls=true,forca=false,dono=postgres}",
+      "gate_checkins{rls=true,forca=false,dono=postgres}",
+      "students{rls=true,forca=false,dono=postgres}"
+    ],
+    "politica_escrita": false,
+    "forca_escrita": false
+  },
+  "graus": {
+    "grants_que_citam_anon": [],
+    "revogados_da_funcao": [
+      "anon",
+      "service_role"
+    ],
+    "outorgados_da_funcao": [
+      "authenticated"
+    ],
+    "anon_executa_no_censo": 0
+  },
+  "forma_viva": null,
+  "esperado_depois_de_aplicar": {
+    "ocorrencias_da_funcao": 1,
+    "mesa_existe": true,
+    "politicas_da_mesa": 0,
+    "anon_a_executar_a_funcao": false,
+    "natureza": "previsao derivada da pagina, nao medicao - a conferencia re-corre esta peca em modo --reversao com nome novo"
+  },
+  "portoes": 16,
+  "portoes_lidos": [
+    {
+      "nome": "censo_lido_e_emissor_do_produtores_fixado_em_disco",
+      "verde": true,
+      "detalhe": {
+        "registo": "evidence/p257-pen08-o-que-a-peca-precisa-saber-sm119o.json",
+        "em_censo": "2026-12-01T08:00:38.655Z",
+        "portoes_censo": 19,
+        "vermelho_censo": 0,
+        "escrita_no_banco": false,
+        "chamadas_de_escrita": 0,
+        "emissor_declarado": "51595/21039785",
+        "emissor_no_disco": "51595/21039785",
+        "bate": true
+      }
+    },
+    {
+      "nome": "a_pagina_cria_os_dois_objetos_do_censo_e_a_reversao_abandana_os_mesmos_dois",
+      "verde": true,
+      "detalhe": {
+        "pagina": {
+          "funcoes_criadas": [
+            "correct_gate_attendance"
+          ],
+          "mesas_criadas": [
+            "uniesco_gate_attendance_corrections"
+          ],
+          "abandonadas_na_reversao": [
+            "correct_gate_attendance",
+            "uniesco_gate_attendance_corrections"
+          ],
+          "criadas_na_reversao": [],
+          "abandonadas_na_candidata": []
+        },
+        "censo": {
+          "funcao": "correct_gate_attendance",
+          "mesa": "uniesco_gate_attendance_corrections"
+        }
+      }
+    },
+    {
+      "nome": "a_premissa_do_censo_o_objeto_nao_existe_no_vivo",
+      "verde": true,
+      "detalhe": {
+        "vivo": {
+          "ocorrencias_da_funcao": 0,
+          "mesa_existe": false
+        },
+        "censo": {
+          "funcao": "correct_gate_attendance",
+          "ocorrencias_no_catalogo": 0,
+          "mesa_de_historico": "uniesco_gate_attendance_corrections",
+          "ja_existe": 0
+        }
+      }
+    },
+    {
+      "nome": "a_assinatura_da_pagina_e_a_que_o_bundle_chama",
+      "verde": true,
+      "detalhe": {
+        "pagina": [
+          "target_student",
+          "target_date",
+          "target_status",
+          "correction_reason"
+        ],
+        "bundle_pelo_censo": [
+          "target_student",
+          "target_date",
+          "target_status",
+          "correction_reason"
+        ],
+        "assinatura_no_bundle": "target_student:form.student_id.value,target_date:form.attendance_date.value,target_status:form.status.value,correction_reason:form.reason.value.trim()"
+      }
+    },
+    {
+      "nome": "os_rotulos_que_a_pagina_escreve_sao_os_do_check_vivo_da_portaria",
+      "verde": true,
+      "detalhe": {
+        "censo": [
+          "absent",
+          "justified",
+          "late",
+          "present"
+        ],
+        "pagina_colunas_com_lista": [
+          "status_after",
+          "status_before"
+        ],
+        "pagina_mesa": [
+          "absent",
+          "justified",
+          "late",
+          "present"
+        ],
+        "pagina_corpo": [
+          "absent",
+          "justified",
+          "late",
+          "present"
+        ],
+        "vivo": [
+          "absent",
+          "justified",
+          "late",
+          "present"
+        ],
+        "mesa_da_portaria_derivada": "attendance",
+        "restricao_viva_lida": "attendance_status_check"
+      }
+    },
+    {
+      "nome": "os_limites_do_motivo_e_o_carimbo_da_pagina_sao_os_que_foram_medidos",
+      "verde": true,
+      "detalhe": {
+        "pagina": {
+          "coluna": "reason",
+          "minimo": 8,
+          "maximo": 500
+        },
+        "censo_bundle": {
+          "minimo": 8,
+          "maximo": 500
+        },
+        "tipo_lido_do_censo": "timestamp with time zone",
+        "tipos_medidos": [
+          "timestamp with time zone"
+        ],
+        "colunas_de_carimbo_lidas": [
+          "confirmed_at",
+          "created_at",
+          "updated_at"
+        ],
+        "padroes_medidos": [
+          "now()",
+          "sem padrao"
+        ],
+        "colunas_com_lista_de_rotulos": [
+          "status_after",
+          "status_before"
+        ],
+        "colunas_do_par_distinto": [
+          "status_after",
+          "status_before"
+        ]
+      }
+    },
+    {
+      "nome": "as_chaves_da_mesa_nova_apontam_para_o_que_a_portaria_ja_aponta",
+      "verde": true,
+      "detalhe": {
+        "pagina_alvos": [
+          "profiles",
+          "students"
+        ],
+        "censo_alvos": [
+          "profiles",
+          "students"
+        ],
+        "pagina_cascata": [
+          "students ON DELETE CASCADE"
+        ],
+        "censo_cascata": [
+          "profiles NO ACTION",
+          "students CASCADE"
+        ]
+      }
+    },
+    {
+      "nome": "a_porta_dentro_do_corpo_repete_a_politica_viva_da_portaria",
+      "verde": true,
+      "detalhe": {
+        "politica_viva_lida": "attendance_staff_update",
+        "verificacao_viva": "(bfr_staff_can_manage_student_scope(student_id) AND ((bfr_rls_session_role())::text <> 'secretary'::text))",
+        "papel_excluido": "secretary",
+        "ajuda_de_escopo": "bfr_staff_can_manage_student_scope",
+        "aridades_lidas_na_pagina": [
+          "1"
+        ],
+        "ajuda_do_papel": "bfr_rls_session_role",
+        "assinatura_da_ajuda": "p_student_id uuid, p_subject text DEFAULT NULL::text",
+        "chamada_de_um_argumento_legitima": true
+      }
+    },
+    {
+      "nome": "as_ajudas_citadas_na_pagina_existem_no_catalogo_com_o_esquema_lido",
+      "verde": true,
+      "detalhe": {
+        "citadas_no_corpo": [
+          "bfr_rls_session_role",
+          "bfr_staff_can_manage_student_scope"
+        ],
+        "censo": [
+          "bfr_rls_session_role/public/postgres",
+          "bfr_staff_can_manage_student_scope/public/postgres",
+          "gen_random_uuid/pg_catalog/supabase_admin",
+          "gen_random_uuid/extensions/postgres",
+          "uid/auth/supabase_auth_admin"
+        ],
+        "vivo": [
+          "bfr_rls_session_role/public/postgres",
+          "bfr_staff_can_manage_student_scope/public/postgres",
+          "gen_random_uuid/extensions/postgres",
+          "gen_random_uuid/pg_catalog/supabase_admin"
+        ],
+        "aridades_no_corpo": {
+          "bfr_staff_can_manage_student_scope": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "nome": "a_forma_do_rls_da_mesa_nova_e_a_forma_das_mesas_da_casa",
+      "verde": true,
+      "detalhe": {
+        "mesas_da_casa": [
+          "attendance{rls=true,forca=false,dono=postgres}",
+          "bfr_lesson_attendance_audit{rls=true,forca=false,dono=postgres}",
+          "gate_checkins{rls=true,forca=false,dono=postgres}",
+          "students{rls=true,forca=false,dono=postgres}"
+        ],
+        "habilita_a_mesa_nova": true,
+        "forca_escrita_na_pagina": false,
+        "politica_escrita_na_pagina": false
+      }
+    },
+    {
+      "nome": "o_dono_da_funcao_bypassa_o_rls_medido_por_isso_a_porta_vai_no_corpo",
+      "verde": true,
+      "detalhe": {
+        "papeis_citados_na_pagina": [
+          "anon",
+          "authenticated",
+          "service_role"
+        ],
+        "bypass_vivo": [
+          "anon=false",
+          "authenticated=false",
+          "postgres=true",
+          "service_role=true"
+        ],
+        "dono_lido_da_ajuda_do_censo": "postgres",
+        "cabecalho_lido": "CREATE OR REPLACE FUNCTION public.correct_gate_attendance(target_student uuid, target_date date, target_status text, correction_reason text) RETURNS bigint LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pub",
+        "corpo_declara_security_definer": true,
+        "search_path_fixado_no_cabecalho": true,
+        "ajudas_publicas_definer_pelo_censo": true
+      }
+    },
+    {
+      "nome": "nenhum_grau_para_o_anon_e_as_revogacoes_por_nome_pagam_o_default_medido",
+      "verde": true,
+      "detalhe": {
+        "grants_que_citam_anon": [],
+        "revogacoes_que_citam_anon": [
+          "REVOKE ALL ON FUNCTION public.correct_gate_attendance(uuid, date, text, text) FROM anon, service_role",
+          "REVOKE ALL ON TABLE public.uniesco_gate_attendance_corrections FROM anon, authenticated, service_role"
+        ],
+        "revogados_da_funcao": [
+          "anon",
+          "service_role"
+        ],
+        "outorgados_da_funcao": [
+          "authenticated"
+        ],
+        "default_para_anon_lido": 24,
+        "anon_executa_funcoes_no_censo": 0,
+        "funcoes_no_censo": 164
+      }
+    },
+    {
+      "nome": "nada_fora_dos_dois_objetos_nem_de_frase_fora_dos_licitos",
+      "verde": true,
+      "detalhe": {
+        "frases_fora_na_candidata": [],
+        "frases_fora_na_reversao": [],
+        "verbos_proibidos_na_candidata": [],
+        "verbos_proibidos_na_reversao": [],
+        "alvos_de_chave_fora_dos_lidos": [],
+        "familias_na_candidata": {
+          "BEGIN": 1,
+          "SET LOCAL": 2,
+          "CREATE TABLE": 1,
+          "CREATE INDEX": 1,
+          "ALTER TABLE": 1,
+          "COMMENT ON": 2,
+          "CREATE OR REPLACE FUNCTION": 1,
+          "REVOKE": 4,
+          "GRANT": 1,
+          "NOTIFY": 1,
+          "COMMIT": 1
+        },
+        "familias_na_reversao": {
+          "BEGIN": 1,
+          "SET LOCAL": 2,
+          "DROP FUNCTION": 1,
+          "DROP TABLE": 1,
+          "NOTIFY": 1,
+          "COMMIT": 1
+        },
+        "citacoes_no_catalogo_pelo_censo": 0
+      }
+    },
+    {
+      "nome": "transacao_e_prazos_nas_duas_paginas",
+      "verde": true,
+      "detalhe": {
+        "candidata": {
+          "begins": 1,
+          "commits": 1,
+          "comeca_em_begin": true,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10,
+          "frases": 16
+        },
+        "reversao": {
+          "begins": 1,
+          "commits": 1,
+          "comeca_em_begin": true,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10,
+          "frases": 7
+        },
+        "valores_iguais_nas_duas": true,
+        "bandas": {
+          "statement_timeout_s": [
+            5,
+            300
+          ],
+          "lock_timeout_s": [
+            1,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "nome": "nenhum_dado_pessoal_no_censo_nas_paginas_e_no_preflight",
+      "verde": true,
+      "detalhe": {
+        "por_documento": {
+          "censo": 0,
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0
+        },
+        "padroes_contados": 4
+      }
+    },
+    {
+      "nome": "cada_fixture_tem_positivo_e_negativo_na_mesma_corrida",
+      "verde": true,
+      "detalhe": {
+        "fixtures": 27,
+        "sem_as_duas_caras": []
+      }
+    }
+  ],
+  "falhas": 0,
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "mesas_criadas_le_uma_e_ignora_o_comentario",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "mesas_alteradas_le_a_mesa_do_alter",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "mesas_e_funcoes_abandonadas_leem_o_drop",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "funcoes_criadas_le_um_nome",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "alvos_de_chave_le_os_alvos_e_nao_a_mesa",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "colunas_da_mesa_le_a_lista_e_salta_as_restricoes",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "rotulos_de_check_le_a_lista_do_in",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "rotulos_de_array_le_a_lista_do_any",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "limites_do_motivo_le_os_dois_numeros",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "assinatura_da_pagina_le_os_nomes_dos_argumentos",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papeis_nas_frases_le_os_beneficiarios_e_deixa_public",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papeis_revogados_da_funcao_so_le_os_dessa_funcao",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "mesa_da_portaria_deriva_do_nome_da_restricao",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papel_excluido_le_da_clausura_viva",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "aridade_da_chamada_le_um_e_dois",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_corpo_da_funcao_nao_fraseado_como_sql",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "frase_fora_dos_licitos_dispara",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "verbo_proibido_le_a_mudanca_de_donos",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "o_cabecalho_le_os_atributos_fora_do_corpo",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "familia_da_frase_nomeia_o_verbo_e_o_fora",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "pagina_sem_commit_chumba",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_guarda_de_leitura_passa_um_select_e_recusa_um_update",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_email_e_nao_num_nome_de_ficheiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_documento_de_onze_digitos",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_jwt_de_forma_completa",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "ler_rebate_alto_so_com_a_ficha_ausente",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "a_gramatica_recusa_nome_com_ponto_e_virgula",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "a candidata cria exactamente os dois objetos que o censo declarou inexistentes, com a assinatura que o bundle chama, o vocabulario do check vivo, os limites do markup e o carimbo das mesas vivas; a porta do corpo e o predicado vivo da politica de update, com a ajuda de escopo chamada de um argumento e as duas ajudas existentes no esquema lido; a forma do RLS e a das mesas tocadas; o dono da funcao bypassa o RLS, por isso a porta nao pode ser so politica; nenhum grau sai para o anon e as revogacoes por nome pagam o default medido; a reversao abandona os mesmos dois objetos e nao cria nada; as duas paginas tem transacao, prazos e nenhuma frase fora das familias; nenhum dado pessoal em nenhum dos quatro documentos; nenhuma chamada de escrita sai desta peca.",
+  "o_que_NAO_prova": "que o banco esteja assim no instante de aplicar - a premissa e do momento desta corrida; o que o produto quer quando nao ha linha de frequencia no dia nem quando o estado ja e o pedido (as duas recusas sao escolha minha, nomeadas na pagina); o efeito no browser, que e o criterio de fecho da linha; nem a decisao de expor o historico a leitura, que nao tem caminho no bundle e por isso nao tem politica.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P258_PEN08_PREFLIGHT_VERDE_CANDIDATA 16/0"
+}

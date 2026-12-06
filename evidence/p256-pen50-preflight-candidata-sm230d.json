@@ -1,0 +1,479 @@
+{
+  "em": "2026-12-06T05:34:38.628Z",
+  "instrumento": "scripts/p256-pen50-graus-de-anon-preflight.mjs",
+  "emissor_bytes": 28126,
+  "emissor_md5": "caaf8c6916467f1b222939562d720b3b",
+  "modo": "candidata",
+  "sufixo": "-sm230d",
+  "host_prefixo": "https://",
+  "escrita_no_banco": false,
+  "chamadas_de_escrita": 0,
+  "premissa": {
+    "registo_254": "evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+    "registo_256": "evidence/p256-geracao-das-duas-paginas-sm118h.json",
+    "em_254": "2026-12-01T06:36:45.331Z",
+    "em_256": "2026-12-01T07:09:15.857Z"
+  },
+  "ficheiros": {
+    "candidata": "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+    "reversao": "scripts/p256-pen50-graus-de-anon-ddl-reversao.sql"
+  },
+  "seis_mesas_lidas_do_registo": [
+    "attendance",
+    "gate_checkins",
+    "grades",
+    "guardian_students",
+    "route_incidents",
+    "student_messages"
+  ],
+  "estado_antes": {
+    "attendance": {
+      "letras": "arwdDxtm",
+      "palavras": [
+        "DELETE",
+        "INSERT",
+        "MAINTAIN",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "rls_on": "true"
+    },
+    "gate_checkins": {
+      "letras": "rm",
+      "palavras": [
+        "MAINTAIN",
+        "SELECT"
+      ],
+      "rls_on": "true"
+    },
+    "grades": {
+      "letras": "arwdDxtm",
+      "palavras": [
+        "DELETE",
+        "INSERT",
+        "MAINTAIN",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "rls_on": "true"
+    },
+    "guardian_students": {
+      "letras": "rm",
+      "palavras": [
+        "MAINTAIN",
+        "SELECT"
+      ],
+      "rls_on": "true"
+    },
+    "route_incidents": {
+      "letras": "rm",
+      "palavras": [
+        "MAINTAIN",
+        "SELECT"
+      ],
+      "rls_on": "true"
+    },
+    "student_messages": {
+      "letras": "rm",
+      "palavras": [
+        "MAINTAIN",
+        "SELECT"
+      ],
+      "rls_on": "true"
+    }
+  },
+  "kpi_no_vivo": {
+    "tabelas": 184,
+    "mesas_com_grau_de_anon": 162,
+    "graus_de_anon_em_mesas": 491,
+    "linhas_de_default_acl": 27
+  },
+  "deltas": {
+    "graus_de_anon_em_mesas_antes": 491,
+    "mesas_com_grau_de_anon_antes": 162,
+    "esperado_depois_de_aplicar": {
+      "graus_de_anon_nas_seis": 0,
+      "mesas_com_grau_de_anon": 156
+    },
+    "natureza_do_esperado": "previsao derivada da pagina, nao medicao - a conferencia re-corre esta peca em modo --reversao e o p254 com nome novo"
+  },
+  "portoes": 12,
+  "portoes_lidos": [
+    {
+      "nome": "pecas_lidas_e_emissores_dos_produtores_fixados_em_disco",
+      "verde": true,
+      "detalhe": {
+        "registo_254": {
+          "nome": "evidence/p254-exposicao-anonima-das-doze-01-12-sm117g.json",
+          "bytes": 15343,
+          "md5": "11fe49ea2535",
+          "em": "2026-12-01T06:36:45.331Z",
+          "produtor": {
+            "nome": "scripts/p254-exposicao-anonima-das-doze-01-12.mjs",
+            "resolve": true,
+            "bytes": 25388,
+            "bate": true
+          }
+        },
+        "registo_256": {
+          "nome": "evidence/p256-geracao-das-duas-paginas-sm118h.json",
+          "bytes": 6142,
+          "md5": "bc950f818145",
+          "em": "2026-12-01T07:09:15.857Z",
+          "produtor": {
+            "nome": "scripts/p256-graus-de-anon-nas-seis.mjs",
+            "resolve": true,
+            "bytes": 13554,
+            "bate": true
+          }
+        },
+        "candidata": {
+          "nome": "scripts/p256-pen50-graus-de-anon-ddl-candidata.sql",
+          "bytes": 1955,
+          "md5": "bd17b0d62c9a"
+        },
+        "reversao": {
+          "nome": "scripts/p256-pen50-graus-de-anon-ddl-reversao.sql",
+          "bytes": 2233,
+          "md5": "fc6c3547e98b"
+        },
+        "preflight": {
+          "bytes": 28126,
+          "md5": "caaf8c691646"
+        }
+      }
+    },
+    {
+      "nome": "as_seis_sao_as_mesas_por_tres_rotas_registo_vivo_paginas",
+      "verde": true,
+      "detalhe": {
+        "do_registo_254": [
+          "attendance",
+          "gate_checkins",
+          "grades",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ],
+        "do_registo_256": [
+          "attendance",
+          "gate_checkins",
+          "grades",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ],
+        "do_vivo": "attendance,gate_checkins,grades,guardian_students,route_incidents,student_messages",
+        "letras_do_vivo": {
+          "attendance": "arwdDxtm",
+          "gate_checkins": "rm",
+          "grades": "arwdDxtm",
+          "guardian_students": "rm",
+          "route_incidents": "rm",
+          "student_messages": "rm"
+        },
+        "letras_do_gerador": {
+          "attendance": "arwdDxtm",
+          "gate_checkins": "rm",
+          "grades": "arwdDxtm",
+          "guardian_students": "rm",
+          "route_incidents": "rm",
+          "student_messages": "rm"
+        },
+        "mesas_fora_das_seis_nas_paginas": []
+      }
+    },
+    {
+      "nome": "reversao_devolve_as_palavras_medidas_por_aclexplode",
+      "verde": true,
+      "detalhe": {
+        "por_mesa": {
+          "attendance": "DELETE,INSERT,MAINTAIN,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE (8/8)",
+          "gate_checkins": "MAINTAIN,SELECT (2/2)",
+          "grades": "DELETE,INSERT,MAINTAIN,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE (8/8)",
+          "guardian_students": "MAINTAIN,SELECT (2/2)",
+          "route_incidents": "MAINTAIN,SELECT (2/2)",
+          "student_messages": "MAINTAIN,SELECT (2/2)"
+        },
+        "divergem": [],
+        "revoke_na_reversao": []
+      }
+    },
+    {
+      "nome": "graus_de_escrita_e_de_opcao_lidos_por_classe_nao_por_lista",
+      "verde": true,
+      "detalhe": {
+        "com_insert_no_vivo": [
+          "attendance",
+          "grades"
+        ],
+        "com_insert_no_registo": [
+          "attendance",
+          "grades"
+        ],
+        "sem_insert": [
+          "gate_checkins",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ],
+        "grant_option_em_alguma": [],
+        "entradas_de_public": [],
+        "rls_por_mesa": {
+          "attendance": "true",
+          "gate_checkins": "true",
+          "grades": "true",
+          "guardian_students": "true",
+          "route_incidents": "true",
+          "student_messages": "true"
+        },
+        "palavras_esperadas_pela_soma": 24,
+        "palavras_reconhecidas_no_gerador": 24,
+        "todas_verdadeiras": true,
+        "sonda_de_reconhecimento_rebate": "sql HTTP 400: {\"message\":\"Failed to run "
+      }
+    },
+    {
+      "nome": "raio_de_impacto_funcoes_lido_no_catalogo",
+      "verde": true,
+      "detalhe": {
+        "citam_as_seis": 36,
+        "definidoras": 33,
+        "donos": [
+          "postgres"
+        ],
+        "anon_pode_executar": [],
+        "sem_cita_lida": [],
+        "citadas_por_mesas": {
+          "attendance": 3,
+          "gate_checkins": 6,
+          "grades": 9,
+          "guardian_students": 21,
+          "route_incidents": 1,
+          "student_messages": 1
+        },
+        "amostra": [
+          "acknowledge_occurrence(target_occurrence uuid) definer=true anon=false",
+          "aee_game_can_access_student(target_student uuid) definer=true anon=false",
+          "bfr_boletim_componente(p_student_id uuid, p_subject text, p_school_year integer) definer=false anon=false",
+          "bfr_can_access_literacy_student(target_student uuid) definer=true anon=false",
+          "bfr_correct_grade(p_grade_id uuid, p_new_score numeric, p_reason text) definer=true anon=false",
+          "bfr_create_student_pairing_code(p_student_id uuid) definer=true anon=false"
+        ]
+      }
+    },
+    {
+      "nome": "ganchos_e_vistas_sobre_as_seis_lidos_no_vivo",
+      "verde": true,
+      "detalhe": {
+        "ganchos": [
+          "grades.bfr_prevent_duplicate_grade -> bfr_prevent_duplicate_grade definer=true dono=postgres",
+          "route_incidents.trg_route_incidents_notify_guardian -> bfr_notify_guardian_on_route_incident definer=true dono=postgres"
+        ],
+        "ganchos_fora_da_forma_segura": [],
+        "vistas_publicas": 7,
+        "vistas_que_citam_as_seis": []
+      }
+    },
+    {
+      "nome": "conferencia_de_aplicacao_lida_do_registo_do_p254",
+      "verde": true,
+      "detalhe": {
+        "lidas": 6,
+        "das_doze": 12,
+        "ja_recusadas_hoje": [
+          "grades",
+          "attendance"
+        ],
+        "corpo_vazio_a_200_hoje": [
+          "student_messages",
+          "gate_checkins",
+          "guardian_students",
+          "route_incidents"
+        ],
+        "por_mesas": {
+          "student_messages": "http=200 bytes=2 recusa=false causa=null",
+          "grades": "http=401 bytes=121 recusa=true causa=42501/permission denied for function bfr_staff_can",
+          "attendance": "http=401 bytes=121 recusa=true causa=42501/permission denied for function bfr_staff_can",
+          "gate_checkins": "http=200 bytes=2 recusa=false causa=null",
+          "guardian_students": "http=200 bytes=2 recusa=false causa=null",
+          "route_incidents": "http=200 bytes=2 recusa=false causa=null"
+        },
+        "formas_fora_do_esperado": []
+      }
+    },
+    {
+      "nome": "candidata_tem_as_seis_revogacoes_na_forma_exigida",
+      "verde": true,
+      "detalhe": {
+        "lidas": 6,
+        "papeis": [
+          "anon"
+        ],
+        "grant_na_candidata": [],
+        "mesas": [
+          "attendance",
+          "gate_checkins",
+          "grades",
+          "guardian_students",
+          "route_incidents",
+          "student_messages"
+        ]
+      }
+    },
+    {
+      "nome": "nada_fora_das_seis_mesas_dos_licitos_nem_de_outro_papel",
+      "verde": true,
+      "detalhe": {
+        "frases_fora_na_candidata": [],
+        "frases_fora_na_reversao": [],
+        "papeis_fora_do_anon_na_candidata": [],
+        "papeis_fora_do_anon_na_reversao": [],
+        "frases_lidas": {
+          "candidata": 10,
+          "reversao": 10
+        }
+      }
+    },
+    {
+      "nome": "transacao_e_prazos_nas_duas_paginas",
+      "verde": true,
+      "detalhe": {
+        "candidata": {
+          "comeca_em_begin": true,
+          "begins": 1,
+          "commits": 1,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10
+        },
+        "reversao": {
+          "comeca_em_begin": true,
+          "begins": 1,
+          "commits": 1,
+          "statement_timeout_s": 120,
+          "lock_timeout_s": 10
+        },
+        "valores_iguais_nas_duas": true,
+        "bandas": {
+          "statement_timeout_s": [
+            5,
+            300
+          ],
+          "lock_timeout_s": [
+            1,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "nome": "o_anon_tem_graus_nas_seis_no_vivo_a_peca_muda_algo",
+      "verde": true,
+      "detalhe": {
+        "graus_por_mesa": {
+          "attendance": "arwdDxtm -> DELETE,INSERT,MAINTAIN,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE",
+          "gate_checkins": "rm -> MAINTAIN,SELECT",
+          "grades": "arwdDxtm -> DELETE,INSERT,MAINTAIN,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE",
+          "guardian_students": "rm -> MAINTAIN,SELECT",
+          "route_incidents": "rm -> MAINTAIN,SELECT",
+          "student_messages": "rm -> MAINTAIN,SELECT"
+        },
+        "sem_grau": []
+      }
+    },
+    {
+      "nome": "nenhum_dado_pessoal_no_registo_nas_paginas_e_no_preflight",
+      "verde": true,
+      "detalhe": {
+        "por_documento": {
+          "registo_254": 0,
+          "registo_256": 0,
+          "candidata": 0,
+          "reversao": 0,
+          "preflight": 0
+        },
+        "padroes_contados": 4
+      }
+    }
+  ],
+  "falhas": 0,
+  "vermelhos": [],
+  "fixtures": [
+    {
+      "nome": "ler_pec_a_inexistente_rebate_alto_e_as_quatro_necessarias_existem",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "palavras_a_mais_na_pagina_chumbam_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "letra_de_insercao_dispara_no_texto_da_acl_e_nao_no_rm",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "normalizador_de_booleans_do_registo_aceita_texto_e_recusa_o_contrario",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "padrao_de_citacao_case_na_fronteira_e_recuse_a_palavra_colada",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "padrao_de_citacao_recusa_grades_colado_em_upgrades",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "papel_fora_do_anon_dispara_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "frase_fora_dos_licitos_dispara_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "pagina_sem_commit_chumba_neste_predicado",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_email_e_nao_num_nome_de_ficheiro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_no_digesto_de_onze_digitos_e_nao_noutro",
+      "dispara": true,
+      "nao_dispara": true
+    },
+    {
+      "nome": "varredura_de_pessoal_dispara_num_jwt_de_forma_completa",
+      "dispara": true,
+      "nao_dispara": true
+    }
+  ],
+  "o_que_prova": "as seis mesas sao as mesmas por tres rotas, a reversao devolve exactamente as palavras que o catalogo lista e nenhuma mais, nenhuma entrada e grantable nem de PUBLIC, nenhuma funcao que cita as seis pode ser executada pelo anon, os ganchos das seis sao todos DEFINER de postgres, nenhuma vista publica as cita, e as duas paginas tem a forma e os prazos declarados.",
+  "o_que_NAO_prova": "que o produto nao le estas mesas como anonimo - o que esta medido e o HTTP de uma chamada minha (quatro devolvem lista vazia a 200 e duas sao recusadas a 401); depois de aplicar, as quatro passam a recusar tambem, o que e mudanca visivel de codigo de estado e e isso que a conferencia tem de registar; nem objectos futuros, que o default_acl continua a entregar ao anon; nem authenticated nem service_role; nem que um caminho novo do app criado depois desta corrida nao venha a precisar de um destes graus.",
+  "o_que_este_verde_nao_autoriza": [
+    "aplicar este DDL",
+    "publicar",
+    "escrever no banco",
+    "mint ou rotacao de credenciais",
+    "git push"
+  ],
+  "conclusao": "P256_PEN50_PREFLIGHT_VERDE_CANDIDATA 12/0"
+}
