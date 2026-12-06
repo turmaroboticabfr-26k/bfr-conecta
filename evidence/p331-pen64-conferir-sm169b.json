@@ -1,0 +1,194 @@
+{
+ "modo": "conferir",
+ "em": "2026-12-06T01:30:24.205Z",
+ "leituras_de_estado": 5,
+ "escritas_enviadas": 0,
+ "conferida_com": {
+  "caminho": "evidence/p331-pen64-aplicar-sm150f.json",
+  "em": "2026-12-05T21:19:52.441Z",
+  "sufixo": "sm150f",
+  "veredito": "P331_VERMELHO 16/1"
+ },
+ "estado": {
+  "politicas_novas": [
+   {
+    "nome": "classes_gatekeeper_registro_read",
+    "mesa": "classes",
+    "comando": "SELECT",
+    "graus": "authenticated"
+   },
+   {
+    "nome": "students_gatekeeper_registro_read",
+    "mesa": "students",
+    "comando": "SELECT",
+    "graus": "authenticated"
+   }
+  ],
+  "politicas_existentes": [
+   "classes_family_read|classes|SELECT|authenticated|(EXISTS ( SELECT 1 FROM (students s JOIN guardian_students gs ON ((gs.student_id = s.id))) WHERE ((s.class_id = classes.id) AND (gs.profile_id = auth.uid()))))",
+   "classes_monitor_read|classes|SELECT|authenticated|is_monitor()",
+   "classes_municipal_read|classes|SELECT|authenticated|bfr_school_in_municipal_scope(school_id)",
+   "classes_read|classes|SELECT|authenticated|(((\"current_role\"())::text = ANY (ARRAY['aee'::text, 'developer'::text])) OR (((\"current_role\"())::text = 'pedagogical'::text) AND (EXISTS ( SELECT 1 FROM bfr_teacher_class_subjects t WHERE ((t.profile_id = auth.uid()) AND (t.class_id = classes.id) AND t.active)))))",
+   "classes_select_secretary|classes|SELECT|authenticated|((EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = 'secretary'::account_role)))) AND bfr_school_in_own_school_scope(school_id))",
+   "classes_supervisor_read|classes|SELECT|authenticated|bfr_is_education_supervisor()",
+   "coordinators read classes|classes|SELECT|authenticated|(((\"current_role\"())::text = ANY (ARRAY['coordinator'::text, 'developer'::text])) OR (((\"current_role\"())::text = 'pedagogical'::text) AND (EXISTS ( SELECT 1 FROM bfr_teacher_class_subjects t WHERE ((t.profile_id = auth.uid()) AND (t.class_id = classes.id) AND t.active)))))",
+   "director_dashboard_read_classes|classes|SELECT|authenticated|(((\"current_role\"())::text = 'director'::text) AND bfr_school_in_own_school_scope(school_id))",
+   "bfr_students_directory_insert|students|INSERT|authenticated|",
+   "bfr_students_directory_update|students|UPDATE|authenticated|bfr_can_manage_student_directory()",
+   "director_dashboard_read_students|students|SELECT|authenticated|(((\"current_role\"())::text = 'director'::text) AND bfr_school_in_own_school_scope(school_id))",
+   "staff manage student records|students|ALL|authenticated|(EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = ANY (ARRAY['coordinator'::account_role, 'developer'::account_role])))))",
+   "students_monitor_read|students|SELECT|authenticated|is_monitor()",
+   "students_municipal_read|students|SELECT|authenticated|bfr_school_in_municipal_scope(school_id)",
+   "students_read|students|SELECT|authenticated|((((\"current_role\"())::text = 'aee'::text) AND (EXISTS ( SELECT 1 FROM aee_student_roster r WHERE ((r.student_id = students.id) AND r.active)))) OR ((\"current_role\"())::text = 'developer'::text) OR (((\"current_role\"())::text = 'pedagogical'::text) AND bfr_pedagogical_can_manage_student(id)) OR (EXISTS ( SELECT 1 FROM guardian_students gs WHERE ((gs.student_id = students.id) AND (gs.profile_id = auth.uid())))))",
+   "students_select_secretary|students|SELECT|authenticated|((EXISTS ( SELECT 1 FROM profiles p WHERE ((p.id = auth.uid()) AND (p.role = 'secretary'::account_role)))) AND bfr_school_in_own_school_scope(school_id))",
+   "students_supervisor_read|students|SELECT|authenticated|bfr_is_education_supervisor()"
+  ],
+  "funcoes": [
+   {
+    "nome": "bfr_gate_registered_class",
+    "definer": true,
+    "graus": "authenticated-EXECUTE postgres-EXECUTE service_role-EXECUTE",
+    "refs": [
+     "auth.uid",
+     "gc.class_id",
+     "gc.gatekeeper_id",
+     "public.bfr_gate_registered_class",
+     "public.gate_checkins"
+    ],
+    "def_md5": "6c3f92f61b7e4354d98ab7d0c32a0c3c",
+    "def_bytes": 318
+   },
+   {
+    "nome": "bfr_gate_registered_student",
+    "definer": true,
+    "graus": "authenticated-EXECUTE postgres-EXECUTE service_role-EXECUTE",
+    "refs": [
+     "auth.uid",
+     "gc.gatekeeper_id",
+     "gc.student_id",
+     "public.bfr_gate_registered_student",
+     "public.gate_checkins"
+    ],
+    "def_md5": "698e4ba8045cf4fcbc48e032bb0f0061",
+    "def_bytes": 326
+   }
+  ],
+  "graus_de_mesa": [
+   "classes:anon-MAINTAIN anon-SELECT authenticated-DELETE authenticated-INSERT authenticated-MAINTAIN authenticated-REFERENCES authenticated-SELECT authenticated-TRIGGER authenticated-TRUNCATE authenticated-UPDATE postgres-DELETE postgres-INSERT postgres-MAINTAIN postgres-REFERENCES postgres-SELECT postgres-TRIGGER postgres-TRUNCATE postgres-UPDATE service_role-DELETE service_role-INSERT service_role-MAINTAIN service_role-REFERENCES service_role-SELECT service_role-TRIGGER service_role-TRUNCATE service_role-UPDATE",
+   "students:anon-MAINTAIN anon-SELECT authenticated-DELETE authenticated-INSERT authenticated-MAINTAIN authenticated-REFERENCES authenticated-SELECT authenticated-TRIGGER authenticated-TRUNCATE authenticated-UPDATE postgres-DELETE postgres-INSERT postgres-MAINTAIN postgres-REFERENCES postgres-SELECT postgres-TRIGGER postgres-TRUNCATE postgres-UPDATE service_role-DELETE service_role-INSERT service_role-MAINTAIN service_role-REFERENCES service_role-SELECT service_role-TRIGGER service_role-TRUNCATE service_role-UPDATE"
+  ],
+  "censo": {
+   "alunos": 848,
+   "turmas": 27,
+   "registros": 287
+  }
+ },
+ "sufixo": "sm169b",
+ "pagina": {
+  "caminho": "scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql",
+  "bytes": 10466,
+  "md5": "965256aa8b610308166a62f4979f5a88"
+ },
+ "pino": {
+  "caminho": "scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql",
+  "comitado_md5": "965256aa8b610308166a62f4979f5a88",
+  "comitado_bytes": 10466
+ },
+ "portoes": [
+  {
+   "nome": "a_pagina_bate_com_a_comitada",
+   "verde": true,
+   "detalhe": "{\"caminho\":\"scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql\",\"bytes\":10466,\"md5\":\"965256aa8b610308166a62f4979f5a88\"} vs comitada 965256aa8b61/10466"
+  },
+  {
+   "nome": "nenhuma_linha_de_escrita_fora_dos_blocos",
+   "verde": true,
+   "detalhe": "{\"insert\":0,\"update\":0,\"delete\":0}"
+  },
+  {
+   "nome": "a_pagina_cria_dois_predicados_duas_politicas_dois_grants",
+   "verde": true,
+   "detalhe": "{\"create_function\":2,\"create_policy\":2,\"grant_execute\":2,\"drop\":0}"
+  },
+  {
+   "nome": "os_nomes_da_pagina_batem_com_as_constantes",
+   "verde": true,
+   "detalhe": "{\"politicas\":[\"classes_gatekeeper_registro_read\",\"students_gatekeeper_registro_read\"],\"funcoes\":[\"bfr_gate_registered_class\",\"bfr_gate_registered_student\"]}"
+  },
+  {
+   "nome": "as_politicas_sao_de_leitura_e_para_authenticated",
+   "verde": true,
+   "detalhe": "ocorrencias=2"
+  },
+  {
+   "nome": "a_pagina_e_transacao_unica",
+   "verde": true,
+   "detalhe": "{\"begin\":1,\"commit\":1}"
+  },
+  {
+   "nome": "os_blocos_dollar_estao_equilibrados",
+   "verde": true,
+   "detalhe": "ocorrencias_do_fecho=4"
+  },
+  {
+   "nome": "os_quatro_objectos_estao_no_grau_do_modo",
+   "verde": true,
+   "detalhe": "viv=4 esperado=4 grau=presentes politicas=2 funcoes=2"
+  },
+  {
+   "nome": "as_politicas_sao_select_de_authenticated",
+   "verde": true,
+   "detalhe": "[{\"nome\":\"classes_gatekeeper_registro_read\",\"mesa\":\"classes\",\"comando\":\"SELECT\",\"graus\":\"authenticated\"},{\"nome\":\"students_gatekeeper_registro_read\",\"mesa\":\"students\",\"comando\":\"SELECT\",\"graus\":\"authenticated\"}]"
+  },
+  {
+   "nome": "os_predicados_tem_security_definer",
+   "verde": true,
+   "detalhe": "[{\"nome\":\"bfr_gate_registered_class\",\"definer\":true},{\"nome\":\"bfr_gate_registered_student\",\"definer\":true}]"
+  },
+  {
+   "nome": "o_authenticated_tem_execute_em_todos_os_predicados",
+   "verde": true,
+   "detalhe": "[{\"nome\":\"bfr_gate_registered_class\",\"graus\":\"authenticated-EXECUTE postgres-EXECUTE service_role-EXECUTE\"},{\"nome\":\"bfr_gate_registered_student\",\"graus\":\"authenticated-EXECUTE postgres-EXECUTE service_role-EXECUTE\"}]"
+  },
+  {
+   "nome": "nenhum_predicado_tem_execute_de_anon_ou_public",
+   "verde": true,
+   "detalhe": "[{\"nome\":\"bfr_gate_registered_class\",\"anon\":false,\"public\":false},{\"nome\":\"bfr_gate_registered_student\",\"anon\":false,\"public\":false}]"
+  },
+  {
+   "nome": "o_corpo_vivo_contem_as_referencias_lidas_da_ficha",
+   "verde": true,
+   "detalhe": "{\"faltantes\":[],\"por_funcao\":[\"bfr_gate_registered_class=5 refs\",\"bfr_gate_registered_student=5 refs\"]}"
+  },
+  {
+   "nome": "nenhuma_politica_nova_e_de_anon_ou_public",
+   "verde": true,
+   "detalhe": "[\"classes_gatekeeper_registro_read=authenticated\",\"students_gatekeeper_registro_read=authenticated\"]"
+  },
+  {
+   "nome": "o_conjunto_existente_nao_e_vazio",
+   "verde": true,
+   "detalhe": "existentes=17"
+  }
+ ],
+ "vermelhos": [
+  "a_aplicacao_outra_pagina :: 970a92a3d4e8 vs 965256aa8b61"
+ ],
+ "veredito": "P331_VERMELHO 15/1",
+ "o_que_prova": [
+  "os objectos lidos no catalogo com mesa, comando, graus e referencias do corpo, comparados com a pagina comitada",
+  "que nenhuma das politicas anteriores (contadas na propria corrida em estado.politicas_existentes.length) e que nenhum grau de mesa mudou entre os dois instantes",
+  "que nenhuma linha das tres mesas se moveu (alunos, turmas, registros contados nos dois lados)"
+ ],
+ "o_que_NAO_prova": [
+  "que a listagem da Portaria passa a mostrar nome e turma ao Porteiro - isso e a passada autenticada, nao esta peca",
+  "nada sobre o ar: esta peca nao publica e nao le o que esta servido",
+  "que o PostgREST ja re-leu o schema - o NOTIFY esta na pagina, a exposicao do embed ve-se na chamada autenticada",
+  "que o corpo gravado e identico letra a letra da pagina: o catalogo deparseia funcoes `sql`, por isso a régua e de referencias e nao de texto"
+ ],
+ "emissor": {
+  "bytes": 45542,
+  "md5": "fb251bc31f0a68498a925d718a4abd3b"
+ },
+ "peca": "scripts/p331-pen64-porteiro-leitura-aplica.mjs"
+}
