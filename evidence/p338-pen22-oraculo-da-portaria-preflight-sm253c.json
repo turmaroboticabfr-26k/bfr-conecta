@@ -1,0 +1,324 @@
+{
+ "peca": "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs",
+ "emissor": {
+  "caminho": "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs",
+  "bytes": 18477,
+  "md5": "90f380856d0b714fd1a392e9b7c595a7"
+ },
+ "em": "2026-12-06T18:19:16.836Z",
+ "natureza": "somente_leitura",
+ "chamadas_de_escrita": 0,
+ "statements_lidos": 9,
+ "linha_do_ledger": "docs/roadmap-master.md:579 (PEN-22)",
+ "pagina": {
+  "candidata": "scripts/p338-pen22-oraculo-da-portaria-fechar-anon-ddl-candidata.sql",
+  "restauracao": "scripts/p338-pen22-oraculo-da-portaria-fechar-anon-ddl-restauracao.sql"
+ },
+ "entradas": {
+  "censo_hoje": "evidence/fin2-higiene-rm62-06-12-sm253a.json",
+  "motivo_por_nome": "evidence/p337-motivo-do-grant-anon-das-tres-nomes-de-hoje-sm253b.json",
+  "diario_ar": "evidence/p335-diario-de-publicacao-da-v154-sm238d.json"
+ },
+ "alvo": {
+  "nome": "can_register_gate_entry",
+  "assinatura": "",
+  "oid": "33185",
+  "retorno": "boolean",
+  "definer": true,
+  "dono": "postgres",
+  "argumentos": "",
+  "bytes_do_corpo": 73,
+  "corpo": "select coalesce(public.is_gatekeeper() or public.is_monitor(), false)",
+  "graus": {
+   "anon": true,
+   "public": true,
+   "authenticated": true,
+   "service_role": true
+  }
+ },
+ "molde_da_casa": {
+  "nomes": [
+   "is_gatekeeper"
+  ],
+  "anon_x": false,
+  "dono": "postgres"
+ },
+ "chamadores": [
+  {
+   "nome": "register_gate_checkin",
+   "definer": true,
+   "dono": "postgres",
+   "anon_x": false,
+   "auth_x": true,
+   "rpc_no_feixe": 3
+  }
+ ],
+ "instantes_do_catalogo": {
+  "inicio": {
+   "funcoes": 171,
+   "com_anon": 3
+  },
+  "fim": {
+   "funcoes": 171,
+   "com_anon": 3
+  }
+ },
+ "policies_no_publico": 507,
+ "em_policies": [
+  {
+   "nome": "can_register_gate_entry",
+   "via_js": 0,
+   "via_sql": 0
+  },
+  {
+   "nome": "bfr_grant_history_integrity",
+   "via_js": 0,
+   "via_sql": 0
+  },
+  {
+   "nome": "bfr_log_municipal_grant_change",
+   "via_js": 0,
+   "via_sql": 0
+  }
+ ],
+ "views_no_publico": 7,
+ "bundle": {
+  "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+  "http": 200,
+  "bytes": 3627280,
+  "md5": "91bde9992c60c22ed279241ef9f0884c",
+  "md5_certificado": "91bde9992c60c22ed279241ef9f0884c",
+  "bytes_certificados": 3627280,
+  "versao_certificada": "v154",
+  "nomes_rpc_distintos": 25,
+  "rpc_alvo": 0
+ },
+ "default_acl_funcoes_public": [
+  {
+   "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+   "dono": "supabase_admin"
+  },
+  {
+   "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+   "dono": "postgres"
+  }
+ ],
+ "excluidos_com_causa": {
+  "bfr_grant_history_integrity": {
+   "classe": "PREDICADO_OUSADO_POR_HERANCA",
+   "gatilhos": 0,
+   "mesas_de_gatilho": null,
+   "retorno": "text",
+   "citacoes_em_policies": 0,
+   "chamadores_no_esquema": [
+    "bfr_log_municipal_grant_change"
+   ],
+   "escrita_no_corpo": {
+    "insert": 0,
+    "update": 0,
+    "del": 0,
+    "current_setting_de_papel": 0,
+    "bytes_do_corpo": 232
+   },
+   "porque_fica_fora": "o nome e chamado por outro nome desta mesma lista, que tambem fica fora"
+  },
+  "bfr_log_municipal_grant_change": {
+   "classe": "FUNCAO_DE_GATILHO",
+   "gatilhos": 1,
+   "mesas_de_gatilho": "bfr_municipal_access_grants",
+   "retorno": "trigger",
+   "citacoes_em_policies": 0,
+   "chamadores_no_esquema": [],
+   "escrita_no_corpo": {
+    "insert": 1,
+    "update": 0,
+    "del": 2,
+    "current_setting_de_papel": 0,
+    "bytes_do_corpo": 1649
+   },
+   "porque_fica_fora": "corpo do nome escreve e a cadeia esta viva no historico de concessoes"
+  }
+ },
+ "censo": {
+  "total_funcoes": 171,
+  "com_execute_anon": 3,
+  "lido_em": "2026-12-06T18:00:48.776Z"
+ },
+ "natureza_do_esperado": "prevision - o numero abaixo nao e medido nesta corrida: e o que se espera do censo SE a pagina for aplicada com OK proprio",
+ "esperado_se_aplicada": {
+  "com_execute_anon": 2,
+  "funcoes_tocadas": 1
+ },
+ "portoes": [
+  {
+   "id": "a_o_nome_da_pagina_esta_no_censo_de_hoje",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "b_a_reversao_devolve_o_mesmo_nome_e_assinatura",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "c_cada_nome_fora_do_alvo_tem_causa_medida_no_registo",
+   "ok": true,
+   "medido": 2,
+   "esperado": 2
+  },
+  {
+   "id": "d_a_pagina_nao_toca_nenhum_nome_excluido",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "e_o_nome_e_a_assinatura_da_pagina_resolvem_num_so_nome",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "f_o_buraco_do_anon_esta_vivo_no_instante",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  },
+  {
+   "id": "g_o_buraco_do_public_esta_vivo_no_instante",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  },
+  {
+   "id": "h_a_regua_de_grau_discerne_um_nome_ja_fechado",
+   "ok": true,
+   "medido": false,
+   "esperado": false
+  },
+  {
+   "id": "i_o_molde_da_casa_fechado_ao_anon_e_do_dono_postgres",
+   "ok": true,
+   "medido": "postgres",
+   "esperado": "postgres"
+  },
+  {
+   "id": "j_os_chamadores_do_alvo_ja_estao_fechados_ao_anon",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "k_a_via_definer_dos_chamadores_nao_depende_do_grau_retirado",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "l_o_papel_legitimo_continua_a_alcanca_los",
+   "ok": true,
+   "medido": 1,
+   "esperado": 1
+  },
+  {
+   "id": "m_as_duas_reguas_de_policy_batem_em_todos_os_nomes",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "n_nenhuma_policy_cita_o_alvo",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "o_a_regua_da_policy_da_positivo_num_predicado_de_verdade",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  },
+  {
+   "id": "p_as_definicoes_de_view_tem_corpo",
+   "ok": true,
+   "medido": 7,
+   "esperado": 7
+  },
+  {
+   "id": "q_nenhuma_view_cita_o_alvo",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "r_a_casca_no_ar_e_a_certificada_pelo_diario",
+   "ok": true,
+   "medido": 3627280,
+   "esperado": 3627280
+  },
+  {
+   "id": "s_o_md5_da_casca_bate_com_o_diario",
+   "ok": true,
+   "medido": "91bde9992c60c22ed279241ef9f0884c",
+   "esperado": "91bde9992c60c22ed279241ef9f0884c"
+  },
+  {
+   "id": "t_a_regua_do_feixe_da_positivo_no_caminho_legitimo",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  },
+  {
+   "id": "u_zero_chamadas_rpc_do_alvo_no_feixe",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "v_a_lista_de_rpc_do_feixe_nao_e_vazia",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  },
+  {
+   "id": "w_o_total_de_funcoes_nao_mudou_entre_os_dois_instantes",
+   "ok": true,
+   "medido": 171,
+   "esperado": 171
+  },
+  {
+   "id": "x_os_nomes_com_grau_de_anon_nao_mudaram_entre_os_dois_instantes",
+   "ok": true,
+   "medido": 3,
+   "esperado": 3
+  },
+  {
+   "id": "y_a_baseline_do_censo_bate_com_o_instante",
+   "ok": true,
+   "medido": 3,
+   "esperado": 3
+  },
+  {
+   "id": "z_o_defeito_da_base_fica_registrado_sem_toque",
+   "ok": true,
+   "medido": 2,
+   "esperado": 2
+  },
+  {
+   "id": "za_zero_statements_de_escrita_nesta_corrida",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  }
+ ],
+ "portoes_falhos": [],
+ "conclusao": "P338_PREFLIGHT_VERDE",
+ "o_que_NAO_prova": [
+  "que a chamada anonima ao oraculo nao tenha outro efeito: nao se chamou /rpc desta vez - o grau de superficie vem das vias medidas (policy, view, corpo no esquema, .rpc do feixe) e do catalogo, nao de uma resposta.",
+  "que o defeito da base esteja fechado: o `pg_default_acl` de objeto `f` em `public` fica como esta, pelo que a proxima funcao nova nasce outra vez com `EXECUTE` a `anon` e o censo da familia vai subir.",
+  "que os dois nomes excluidos estejam bem: ficam registados com a causa medida (cadeia do gatilho do historico e corpo que escreve) e sem pacote desta vez.",
+  "que a aplicacao seja segura a meio: o `REVOKE` exige OK literal do dono e pre-voo re-corrido no instante (SM.148), e a conferencia depois e o par `anon_x`/`public_x` em `false` com os outros nomes inalterados."
+ ]
+}
