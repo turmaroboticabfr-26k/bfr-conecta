@@ -1,0 +1,236 @@
+{
+  "version": "v154",
+  "data": "2026-12-06T07:53:10.079Z",
+  "ok_literal": "Publicar a v154",
+  "nota_do_ok": "primeira linha da mensagem do dono de 06/12, que nomeia o objeto e a versao. As outras duas linhas da mesma mensagem («Aplicar DDL linha a linha» e «Mint/rotação:» com a lista vazia depois dos dois pontos) nomeiam classe sem nomear linha nem objeto, pelo que nao autorizam execucao nenhuma e continuam porta.",
+  "escopo_do_ok": "so o deploy da v154: 0 DDL, 0 DML, 0 DELETE, 0 mint, 0 rotacao, 0 push deste comite, 0 escrita no banco",
+  "peca_que_escreve_este_diario": "scripts/p335-pos-deploy-e-diario-da-v154.mjs",
+  "wrangler": {
+    "versao_lida_do_stdout": "4.154.0",
+    "comando": "npx -y wrangler@4.154.0 deploy",
+    "directoria": "worker-deploy-v154-nav-da-portaria-alcancavel",
+    "stdout": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v154-stdout.txt",
+    "fixada_porque": "o diario §X.2 registra que a 4.156 quebra o upload de activos com o erro 100312"
+  },
+  "bundle": {
+    "directoria": "worker-deploy-v154-nav-da-portaria-alcancavel",
+    "workerMd5": "cb862536633b8ceb41522b84a6ba83fe",
+    "worker_bytes": 3692993,
+    "cache_label": "uniesco-conecta-v154",
+    "activos_no_disco": 16,
+    "ficheiros_na_raiz": [
+      "esperado-v154.json",
+      "worker.mjs",
+      "wrangler.toml"
+    ]
+  },
+  "deploy": {
+    "worker": "bfr-conecta",
+    "version_id": "e5d8ba0e-d03d-47d1-a179-77164de7d7eb",
+    "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+    "upload_kib": "3597.06"
+  },
+  "publicado": true,
+  "antes_do_envio": {
+    "shell_md5": "9b62977a1ec2503820fbc38b47714939",
+    "shell_bytes": 3628259,
+    "versao_no_ar": "v151",
+    "registo": "evidence/p206-activos-do-ar-por-http-sm238a.json"
+  },
+  "depois_do_envio": {
+    "shell_md5": "91bde9992c60c22ed279241ef9f0884c",
+    "shell_bytes": 3627280,
+    "registo": "evidence/p206-activos-do-ar-por-http-sm238c-VERMELHO.json"
+  },
+  "candidata_no_disco": {
+    "directoria": "bfr-candidata-v154-nav-da-portaria-alcancavel",
+    "index_html_md5": "91bde9992c60c22ed279241ef9f0884c",
+    "index_html_bytes": 3627280
+  },
+  "cadeia_das_tres_derivacoes": {
+    "saltos_lidos_das_certidoes": [
+      "0fc7bfb780b3922885199f8d3c641457",
+      "d6c59c963dccb278b67fcd62e63fd6ec",
+      "91bde9992c60c22ed279241ef9f0884c"
+    ],
+    "operacoes_por_salto": [
+      18,
+      5,
+      1
+    ],
+    "saltos": [
+      {
+        "peca": "scripts/p310-derivador-da-v152-portaria-sem-turno.mjs",
+        "registo": "evidence/p310-derivador-da-v152-sm135d.json",
+        "em": "2026-12-04T18:41:50.793Z",
+        "entrada_md5": "9b62977a1ec2503820fbc38b47714939",
+        "entrada_bytes": 3628259,
+        "produto_md5": "0fc7bfb780b3922885199f8d3c641457",
+        "produto_bytes": 3627025,
+        "veredito": "CANDIDATA_ESCRITA"
+      },
+      {
+        "peca": "scripts/p316-derivador-da-v153-monitor-na-portaria.mjs",
+        "registo": "evidence/p316-derivador-da-v153-sm136k.json",
+        "em": "2026-12-05T01:53:14.496Z",
+        "entrada_md5": "0fc7bfb780b3922885199f8d3c641457",
+        "entrada_bytes": 3627025,
+        "produto_md5": "d6c59c963dccb278b67fcd62e63fd6ec",
+        "produto_bytes": 3627266,
+        "veredito": "CANDIDATA_ESCRITA"
+      },
+      {
+        "peca": "scripts/p319-derivador-da-v154-nav-da-portaria-alcancavel.mjs",
+        "registo": "evidence/p319-derivador-da-v154-sm136q.json",
+        "em": "2026-12-05T04:21:55.299Z",
+        "entrada_md5": "d6c59c963dccb278b67fcd62e63fd6ec",
+        "entrada_bytes": 3627266,
+        "produto_md5": "91bde9992c60c22ed279241ef9f0884c",
+        "produto_bytes": 3627280,
+        "veredito": "CANDIDATA_ESCRITA"
+      }
+    ],
+    "nota": "a v152 e a v153 nao sobem ao ar: o salto v151 -> v154 e certificado pelos tres registos e fechado sobre o ar de antes e de depois no portao c1b"
+  },
+  "conferencia_no_ar": {
+    "shell_md5": "91bde9992c60c22ed279241ef9f0884c",
+    "shell_bytes": 3627280,
+    "versao": "e5d8ba0e-d03d-47d1-a179-77164de7d7eb",
+    "og_site_name": "UNIESCO",
+    "theme_color": "#00399b",
+    "manifest": "UNIESCO / UNIESCO / #00399b",
+    "manifesto_md5": "61cba0fcc84eecd4053c3ad75b011fd4",
+    "activos_no_ar": [
+      {
+        "rel": "manifest",
+        "href": "manifest.json",
+        "status": 200,
+        "bytes": 626,
+        "md5": "61cba0fcc84eecd4053c3ad75b011fd4"
+      },
+      {
+        "rel": "icon",
+        "href": "uniesco-icon-192.png",
+        "status": 200,
+        "bytes": 21725,
+        "md5": "114493b17b6c8a5843b54d617d7822bc"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "uniesco-icon-180.png",
+        "status": 200,
+        "bytes": 19789,
+        "md5": "03e9ef9f5fcba8f4c89b40ab5373e871"
+      }
+    ]
+  },
+  "entradas": {
+    "p334": "evidence/p334-bundle-da-v154-sm234b.json",
+    "p206_antes": "evidence/p206-activos-do-ar-por-http-sm238a.json",
+    "p206_depois": "evidence/p206-activos-do-ar-por-http-sm238c.json",
+    "p211": "evidence/p211-porta-da-publicacao-contra-o-ar-sm238b.json",
+    "stdout": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v154-stdout.txt",
+    "diario_anterior": "audit-publicacao-v151.json",
+    "p206_fonte": "scripts/p206-activos-do-ar-por-http.mjs"
+  },
+  "origem_dos_numeros": {
+    "bundle": "evidence/p334-bundle-da-v154-sm234b.json -> reguas, veredito, etiquetas, origem, emissor e ar_no_momento",
+    "esperado_do_bundle": "worker-deploy-v154-nav-da-portaria-alcancavel/esperado-v154.json -> htmlMd5, htmlBytes, workerMd5, cacheLabel, delta e as tres derivacoes em cadeia",
+    "certidoes_da_cadeia": "evidence/p310-derivador-da-v152-sm135d.json (scripts/p310-derivador-da-v152-portaria-sem-turno.mjs) | evidence/p316-derivador-da-v153-sm136k.json (scripts/p316-derivador-da-v153-monitor-na-portaria.mjs) | evidence/p319-derivador-da-v154-sm136q.json (scripts/p319-derivador-da-v154-nav-da-portaria-alcancavel.mjs)",
+    "ar_antes": "evidence/p206-activos-do-ar-por-http-sm238a.json -> shell, url, versao_no_ar",
+    "ar_depois": "evidence/p206-activos-do-ar-por-http-sm238c-VERMELHO.json -> shell, manifesto_servido, activos_no_ar, portoes",
+    "porta_antes_do_envio": "evidence/p211-porta-da-publicacao-contra-o-ar-sm238b.json -> veredito, vermelhos, emissor",
+    "identificador": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v154-stdout.txt -> regex do Current Version ID, do Uploaded, do Read N files, do Total Upload e da versao do wrangler",
+    "versao_anterior": "audit-publicacao-v151.json -> deploy.version_id, deploy.url e conferencia_no_ar",
+    "contrato_do_consumidor": "scripts/p206-activos-do-ar-por-http.mjs -> regex das leituras D.<campo>"
+  },
+  "vereditos_lidos": {
+    "p334": "P334_VERDE 21/0",
+    "p310": "CANDIDATA_ESCRITA",
+    "p316": "CANDIDATA_ESCRITA",
+    "p319": "CANDIDATA_ESCRITA",
+    "p206_antes": "P206_AR_OK 9/0",
+    "p206_depois": "P206_AR_VERMELHO 8/1",
+    "p211": "P211_PORTA_VERMELHO 9/2"
+  },
+  "o_que_este_deploy_muda_para_um_usuario_real": "as tres correccoes sobem juntas: a Portaria deixa de exigir turno ativo para responder, o papel Monitor passa a ter a Portaria no seu rol de abas, e o contentor da barra antiga deixa de poder esmagar a navegacao. Os bytes servidos passaram de 3628259 para 3627280 (delta -979), o manifesto e a marca ficaram iguais e os activos do public nao foram tocados.",
+  "o_que_este_diario_nao_autoriza": "DDL nova, DML, DELETE, mint, rotacao, decisoes humanas e qualquer envio para o remoto",
+  "o_que_nao_prova": "que a pagina renderiza ou que a Portaria passa a estar alcancavel para um utilizador real depois deste deploy: nenhuma passada de browser correu contra o ar publicado. A passada provada no browser e a do feixe (P321_PASSADA_PROVADA, 60 portoes), tirada na candidata antes do envio. O p206 mede bytes, cabecalhos e manifesto, nao interacao.",
+  "estado_do_remoto_medido_agora": {
+    "head": "2c1a512",
+    "status_sb_primeira_linha": "## main...origin/main [ahead 2]"
+  },
+  "adaptacoes_sobre_o_molde_p296": {
+    "cadeia": "tres saltos e oito assercoes no c1b (quatro pelos registos, quatro pela copia do esperado), em vez dos dois saltos e seis assercoes da v151",
+    "certidoes": "o p296 lia portoes e vermelhos das certidoes; os registos do p310/p316/p319 nao os tem, por isso o c11 julga o par veredito + pegada e o c11b confronta cada elo com a copia do esperado",
+    "nomes": "o p296 dactilografava os caminhos; aqui os tres registos e as duas directorias vem do campo origem do registo do p334",
+    "c13": "a assinatura pre-deploy e o par R3+R5, a mesma que o molde da v151 registou",
+    "c16": "portao novo: o vermelho do ar depois do envio e o atraso do diario, com o hash comparado gravado no registo, e o c20 prova que o diario ja nao esta atrasado",
+    "wrangler": "a versao do wrangler e lida do stdout por regex e nao da memoria"
+  },
+  "emissor_md5": "88b962a01d18b373ce3c66a0532e58e5",
+  "emissor_bytes": 30666,
+  "sufixo": "sm238d",
+  "portoes": [
+    "c1_a_shell_servida_e_o_mesmo_hash_por_quatro_rotas_independentes",
+    "c1b_a_cadeia_das_tres_derivacoes_fecha_sobre_o_ar_antes_e_depois",
+    "c2_os_bytes_da_shell_servida_batem_por_cinco_rotas",
+    "c3_o_ar_mudou_em_relacao_ao_instante_antes_do_envio_pelo_delta_que_o_esperado_declarou",
+    "c4_o_identificador_da_versao_tem_forma_de_uuid_e_nao_e_o_da_versao_anterior",
+    "c5_a_url_do_envio_e_a_url_medida_no_ar_e_a_que_o_diario_anterior_declarou",
+    "c6_a_pegada_do_emissor_do_bundle_bate_com_o_fonte_em_disco",
+    "c7_o_status_do_ar_e_200_e_a_marca_nao_regressou",
+    "c8_os_activos_lidos_pelo_wrangler_sao_os_escritos_no_bundle_e_os_contados_pelo_p334",
+    "c9_a_etiqueta_de_cache_nova_e_a_que_o_bundle_e_o_p334_declararam_juntos",
+    "c10_o_veredito_do_bundle_que_subiu_nao_tinha_vermelho_e_declarou_se_nao_publicado_no_instante",
+    "c11_as_tres_certidoes_da_cadeia_declaram_a_escrita_e_a_pegada_do_emissor_bate_com_o_disco",
+    "c11b_os_tres_registos_batem_com_a_copia_embutida_no_esperado",
+    "c12_o_worker_que_subiu_e_o_mesmo_medido_no_bundle_em_disco",
+    "c13_as_classes_vermelhas_do_portao_antes_do_envio_sao_so_as_duas_conhecidas",
+    "c14_a_pegada_declarada_do_portao_e_do_bundle_bate_com_o_fonte_em_disco",
+    "c15_a_versao_que_o_ar_servia_antes_e_a_que_o_diario_anterior_e_o_p334_declararam",
+    "c16_a_unicidade_do_vermelho_do_ar_depois_tem_causa_no_diario_anterior",
+    "c19_a_raiz_do_bundle_e_a_que_a_peca_escreveu_e_o_wrangler_aponta_para_o_worker_medido",
+    "c21_a_frase_do_wrangler_sobre_activos_bate_com_o_censo_de_activos_trocados",
+    "c17_nenhum_campo_do_diario_fica_vazio",
+    "c18_o_diario_declara_todas_as_chaves_que_o_consumidor_do_ar_le",
+    "c20_a_conferencia_que_o_diario_escreve_e_a_que_o_ar_devolve",
+    "c22_a_pegada_declarada_do_diario_bate_com_uma_segunda_leitura_do_fonte_e_a_adulterada_nao"
+  ],
+  "vermelhos": [],
+  "contrato_do_consumidor_medido": {
+    "fonte": "scripts/p206-activos-do-ar-por-http.mjs",
+    "chaves": [
+      "bundle",
+      "bundle.workerMd5",
+      "conferencia_no_ar",
+      "conferencia_no_ar.manifest",
+      "conferencia_no_ar.shell_bytes",
+      "conferencia_no_ar.shell_md5",
+      "deploy",
+      "deploy.url",
+      "version"
+    ],
+    "quantas": 9
+  },
+  "rotas_lidas": {
+    "p206_antes": "evidence/p206-activos-do-ar-por-http-sm238a.json",
+    "p206_depois": "evidence/p206-activos-do-ar-por-http-sm238c-VERMELHO.json",
+    "rota_vermelha_usada": true
+  },
+  "esperado_do_bundle_declara": {
+    "publicada_no_instante_da_geracao": false,
+    "cacheLabel": "uniesco-conecta-v154",
+    "htmlMd5": "91bde9992c60c22ed279241ef9f0884c"
+  },
+  "guarda_de_campos_vazios": {
+    "verificado": true,
+    "caminhos_vazios_no_diario": [],
+    "sujo_do_fixture": [
+      "manifesto_md5",
+      "deploy.version_id"
+    ],
+    "limpo_do_fixture": []
+  },
+  "veredito": "P335_VERDE 24/0"
+}
