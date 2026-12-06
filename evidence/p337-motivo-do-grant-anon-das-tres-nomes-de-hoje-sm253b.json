@@ -1,0 +1,211 @@
+{
+ "peca": "scripts/p337-motivo-do-grant-anon-das-tres-nomes-de-hoje.mjs",
+ "em": "2026-12-06T18:05:06.919Z",
+ "natureza": "somente_leitura",
+ "chamadas_de_escrita": 0,
+ "entradas": {
+  "censo_hoje": "evidence/fin2-higiene-rm62-06-12-sm253a.json",
+  "diario_ar": "evidence/p335-diario-de-publicacao-da-v154-sm238d.json"
+ },
+ "nomes_do_censo": [
+  "bfr_grant_history_integrity",
+  "bfr_log_municipal_grant_change",
+  "can_register_gate_entry"
+ ],
+ "censo_de_referencia": {
+  "total_funcoes": 171,
+  "com_execute_anon": 3,
+  "com_execute_public": 3
+ },
+ "policies_no_publico": 507,
+ "views_no_publico": 7,
+ "funcoes_no_corpus": 3,
+ "por_nome": {
+  "bfr_grant_history_integrity": {
+   "argumentos": "p_anterior_hash text, p_estado text",
+   "retorno": "text",
+   "security_definer": false,
+   "dono": "postgres",
+   "gatilhos": 0,
+   "mesas_de_gatilho": null,
+   "em_policies": {
+    "policies_que_citam_na_via_js": 0,
+    "policies_que_citam_na_via_sql": 0,
+    "ocorrencias_no_texto_das_policies": 0,
+    "tabelas_onde_cita": []
+   },
+   "em_views": {
+    "views_que_citam": 0,
+    "nomes": []
+   },
+   "chamado_de_dentro_de_funcao": {
+    "funcoes_que_chamam": [
+     "bfr_log_municipal_grant_change"
+    ],
+    "total_no_esquema": 1
+   },
+   "chamadas_rpc_no_bundle": 0,
+   "linguagem_do_corpo": {
+    "insert": 0,
+    "update": 0,
+    "del": 0,
+    "current_setting_de_papel": 0,
+    "bytes_do_corpo": 232
+   },
+   "classe": "PREDICADO_OUSADO_POR_HERANCA"
+  },
+  "bfr_log_municipal_grant_change": {
+   "argumentos": "",
+   "retorno": "trigger",
+   "security_definer": false,
+   "dono": "postgres",
+   "gatilhos": 1,
+   "mesas_de_gatilho": "bfr_municipal_access_grants",
+   "em_policies": {
+    "policies_que_citam_na_via_js": 0,
+    "policies_que_citam_na_via_sql": 0,
+    "ocorrencias_no_texto_das_policies": 0,
+    "tabelas_onde_cita": []
+   },
+   "em_views": {
+    "views_que_citam": 0,
+    "nomes": []
+   },
+   "chamado_de_dentro_de_funcao": {
+    "funcoes_que_chamam": [],
+    "total_no_esquema": 0
+   },
+   "chamadas_rpc_no_bundle": 0,
+   "linguagem_do_corpo": {
+    "insert": 1,
+    "update": 0,
+    "del": 2,
+    "current_setting_de_papel": 0,
+    "bytes_do_corpo": 1649
+   },
+   "classe": "FUNCAO_DE_GATILHO"
+  },
+  "can_register_gate_entry": {
+   "argumentos": "",
+   "retorno": "boolean",
+   "security_definer": true,
+   "dono": "postgres",
+   "gatilhos": 0,
+   "mesas_de_gatilho": null,
+   "em_policies": {
+    "policies_que_citam_na_via_js": 0,
+    "policies_que_citam_na_via_sql": 0,
+    "ocorrencias_no_texto_das_policies": 0,
+    "tabelas_onde_cita": []
+   },
+   "em_views": {
+    "views_que_citam": 0,
+    "nomes": []
+   },
+   "chamado_de_dentro_de_funcao": {
+    "funcoes_que_chamam": [
+     "register_gate_checkin"
+    ],
+    "total_no_esquema": 1
+   },
+   "chamadas_rpc_no_bundle": 0,
+   "linguagem_do_corpo": {
+    "insert": 0,
+    "update": 0,
+    "del": 0,
+    "current_setting_de_papel": 0,
+    "bytes_do_corpo": 73
+   },
+   "classe": "PREDICADO_OUSADO_POR_HERANCA"
+  }
+ },
+ "classes": {
+  "bfr_grant_history_integrity": "PREDICADO_OUSADO_POR_HERANCA",
+  "bfr_log_municipal_grant_change": "FUNCAO_DE_GATILHO",
+  "can_register_gate_entry": "PREDICADO_OUSADO_POR_HERANCA"
+ },
+ "fixtures_de_policy": {
+  "bfr_rls_session_role": 22,
+  "bfr_rls_is_developer": 3,
+  "bfr_rls_director_manages_student": 3,
+  "bfr_is_municipal_authority": 5
+ },
+ "controlo_negativo": {
+  "policies_que_citam_na_via_js": 0,
+  "policies_que_citam_na_via_sql": 0,
+  "ocorrencias_no_texto_das_policies": 0,
+  "tabelas_onde_cita": []
+ },
+ "bundle": {
+  "url": "https://bfr-conecta.turmaroboticabfr.workers.dev",
+  "http": 200,
+  "bytes": 3627280,
+  "caracteres_da_casca": 3608926,
+  "md5": "91bde9992c60c22ed279241ef9f0884c",
+  "md5_certificado": "91bde9992c60c22ed279241ef9f0884c",
+  "bytes_certificados": 3627280,
+  "versao_certificada": "v154",
+  "chamadas_rpc_no_bundle": 32,
+  "nomes_rpc_distintos_no_bundle": 25
+ },
+ "default_acl_funcoes_public": [
+  {
+   "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+   "dono": "supabase_admin"
+  },
+  {
+   "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+   "dono": "postgres"
+  }
+ ],
+ "portoes": [
+  {
+   "id": "a_duas_reguas_de_policy_batem_por_nome",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "b_fixture_de_predicado_nao_da_zero",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "c_controlo_negativo_da_regua",
+   "ok": true,
+   "medido": 0,
+   "esperado": 0
+  },
+  {
+   "id": "d_as_definicoes_de_view_tem_corpo",
+   "ok": true,
+   "medido": 7,
+   "esperado": 7
+  },
+  {
+   "id": "e_o_ar_e_a_casca_certificada_pelo_diario",
+   "ok": true,
+   "medido": 3627280,
+   "esperado": 3627280
+  },
+  {
+   "id": "f_md5_da_casca_bate_com_o_diario",
+   "ok": true,
+   "medido": "91bde9992c60c22ed279241ef9f0884c",
+   "esperado": "91bde9992c60c22ed279241ef9f0884c"
+  },
+  {
+   "id": "g_a_regua_do_bundle_sabe_contar_um_rpc",
+   "ok": true,
+   "medido": true,
+   "esperado": true
+  }
+ ],
+ "conclusao": "P337_MOTIVO_MEDIDO",
+ "o_que_NAO_prova": [
+  "que o REVOKE seja seguro: a classe SEM_CONSUMIDOR_MEDIDO so exclui as vias medidas (policy, view, corpo no esquema, .rpc do bundle); o POST/GET anon por REST e o uso por outros esquemas nao foram chamados desta vez.",
+  "que um nome seja superficie: nao se fez nenhum GET /rpc, porque o corpo medido de bfr_log_municipal_grant_change contem insert e chamar-lhe poderia escrever no banco.",
+  "que os grants sejam de default acl: pg_default_acl e devolvido como lista, sem decisao."
+ ]
+}

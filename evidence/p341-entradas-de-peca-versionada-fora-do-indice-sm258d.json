@@ -1,0 +1,475 @@
+{
+ "peca": "scripts/p341-entradas-de-peca-versionada-fora-do-indice.mjs",
+ "rotulo": "entradas de fonte versionado confrontadas com o indice do git",
+ "dominio": "lado direito dos dois-pontos dum bloco `const ENTRADAS` declarado na coluna zero de um .mjs versionado; string absoluta, selector, com espaco e sem extensao saem rejeitadas com causa; blocos locais dentro de funcao listados a parte",
+ "em": "2026-12-06T21:05:57.093Z",
+ "sufixo": "sm258d",
+ "emissor": {
+  "bytes": 22870,
+  "md5": "9c087d6494af710ae4d55890b45c9ca9"
+ },
+ "regra_de_dominio": {
+  "aceita": "qualquer string com extensao de 1 a 6 letras que nao seja absoluta, nem selector, nem contenha espaco",
+  "causas_de_rejeicao": [
+   "ABSOLUTO_FORA_DO_INDICE",
+   "SELECTOR",
+   "TEM_ESPACO",
+   "SEM_EXTENSAO",
+   "SEM_LITERAL"
+  ],
+  "causas_lidas_nesta_corrida": [
+   "ABSOLUTO_FORA_DO_INDICE",
+   "SELECTOR",
+   "SEM_EXTENSAO",
+   "SEM_LITERAL",
+   "TEM_ESPACO"
+  ],
+  "porque": "a volta sm258b aceitava cinco prefixos lembrados e perdia cinco caminhos de valor ja no indice; a sonda de sessao mediu 25 contra 30"
+ },
+ "fontes_entrada": {
+  "indice_lido_por": "git -C <repo> ls-files",
+  "nao_versionados_lidos_por": "git -C <repo> ls-files --others --exclude-standard",
+  "caminhos_no_indice": 5016,
+  "caminhos_fora_do_indice_em_disco": 517,
+  "fontes_mjs_versionados": 851,
+  "fontes_com_bloco_ENTRADAS": [
+   "scripts/p249-diario-de-publicacao-da-v148.mjs",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs",
+   "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs"
+  ],
+  "blocos_cegos": [],
+  "blocos_locais_ENTRADAS": [
+   {
+    "fonte": "scripts/p36b2-navegador-supervisao.mjs",
+    "offset": 13701,
+    "caminhos": 0,
+    "selectors": 0,
+    "rejeitados": 0
+   }
+  ],
+  "rejeitados_por_fonte": {
+   "scripts/p249-diario-de-publicacao-da-v148.mjs": [
+    {
+     "string": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v148-sm113a.txt",
+     "causa": "ABSOLUTO_FORA_DO_INDICE",
+     "literal_inteiro": true
+    }
+   ],
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs": [
+    {
+     "string": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v149-sm162g.txt",
+     "causa": "ABSOLUTO_FORA_DO_INDICE",
+     "literal_inteiro": true
+    }
+   ],
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs": [
+    {
+     "string": "C:/Users/pcmac/Documents/Qoder/2026-11-15/2e9c4296/deploy-v151-sm200i.txt",
+     "causa": "ABSOLUTO_FORA_DO_INDICE",
+     "literal_inteiro": true
+    }
+   ],
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs": [
+    {
+     "string": "/deploy-v154-stdout.txt",
+     "causa": "ABSOLUTO_FORA_DO_INDICE",
+     "literal_inteiro": false
+    }
+   ]
+  },
+  "expressoes_nao_literais_por_fonte": {
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs": [
+    {
+     "expressao": "SESSAO + '/deploy-v154-stdout.txt'",
+     "literais": 1
+    }
+   ]
+  }
+ },
+ "censo": {
+  "entradas_totais": 30,
+  "no_indice": 23,
+  "so_na_arvore": 6,
+  "inexistente": 1,
+  "rejeitadas_totais": 4,
+  "rejeitadas_por_causa": {
+   "ABSOLUTO_FORA_DO_INDICE": 4
+  },
+  "por_estado_por_fonte": {
+   "scripts/p249-diario-de-publicacao-da-v148.mjs": {
+    "total": 4,
+    "no_indice": 4,
+    "so_na_arvore": 0,
+    "inexistente": 0
+   },
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs": {
+    "total": 8,
+    "no_indice": 4,
+    "so_na_arvore": 4,
+    "inexistente": 0
+   },
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs": {
+    "total": 9,
+    "no_indice": 9,
+    "so_na_arvore": 0,
+    "inexistente": 0
+   },
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs": {
+    "total": 6,
+    "no_indice": 5,
+    "so_na_arvore": 0,
+    "inexistente": 1
+   },
+   "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs": {
+    "total": 3,
+    "no_indice": 1,
+    "so_na_arvore": 2,
+    "inexistente": 0
+   }
+  },
+  "entradas": [
+   "scripts/p249-diario-de-publicacao-da-v148.mjs :: evidence/p211-porta-da-publicacao-contra-o-ar-sm113a.json :: NO_INDICE",
+   "scripts/p249-diario-de-publicacao-da-v148.mjs :: evidence/p206-activos-do-ar-por-http-sm113a.json :: NO_INDICE",
+   "scripts/p249-diario-de-publicacao-da-v148.mjs :: evidence/p206-activos-do-ar-por-http-sm113b-VERMELHO.json :: NO_INDICE",
+   "scripts/p249-diario-de-publicacao-da-v148.mjs :: evidence/p245-portoes-offline-da-v148-sm113b.json :: NO_INDICE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: evidence/p282-bundle-da-v149-sm162d.json :: SO_NA_ARVORE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: worker-deploy-v149-area-do-email/esperado-v149.json :: NO_INDICE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: evidence/p277-v149-area-do-email-sm156c.json :: NO_INDICE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: evidence/p206-activos-do-ar-por-http-sm162c.json :: SO_NA_ARVORE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: evidence/p206-activos-do-ar-por-http-sm162h-VERMELHO.json :: SO_NA_ARVORE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: audit-publicacao-v148.json :: NO_INDICE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: evidence/p211-porta-da-publicacao-contra-o-ar-sm162e.json :: SO_NA_ARVORE",
+   "scripts/p283-pos-deploy-e-diario-da-v149.mjs :: scripts/p206-activos-do-ar-por-http.mjs :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p295-bundle-da-v151-sm200e.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: worker-deploy-v151-autorizacao-so-por-email/esperado-v151.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p292-v151-autorizacao-so-por-email-sm177b.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p284-v150-painel-de-autorizacoes-sm164f.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p206-activos-do-ar-por-http-sm200b.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p206-activos-do-ar-por-http-sm200j-VERMELHO.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: audit-publicacao-v149.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: evidence/p211-porta-da-publicacao-contra-o-ar-sm200h.json :: NO_INDICE",
+   "scripts/p296-pos-deploy-e-diario-da-v151.mjs :: scripts/p206-activos-do-ar-por-http.mjs :: NO_INDICE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: evidence/p334-bundle-da-v154-sm234b.json :: NO_INDICE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: evidence/p206-activos-do-ar-por-http-sm238a.json :: NO_INDICE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: evidence/p206-activos-do-ar-por-http-sm238c.json :: INEXISTENTE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: evidence/p211-porta-da-publicacao-contra-o-ar-sm238b.json :: NO_INDICE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: audit-publicacao-v151.json :: NO_INDICE",
+   "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: scripts/p206-activos-do-ar-por-http.mjs :: NO_INDICE",
+   "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs :: evidence/fin2-higiene-rm62-06-12-sm253a.json :: SO_NA_ARVORE",
+   "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs :: evidence/p337-motivo-do-grant-anon-das-tres-nomes-de-hoje-sm253b.json :: SO_NA_ARVORE",
+   "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs :: evidence/p335-diario-de-publicacao-da-v154-sm238d.json :: NO_INDICE"
+  ],
+  "fora_do_indice": [
+   {
+    "fonte": "scripts/p283-pos-deploy-e-diario-da-v149.mjs",
+    "caminho": "evidence/p282-bundle-da-v149-sm162d.json",
+    "bytes_em_disco": 13512
+   },
+   {
+    "fonte": "scripts/p283-pos-deploy-e-diario-da-v149.mjs",
+    "caminho": "evidence/p206-activos-do-ar-por-http-sm162c.json",
+    "bytes_em_disco": 7334
+   },
+   {
+    "fonte": "scripts/p283-pos-deploy-e-diario-da-v149.mjs",
+    "caminho": "evidence/p206-activos-do-ar-por-http-sm162h-VERMELHO.json",
+    "bytes_em_disco": 7427
+   },
+   {
+    "fonte": "scripts/p283-pos-deploy-e-diario-da-v149.mjs",
+    "caminho": "evidence/p211-porta-da-publicacao-contra-o-ar-sm162e.json",
+    "bytes_em_disco": 11847
+   },
+   {
+    "fonte": "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs",
+    "caminho": "evidence/fin2-higiene-rm62-06-12-sm253a.json",
+    "bytes_em_disco": 65606
+   },
+   {
+    "fonte": "scripts/p338-pen22-oraculo-da-portaria-preflight.mjs",
+    "caminho": "evidence/p337-motivo-do-grant-anon-das-tres-nomes-de-hoje-sm253b.json",
+    "bytes_em_disco": 5627
+   }
+  ],
+  "inexistente_de_facto": [
+   {
+    "fonte": "scripts/p335-pos-deploy-e-diario-da-v154.mjs",
+    "caminho": "evidence/p206-activos-do-ar-por-http-sm238c.json",
+    "causa": "ROTA_DE_RESERVA_NO_INDICE",
+    "rota_de_reserva": "evidence/p206-activos-do-ar-por-http-sm238c-VERMELHO.json",
+    "reserva_no_indice": true
+   }
+  ]
+ },
+ "fixtures": {
+  "no_indice": {
+   "caminho_testado": "scripts/ad2-censo-afirmacoes.mjs",
+   "caminhos_extraidos": 1,
+   "estado_medido": "NO_INDICE",
+   "esperado": "NO_INDICE",
+   "bate": true
+  },
+  "so_na_arvore": {
+   "caminho_testado": "evidence/bu4-run-stdout.txt",
+   "caminhos_extraidos": 1,
+   "estado_medido": "SO_NA_ARVORE",
+   "esperado": "SO_NA_ARVORE",
+   "bate": true
+  },
+  "inexistente": {
+   "caminho_testado": "evidence/p341-fixture-que-nao-existe.json",
+   "caminhos_extraidos": 1,
+   "estado_medido": "INEXISTENTE",
+   "esperado": "INEXISTENTE",
+   "bate": true
+  },
+  "bloco_para": {
+   "bate": true,
+   "extraidos": [
+    "evidence/x.json",
+    "docs/y.md"
+   ]
+  },
+  "regra": {
+   "bate": true,
+   "caminhos": [
+    "evidence/x.json",
+    "docs/y.md"
+   ],
+   "causas_por_rejeicao": [
+    "ABSOLUTO_FORA_DO_INDICE",
+    "ABSOLUTO_FORA_DO_INDICE",
+    "SELECTOR",
+    "SEM_EXTENSAO",
+    "TEM_ESPACO",
+    "SEM_LITERAL"
+   ],
+   "rejeitadas": 6,
+   "nao_literais": 2
+  },
+  "causa": {
+   "reserva_lida_do_indice": "evidence/p116-consistencia-de-versao-21-11-23-11-aud-VERMELHO.json",
+   "com": {
+    "rota_de_reserva": "evidence/p116-consistencia-de-versao-21-11-23-11-aud-VERMELHO.json",
+    "reserva_no_indice": true,
+    "reserva_em_disco": true,
+    "fonte_declara_rota_de_reserva": true,
+    "causa": "ROTA_DE_RESERVA_NO_INDICE"
+   },
+   "sem": {
+    "rota_de_reserva": "evidence/p341-fixture-sem-reserva-VERMELHO.json",
+    "reserva_no_indice": false,
+    "reserva_em_disco": false,
+    "fonte_declara_rota_de_reserva": false,
+    "causa": "CONSTANTE_MORTA"
+   },
+   "bate": true
+  }
+ },
+ "portoes": [
+  {
+   "nome": "a_fixture_das_tres_classes_bate",
+   "verde": true,
+   "obtido": {
+    "no_indice": {
+     "caminho_testado": "scripts/ad2-censo-afirmacoes.mjs",
+     "caminhos_extraidos": 1,
+     "estado_medido": "NO_INDICE",
+     "esperado": "NO_INDICE",
+     "bate": true
+    },
+    "so_na_arvore": {
+     "caminho_testado": "evidence/bu4-run-stdout.txt",
+     "caminhos_extraidos": 1,
+     "estado_medido": "SO_NA_ARVORE",
+     "esperado": "SO_NA_ARVORE",
+     "bate": true
+    },
+    "inexistente": {
+     "caminho_testado": "evidence/p341-fixture-que-nao-existe.json",
+     "caminhos_extraidos": 1,
+     "estado_medido": "INEXISTENTE",
+     "esperado": "INEXISTENTE",
+     "bate": true
+    }
+   },
+   "esperado": "NO_INDICE, SO_NA_ARVORE e INEXISTENTE cada um na sua corrida"
+  },
+  {
+   "nome": "b_o_bloco_para_onde_deve_parar",
+   "verde": true,
+   "obtido": {
+    "bate": true,
+    "extraidos": [
+     "evidence/x.json",
+     "docs/y.md"
+    ]
+   },
+   "esperado": "dois caminhos extraidos e o que vive fora do bloco nao conta"
+  },
+  {
+   "nome": "c_o_indice_f_lido_do_git_e_nao_vazio",
+   "verde": true,
+   "obtido": {
+    "caminhos_no_indice": 5016,
+    "nao_versionados_em_disco": 517,
+    "fontes_mjs_versionados": 851
+   },
+   "esperado": "> 1000"
+  },
+  {
+   "nome": "d_todo_bloco_ENTRADAS_extrai_ao_menos_um_caminho",
+   "verde": true,
+   "obtido": {
+    "blocos_lidos": 5,
+    "blocos_cegos": []
+   },
+   "esperado": "lista vazia"
+  },
+  {
+   "nome": "e_a_soma_das_tres_classes_bate_com_o_total",
+   "verde": true,
+   "obtido": {
+    "no_indice": 23,
+    "so_na_arvore": 6,
+    "inexistente": 1,
+    "total": 30
+   },
+   "esperado": "os tres somam o total"
+  },
+  {
+   "nome": "f_a_conta_por_produtor_bate_com_a_lista_plana",
+   "verde": true,
+   "obtido": {
+    "fontes": 5,
+    "entradas": 30
+   },
+   "esperado": "a soma por fonte igual o plano"
+  },
+  {
+   "nome": "g_as_entradas_fora_do_indice_existem_mesmo_em_disco",
+   "verde": true,
+   "obtido": {
+    "fora_em_disco": 6,
+    "fora_total": 6
+   },
+   "esperado": "cada SO_NA_ARVORE esta em disco; se nao, e INEXISTENTE e o fonte nao correu"
+  },
+  {
+   "nome": "h_a_lista_plana_bate_com_o_agregado_por_fonte",
+   "verde": true,
+   "obtido": {
+    "pelo_agregado": 6,
+    "pela_lista": 6
+   },
+   "esperado": "as duas rotas do mesmo numero"
+  },
+  {
+   "nome": "i_a_rota_do_git_e_a_do_existsSync_dao_contas_diferentes_aqui",
+   "verde": true,
+   "obtido": {
+    "no_indice_sem_disco": 0
+   },
+   "esperado": "um caminho no indice sem disco so pode ser trabalho sujo ou rename"
+  },
+  {
+   "nome": "j_os_blocos_ENTRADAS_locais_so_tem_selectors",
+   "verde": true,
+   "obtido": {
+    "locais": [
+     {
+      "fonte": "scripts/p36b2-navegador-supervisao.mjs",
+      "offset": 13701,
+      "caminhos": 0,
+      "selectors": 0,
+      "rejeitados": 0
+     }
+    ]
+   },
+   "esperado": "caminhos=0 em cada bloco local; se um dia vier com caminhos, o dominio desta peca mudou e e a regua que tem de se partir"
+  },
+  {
+   "nome": "k_a_regra_de_dominio_aceita_por_classe",
+   "verde": true,
+   "obtido": {
+    "bate": true,
+    "caminhos": [
+     "evidence/x.json",
+     "docs/y.md"
+    ],
+    "causas_por_rejeicao": [
+     "ABSOLUTO_FORA_DO_INDICE",
+     "ABSOLUTO_FORA_DO_INDICE",
+     "SELECTOR",
+     "SEM_EXTENSAO",
+     "TEM_ESPACO",
+     "SEM_LITERAL"
+    ],
+    "rejeitadas": 6,
+    "nao_literais": 2
+   },
+   "esperado": "dois caminhos aceitos, seis rejeicoes com causa, duas expressoes nao literais"
+  },
+  {
+   "nome": "l_as_causas_lidas_e_as_declaradas_sao_o_mesmo_conjunto",
+   "verde": true,
+   "obtido": {
+    "declaradas": [
+     "ABSOLUTO_FORA_DO_INDICE",
+     "SELECTOR",
+     "SEM_EXTENSAO",
+     "SEM_LITERAL",
+     "TEM_ESPACO"
+    ],
+    "lidas": [
+     "ABSOLUTO_FORA_DO_INDICE",
+     "SELECTOR",
+     "SEM_EXTENSAO",
+     "SEM_LITERAL",
+     "TEM_ESPACO"
+    ]
+   },
+   "esperado": "nenhuma causa fora da declaracao e nenhuma causa declarada sem corrida que a produza (corpus dos cinco blocos ou fixture)"
+  },
+  {
+   "nome": "m_o_INEXISTENTE_sai_com_causa_medida_e_o_fixture_bate_nas_duas_faces",
+   "verde": true,
+   "obtido": {
+    "fix": {
+     "reserva_lida_do_indice": "evidence/p116-consistencia-de-versao-21-11-23-11-aud-VERMELHO.json",
+     "com": {
+      "rota_de_reserva": "evidence/p116-consistencia-de-versao-21-11-23-11-aud-VERMELHO.json",
+      "reserva_no_indice": true,
+      "reserva_em_disco": true,
+      "fonte_declara_rota_de_reserva": true,
+      "causa": "ROTA_DE_RESERVA_NO_INDICE"
+     },
+     "sem": {
+      "rota_de_reserva": "evidence/p341-fixture-sem-reserva-VERMELHO.json",
+      "reserva_no_indice": false,
+      "reserva_em_disco": false,
+      "fonte_declara_rota_de_reserva": false,
+      "causa": "CONSTANTE_MORTA"
+     },
+     "bate": true
+    },
+    "ausentes": [
+     "scripts/p335-pos-deploy-e-diario-da-v154.mjs :: evidence/p206-activos-do-ar-por-http-sm238c.json :: ROTA_DE_RESERVA_NO_INDICE"
+    ]
+   },
+   "esperado": "ROTA_DE_RESERVA_NO_INDICE e CONSTANTE_MORTA cada um provado; um INEXISTENTE sem causa e um censo mudo"
+  }
+ ],
+ "portoes_falhos": [],
+ "conclusao": "P341_ENTRADAS_MEDIDAS",
+ "o_que_prova": "para cada fonte .mjs versionado que declara `const ENTRADAS`, quantos caminhos de valor ele le, quantos estao no indice do git, quantos so na arvore de trabalho, quantos nao existem e com que causa, e quantas strings do bloco foram rejeitadas por classe; a cifra e por produtor, medida em `git ls-files` no instante da corrida",
+ "o_que_NAO_prova": [
+  "que as entradas nao versionadas sejam ilegitimas - a lista e um censo, nao um veredicto; uma sonda intermedia pode viver so na arvore por decisao",
+  "que um fonte nao possa correr: a peca le o bloco literal e nao executa o codigo a volta dele. Um INEXISTENTE com causa ROTA_DE_RESERVA_NO_INDICE e uma constante que nao nomeia o ficheiro lido, nao uma peca partida; so CONSTANTE_MORTA e RESERVA_DECLARADA_FORA_DO_INDICE apontam para trabalho",
+  "as entradas lidas por argv, por ambiente, por glob ou por concatenação de variaveis: a contagem de `expressoes_nao_literais_por_fonte` e o que o extractor viu mas nao julga, e e por isso que o portao d) mede os blocos cegos em vez de assumir cobertura",
+  "que o indice esteja limpo: `git ls-files` julga o que esta comitado, nao o que devia estar",
+  "os caminhos absolutos fora do repo (o `stdout` duma corrida de deploy, por exemplo): rejeita-os por classe e diz quantos sao, mas o indice nunca os podia conter"
+ ]
+}

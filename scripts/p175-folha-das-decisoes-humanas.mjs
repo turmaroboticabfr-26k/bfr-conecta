@@ -343,15 +343,6 @@ const DECISOES = [
         tocam: ['bundle_do_app_publicar'],
         custo: 'retira o convite do mapa do papel: a aba deixa de existir para quem nao a pode usar, e a contradicao medida desaparece sem dar acesso a ninguem' },
     ] },
-  { id: 'PEN-47', pergunta: 'As seis mesas com RLS e zero policies são mesas de máquina ou leitores perdidos?',
-    opcoes: [
-      { rotulo: 'escrever uma policy por mesa', ancora: { tipo: 'celula' },
-        tocam: ['banco_ddl_ou_dml'],
-        custo: 'ramo de DDL com preflight e conferencia como as pecas municipais, e supoe que existe um leitor para cada uma das seis mesas' },
-      { rotulo: 'mesas de papel com bypass', ancora: { tipo: 'celula' },
-        tocam: ['banco_ddl_ou_dml', 'trafego_no_ar'],
-        custo: 'ramo de decisao escrita, mas com o teste que a prova: leitura e escrita autenticadas e uma tentativa anonima recusada, gravadas em artefacto' },
-    ] },
   { id: 'PEN-48', pergunta: 'O mecanismo que dá EXECUTE ao anónimo a funções criadas amanhã fica, ou é desmontado?',
     opcoes: [
       { rotulo: 'pg_default_acl', ancora: { tipo: 'celula' },
@@ -594,6 +585,23 @@ function monta(registro, grupo, cel, tab, folha, caminhos) {
   let totalDeMarcadores = 0;
   for (const s of Object.keys(MARCADORES_DE_SUPERFICIE)) for (const m of MARCADORES_DE_SUPERFICIE[s]) { totalDeMarcadores++; if (!usoPorMarcador[s + '/' + m]) marcadoresMortos.push(s + '/' + m); }
 
+  // Um marcador sem uso nas saidas da folha pode estar vivo no ledger que a folha resume, e as duas coisas sao
+  // decisoes diferentes: a primeira e uma fatia, a segunda e letra morta do meu vocabulario. A denuncia antiga
+  // (`sem_uso_no_corpus`) nao separava as duas, por isso um `1` nela nao dizia o que fazer. A agulha e lida do
+  // propio vocabulario e o texto varrido e o mesmo que o `p133` fatia, com a linha nomeada.
+  const vivosSoForaDaFolha = [], mortosNosDoisCorpus = [];
+  for (const chave of marcadoresMortos) {
+    const barra = chave.indexOf('/');
+    const agulha = semSinal(chave.slice(barra + 1));
+    const linhas = [];
+    for (let i = 0; i < LEDGER_LINHAS.length; i++) if (semSinal(LEDGER_LINHAS[i]).indexOf(agulha) >= 0) linhas.push(i + 1);
+    const item = { marcador: chave, superficie: chave.slice(0, barra), usos_no_ledger: linhas.length, linhas_do_ledger: linhas.slice(0, 12) };
+    if (linhas.length > 0) vivosSoForaDaFolha.push(item); else mortosNosDoisCorpus.push(item);
+  }
+  add('nenhum_marcador_do_vocabulario_e_morto_na_folha_e_no_ledger', mortosNosDoisCorpus.length === 0,
+    { mortos_nos_dois_corpus: mortosNosDoisCorpus, vivos_somente_fora_da_folha: vivosSoForaDaFolha.length, marcadores_no_vocabulario: totalDeMarcadores },
+    'a lista de mortos_nos_dois_corpus vazia; um marcador com uso zero na folha e zero no ledger e letra morta do vocabulario, nao fatia');
+
   return {
     portoes: p, mapaTabela, rmsPorLinha, totalPorFlat, entradasSemPen, derivadas, totalDeMarcadores, usoPorMarcador,
     registos_de_classe: {
@@ -602,7 +610,10 @@ function monta(registro, grupo, cel, tab, folha, caminhos) {
       sentinela_sem_ok: SENTINELA_SEM_OK,
       saidas_com_superficie_nomeada_no_texto_da_saida_fora_da_declaada: marcadoresFora,
       superficies_declaadas_sem_marcador_no_texto_da_saida: semJustificacao,
-      marcadores_do_vocabulario_sem_uso_no_corpus: marcadoresMortos,
+      marcadores_do_vocabulario_sem_uso_na_folha: marcadoresMortos,
+      marcadores_sem_uso_na_folha_mas_lidos_no_ledger: vivosSoForaDaFolha,
+      marcadores_mortos_na_folha_e_no_ledger: mortosNosDoisCorpus,
+      corpus_varrido: { saidas_da_folha: totalPorFlat, linhas_do_ledger: LEDGER_LINHAS.length },
       vocabulario_de_gravidade: ORDEM_DE_GRAVIDADE,
       ordem_fora_do_vocabulario: ordemFora,
       mapa_de_ok_sem_superficie_no_vocabulario: mapaSemSuperficie,
@@ -695,6 +706,17 @@ if (FIXTURES) {
   roda('grupo_lido_com_ids_de_outro_grupo', (b) => { const g = clone(grupo); g.ids = ['PEN-01', 'PEN-02']; b.grupo = g; });
   roda('tabela_de_insumos_ignorada', (b) => { b.tab = []; });
   roda('rondas_diferentes_em_registro_e_captura', (b) => { b.caminhos = { registro: b.caminhos.registro, captura: b.caminhos.captura.replace(RE_TROCA_SUFIXO, 'sm00r0$2') }; });
+  // O portao dos marcadores mortos nos dois corpus nao tem negativo no corpus de hoje (nenhuma letra do meu
+  // vocabulario esta morta nos dois lados), por isso o caso fabrica um marcador em tempo de execucao: um literal
+  // assim no fonte que varre a si mesmo seria a agulha a dar positivo a si propria, e nao e isso que se mede.
+  {
+    const sup = Object.keys(MARCADORES_DE_SUPERFICIE)[0];
+    const fabricado = ['zeta', 'inexistente', 'marcador'].join('-') + ' ' + String(12 * 7);
+    MARCADORES_DE_SUPERFICIE[sup].push(fabricado);
+    const q = monta(registro, grupo, CEL, TAB, clone(DECISOES), caminhos).portoes.filter((x) => !x.passa).map((x) => x.nome);
+    MARCADORES_DE_SUPERFICIE[sup].pop();
+    casos.push({ nome: 'marcador_morto_nos_dois_corpus_dispara', quebras: q });
+  }
   roda('nada_mudado_nao_dispara', null);
   const negativos = casos.filter((c) => c.nome === 'nada_mudado_nao_dispara');
   const deviam = casos.filter((c) => c.nome !== 'nada_mudado_nao_dispara');
@@ -751,7 +773,10 @@ const arte = {
     saidas_por_superficie_declaada: contagemPorSuperficie,
     total_de_superficies_declaadas: Object.keys(VOCAB_ESCRITA).reduce((n, k) => n + contagemPorSuperficie[k], 0),
     marcadores_no_vocabulario: built.totalDeMarcadores,
-    marcadores_com_uso_no_corpus: Object.keys(built.usoPorMarcador).length,
+    marcadores_com_uso_na_folha: Object.keys(built.usoPorMarcador).length,
+    marcadores_sem_uso_na_folha: built.registos_de_classe.marcadores_do_vocabulario_sem_uso_na_folha.length,
+    marcadores_vivos_somente_fora_da_folha: built.registos_de_classe.marcadores_sem_uso_na_folha_mas_lidos_no_ledger.length,
+    marcadores_mortos_na_folha_e_no_ledger: built.registos_de_classe.marcadores_mortos_na_folha_e_no_ledger.length,
     saidas_ancoradas_no_ledger: DECISOES.reduce((n, d) => n + d.opcoes.filter((o) => o.ancora.tipo !== 'minha_leitura').length, 0),
     saidas_de_minha_leitura: DECISOES.reduce((n, d) => n + d.opcoes.filter((o) => o.ancora.tipo === 'minha_leitura').length, 0),
     linhas_por_prioridade_lida_da_celula: DECISOES.reduce((o, d) => { const p = CEL[d.id] ? CEL[d.id].pri : '?'; o[p] = (o[p] || 0) + 1; return o; }, {}),
@@ -761,7 +786,7 @@ const arte = {
   },
   portoes: built.portoes,
   o_que_prova: 'que cada linha do grupo de decisao humana tem pergunta, pelo menos duas saidas e pelo menos uma saida cujo texto existe literalmente na fonte declarada; que as classes de escrita e as familias de OK estao dentro dos vocabularios lidos; que nenhum texto de saida — o rotulo ancorado mais o custo, pela funcao textoDaSaida — nomeia uma superficie que a saida nao declara; que a conta de saidas bate por duas rotas; que registro e captura sao da mesma ronda.',
-  o_que_NAO_prova: 'que alguma das saidas seja a certa, nem que a escolha feche a linha sem outro OK: nenhuma chamada de rede, nenhum SQL e nenhum deploy foram corridos por esta peca, e o custo de cada saida e a minha leitura, nao uma medicao. O vocabulario de marcadores e meu: a regua apanha a superficie nomeada sem a declarar, nao inventa o marcador que me esqueci de escrever, por isso um texto que descreva a escrita noutros termos passa. As saidas com superficie declarada que o texto nao nomeia, e os marcadores do vocabulario sem uso no corpus, saem registadas em registos_de_classe e continuam verdes — sao denuncias, nao predicados, porque um predicado sobre elas nao teria positivo sem eu primeiro escolher as palavras.',
+  o_que_NAO_prova: 'que alguma das saidas seja a certa, nem que a escolha feche a linha sem outro OK: nenhuma chamada de rede, nenhum SQL e nenhum deploy foram corridos por esta peca, e o custo de cada saida e a minha leitura, nao uma medicao. O vocabulario de marcadores e meu: a regua apanha a superficie nomeada sem a declarar, nao inventa o marcador que me esqueci de escrever, por isso um texto que descreva a escrita noutros termos passa. As saidas com superficie declarada que o texto nao nomeia, e as linhas da folha sem RM lido, saem registadas em registos_de_classe e continuam verdes — sao denuncias, nao predicados, porque um predicado sobre elas nao teria positivo sem eu primeiro escolher as palavras. Dos marcadores sem uso na folha so um e julgado: o que tambem nao aparece no ledger, porque ahi a letra morta e minha e nao do texto. A procura no ledger e por substring da linha normalizada, portanto um marcador escrito a meio duma linha conta como uso e um dito com outras palavras nao conta.',
   veredito: vermelhos.length === 0 ? 'P175_FOLHA_OK' : 'P175_FOLHA_PARCIAL_VERMELHO',
 };
 console.log('peca=' + arte.peca + ' ' + arte.rotulo + ' em=' + arte.em + ' sufixo=' + (arte.sufixo || '-'));
