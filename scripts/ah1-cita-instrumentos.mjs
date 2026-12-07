@@ -290,8 +290,18 @@ const por_classe = Object.fromEntries(classificadas.reduce((m, a) => m.set(a.cla
 // possíveis são as quatro faces declaradas da classe (esquecido / recusado-por-regra-versionada /
 // portador-declarado-com-frase / já-no-índice), e a lista dos portadores é **lida da fonte do p125**, não
 // lembrada por mim — se o p125 mudar de forma, o portão 3 abaixo chumba em vez de esvaziar a lista em silêncio.
-const noIndice = new Set(versionados_todos);
+// As duas leituras têm de ser contíguas. O índice era lido no topo do processo e o conjunto não-versionado
+// aqui, 168 linhas de classificação depois (a leitura do índice estava na linha 126 do fonte antigo, esta na 294); nessa janela um `git reset` meu mudou o índice e o portão da
+// disjunção chumbou um caminho que já não estava no índice — vermelho da sonda, não do repositório. A régua
+// passou a ler os dois conjuntos lado a lado e o portão das duas leituras denuncia o intervalo rasgado em vez
+// de o atribuir ao estado.
+const noIndice = new Set(linhasGit(['ls-files']));
 const naoVersionadosNaoIgnorados = new Set(linhasGit(['ls-files', '--others', '--exclude-standard']));
+// Lista, nunca contagem: um portão que devolve `1` diz que há colisão e esconde qual. A contagem foi o modo
+// como este portão já chumbou sem que eu pudesse nomear o caminho senão por inferência.
+const colisoesDe = (indice, outros) => [...indice].filter((c) => outros.has(c)).sort();
+const difSimetrica = (a, b) => { const A = new Set(a), B = new Set(b);
+  return [...new Set([...A].filter((c) => !B.has(c)).concat([...B].filter((c) => !A.has(c))))].sort(); };
 const fonteP125 = fs.readFileSync(path.join(RAIZ, 'scripts/p125-portadores-fora-do-indice.mjs'), 'utf8');
 const paresP125 = [...fonteP125.matchAll(/\{ arquivo: '([^']+)', a_prosa_diz: '(.*?)' \}/g)];
 const portadoresDeclarados = new Set(paresP125.map((m) => m[1]));
@@ -350,7 +360,18 @@ gate('as_duas_rotas_de_lectura_dos_declados_do_p125_batem',
   [[...rotaBloco].sort(), [...rotaBloco].sort(), true, true]);
 gate('nenhum_caminho_em_disco_citado_na_prosa_fica_fora_do_indice_sem_declaracao', esquecidos.map((x) => x.caminho), []);
 gate('o_conjunto_de_indice_e_o_de_nao_ignorado_sao_disjuntos',
-  [...noIndice].filter((c) => naoVersionadosNaoIgnorados.has(c)).length, 0);
+  colisoesDe(noIndice, naoVersionadosNaoIgnorados), []);
+gate('as_duas_leituras_do_indice_batem_dentro_da_corrida',
+  difSimetrica(versionados_todos, noIndice), []);
+gate('os_predicados_de_colisao_e_de_diff_tem_positivo_e_negativo',
+  [colisoesDe(new Set(['evidence/x.json', 'evidence/y.json']), new Set(['evidence/x.json'])),
+    colisoesDe(new Set(['evidence/y.json']), new Set(['evidence/x.json'])),
+    colisoesDe(new Set(['evidence/b.json', 'evidence/a.json']), new Set(['evidence/a.json', 'evidence/b.json'])),
+    difSimetrica(['evidence/a.json'], new Set(['evidence/b.json'])),
+    difSimetrica(['evidence/a.json'], new Set(['evidence/a.json'])),
+    difSimetrica([], new Set(['evidence/a.json']))],
+  [['evidence/x.json'], [], ['evidence/a.json', 'evidence/b.json'],
+    ['evidence/a.json', 'evidence/b.json'], [], ['evidence/a.json']]);
 // Os três predicados novos da face (1) são puros, portanto testáveis com strings sintéticas: sem isto, as
 // classes «prefixo anunciado», «qualificação por janela junta» e «âncora de placeholder» seriam alegações sobre
 // a prosa, e a única prova de um vermelho seria eu agridar a lista até ele bater.
