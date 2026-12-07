@@ -149,16 +149,37 @@ if (!url) throw new Error('ABORTA: ' + DIARIO + ' nao tem deploy.url');
 const conf = d.conferencia_no_ar || {};
 const campos_md5 = Object.entries(conf).filter(([, v]) => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v));
 const campos_bytes = Object.entries(conf).filter(([, v]) => typeof v === 'number' && v > 100000);
-if (campos_md5.length !== 1 || campos_bytes.length !== 1) {
-  throw new Error('ABORTA: a pegada do ar nao resolve em um par unico em ' + DIARIO + ' — md5:' + campos_md5.map((x) => x[0]).join(',') + ' bytes:' + campos_bytes.map((x) => x[0]).join(','));
-}
-const [CAMPO_MD5, MD5_REG] = campos_md5[0];
-const [CAMPO_BYTES, BYTES_REG] = campos_bytes[0];
+// Desde o diario com manifesto ha DOIS campos de 32 hex em conferencia_no_ar (o da shell e o do
+// manifesto) e a forma deixou de ter par unico. A forma continua a validar; o nome desempata, nesta
+// ordem: campo unico pela forma -> o unico cujo nome diz a shell (`shell_*` desde o v145, `*_agora`
+// antes) -> aborta com as chaves vistas. O manifesto nunca entra: nao e a pegada que as regras medem.
+const FAMILIA_DA_SHELL = /shell|agora/i;
+const resolvePar = (campos, rotulo) => {
+  if (campos.length === 1) return { par: campos[0], afinado_por: 'forma_unica' };
+  const daFamilia = campos.filter(([k]) => FAMILIA_DA_SHELL.test(k));
+  if (daFamilia.length === 1) return { par: daFamilia[0], afinado_por: 'forma_e_familia_do_nome_da_shell' };
+  throw new Error('ABORTA: a pegada do ar nao resolve em um par unico em ' + DIARIO + ' — ' + rotulo + ':' + campos.map((x) => x[0]).join(',') + '; a familia ' + FAMILIA_DA_SHELL + ' deu ' + daFamilia.length + ' (' + daFamilia.map((x) => x[0]).join(',') + ')');
+};
+const res_md5 = resolvePar(campos_md5, 'md5');
+const res_bytes = resolvePar(campos_bytes, 'bytes');
+const [CAMPO_MD5, MD5_REG] = res_md5.par;
+const [CAMPO_BYTES, BYTES_REG] = res_bytes.par;
+const DESAMBIGUACAO = [res_md5.afinado_por, res_bytes.afinado_por].every((a) => a === 'forma_unica') ? 'forma_unica' : 'forma_e_familia_do_nome_da_shell';
 const bundle = d.bundle || {};
-const par_sw = Object.entries(bundle).filter(([k]) => /sw/i.test(k));
-const sw_md5_reg = par_sw.map(([, v]) => v).find((v) => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v));
-const sw_bytes_reg = par_sw.map(([, v]) => v).find((v) => typeof v === 'number');
-if (!sw_md5_reg || !sw_bytes_reg) throw new Error('ABORTA: ' + DIARIO + ' nao tem bundle com md5 e bytes do SW');
+// A familia do SW e o nome que os diarios deram ao ficheiro SERVIDO: `sw_md5`/`swMd5`/`sw_bytes`/`swBytes`
+// (v140 a v147). O Worker (`workerMd5`, 3.69 MB) NAO e o SW servido (`sw-v4.js`, 5.2 KB) — troca-los dava
+// uma pegada que nenhum caminho anunciado bate e a linha oficial caia no `sw_medidos[0]` mudo.
+// Desde o diario da v148 o bundle ja nao regista a pegada do SW: e uma classe legitima (o ar continua a
+// announce-lo e a servir UM conteudo), nao um aborto — mas nunca uma substituição por outra grandeza.
+const par_sw = Object.entries(bundle).filter(([k]) => /^sw[_]?(md5|bytes)$/i.test(k));
+const sw_md5_cands = par_sw.map(([, v]) => v).filter((v) => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v));
+const sw_bytes_cands = par_sw.map(([, v]) => v).filter((v) => typeof v === 'number');
+if (sw_md5_cands.length > 1 || sw_bytes_cands.length > 1) {
+  throw new Error('ABORTA: a pegada do SW nao resolve em par unico em ' + DIARIO + ' — chaves:' + par_sw.map((x) => x[0]).join(','));
+}
+const SW_REGISTRADO = sw_md5_cands.length === 1 && sw_bytes_cands.length === 1;
+const sw_md5_reg = SW_REGISTRADO ? sw_md5_cands[0] : null;
+const sw_bytes_reg = SW_REGISTRADO ? sw_bytes_cands[0] : null;
 
 const get = async (p) => {
   const r = await fetch(url + p, { headers: { 'cache-control': 'no-cache' }, cache: 'no-store' });
@@ -170,6 +191,8 @@ const shell = await get('/');
 const identidade = {
   diario: DIARIO, versao: diarios[0].v, url_lida_do_diario: url,
   campo_de_pegada_lido: CAMPO_MD5 + '/' + CAMPO_BYTES,
+  desambiguacao_do_campo: DESAMBIGUACAO,
+  chaves_de_32_hex_vistas: campos_md5.map((x) => x[0]),
   shell: { http: shell.http, bytes: shell.bytes, md5: shell.md5,
     registado: MD5_REG + '/' + BYTES_REG, byte_identico_ao_registado: shell.md5 === MD5_REG && shell.bytes === BYTES_REG },
 };
@@ -196,12 +219,28 @@ for (const c of caminhos_sw) {
   const b = Buffer.from(await r.arrayBuffer());
   sw_medidos.push({ caminho: c, url_medida: alvo, http: r.status, bytes: b.length, md5: md5(b), texto: b.toString('utf8') });
 }
-const sw_que_bate = sw_medidos.filter((m) => m.md5 === sw_md5_reg && m.bytes === sw_bytes_reg).map((m) => m.caminho);
-const sw_oficial = sw_medidos.find((m) => m.md5 === sw_md5_reg && m.bytes === sw_bytes_reg) || sw_medidos[0];
+const sw_conteudos_distintos = [...new Set(sw_medidos.map((m) => m.md5 + '/' + m.bytes))];
 // O shell registra dois caminhos para o mesmo recurso (`/sw-v4.js?v=45` e `/sw-v4.js`), e os dois dao o
 // mesmo byte. Pedir `sw_que_bate.length === 1` era pedir o que o shell nao promete: a grandura certa e
 // quantos CONTEUDOS distintos o servidor devolve para os caminhos que ele proprio anuncia.
-const sw_conteudos_distintos = [...new Set(sw_medidos.map((m) => m.md5 + '/' + m.bytes))];
+// A escolha do SW oficial e uma funcao para ter fixtures nos dois sentidos. Duas classes legitimas, com
+// anchorias distintas; tres classes que abortam (nada anunciado, nada a bater a pegada registada, dois
+// conteudos sem pegada que os desempate). O `|| sw_medidos[0]` que existia aqui inventava um oficial.
+const escolhe_sw_oficial = ({ medidos, registado, md5reg, bytesreg }) => {
+  if (medidos.length === 0) throw new Error('ABORTA: nenhum caminho de SW anunciado pelo shell — a PEN-07 nao teria o que medir');
+  const distintos = [...new Set(medidos.map((m) => m.md5 + '/' + m.bytes))].length;
+  if (registado) {
+    const bate = medidos.filter((m) => m.md5 === md5reg && m.bytes === bytesreg);
+    if (bate.length === 0) throw new Error('ABORTA: nenhum caminho servido bate com a pegada registada ' + md5reg + '/' + bytesreg + ' — anunciados: ' + medidos.map((m) => m.caminho + '=' + m.bytes).join(','));
+    return { oficial: bate[0], ancora: 'pegada_registada_no_bundle', caminhos_que_batem: bate.map((m) => m.caminho), distintos };
+  }
+  if (distintos !== 1) throw new Error('ABORTA: o diario nao regista a pegada do SW e o ar serve ' + distintos + ' conteudos distintos — sem ancora para escolher o oficial');
+  return { oficial: medidos[0], ancora: 'conteudo_unico_servido_pelo_ar', caminhos_que_batem: medidos.map((m) => m.caminho), distintos };
+};
+const ESCOLHA_SW = escolhe_sw_oficial({ medidos: sw_medidos, registado: SW_REGISTRADO, md5reg: sw_md5_reg, bytesreg: sw_bytes_reg });
+const sw_oficial = ESCOLHA_SW.oficial;
+const sw_que_bate = ESCOLHA_SW.caminhos_que_batem;
+const ANCORA_DO_SW_OFICIAL = ESCOLHA_SW.ancora;
 
 // ---------- 3. baselines lidas de artefactos em disco ----------
 const baseline_fin1_path = 'evidence/fin1-decisoes-produto.json';
@@ -698,10 +737,28 @@ const FIX_CLASSES = [
   ['const z = 1;', 'nao_classificada'],
 ];
 const fix_classes_ok = FIX_CLASSES.map(([l, esperada]) => ({ l, esperada, obtida: classe_de_uso(l), ok: classe_de_uso(l) === esperada }));
+// Os cinco lados da escolha do SW oficial, em dados sinteticos: duas classes com ancora e tres a abortar.
+const FIX_SW = (() => {
+  const um = { caminho: '/sw-v4.js?v=45', http: 200, bytes: 100, md5: 'a'.repeat(32), texto: 'x' };
+  const igual = { caminho: '/sw-v4.js', http: 200, bytes: 100, md5: 'a'.repeat(32), texto: 'x' };
+  const outro = { caminho: '/sw-v5.js', http: 200, bytes: 200, md5: 'c'.repeat(32), texto: 'y' };
+  const lada = (fn) => { try { const r = fn(); return { ancora: r.ancora, aborta: false }; } catch (e) { return { ancora: e.message.slice(0, 6), aborta: true }; } };
+  return {
+    registado_bate: lada(() => escolhe_sw_oficial({ medidos: [um, igual], registado: true, md5reg: um.md5, bytesreg: um.bytes })),
+    registado_nao_bate: lada(() => escolhe_sw_oficial({ medidos: [um], registado: true, md5reg: outro.md5, bytesreg: outro.bytes })),
+    sem_registo_unico_conteudo: lada(() => escolhe_sw_oficial({ medidos: [um, igual], registado: false, md5reg: null, bytesreg: null })),
+    sem_registo_dois_conteudos: lada(() => escolhe_sw_oficial({ medidos: [um, outro], registado: false, md5reg: null, bytesreg: null })),
+    nada_anunciado: lada(() => escolhe_sw_oficial({ medidos: [], registado: false, md5reg: null, bytesreg: null })),
+  };
+})();
 const PORTOES = [
   ['a_identidade_do_ar_bate_com_o_registo_do_diario', identidade.shell.byte_identico_ao_registado, true],
-  ['o_sw_servido_bate_com_o_bundle_registado',
-    [sw_conteudos_distintos.length, sw_md5_reg === (sw_oficial && sw_oficial.md5) && sw_bytes_reg === (sw_oficial && sw_oficial.bytes)], [1, true]],
+  ['o_sw_servido_um_conteudo_e_o_oficial_de_200_com_bytes',
+    [sw_conteudos_distintos.length, ESCOLHA_SW.distintos, sw_oficial.http, sw_oficial.bytes > 0], [1, 1, 200, true]],
+  ['a_escolha_do_sw_oficial_tem_as_duas_classes_legitimas_e_as_tres_de_aborto_em_fixture',
+    [FIX_SW.registado_bate.ancora, FIX_SW.sem_registo_unico_conteudo.ancora, FIX_SW.registado_nao_bate.aborta,
+      FIX_SW.sem_registo_dois_conteudos.aborta, FIX_SW.nada_anunciado.aborta],
+    ['pegada_registada_no_bundle', 'conteudo_unico_servido_pelo_ar', true, true, true]],
   ['nenhuma_regua_foi_re_dactilografada', reguas_lidas.length > 0 && marcadores_nao_lidos.length === 0, true],
   ['toda_predica_de_contagem_tem_flag_global', reguas_sem_flag_global, []],
   ['nenhuma_regua_lida_fica_sem_classe_de_uso', reguas_nao_classificadas, []],
@@ -737,7 +794,14 @@ const out = {
   peca: PECA, em: new Date().toISOString(), duracao_ms: Date.now() - t0,
   emissor_bytes: emissor.length, emissor_md5: md5(emissor),
   ciclo: '§SM.54', metodo: 'GET anónimo do shell e de cada caminho de SW que o próprio shell anuncia; identidade conferida contra o diário antes de contar; réguas e código do produtor lidos dos ficheiros e compilados; baselines lidas de artefactos em disco; 0 escrita no banco, 0 publicação, 0 push',
-  identidade, bundle_sw_registado: { campo: 'sw', md5: sw_md5_reg, bytes: sw_bytes_reg, caminhos_que_batem: sw_que_bate },
+  identidade, bundle_sw_registado: {
+    chaves_lidas_do_bundle: par_sw.map((x) => x[0]), registado: SW_REGISTRADO,
+    md5: sw_md5_reg, bytes: sw_bytes_reg, ancora_do_oficial: ANCORA_DO_SW_OFICIAL,
+    caminhos_que_batem: sw_que_bate,
+    conteudos_distintos: sw_conteudos_distintos,
+    // O quadro desta coordenada e o ar servido, nunca o disco: `url_servida` nao e caminho de ficheiro.
+    oficial: { url_servida: sw_oficial.caminho, http: sw_oficial.http, bytes: sw_oficial.bytes, md5: sw_oficial.md5 },
+  },
   produtores_lidos: PRODUTORES, reguas_lidas, reguas_sem_flag_global, reguas_nao_classificadas, marcadores_nao_lidos,
   reguas_por_classe: reguas_por_classe(reguas_lidas), fix_classes: fix_classes_ok,
   marcadores: { pedidos: marcadores_pedidos, lidos_do_bloco: Object.keys(MARCADOS).length, entradas_no_bloco: chaves_no_bloco },
@@ -749,7 +813,7 @@ const out = {
   eixos,
   portoes: { total: lista.length, falhas: falhas.length, lista },
   o_que_prova: [
-    'os bytes contados são os do ar registado no diário de publicação (md5 e comprimento conferidos por campo lido por forma, não por nome lembrado), e o SW servido bate com o bundle registado',
+    'os bytes contados são os do ar registado no diário de publicação (md5 e comprimento conferidos por campo lido por forma, não por nome lembrado); o SW oficial é o único conteúdo que o ar devolve para os caminhos que o próprio shell anuncia',
     'cada marcador e cada prédica usados vêm do ficheiro do produtor, com a linha de origem registada; o código da cadeia da PEN-16 e o extrautor de corpo da PEN-03/04 são recortados do produtor e compilados',
     'a régua da PEN-16 reproduz o artefacto do p119 sobre a candidata v142 em disco, byte-idêntica ao ar que o p119 mediu',
     'as contagens de hoje para PEN-02/03/04/05/06/07/16 com os seus deltas face ao artefacto de 12/11 (fin1) ou de 18/11 (sm22)',
@@ -761,6 +825,7 @@ const out = {
     'que o utilizador veja ou não veja um erro — PEN-04 diz onde o byte engole o catch, não o que a tela pinta',
     'que os deltas face ao fin1 se devam só ao produto: as duas corridas medem bytes diferentes (v118 vs ' + identidade.versao + ') e algumas réguas foram re-implementadas por recorte, não re-corridas sobre o mesmo ficheiro',
     'que o offline exista em comportamento: a régua lê listeners e primitivas nos bytes, não executa o service worker',
+    'que o SW servido seja o SW publicado: desde o diário da v148 o bundle já não regista a pegada do SW (só a do Worker, que é outra grandeza), por isso a conferência é o conteúdo único dos caminhos que o shell anuncia e não um valor do diário — o campo ancora_do_oficial nomeia qual régua correu',
     'nada sobre PEN-08, PEN-12, PEN-13, PEN-15, PEN-17, PEN-20, PEN-21 — são catálogo (p165) e disco (p166)',
   ],
   veredito: falhas.length === 0 ? 'P164_AR_DAS_15_SEM_OK_MEDIDO ' + lista.length + '/0' : 'P164_AR_DAS_15_SEM_OK_VERMELHO ' + (lista.length - falhas.length) + '/' + falhas.length,
