@@ -109,7 +109,10 @@ function pinoDoGit(rel) {
   if (r.status !== 0) throw new Error('ABORTA: o git nao devolve ' + rel + ' - ' + String(r.stderr).slice(0, 160));
   return { caminho: rel, comitado_md5: md5(r.stdout), comitado_bytes: Buffer.byteLength(r.stdout, 'utf8') };
 }
-const temExecuteDe = (graus, papel) => (' ' + String(graus) + ' ').indexOf(' ' + papel + '-EXECUTE ') !== -1;
+// O `aclexplode` do gravador nao imprime o nome como eu o digo: para o grantee `0` escreve o pseudo-papel em maiusculas,
+// enquanto os nomes reais saem como estao no catalogo. A agulha segue o emissor, nunca a minha dactilografia.
+const tokenDoPapel = (papel) => (papel === 'public' ? 'PUBLIC' : papel);
+const temExecuteDe = (graus, papel) => (' ' + String(graus) + ' ').indexOf(' ' + tokenDoPapel(papel) + '-EXECUTE ') !== -1;
 
 // =====================================================================
 // A) portoes da pagina (offline): o que a ficha faz e o que ela nao pode fazer
@@ -213,7 +216,7 @@ async function leEstado(le, alvo, mesas) {
   const mesa = await le("select coalesce(md5(string_agg(c.oid::text || chr(60) || coalesce(c.relacl::text,'-'), chr(10) order by c.oid)),'VAZIO') as digest, count(*)::int as n from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind in ('r','m')", 'digest-dos-graus-de-mesa');
   const pol = await le("select coalesce(md5(string_agg(pol.oid::text || chr(60) || pol.polname || chr(60) || pol.polcmd::text || chr(60) || coalesce(pg_get_expr(pol.polqual, pol.polrelid),'-') || chr(60) || coalesce(pg_get_expr(pol.polwithcheck, pol.polrelid),'-'), chr(10) order by pol.oid)),'VAZIO') as digest, count(*)::int as n from pg_policy pol join pg_class c on c.oid = pol.polrelid join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public'", 'digest-das-politicas');
   const trg = await le("select coalesce(md5(string_agg(t.oid::text || chr(60) || t.tgname || chr(60) || t.tgrelid::regclass::text || chr(60) || t.tgtype::int::text || chr(60) || f.proname, chr(10) order by t.oid)),'VAZIO') as digest, count(*)::int as n from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace join pg_proc f on f.oid = t.tgfoid where n.nspname = 'public' and not t.tgisinternal", 'digest-dos-gatilhos');
-  const dflt = await le('select coalesce(md5(string_agg(pg_get_userbyid(d.defaclrole)::text || chr(60) || d.defaclobjtype || chr(60) || coalesce(d.defaclacl::text,\'-\'), chr(10) order by d.oid)),\'VAZIO\') as digest, count(*)::int as n from pg_default_acl d', 'digest-do-default-acl');
+  const dflt = await le('select coalesce(md5(string_agg(pg_get_userbyid(d.defaclrole)::text || chr(60) || d.defaclobjtype::text || chr(60) || coalesce(d.defaclacl::text,\'-\'), chr(10) order by d.oid)),\'VAZIO\') as digest, count(*)::int as n from pg_default_acl d', 'digest-do-default-acl');
   const censo = await le("select count(*)::int as funcoes, (select count(*)::int from pg_proc q join pg_namespace m on m.oid = q.pronamespace where m.nspname = 'public' and has_function_privilege('anon', q.oid, 'execute')) as com_anon, (select count(*)::int from pg_proc q join pg_namespace m on m.oid = q.pronamespace where m.nspname = 'public' and has_function_privilege('public', q.oid, 'execute')) as com_public from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'", 'censo');
   const linhas = mesas.length === 0 ? [] : await le('select ' + mesas.map((m, i) => '(select count(*)::int from public.' + qi(m) + ') as n' + i).join(', ') + ', 1 as um', 'linhas-por-mesa');
   const porMesa = {};
@@ -323,29 +326,62 @@ function portoesDaConferencia(est, ap, sonda) {
   g('nenhum_grau_de_mesa_se_mudou_desde_a_aplicacao', [est.graus_de_mesa.digest, est.graus_de_mesa.n], [ap.depois.graus_de_mesa.digest, ap.depois.graus_de_mesa.n]);
   g('o_default_acl_continua_intacto_desde_a_aplicacao', [est.default_acl.digest, est.default_acl.n], [ap.depois.default_acl.digest, ap.depois.default_acl.n]);
   g('o_censo_continua_no_degrau_esperado', [est.censo.com_anon, est.censo.com_public], [ap.depois.censo.com_anon, ap.depois.censo.com_public]);
-  g('a_sonda_anonima_do_oraculo_e_recusada', sonda.classe, fechar ? 'recusado' : 'aceite');
-  g('a_classe_da_sonda_mudou_de_aceite_para_recusado', [sonda.antes, sonda.depois], fechar ? ['aceite', 'recusado'] : ['recusado', 'aceite']);
+  g('a_sonda_anonima_do_oraculo_e_recusada', sonda.classe, fechar ? 'recusado' : GUARDA_SEM_SONDA);
+  // Um eixo por clausula: a rota conhece o nome, a recusa vem do grau, a superficie sabe aceitar o anon, o par de graus mudou.
+  // Os dois controlos (nome inventado, mesa legivel) correm nos dois sentidos: um nunca executa, o outro so le.
+  g('a_rota_conhece_o_nome_do_oraculo', [sonda.alvo ? sonda.alvo.code === PGRST_NOME_FORA_DO_CACHE : GUARDA_SEM_SONDA, sonda.nome_fora.code === PGRST_NOME_FORA_DO_CACHE], fechar ? [false, true] : [GUARDA_SEM_SONDA, true]);
+  g('a_recusa_do_oraculo_e_de_grau', sonda.alvo ? [sonda.alvo.status, sonda.alvo.code] : [GUARDA_SEM_SONDA, null], fechar ? [401, SQLSTATE_SEM_PRIVILEGIO] : [GUARDA_SEM_SONDA, null]);
+  g('a_superficie_do_anon_e_capaz_de_aceite', sonda.leitura_aceite ? sonda.leitura_aceite.status : 'nenhuma_leitura_aceite', 200);
+  g('o_par_de_graus_mudou_entre_os_dois_instantes', [ap.anon_public_antes, [temExecuteDe(est.alvo.graus, 'anon'), temExecuteDe(est.alvo.graus, 'public')]], fechar ? [[true, true], [false, false]] : [[false, false], [true, true]]);
   return { vermelhos: r.filter((x) => !x.ok).map((x) => x.nome + ' :: medido=' + JSON.stringify(x.medido) + ' esperado=' + JSON.stringify(x.esperado)), portoes: r };
 }
 
 // =====================================================================
-// sonda anonima em HTTP: a chave publishable e lida dos bytes servidos, nunca dactilografada nem escrita no registo
+// sonda anonima em HTTP: a chave publishable e a base da API leem-se dos bytes servidos, nunca dactilografadas.
+// A PostgREST serve as RPCs no host da API com o prefixo /rest/v1/rpc/. A casca do aplicativo devolve 404 para
+// qualquer nome nesse caminho, pelo que bater na casca nao mede a face HTTP do oraculo: mede a casca.
+const CAMINHO_RPC = '/rest/v1/rpc/';
+const PGRST_NOME_FORA_DO_CACHE = 'PGRST202';
+const SQLSTATE_SEM_PRIVILEGIO = '42501';
+const NOME_FORA_DO_CACHE = 'p343_nome_que_nao_existe_de_todo_zzz';
+const GUARDA_SEM_SONDA = 'nao_sondada_por_guarda_de_escrita';
 const classeDaSonda = (st) => (st >= 200 && st < 300 ? 'aceite' : (st === 401 || st === 403 || st === 404 ? 'recusado' : 'inouvido'));
+// O oraculo e VOLATILE e escreve: uma chamada anonima com o grau vivo executaria um INSERT. So se sonda o HTTP quando o
+// catalogo do mesmo instante declara que nem o anon nem o PUBLIC tem EXECUTE - a recusa e entao anterior a execucao.
+// A privilegio nao vive no cache do schema (e lido pelo Postgres ao executar), logo o portao nao pode estar envelhecido.
+const podeSondarAnonimo = (graus) => !(temExecuteDe(graus, 'anon') || temExecuteDe(graus, 'public'));
 
-async function sondaAnonima(url, nome) {
-  const resp = await fetch(url + '/', { headers: { 'cache-control': 'no-cache' } });
+async function sondaAnonima(frente, nome, le, sondar) {
+  const resp = await fetch(frente + '/', { headers: { 'cache-control': 'no-cache' } });
   const shell = Buffer.from(await resp.arrayBuffer()).toString('utf8');
   const chave = (/SUPABASE_PUBLISHABLE_KEY\s*=\s*['"]([^'"]+)['"]/.exec(shell) || [])[1];
   if (!chave) throw new Error('ABORTA: a chave publishable nao esta nos bytes da casca servida - nada se dactilografa');
-  const r = await fetch(url + '/rpc/' + nome, {
-    method: 'POST',
-    headers: { apikey: chave, 'content-type': 'application/json', 'cache-control': 'no-cache' },
-    body: JSON.stringify({}),
-  });
-  const t = await r.text();
-  const codigo = (/"code"\s*:\s*"([0-9A-Za-z]+)"/.exec(t) || [])[1] || null;
-  const classe = classeDaSonda(r.status);
-  return { status: r.status, classe, code: codigo, corpo: t.slice(0, 120), bytes_da_casca: Buffer.byteLength(shell, 'utf8'), md5_da_casca: md5(shell) };
+  const base = [...new Set(shell.match(/https:\/\/[a-z0-9.-]+/gi) || [])].find((h) => /supabase\.co$/i.test(h));
+  if (!base) throw new Error('ABORTA: nenhum host de API nos bytes da casca - a sonda nao tem alvo onde bater');
+  const cab = { apikey: chave, authorization: 'Bearer ' + chave, 'content-type': 'application/json', 'cache-control': 'no-cache' };
+  const post = async (alvo) => {
+    const r = await fetch(base + CAMINHO_RPC + encodeURIComponent(alvo), { method: 'POST', headers: cab, body: JSON.stringify({}) });
+    const t = await r.text();
+    return { status: r.status, classe: classeDaSonda(r.status), code: (/"code"\s*:\s*"([0-9A-Za-z]+)"/.exec(t) || [])[1] || null, corpo: t.slice(0, 120) };
+  };
+  const alvo = sondar ? await post(nome) : null;
+  // O nome inventado nao existe em nenhun instante, pelo que bater nele nunca executa nada: e o controlo seguro dos dois lados.
+  const nomeFora = await post(NOME_FORA_DO_CACHE);
+  // O controlo de aceite so le mesas que o catalogo ja declara legiveis pelo anon; nenhuma escrita passa por aqui.
+  const mesas = le ? await le("select c.relname as mesa from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind in ('r','v','m','p') and has_table_privilege('anon', ('public.' || c.relname)::regclass, 'select') order by 1 limit 6", 'mesas-que-o-anon-le') : [];
+  const recusadas = [];
+  let aceite = null;
+  for (const m of mesas) {
+    const r = await fetch(base + '/rest/v1/' + encodeURIComponent(m.mesa) + '?select=*&limit=1', { headers: { apikey: chave, authorization: 'Bearer ' + chave, accept: 'application/json', 'cache-control': 'no-cache' } });
+    const t = await r.text();
+    if (r.status === 200) { aceite = { mesa: m.mesa, status: 200, bytes: t.length }; break; }
+    recusadas.push({ mesa: m.mesa, status: r.status, code: (/"code"\s*:\s*"([0-9A-Za-z]+)"/.exec(t) || [])[1] || null });
+  }
+  return {
+    url: base + CAMINHO_RPC + nome, base_da_api: base, casca: frente, sondada: !!sondar,
+    alvo, nome_fora: nomeFora, leitura_aceite: aceite, leitura_recusadas: recusadas, mesas_legiveis: mesas.length,
+    classe: alvo ? alvo.classe : GUARDA_SEM_SONDA, bytes_da_casca: Buffer.byteLength(shell, 'utf8'), md5_da_casca: md5(shell),
+  };
 }
 
 function aceitaFrase(modo, dada) {
@@ -475,9 +511,18 @@ async function corre(modo) {
 
   if (modo === 'conferir') {
     const ap = leJson(flag('--conferir-de'));
-    const sAgora = await sondaAnonima(urlAr, alvo);
-    reg.sonda = { url: urlAr + '/rpc/' + alvo, antes: ap.sonda ? ap.sonda.classe : null, depois: sAgora.classe, agora: sAgora, antes_registo: ap.sonda || null };
-    push(portoesDaConferencia(est, ap, { classe: sAgora.classe, antes: ap.sonda ? ap.sonda.classe : null, depois: sAgora.classe }));
+    const sAgora = await sondaAnonima(urlAr, alvo, le, podeSondarAnonimo(est.alvo ? est.alvo.graus : ''));
+    reg.sonda = { url: sAgora.url, base_da_api: sAgora.base_da_api, sondada: sAgora.sondada, classe: sAgora.classe, alvo: sAgora.alvo, nome_fora: sAgora.nome_fora, leitura_aceite: sAgora.leitura_aceite, leitura_recusadas: sAgora.leitura_recusadas, mesas_legiveis: sAgora.mesas_legiveis, agora: sAgora };
+    reg.face_http_do_antes = {
+      classe_no_registo_de_aplicacao: ap.sonda ? ap.sonda.classe : null,
+      url_no_registo_de_aplicacao: ap.sonda && ap.sonda.url ? ap.sonda.url : null,
+      vale_como_medicao: !!(ap.sonda && ap.sonda.url && ap.sonda.url.indexOf(CAMINHO_RPC) !== -1),
+      causa: 'a casca do aplicativo nao serve a PostgREST: uma sonda que bata nela obtem 404 para qualquer nome, logo a sua classe nao descreve o oraculo',
+    };
+    // O campo anon_public_antes pertence ao registo de aplicacao: na conferencia vem copiado dele, e o par lido agora tem nome proprio.
+    reg.anon_public_antes = ap.anon_public_antes;
+    reg.anon_public_lido_na_conferencia = [temExecuteDe(est.alvo ? est.alvo.graus : '', 'anon'), temExecuteDe(est.alvo ? est.alvo.graus : '', 'public')];
+    push(portoesDaConferencia(est, ap, sAgora));
   }
 
   const M = flag('--ok');
@@ -494,8 +539,8 @@ async function corre(modo) {
         process.exit(2);
       }
       reg.frase = { ok: true, chars: FRASES[modo].length };
-      const sAntes = await sondaAnonima(urlAr, alvo);
-      reg.sonda = { url: urlAr + '/rpc/' + alvo, classe: sAntes.classe, antes: sAntes };
+      const sAntes = await sondaAnonima(urlAr, alvo, le, podeSondarAnonimo(est.alvo ? est.alvo.graus : ''));
+      reg.sonda = { url: sAntes.url, base_da_api: sAntes.base_da_api, sondada: sAntes.sondada, classe: sAntes.classe, alvo: sAntes.alvo, nome_fora: sAntes.nome_fora, leitura_aceite: sAntes.leitura_aceite, leitura_recusadas: sAntes.leitura_recusadas, antes: sAntes };
       const pagina = txtPagina;
       reg.envio = { pagina: paginaDoModo, bytes: Buffer.byteLength(pagina, 'utf8'), md5: md5(pagina) };
       reg.escritas_enviadas++;
@@ -509,14 +554,14 @@ async function corre(modo) {
       portoes = portoes.concat(dep.portoes.map((x) => ({ ...x, nome: 'depois::' + x.nome })));
       const mud = portoesDaMudanca(est, est2, modo);
       push(mud);
-      reg.sonda_imediata = await sondaAnonima(urlAr, alvo);
+      reg.sonda_imediata = await sondaAnonima(urlAr, alvo, le, podeSondarAnonimo(est2.alvo ? est2.alvo.graus : ''));
     } else {
       reg.envio = null;
       reg.nada_enviado = 'portoes vermelhos antes da escrita: ' + vermelhos.length;
     }
   }
 
-  reg.anon_public_antes = [temExecuteDe(est.alvo ? est.alvo.graus : '', 'anon'), temExecuteDe(est.alvo ? est.alvo.graus : '', 'public')];
+  if (modo !== 'conferir') reg.anon_public_antes = [temExecuteDe(est.alvo ? est.alvo.graus : '', 'anon'), temExecuteDe(est.alvo ? est.alvo.graus : '', 'public')];
   reg.pagina = { caminho: paginaDoModo, bytes: Buffer.byteLength(txtPagina, 'utf8'), md5: md5(txtPagina) };
   reg.pino = pinoDoGit(paginaDoModo);
   reg.reversao = { caminho: REV, bytes: Buffer.byteLength(txtRev, 'utf8'), md5: md5(txtRev), pino: pinoDoGit(REV) };
@@ -536,13 +581,17 @@ async function corre(modo) {
     'que o resto do esquema nao se mexe: funcoes fora do alvo, graus de mesa, politicas, gatilhos e default_acl por digesto medido nos dois instantes, mais a contagem exacta de linhas de cada mesa lida do catalogo',
     'que o censo da familia PEN-22 mexe de uma unidade e de mais nenhuma, com a baseline do pre-voo batida no instante',
   ];
-  if (reg.sonda) reg.o_que_prova.push('que a chamada anonima ao oraculo muda de classe entre o antes e o depois, lida em HTTP com a chave publishable tirada dos bytes servidos');
+  if (reg.sonda) reg.o_que_prova.push('que a chamada anonima ao oraculo e recusada em HTTP no instante lido, com a base da API e a chave publishable tiradas dos bytes servidos, e que os dois controlos da mesma corrida (um nome inventado devolve 404/PGRST202, uma mesa legivel pelo anon devolve 200) provam que a superficie sabe responder aos dois graus');
   reg.o_que_NAO_prova = [
     'que o defeito da base esteja fechado: o pg_default_acl de objeto f em public fica como esta, pelo que a proxima funcao nova nasce outra vez com EXECUTE a anon',
     'que os dois nomes excluidos estejam bem: ficam registados com a causa medida no pre-voo e sem pacote desta corrida',
     'que o PostgREST ja re-leu o schema no instante da escrita: o NOTIFY esta na pagina e a sonda imediata e um dado, nao um portao - a recusa anonima e portao na conferencia',
     'nada do ar publicado: esta peca nao publica, nao mintar e nao rota senha',
   ];
+  if (reg.face_http_do_antes) reg.o_que_NAO_prova.push(
+    'que o instante antes tenha medicao HTTP: vale_como_medicao=' + String(reg.face_http_do_antes.vale_como_medicao) +
+    ' para a url ' + String(reg.face_http_do_antes.url_no_registo_de_aplicacao) +
+    '. Quando falso, a unica face antes medida e a do catalogo, e a diferenca de classe entre os dois instantes so se prova no HTTP do instante presente.');
   reg.registo = escreveRegisto(modo, reg);
   console.log(reg.veredito + ' · leituras=' + reg.leituras_de_estado + ' escritas_enviadas=' + reg.escritas_enviadas + ' · ' + reg.registo.caminho);
   for (const x of portoes) console.log('  ' + (x.ok ? 'COBERTO ' : 'VERMELHO ') + x.nome + '  ' + JSON.stringify(x.medido).slice(0, 160) + (x.ok ? '' : ' esperado=' + JSON.stringify(x.esperado).slice(0, 160)));
@@ -639,7 +688,7 @@ function selfteste() {
   })(), ['can_register_gate_entry', '', 'string', 1, 2, 1]);
 
   // 3) portoes do estado vivo: aberto e fechado sao duas caras da mesma leitura, cada uma com o seu vermelho
-  const AB = ' anon-EXECUTE  authenticated-EXECUTE  public-EXECUTE ';
+  const AB = ' anon-EXECUTE  authenticated-EXECUTE  PUBLIC-EXECUTE ';
   const FT = ' authenticated-EXECUTE ';
   const fun = (nome, graus, definer, dono) => ({ nome, argumentos: '', definer: definer !== false, dono: dono || 'postgres', graus });
   const estBom = (fechado) => {
@@ -664,7 +713,14 @@ function selfteste() {
   caso('alvo_fechado_na_cara_fechada_da_verde', est(estBom(true), { ...pvBom(), alvo: { ...pvBom().alvo, graus: { anon: false, public: false, authenticated: true } }, instantes_do_catalogo: { inicio: { funcoes: 300, com_anon: 11 } } }, 'fechado').vermelhos.length, 0);
   caso('alvo_ja_fechado_na_cara_aberta_fica_vermelho', tem(est(estBom(true), pvBom(), 'aberto'), 'o_buraco_do_alvo_esta_vivo_no_instante'), true);
   caso('alvo_ainda_aberto_na_cara_fechada_fica_vermelho', tem(est(estBom(false), pvBom(), 'fechado'), 'o_alvo_ja_esta_no_molde_da_casa'), true);
-  caso('authenticated_sem_grau_fica_vermelho', tem(est({ ...estBom(true), alvo: fun(alvoPag.nome, ' public-EXECUTE ') }, pvBom(), 'fechado'), 'o_authenticated_mantem_o_grau_no_alvo'), true);
+  caso('authenticated_sem_grau_fica_vermelho', tem(est({ ...estBom(true), alvo: fun(alvoPag.nome, ' PUBLIC-EXECUTE ') }, pvBom(), 'fechado'), 'o_authenticated_mantem_o_grau_no_alvo'), true);
+  // A agulha nao pode ser batida contra o que eu dactilografia: o token esperado e lido do SQL que o produz.
+  const tokenDoGravador = (() => {
+    const m = /coalesce\(g\.rolname,'([^']*)'\)/.exec(GRAUS);
+    if (!m) throw new Error('ABORTA: o gravador de graus nao declara o pseudo-papel do grantee zero');
+    return m[1];
+  })();
+  caso('a_agulha_bate_com_o_token_do_gravador', [tokenDoGravador, tokenDoPapel('public'), temExecuteDe(' ' + tokenDoGravador + '-EXECUTE ', 'public'), temExecuteDe(' public-EXECUTE ', 'public')], ['PUBLIC', 'PUBLIC', true, false]);
   caso('a_regua_discerne_o_molde_da_casa_na_cara_aberta', tem(est(estBom(false), pvBom(), 'aberto'), 'a_regua_de_grau_discerne_o_molde_da_casa'), false);
   caso('molde_da_casa_aberto_fica_vermelho', tem(est({ ...estBom(false), graus_por_nome: { ...estBom(false).graus_por_nome, is_gatekeeper: fun('is_gatekeeper', AB, false) } }, pvBom(), 'aberto'), 'a_regua_de_grau_discerne_o_molde_da_casa'), true);
   caso('chamador_aberto_fica_vermelho', tem(est({ ...estBom(false), graus_por_nome: { ...estBom(false).graus_por_nome, chamador_um: fun('chamador_um', AB) } }, pvBom(), 'aberto'), 'os_chamadores_do_alvo_estao_fechados_ao_anon'), true);
@@ -706,15 +762,25 @@ function selfteste() {
   caso('alvo_que_nao_mudou_de_classe_fica_vermelho', tem(portoesDaMudanca(antesA, { ...antesA, censo: depoisA.censo }, 'aplicar'), 'o_alvo_mudou_de_classe'), true);
 
   // 5) portoes da conferencia e da captura
+  // A sonda nova tem quatro eixos: a classe do alvo, o par (o nome existe? um nome inventado nao existe?), o grau da recusa e o aceite da superficie.
+  // Na cara aberta o alvo nao e sondado: o oraculo escreve e o anon tem o grau, pelo que a unica classe honesta e a da guarda de escrita.
+  const sondaBom = (fechado) => ({
+    classe: fechado ? 'recusado' : GUARDA_SEM_SONDA,
+    url: 'https://api.exemplo.supabase.co' + CAMINHO_RPC + alvoPag.nome,
+    sondada: fechado,
+    alvo: fechado ? { status: 401, code: SQLSTATE_SEM_PRIVILEGIO } : null,
+    nome_fora: { status: 404, code: PGRST_NOME_FORA_DO_CACHE },
+    leitura_aceite: { mesa: 'aee_activities', status: 200 },
+  });
   const apBom = (fechado) => ({
     modo: 'aplicar', em: pvBom().em, veredito: 'P343_VERDE 40/0', face_depois: fechado ? 'fechado' : 'aberto',
     alvo: { nome: alvoPag.nome, assinatura: alvoPag.assinatura },
     pagina: { caminho: CAND, bytes: Buffer.byteLength(txtCand, 'utf8'), md5: md5(txtCand) },
     pino: pinoDoGit(CAND),
     depois: estBom(fechado),
-    anon_public_antes: [true, true],
+    anon_public_antes: fechado ? [true, true] : [false, false],
     pv_ref: { url_ar: 'https://exemplo.pages.dev', molde_da_casa: pvBom().molde_da_casa, excluidos_com_causa: pvBom().excluidos_com_causa, chamadores: pvBom().chamadores },
-    sonda: { classe: fechado ? 'aceite' : 'recusado' },
+    sonda: sondaBom(fechado),
   });
   // A base do reverter so e util se os graus dela tiverem a mesma forma que o portao do estado le: tres chaves, nao um par de booleans.
   caso('a_base_de_reverter_tem_os_tres_graus_do_registo', Object.keys(pvDeAplicacao(apBom(true)).alvo.graus).sort(), ['anon', 'authenticated', 'public']);
@@ -723,14 +789,27 @@ function selfteste() {
   caso('a_captura_de_um_fechado_nao_julga_a_cara_aberta', naoTem(est(estBom(false), pvDeAplicacao(apBom(true)), 'aberto', 'fechado'), 'o_grau_vivo_do_alvo_bate_com_o_registo'), true);
   caso('a_captura_de_um_fechado_da_o_positivo_na_sua_cara', tem(est(estBom(true), pvDeAplicacao(apBom(true)), 'fechado', 'fechado'), 'os_graus_da_captura_batem_com_o_instante'), false);
   const conf = (e, ap, sonda) => portoesDaConferencia(e, ap, sonda);
-  caso('conferencia_de_uma_aplicacao_igual_da_verde', conf(estBom(true), apBom(true), { classe: 'recusado', antes: 'aceite', depois: 'recusado' }).vermelhos.length, 0);
-  caso('conferencia_da_reversao_da_verde', conf(estBom(false), { ...apBom(false), modo: 'reverter', sonda: { classe: 'recusado' } }, { classe: 'aceite', antes: 'recusado', depois: 'aceite' }).vermelhos.length, 0);
-  caso('grau_divergente_do_registo_fica_vermelho', tem(conf({ ...estBom(true), alvo: fun(alvoPag.nome, AB) }, apBom(true), { classe: 'recusado', antes: 'aceite', depois: 'recusado' }), 'o_grau_vivo_bate_com_o_registo_de_aplicacao'), true);
-  caso('classe_nao_mantida_fica_vermelha', tem(conf(estBom(false), apBom(true), { classe: 'aceite', antes: 'aceite', depois: 'aceite' }), 'o_alvo_continua_na_classe_depois_da_aplicacao'), true);
-  caso('sonda_ainda_aceite_fica_vermelha', tem(conf(estBom(true), apBom(true), { classe: 'aceite', antes: 'aceite', depois: 'aceite' }), 'a_sonda_anonima_do_oraculo_e_recusada'), true);
-  caso('sonda_que_nao_mudou_de_classe_fica_vermelha', tem(conf(estBom(true), apBom(true), { classe: 'recusado', antes: 'recusado', depois: 'recusado' }), 'a_classe_da_sonda_mudou_de_aceite_para_recusado'), true);
-  caso('politica_mexida_desde_a_aplicacao_fica_vermelha', tem(conf({ ...estBom(true), politicas: { digest: 'OUTRO', n: 210 } }, apBom(true), { classe: 'recusado', antes: 'aceite', depois: 'recusado' }), 'nenhuma_politica_se_mudou_desde_a_aplicacao'), true);
-  caso('censo_fora_do_degrau_fica_vermelho', tem(conf({ ...estBom(true), censo: { funcoes: 300, com_anon: 12, com_public: 11 } }, apBom(true), { classe: 'recusado', antes: 'aceite', depois: 'recusado' }), 'o_censo_continua_no_degrau_esperado'), true);
+  caso('conferencia_de_uma_aplicacao_igual_da_verde', conf(estBom(true), apBom(true), sondaBom(true)).vermelhos.length, 0);
+  caso('conferencia_da_reversao_da_verde', conf(estBom(false), { ...apBom(false), modo: 'reverter' }, sondaBom(false)).vermelhos.length, 0);
+  caso('grau_divergente_do_registo_fica_vermelho', tem(conf({ ...estBom(true), alvo: fun(alvoPag.nome, AB) }, apBom(true), sondaBom(true)), 'o_grau_vivo_bate_com_o_registo_de_aplicacao'), true);
+  caso('classe_nao_mantida_fica_vermelha', tem(conf(estBom(false), apBom(true), sondaBom(true)), 'o_alvo_continua_na_classe_depois_da_aplicacao'), true);
+  caso('sonda_ainda_aceite_fica_vermelha', tem(conf(estBom(true), apBom(true), { ...sondaBom(true), classe: 'aceite' }), 'a_sonda_anonima_do_oraculo_e_recusada'), true);
+  // A casca do aplicativo devolve 404/PGRST202 para qualquer nome: foi exactamente esta a forma da corrida que se leu como buraco fechado.
+  caso('sonda_na_casca_do_aplicativo_fica_vermelha', tem(conf(estBom(true), apBom(true), { ...sondaBom(true), alvo: { status: 404, code: PGRST_NOME_FORA_DO_CACHE } }), 'a_rota_conhece_o_nome_do_oraculo'), true);
+  caso('o_controlo_do_nome_fora_do_cache_da_o_positivo', tem(conf(estBom(true), apBom(true), { ...sondaBom(true), nome_fora: { status: 404, code: null } }), 'a_rota_conhece_o_nome_do_oraculo'), true);
+  caso('recusa_que_nao_e_de_grau_fica_vermelha', tem(conf(estBom(true), apBom(true), { ...sondaBom(true), alvo: { status: 403, code: 'PGRST301' } }), 'a_recusa_do_oraculo_e_de_grau'), true);
+  caso('recusa_de_grau_da_o_positivo_na_cara_fechada', tem(conf(estBom(true), apBom(true), sondaBom(true)), 'a_recusa_do_oraculo_e_de_grau'), false);
+  caso('superficie_sem_nenhuma_leitura_aceite_fica_vermelha', tem(conf(estBom(true), apBom(true), { ...sondaBom(true), leitura_aceite: null }), 'a_superficie_do_anon_e_capaz_de_aceite'), true);
+  caso('par_de_graus_que_nao_mudou_entre_os_instantes_fica_vermelho', tem(conf(estBom(true), { ...apBom(true), anon_public_antes: [false, false] }, sondaBom(true)), 'o_par_de_graus_mudou_entre_os_dois_instantes'), true);
+  caso('o_par_de_graus_mudados_da_o_positivo', tem(conf(estBom(true), apBom(true), sondaBom(true)), 'o_par_de_graus_mudou_entre_os_dois_instantes'), false);
+  caso('politica_mexida_desde_a_aplicacao_fica_vermelha', tem(conf({ ...estBom(true), politicas: { digest: 'OUTRO', n: 210 } }, apBom(true), sondaBom(true)), 'nenhuma_politica_se_mudou_desde_a_aplicacao'), true);
+  caso('censo_fora_do_degrau_fica_vermelho', tem(conf({ ...estBom(true), censo: { funcoes: 300, com_anon: 12, com_public: 11 } }, apBom(true), sondaBom(true)), 'o_censo_continua_no_degrau_esperado'), true);
+  // A guarda de escrita e a face que impede esta peca de escrever na base ao conferir uma reversao: o alvo so se sonda sem grau.
+  caso('a_guarda_de_escrita_e_lida_do_catalogo', [podeSondarAnonimo(AB), podeSondarAnonimo(' authenticated-EXECUTE '), podeSondarAnonimo(' anon-EXECUTE '), podeSondarAnonimo(' PUBLIC-EXECUTE '), podeSondarAnonimo('')], [false, true, false, false, true]);
+  caso('sonda_feita_na_cara_aberta_fica_vermelha_na_classe', tem(conf(estBom(false), { ...apBom(false), modo: 'reverter' }, { ...sondaBom(false), sondada: true, classe: 'aceite', alvo: { status: 200, code: null } }), 'a_sonda_anonima_do_oraculo_e_recusada'), true);
+  caso('sonda_feita_na_cara_aberta_fica_vermelha_no_grau', tem(conf(estBom(false), { ...apBom(false), modo: 'reverter' }, { ...sondaBom(false), sondada: true, classe: 'aceite', alvo: { status: 200, code: null } }), 'a_recusa_do_oraculo_e_de_grau'), true);
+  caso('a_cara_aberta_da_o_positivo_na_guarda', tem(conf(estBom(false), { ...apBom(false), modo: 'reverter' }, sondaBom(false)), 'a_recusa_do_oraculo_e_de_grau'), false);
+  caso('a_cara_aberta_nao_perde_o_controlo_do_nome_fora', tem(conf(estBom(false), { ...apBom(false), modo: 'reverter' }, { ...sondaBom(false), nome_fora: { status: 404, code: null } }), 'a_rota_conhece_o_nome_do_oraculo'), true);
   caso('captura_da_pagina_comitada_da_verde', portoesDaCaptura(apBom(true)).vermelhos.length, 0);
   caso('captura_de_pagina_fora_do_jogo_fica_vermelha', tem(portoesDaCaptura({ ...apBom(true), pagina: { caminho: 'scripts/nao-existe.sql', bytes: 1, md5: '0' } }), 'a_captura_nomeia_uma_das_duas_paginas'), true);
   caso('captura_de_pagina_editada_fica_vermelha', tem(portoesDaCaptura({ ...apBom(true), pagina: { caminho: CAND, bytes: 999, md5: '0'.repeat(32) } }), 'a_pagina_em_disco_bate_com_a_registada'), true);

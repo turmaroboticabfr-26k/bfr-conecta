@@ -56,7 +56,9 @@ function lerPredicadoDoProdutor() {
   if (!marc) throw new Error('ABORTA: o fonte do p226 nao declara a constante MARCADORES — a regua do sinal nao pode ser lida');
   const marcadores = marc[1].split(',').map((s) => s.trim().replace(/^'|'$/g, '')).filter(Boolean);
   if (!marcadores.length) throw new Error('ABORTA: MARCADORES lido vazio — o leitor estaria cego por construcao');
-  return { alvo: alvo[1], marcadores };
+  const grafia = fonte.match(/const GRAFIA_DO_ID = '([^']+)'/);
+  if (!grafia) throw new Error('ABORTA: o fonte do p226 nao declara a constante GRAFIA_DO_ID — a grafia do id no nome de ficheiro nao pode ser lida');
+  return { alvo: alvo[1], marcadores, grafia: grafia[1] };
 }
 
 function numeroDoId(id) {
@@ -64,8 +66,13 @@ function numeroDoId(id) {
   return m ? Number(m[1]) : null;
 }
 
+// A grafia vive no produtor (p226) e le-se de la: re-dactilografa-la aqui faria deste consumidor a quarta
+// instancia da mesma cegueira, com dois leitores a divergir sem que nenhum se queixasse.
+let GRAFIA_DO_ID_LIDA = null;
+
 function regexDaLinha(num) {
-  return new RegExp('pen[-_]?0*' + num + '(?:$|[^0-9])', 'i');
+  if (!GRAFIA_DO_ID_LIDA) throw new Error('ABORTA: regexDaLinha chamada antes de a grafia ter sido lida do fonte do p226 - nenhuma janela se re-dactilografa aqui');
+  return new RegExp(GRAFIA_DO_ID_LIDA.replace('<NUM>', String(num)), 'i');
 }
 
 function classifica(temCandidata, temPrevoo, temSinal, horaPrevoo, horaCandidata) {
@@ -160,7 +167,8 @@ const r226 = JSON.parse(fs.readFileSync(P226, 'utf8'));
 const pecas226 = r226.pecas_na_tabela_do_aplicador;
 if (!Array.isArray(pecas226) || !pecas226.length) throw new Error('ABORTA: o registo do p226 nao traz a lista pecas_na_tabela_do_aplicador — nada a confrontar: ' + P226);
 
-const { alvo, marcadores } = lerPredicadoDoProdutor();
+const { alvo, marcadores, grafia } = lerPredicadoDoProdutor();
+GRAFIA_DO_ID_LIDA = grafia;
 const r = JSON.parse(fs.readFileSync(REGISTO, 'utf8'));
 const linhasDoRegisto = r.linhas || r.abertas || r.pen || r.inventario;
 if (!Array.isArray(linhasDoRegisto)) throw new Error('ABORTA: o registo nao tem array de linhas nas chaves tentadas: ' + JSON.stringify(Object.keys(r)));
@@ -260,8 +268,9 @@ const pecas226DoGrupo = pecas226.filter((n) => ids.includes(n));
 const pecas226ForaDoGrupo = pecas226.filter((n) => !ids.includes(n));
 const pecasSoDoP342 = comPeca.filter((n) => !pecas226.includes(n));
 const pecasQueOFuturoLeitorPerde = pecas226DoGrupo.filter((n) => !comPeca.includes(n));
-// Diagnostico, nao portao: as linhas cujo ficheiro de sinal nao traz a grafia literal do id. E a causa
-// medida por que o p226 (que casa f.includes(id)) e este leitor (que casa pen[-_]?0*NN) dao listas diferentes.
+// Diagnostico, nao portao: as linhas cujo ficheiro de sinal nao traz a grafia canonica literal do id. A
+// comparacao e por includes canonico de proposito: e ela que nomeia, em linhas medidas, a familia minuscula
+// que um leitor ingenuo nao ve. Os dois leitores partilham agora a grafia lida do fonte do p226.
 const sinaisForaDaGrafiaDoId = linhas
   .filter((l) => l.sinal_mais_recente && !l.sinal_mais_recente.ficheiro.includes(l.id))
   .map((l) => ({ id: l.id, ficheiro: l.sinal_mais_recente.ficheiro }));
@@ -288,6 +297,7 @@ const out = {
   entradas_no_disco: { censo_p133: instP133, diferenca_p226: instP226 },
   os_dois_instantes_diferem: instP133.mtime_ms !== instP226.mtime_ms,
   alvo_lido_do_p226: alvo,
+  grafia_lida_do_p226: grafia,
   marcadores_lidos_do_p226: marcadores,
   total_linhas_no_registo: linhasDoRegisto.length,
   linhas_do_grupo_ddl: ids.length,
@@ -337,7 +347,7 @@ console.log('EIXO_APLICACAO com_sinal=' + comSinal.length + ' sem_sinal=' + semS
 console.log('ARVORE_VARRIDA sql_no_indice=' + sqlVersionados.length + ' sql_fora_de_scripts=' + sqlForaDeScripts + ' mjs_no_indice=' + mjsVersionados.length);
 console.log('CONFRONTO_P226 tabela=' + pecas226.length + ' no_grupo=' + pecas226DoGrupo.length + ' so_do_p342=' + pecasSoDoP342.length + ' perdidas=' + pecasQueOFuturoLeitorPerde.length + ' ' + JSON.stringify({ so_do_p342: pecasSoDoP342, perdidas: pecasQueOFuturoLeitorPerde }));
 console.log('FAMILIA_ALTERNATIVA so_alt=' + pecasSoDaFamiliaAlt.length + ' ' + JSON.stringify(pecasSoDaFamiliaAlt));
-console.log('GRAFIA_P226 sinais_fora=' + sinaisForaDaGrafiaDoId.length + ' ' + JSON.stringify(sinaisForaDaGrafiaDoId));
+console.log('GRAFIA_P226 lida=' + out.grafia_lida_do_p226 + ' sinais_fora=' + sinaisForaDaGrafiaDoId.length + ' ' + JSON.stringify(sinaisForaDaGrafiaDoId));
 console.log('emissor_bytes=' + out.emissor_bytes + ' emissor_md5=' + out.emissor_md5);
 if (SAIDA) {
   fs.writeFileSync(SAIDA, JSON.stringify(out, null, 1) + '\n');

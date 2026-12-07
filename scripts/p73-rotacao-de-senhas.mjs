@@ -1,5 +1,7 @@
-// P73-R — rotacao de senha das contas de teste SEM cadeia viva, autorizada literalmente nesta conversa
-// («Redefinir senha das 14 contas (Recommended)»). Escrita SÓ na auth: 0 linhas de produto, 0 DDL, 0 publicacao.
+// P73-R — rotacao de senha das contas de teste SEM cadeia viva. Escrita SÓ na auth: 0 linhas de produto, 0 DDL, 0 publicacao.
+// Uso: node `scripts/p73-rotacao-de-senhas.mjs` [MORTOS|papel,papel] <sufixo> "<frase de autorizacao desta corrida>"
+// A frase dita pelo dono vive no argv e sai no registo: um fonte que traz a frase gravada faz cada corrida nova
+// alegar um OK de uma conversa anterior, que e o defeito que a volta do ciclo `sm278` corrigiu.
 // Os uid preservam-se de proposito — foi por isso que a rotacao se escolheu em vez dum mint novo: as 79 celulas
 // coerentes do ar anterior e as tabelas dos ciclos passados comparam papel a papel, e mudar o uid quebraria a
 // comparabilidade célula a célula.
@@ -13,6 +15,9 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const leio_mim = readFileSync(fileURLToPath(import.meta.url), 'utf8');
 
 const DIR = 'C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a';
 const REPO = `${DIR}/bfr-conecta`;
@@ -23,6 +28,10 @@ const MESTRE = `${DIR}/ah2-sessions.json`;
 const CHAVE_SERVICO = 'C:/Users/pcmac/.supabase-service-role';
 const CREDENCIAIS = 'C:/Users/pcmac/.ah2-senhas-de-teste.json';
 const SUF = (process.argv[3] || '19-11').trim();
+// A frase de autorizacao nao e herdada dactilografada do fonte: quem corre diz a sua, e o registo guarda-a.
+// O fonte de 19-11 trazia uma frase fixa, o que fazia de cada registo novo uma alegacao de um OK antigo.
+const OK_LITERAL = process.argv[4];
+if (!OK_LITERAL) throw new Error('ABORTA: falta a frase de autorizacao desta corrida (argv quarto) — sem frase dita o registo nao pode declarar o que o autorizou');
 const OUT = `${EV}/p73-rotacao-de-senhas-${SUF}.json`;
 if (existsSync(OUT)) throw new Error('ABORTA: ' + OUT + ' existe — renomeie como ANTERIOR e re-corra');
 
@@ -67,7 +76,7 @@ console.log('AR: ' + URL_APP + ' md5=' + AR_MD5 + ' (esperado de ' + PASTA_DEPLO
 
 const mestre = JSON.parse(readFileSync(MESTRE, 'utf8'));
 const credenciais = existsSync(CREDENCIAIS) ? JSON.parse(readFileSync(CREDENCIAIS, 'utf8')) : {};
-const saida = { programa: 'scripts/p73-rotacao-de-senhas.mjs', em: new Date().toISOString(), ok_literal: 'Redefinir senha das 14 contas (Recommended)', ar: { url: URL_APP, md5: AR_MD5, esperado_de: PASTA_DEPLOY + '/' + FICHEIRO_ESPERADO }, escrita: 'auth apenas: PUT /auth/v1/admin/users/<uid> com password nova + POST grant_type=password. 0 tabelas de produto, 0 DDL, 0 publicacao.', ficheros_de_sessao_varridos: fich_sess.length, papeis: {} };
+const saida = { programa: 'scripts/p73-rotacao-de-senhas.mjs', em: new Date().toISOString(), ok_literal: OK_LITERAL, ar: { url: URL_APP, md5: AR_MD5, esperado_de: PASTA_DEPLOY + '/' + FICHEIRO_ESPERADO }, escrita: 'auth apenas: PUT /auth/v1/admin/users/<uid> com password nova + POST grant_type=password. 0 tabelas de produto, 0 DDL, 0 publicacao.', emissor_bytes: Buffer.byteLength(leio_mim, 'utf8'), emissor_md5: md5(leio_mim), ficheros_de_sessao_varridos: fich_sess.length, papeis: {} };
 
 const admin = async (path, init) => { const r = await fetch(`${HOST}${path}`, { ...init, headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, 'content-type': 'application/json', ...(init?.headers || {}) }, signal: AbortSignal.timeout(45000) }); const j = await r.json().catch(() => null); return { ok: r.ok, status: r.status, j }; };
 const publica = async (path, body) => { const r = await fetch(`${HOST}${path}`, { method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(45000) }); const j = await r.json().catch(() => null); return { ok: r.ok, status: r.status, j }; };
