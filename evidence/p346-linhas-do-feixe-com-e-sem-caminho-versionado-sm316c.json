@@ -1,0 +1,318 @@
+{
+  "peca": "scripts/p346-linhas-do-feixe-com-e-sem-caminho-versionado.mjs",
+  "em": "2026-12-07T17:02:51.364Z",
+  "emissor_bytes": 24046,
+  "emissor_md5": "17590fcbc664e9945dfa53d7d5d22de9",
+  "sufixo": "sm316c",
+  "so_leitura": true,
+  "consultas_de_sql": 0,
+  "registo_citado": {
+    "caminho": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/evidence/p344-onze-linhas-sem-peca-contra-o-catalogo-sm313w.json",
+    "bytes": 25122,
+    "bytes_md5_8": "eff2b598",
+    "peca": "scripts/p344-onze-linhas-sem-peca-contra-o-catalogo.mjs",
+    "em": "2026-12-07T15:31:51.501Z",
+    "emissor_bytes": 26738,
+    "emissor_md5": "35b8a3827f0c3aaace163898edbe7e78"
+  },
+  "predicado_lido_do_fonte": {
+    "ficheiro": "scripts/p344-onze-linhas-sem-peca-contra-o-catalogo.mjs",
+    "bytes": 26738,
+    "bytes_md5_8": "35b8a382",
+    "texto": "const tokenCasa = (caminho, alvo) => { const m = /(?:^|[^a-z0-9])pen-?0*(\\d+)(?![0-9])/i.exec(caminho); return !!m && Number(m[1]) === Number(alvo); };",
+    "corte_da_celula_lido": "const estadoDaLinha = (linha, idxEstado, colunasDoCabecalho) => { const celulas = linha.split('|').map((s) => s.trim()); const estado = celulas.slice(idxEstado, Math.max(idxEstado, celulas.length - 1)).join('|'); return { estado, colunas_na_linha: celulas.length, alinhado: celulas.length === colunasDoCabecalho }; };",
+    "regex_da_clausula_lida": "/\\*\\*(\\[[^\\]]+\\])/g",
+    "corte_da_clausula_lido": 220,
+    "regex_da_marca_lida": "/\\*\\*\\[Direc\\u00e7\\u00e3o (\\d{2}\\/\\d{2}) \\u00a7SM\\.(\\d+): ([A-Z][A-Z_]+)([^\\]]*)\\]\\*\\*/g"
+  },
+  "cabecalho_verificado": {
+    "linha_declarada_no_registo": 556,
+    "texto_lido_do_ledger": "| ID | Item | Tipo | Prioridade | Estado |",
+    "casa_a_forma_de_cabecalho_com_id": true,
+    "nome_lido_na_coluna_declarada": "Estado",
+    "idx_recontado_pelo_nome_estado": 5,
+    "idx_declarado_no_registo": 5,
+    "colunas_lidas_do_cabecalho": 7,
+    "colunas_das_linhas_do_registo": [
+      7
+    ],
+    "cabecalhos_id_lidos_no_ficheiro": 23,
+    "cabecalhos_id_declarados_no_registo": 23,
+    "tabelas_que_passam_na_regra_do_registo": [
+      556
+    ],
+    "batem": true
+  },
+  "linhas_sem_clausula_datada_no_registo": [
+    "PEN-46"
+  ],
+  "quadro_da_clausula": "a clausula e recontada na celula do Estado do ledger de hoje, cortada pelo numero lido do fonte do produtor; a coordenada de marco e recontada na linha inteira, como declara o comentario do produtor",
+  "corpus": {
+    "rotulo": "git ls-files (indice, nao arvore de trabalho)",
+    "caminhos": 5103
+  },
+  "quadro_da_classe": "classe_do_objeto vem do registo do produtor; caminho versionado vem do nome, pela regex do produtor, sobre o indice",
+  "linhas": [
+    {
+      "id": "PEN-02",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 559,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [],
+      "caminhos_do_registo": 0,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": null,
+      "marcas_recontadas_na_linha_do_ledger": [],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": "[26/11 §SM.78: o primeiro degrau que escreve, nomeado nesta linha, é editar o módulo vivo para que os campos saiam duma consulta em vez do literal — é escrita no produto, logo candidata nova e publicação; não escreve no ",
+      "clausula_recontada_do_ledger": "[26/11 §SM.78: o primeiro degrau que escreve, nomeado nesta linha, é editar o módulo vivo para que os campos saiam duma consulta em vez do literal — é escrita no produto, logo candidata nova e publicação; não escreve no ",
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": 220,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "XP/Trilhas/Conquistas hardcoded (D6) | Produto | B | Aberto — RM-2.9. **[24/11 §SM.54: o eixo está decidido por medida nos bytes da v144c — `evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json` `eixos.PEN_02`: 1 ocorrência da âncora, linha 13 538 do document",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@977",
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@1000"
+      ]
+    },
+    {
+      "id": "PEN-05",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 562,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [],
+      "caminhos_do_registo": 0,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": null,
+      "marcas_recontadas_na_linha_do_ledger": [],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": "[24/11 §SM.54: a alegação da linha é reproduzida por medida em TODAS as ocorrências, não só na primeira — `evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json` `eixos.PEN_05`: 4 ocorrências no ar, 4 em módulo morto, 0 ",
+      "clausula_recontada_do_ledger": "[24/11 §SM.54: a alegação da linha é reproduzida por medida em TODAS as ocorrências, não só na primeira — `evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json` `eixos.PEN_05`: 4 ocorrências no ar, 4 em módulo morto, 0 ",
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": 220,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "«Marcar em análise» só no módulo morto | Produto | M | Aberto — RM-2.3. **[24/11 §SM.54: a alegação da linha é reproduzida por medida em TODAS as ocorrências, não só na primeira — `evidence/p164-medicao-no-ar-das-pen-sem-ok-sm54h.json` `eixos.PEN_05`: 4 ocorrê",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@1091",
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@1047",
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@277"
+      ]
+    },
+    {
+      "id": "PEN-33",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 592,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [],
+      "caminhos_do_registo": 0,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": "OBJETO_E_O_FEIXE@4315",
+      "marcas_recontadas_na_linha_do_ledger": [
+        "OBJETO_E_O_FEIXE@4315"
+      ],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das duas familias que casam nesta celula, a que nomeia o que falta e a do feixe: o texto deixa escrito que o publico ja fecha com a v121 e que continua por correr a prova com ",
+      "clausula_recontada_do_ledger": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das duas familias que casam nesta celula, a que nomeia o que falta e a do feixe: o texto deixa escrito que o publico ja fecha com a v121 e que continua por correr a prova com ",
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": 220,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "**O chip da conta chama «Responsável» a quem é Supervisor(a) de ensino.** Lido dos bytes da v120 (`evidence/h45-medicao-diary.json`, 18 portões/0): `accountLabels` (:10437) tem **12 chaves** (`developer, director, pedagogical, aee, psychology, social_work, spo",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:3oc/0cod+3prosa@3112+3616+4072",
+        "FECHADA_POR_CADEIA_MORTA:1oc/0cod+1prosa@1721"
+      ]
+    },
+    {
+      "id": "PEN-36",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 597,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [
+        "evidence/p133-inventario-das-pendencias-abertas-22-11-sm34-ACHADO-janela-20-pen36-passa-a-FECHADA-pela-clausula-de-19-11.json"
+      ],
+      "caminhos_do_registo": 1,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": "OBJETO_E_O_FEIXE@12867",
+      "marcas_recontadas_na_linha_do_ledger": [
+        "OBJETO_E_O_FEIXE@12867"
+      ],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das duas familias que casam nesta celula, a que nomeia o objeto e a do feixe: o remate do §AI.34 poe a escolha entre gravar a sessao municipal no banco, mudar a lista de papei",
+      "clausula_recontada_do_ledger": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das duas familias que casam nesta celula, a que nomeia o objeto e a do feixe: o remate do §AI.34 poe a escolha entre gravar a sessao municipal no banco, mudar a lista de papei",
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": 220,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "**A sub-aba «Supervisão» do módulo Secretaria nunca foi clicada com sessão, e a mesma superfície responde por sete nomes.** Pergunta do usuário 17/11: «não achei a aba da secretaria de educação». Medido por GET anónimo (`scripts/ah1-rotulos-secretaria.mjs` → `",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:4oc/0cod+4prosa@3864+9602+9875+10463",
+        "OBJETO_E_O_FEIXE:3oc/0cod+3prosa@6231+8151+11625",
+        "FECHADA_POR_CADEIA_MORTA:1oc/0cod+1prosa@3334"
+      ]
+    },
+    {
+      "id": "PEN-46",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 608,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [],
+      "caminhos_do_registo": 0,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": null,
+      "marcas_recontadas_na_linha_do_ledger": [],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": null,
+      "clausula_recontada_do_ledger": null,
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": null,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "**Em `education_supervisor` o botão «Fotos» existe, é clicado e não muda de seção: o ramo de roteamento do bundle lista seis views e a do papel não é uma delas — e a mesma passada deixa medido o censo de seções que o mapa declara a quem, sem nenhum item no DOM",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:1oc/0cod+1prosa@118"
+      ]
+    },
+    {
+      "id": "PEN-63",
+      "classe_do_objeto": "OBJETO_E_O_FEIXE",
+      "linha_no_ledger": 626,
+      "linha_do_ledger_aponta_para_o_id": true,
+      "caminhos_que_carregam_o_numero": [
+        "evidence/qr-censo-por-comite-da-celula-pen63-sm153d.json",
+        "scripts/p333-pen63-alcance-do-renome-ponta-a-ponta.mjs",
+        "scripts/qr-censo-por-comite-da-celula-pen63.mjs"
+      ],
+      "caminhos_do_registo": 3,
+      "reproduz_o_registo": true,
+      "caminhos_pela_grafia_com_traco": 0,
+      "marca_de_direccao": "OBJETO_E_O_FEIXE@10034",
+      "marcas_recontadas_na_linha_do_ledger": [
+        "OBJETO_E_O_FEIXE@10034"
+      ],
+      "marca_do_registo_vive_na_linha": true,
+      "ultima_clausula_datada_da_celula": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das tres familias que casam nesta celula, a que nomeia o objeto a consertar e a do feixe: a rota escolhida e repor no ficheiro versionado os nomes que o banco serve hoje, porq",
+      "clausula_recontada_do_ledger": "[Direcção 07/12 §SM.153: OBJETO_E_O_FEIXE -- das tres familias que casam nesta celula, a que nomeia o objeto a consertar e a do feixe: a rota escolhida e repor no ficheiro versionado os nomes que o banco serve hoje, porq",
+      "clausula_recontada_bate_com_o_registo": true,
+      "comprimento_da_clausula_do_registo": 220,
+      "celula_recontada_bate_no_numero_de_colunas": true,
+      "comeco_da_celula_lido_do_ledger": "**O comite `a29e2de` trocou `30` nomes de relações e funções dentro de `app/index.html` por outros que não existem no banco — a cópia versionada do aplicativo aponta para `uniesco_school_shift_settings`, `uniesco_teacher_directory` e mais `28` nomes que o catá",
+      "agulhas_da_celula": [
+        "OBJETO_E_O_FEIXE:4oc/0cod+4prosa@318+2506+2910+8583",
+        "DUAS_VIAS_ESCOLHA_DO_DONO:1oc/0cod+1prosa@9615",
+        "DUAS_VIAS_ESCOLHA_DO_DONO:1oc/0cod+1prosa@9558",
+        "FECHADA_POR_CADEIA_MORTA:1oc/0cod+1prosa@3642"
+      ]
+    }
+  ],
+  "restantes_linhas_do_censo": [
+    "PEN-13:BLOQUEADA_POR_DECISAO:7",
+    "PEN-23:FECHADA_POR_MEDICAO:0",
+    "PEN-29:FECHADA_POR_MEDICAO:4",
+    "PEN-37:FECHADA_POR_MEDICAO:0",
+    "PEN-53:FECHADA_POR_MEDICAO:6"
+  ],
+  "por_classe": {
+    "OBJETO_E_O_FEIXE": 6,
+    "BLOQUEADA_POR_DECISAO": 1,
+    "FECHADA_POR_MEDICAO": 4
+  },
+  "feixe_com_caminho": [
+    "PEN-36",
+    "PEN-63"
+  ],
+  "feixe_sem_caminho": [
+    "PEN-02",
+    "PEN-05",
+    "PEN-33",
+    "PEN-46"
+  ],
+  "feixe_sem_caminho_com_marca": [
+    "PEN-33"
+  ],
+  "feixe_sem_caminho_sem_marca": [
+    "PEN-02",
+    "PEN-05",
+    "PEN-46"
+  ],
+  "contraste_da_grafia": [
+    "PEN-02 produtor=0 grafia_com_traco=0",
+    "PEN-05 produtor=0 grafia_com_traco=0",
+    "PEN-13 produtor=7 grafia_com_traco=0",
+    "PEN-23 produtor=0 grafia_com_traco=0",
+    "PEN-29 produtor=4 grafia_com_traco=0",
+    "PEN-33 produtor=0 grafia_com_traco=0",
+    "PEN-36 produtor=1 grafia_com_traco=0",
+    "PEN-37 produtor=0 grafia_com_traco=0",
+    "PEN-46 produtor=0 grafia_com_traco=0",
+    "PEN-53 produtor=6 grafia_com_traco=0",
+    "PEN-63 produtor=3 grafia_com_traco=0"
+  ],
+  "portoes": [
+    {
+      "nome": "G1_o_censo_tem_as_linhas_que_a_contagem_de_classe_declara",
+      "ok": true,
+      "obtido": "6 vs 6"
+    },
+    {
+      "nome": "G2_a_reconta_bate_com_o_registo_em_todas_as_linhas",
+      "ok": true,
+      "obtido": []
+    },
+    {
+      "nome": "G3_toda_linha_tem_a_coordenada_do_ledger_a_apontar_para_o_id",
+      "ok": true,
+      "obtido": []
+    },
+    {
+      "nome": "G4_o_apanhador_de_token_apanha_um_caminho_real_no_corpus",
+      "ok": true,
+      "obtido": 21
+    },
+    {
+      "nome": "G5_a_separacao_nao_e_vazia_dos_dois_lados",
+      "ok": true,
+      "obtido": "4/2"
+    },
+    {
+      "nome": "G6_a_clausula_datada_do_registo_reproduz_se_pelo_predicado_do_produtor",
+      "ok": true,
+      "obtido": []
+    },
+    {
+      "nome": "G7_a_marca_de_direccao_do_registo_vive_na_linha_que_a_declara",
+      "ok": true,
+      "obtido": []
+    },
+    {
+      "nome": "G8_a_tabela_do_censo_e_o_indice_do_estado_batem_no_ledger_de_hoje",
+      "ok": true,
+      "obtido": {
+        "linha_declarada_no_registo": 556,
+        "texto_lido_do_ledger": "| ID | Item | Tipo | Prioridade | Estado |",
+        "casa_a_forma_de_cabecalho_com_id": true,
+        "nome_lido_na_coluna_declarada": "Estado",
+        "idx_recontado_pelo_nome_estado": 5,
+        "idx_declarado_no_registo": 5,
+        "colunas_lidas_do_cabecalho": 7,
+        "colunas_das_linhas_do_registo": [
+          7
+        ],
+        "cabecalhos_id_lidos_no_ficheiro": 23,
+        "cabecalhos_id_declarados_no_registo": 23,
+        "tabelas_que_passam_na_regra_do_registo": [
+          556
+        ],
+        "batem": true
+      }
+    }
+  ],
+  "selftestes": {
+    "pecas": 20,
+    "falhas": []
+  },
+  "o_que_prova": "que a divisao das linhas OBJETO_E_O_FEIXE entre com e sem caminho versionado sai da mesma regex do produtor, lida do fonte dele e nao re-dactilografada, aplicada ao indice de 5103 caminhos; que a reconta bate com o registo do produtor linha a linha; que cada linha do registo aponta mesmo para a linha do ledger que declara; que a clausula datada e a marca de direccao que o registo afirma se re-produzem no ledger de hoje pelo corte e pela regex lidos do fonte do produtor; e para cada linha sem caminho, o que a ultima clausula datada da celula nomeia como o que falta",
+  "o_que_NAO_prova": "que a celula nao tenha peca noutra grafia, nem que alguma candidata exista, nem que o objeto nomeado na celula seja o certo -- isso e do ledger e do dono; e nao prova nada do banco: zero consultas de SQL nesta corrida"
+}
