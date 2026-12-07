@@ -7499,3 +7499,26 @@ Faces. (i) Um vermelho meu pode ser a régua a proibir a classe legítima, e o r
 **Face nova, e dela deixo o que não tem artefacto.** Duas vezes a linha que a ferramenta de edição devolvia como resultado não era a linha que ficou em disco — letras trocadas só no eco, o ficheiro correcto, provado por `grep -n` e `od -c` sobre o ficheiro. O que não tenho é um registo em disco dessa conferência, por isso digo-a como foi: a conferência foi feita e lida na conversa, não versionada. Fica a regra, que já era casa: quando a escrita a corrigir é a minha, reler é reler o ficheiro e não a resposta da ferramenta.
 
 **Continuam dele, e nada d'isto as fecha:** o envio dos `7` comites locais, a direcção sobre as `6` linhas `OBJETO_E_O_FEIXE` do censo (as `4` sem caminho versionado já têm, desde hoje, a peça `p346` que as nomeia), e as respostas da folha de gente. Zeros deste adendo: `0` DDL, `0` DML, `0` `DELETE`, `0` publicação, `0` byte do ar movido, `0` mint, `0` rotação, `0` navegador aberto, `0` `git push` — as três guardas acima abortaram antes de escrever, e o `p174` está vermelho precisamente porque não houve envio.
+
+**§SM.154 volta do envio: o push dos oito medido pelo p174**
+
+O envio autorizado («O envio dos 8 comites locais: ok») saiu às `2026-12-07T18:54:51.000Z` (lido do reflog). O stdout do `git push origin main` dá `cece67d..e7bee67 main -> main` com `push_exit=0`.
+
+**A prova, que é o único registo que autoriza dizer «enviado».** `p174` pós-push (`l748z-p174-pos-push-sm319a.txt`, `1 794` B, emissor `13 771` B / `fb8eac59…` — o mesmo das cinco corridas anteriores do ciclo) regista `reflog_de=cece67d1…` → `reflog_para=e7bee671…` com `reflog_causa=update by push`, `head=e7bee671…` igual a `origin_main=e7bee671…`, `status_sb_primeira_linha=## main...origin/main` (sem `[ahead N]`), e `commits_no_intervalo=8` igual a `titulos_no_intervalo=8`. Os seis portões saíram VERDES — `a_causa_da_ultima_linha_do_reflog_e_a_de_envio`, `os_dois_hash_da_linha_do_reflog_tem_forma_de_objeto`, `o_hash_final_do_reflog_e_o_head`, `head_e_origin_main_sao_o_mesmo_objeto`, `a_primeira_linha_do_status_nao_mostra_ahead`, `o_count_do_intervalo_bate_com_a_lista_de_titulos` — e o veredicto é `P174_ESTADO_DO_REMOTO_MEDIDO` com `node_exit=0`.
+
+**Os oito comites enviados** (lidos do `git log cece67d..HEAD`):
+
+```
+e7bee67 SM.154 volta da memoria: o adendo do ritual e as duas varas entram no git
+f95579f SM.154 o feixe das linhas sem caminho versionado ganha regua propria
+4f0ba64 SM.153 volta da memoria: os dois registos da forma do indice entram no git
+5338a4a SM.153: direccao das quatro linhas colidentes e as tres portas de escrita relidas no instante
+13f495d SM.153 marca de direccao da PEN-63: OBJETO_E_O_FEIXE, rota (b)
+8223ec4 SM.153 marca de direccao da PEN-36: OBJETO_E_O_FEIXE
+0bff5c6 SM.153 marca de direccao da PEN-33: OBJETO_E_O_FEIXE
+5a6341a SM.153 marca de direccao da PEN-13: BLOQUEADA_POR_DECISAO
+```
+
+**Face do adendo anterior, agora fechada.** A linha `7501` do diário dizia «o envio dos `7` comites locais» — era o estado no instante em que o adendo do ritual foi escrito (comite `e7bee67` ainda não existia). O comite `e7bee67` nasceu com `[ahead 7]`; o push moveu o remoto para `e7bee67` e fechou o `[ahead 0]`. A contagem do adendo não vive no adendo que a versiona — é a face já declarada na linha `129` do verbete do §SM.154, agora medida: o diário reporta o estado do instante anterior ao comite, e o comite muda o estado.
+
+**Continuam dele, e nada d'isto as fecha:** a direcção sobre as `6` linhas `OBJETO_E_O_FEIXE` do censo (as `4` sem caminho versionado já têm, desde o comite `f95579f`, a peça `p346` que as nomeia), e as respostas da folha de gente. Zeros deste bloco: `0` DDL, `0` DML, `0` `DELETE`, `0` publicação, `0` byte do ar movido, `0` mint, `0` rotação, `0` navegador aberto — o push foi autorizado e executado, não é zero.
