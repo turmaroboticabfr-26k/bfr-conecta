@@ -9,6 +9,9 @@
 // v154 ANTES de contar. Nenhum GET /rpc desta vez: a superficie anon-alvo e um oraculo, e o caminho legtimo passa
 // por duas funcoes SECURITY DEFINER - a prova de que o feixe as chama vem dos bytes, nao de uma chamada.
 // A pagina aborta se qualquer statement seu nao comecar por `select`: zero escrita e medido na propria corrida.
+// Uso: P338_SUF=smNNNa node scripts/p338-pen22-oraculo-da-portaria-preflight.mjs — o nome do registo vem do
+// ambiente e nunca do instante, porque um pre-voo e regua do momento da aplicacao e a corrida de 06/12 (sm253c)
+// tem de continuar legivel como foi tirada.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -24,7 +27,10 @@ const ENTRADAS = {
   motivo_por_nome: 'evidence/p337-motivo-do-grant-anon-das-tres-nomes-de-hoje-sm253b.json',
   diario_ar: 'evidence/p335-diario-de-publicacao-da-v154-sm238d.json',
 };
-const OUT = join(REPO, 'evidence/p338-pen22-oraculo-da-portaria-preflight-sm253c.json');
+const SUF = process.env.P338_SUF;
+if (!SUF) throw new Error('ABORTA: falta P338_SUF - o nome do registo nunca se deduz do instante (a corrida de 06/12 ficou em sm253c)');
+if (!/^sm\d+[a-z]$/.test(SUF)) throw new Error('ABORTA: P338_SUF tem de ser smNNN com letra, nao ' + SUF);
+const OUT = join(REPO, 'evidence/p338-pen22-oraculo-da-portaria-preflight-' + SUF + '.json');
 if (existsSync(OUT)) throw new Error('ABORTA: ' + OUT + ' existe - correr com outro nome, nao por cima');
 const MOLDE = ['is_gatekeeper'];
 
@@ -169,6 +175,7 @@ gate('za_zero_statements_de_escrita_nesta_corrida', statements.filter((s) => !s.
 const falhos = portoes.filter((p) => !p.ok).map((p) => p.id);
 const out = {
   peca: 'scripts/p338-pen22-oraculo-da-portaria-preflight.mjs',
+  sufixo: SUF,
   emissor: { caminho: 'scripts/p338-pen22-oraculo-da-portaria-preflight.mjs', bytes: bytes(emissorTxt), md5: pegada(emissorTxt) },
   em: new Date().toISOString(),
   natureza: 'somente_leitura',
