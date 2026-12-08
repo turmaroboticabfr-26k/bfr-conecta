@@ -1,0 +1,113 @@
+{
+  "peca": "scripts/p348-prova-de-publicabilidade-da-v155.mjs",
+  "em": "2026-12-08T00:07:39.312Z",
+  "sufixo": "sm323a",
+  "veredito": "P348_NAO_PUBLICAVEL 1/4",
+  "total": {
+    "ok": 1,
+    "falha": 4
+  },
+  "portoes": [
+    {
+      "nome": "G1_a_shell_servida_e_certificada_por_tres_vias",
+      "verde": true,
+      "detalhe": {
+        "esperado_v154": {
+          "htmlMd5": "91bde9992c60c22ed279241ef9f0884c",
+          "htmlBytes": 3627280
+        },
+        "embed_do_worker": {
+          "md5": "91bde9992c60c22ed279241ef9f0884c",
+          "bytes": 3627280
+        },
+        "shell_candidata_v154": {
+          "md5": "91bde9992c60c22ed279241ef9f0884c",
+          "bytes": 3627280
+        }
+      }
+    },
+    {
+      "nome": "G2_a_candidata_descende_da_shell_servida",
+      "verde": false,
+      "detalhe": {
+        "entrada_lida_do_produtor": "app/index.html",
+        "shell_servida": "bfr-candidata-v154-nav-da-portaria-alcancavel\\index.html",
+        "delta_bytes_cand_menos_served": 87935,
+        "teto_de_nomes": 1000,
+        "nota": "se a ENTRADA nao e a shell servida, a candidata e de outra fonte e publicar-lhe-ia os bytes por cima do ar"
+      }
+    },
+    {
+      "nome": "G3_a_candidata_nao_regride_bytes_da_shell_servida",
+      "verde": false,
+      "detalhe": {
+        "cand_bytes": 3539345,
+        "served_bytes": 3627280,
+        "falta_de_bytes": 87935
+      }
+    },
+    {
+      "nome": "G4_a_candidata_nao_introduz_nome_fora_dos_que_o_ar_serve",
+      "verde": false,
+      "detalhe": {
+        "served": {
+          "bfr": 125,
+          "uniesco": 0
+        },
+        "cand": {
+          "bfr": 98,
+          "uniesco": 1
+        },
+        "nota": "nomes no ar = objectos que existem; nomes a mais ou a menos mudam o que o browser tenta carregar"
+      }
+    },
+    {
+      "nome": "G5_existe_bundle_e_gerador_da_v155",
+      "verde": false,
+      "detalhe": {
+        "bundleV155Existe": false,
+        "geradorV155Existe": false,
+        "nota": "sem bundle nao ha o que o wrangler envie; sem gerador nao ha bundle certificado"
+      }
+    }
+  ],
+  "medidas": {
+    "shell_servida": {
+      "origem": "bfr-candidata-v154-nav-da-portaria-alcancavel\\index.html",
+      "md5": "91bde9992c60c22ed279241ef9f0884c",
+      "bytes": 3627280,
+      "bfr": 125,
+      "uniesco": 0
+    },
+    "embed_do_worker": {
+      "md5": "91bde9992c60c22ed279241ef9f0884c",
+      "bytes": 3627280
+    },
+    "esperado_v154": {
+      "htmlMd5": "91bde9992c60c22ed279241ef9f0884c",
+      "htmlBytes": 3627280
+    },
+    "candidata_v155": {
+      "origem": "bfr-candidata-v155-reporte-pen63/index.html",
+      "md5": "ed0d136d466577cd74c83975b131488d",
+      "bytes": 3539345,
+      "bfr": 98,
+      "uniesco": 1
+    },
+    "app_index_html": {
+      "origem": "app/index.html",
+      "md5": "576b73916c57098740a5e0acccda972d",
+      "bytes": 3539737
+    },
+    "entrada_do_produtor_p347": "app/index.html",
+    "delta_cand_menos_served": 87935,
+    "delta_app_menos_cand": 392,
+    "bundles_v155_no_disco": [],
+    "geradores_v155": []
+  },
+  "emissor_md5": "f35ebb6a83adb6a1d6f3eef19136e69b",
+  "emissor_bytes": 13673,
+  "publicada": false,
+  "o_que_prova": "a shell servida de hoje (certificada por esperado-v154 == embed do worker == candidata-v154) e maior que a candidata v155 e tem um conjunto de nomes de objecto que a candidata nao preserva; e a ENTRADA lida do fonte do produtor p347 e app/index.html, nao a shell servida. Logo a candidata v155 nao e uma sucessora byte da shell em ar.",
+  "o_que_NAO_prova": "nada do ar depois de um envio -- esta peca nao publica, nao corre wrangler, nao toca no banco. Ela prova que NAO ha v155 publicavel tal como esta; nao prova que a v154 servida esta correcta (para isso existe o p206/p333)."
+}
