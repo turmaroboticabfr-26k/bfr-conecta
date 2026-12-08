@@ -7542,7 +7542,7 @@ A sexta, `PEN-63`, e a unica com o degrau local ja pago (a candidata acima); o f
 **Zeros.** `0` DDL, `0` DML, `0` `DELETE`, `0` publicacao, `0` byte do ar movido, `0` mint, `0` rotacao, `0` conta apagada, `0` banco tocado fora de leitura, `0` navegador aberto, `0` `git add -f`, `0` push. Continuam dele: o envio do comite `f861c9b`, a direccao sobre as `6` linhas `OBJETO_E_O_FEIXE` e as respostas da folha de gente.
 
 
-**SM.156.** (08/12) — O dono fechou o resto «na sua totalidade, com os ok dados». Reli no disco o que cada um dos tres ok ainda tem por objeto, executei so o que e meu e reversivel, e provei por medida (nao por memoria) que os outros dois nao tem objeto executavel hoje.
+**SM.156.** (07/12) — O dono fechou o resto «na sua totalidade, com os ok dados». Reli no disco o que cada um dos tres ok ainda tem por objeto, executei so o que e meu e reversivel, e provei por medida (nao por memoria) que os outros dois nao tem objeto executavel hoje.
 
 **Ok 1 — envio.** Feito no fecho desta volta: os comites locais sobem para `origin/main` e a prova do remoto le-se no `p174` pos-`push` (registado na memoria com o hash, nao aqui).
 
