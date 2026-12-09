@@ -1,0 +1,1243 @@
+{
+ "peca": "scripts/p349-polaridade-do-gatilho-de-ddl.mjs",
+ "em": "2026-12-09T05:53:48.480Z",
+ "emissor_bytes": 18587,
+ "emissor_md5": "c6e4649712fa58e65a000d213c247ed5",
+ "registo_p133_lido_de": "evidence/p133-inventario-das-pendencias-abertas-22-11-sm161a.json",
+ "ledger_lido_de": "docs/roadmap-master.md",
+ "gatilho_lido_do_produtor": {
+  "linha_na_fonte": 154,
+  "regex": "\\bDDL\\b|polic|grant|revoke|alter table|create (or replace )?(function|view)|aplicar",
+  "flags": "i",
+  "filtro_de_linhas_lido_do_produtor": {
+   "regex": "/^\\| PEN-\\d+ \\|/",
+   "colunas_exigidas": 7,
+   "escape_na_fonte": "String.fromCharCode(92) + '|'",
+   "codepoint": 92
+  },
+  "celula_julgada": "a quinta celula (c[5]), igual ao produtor"
+ },
+ "alvo": "OK de aplicacao de DDL",
+ "janela_de_negacao": 80,
+ "janela_longa_de_procura": 400,
+ "sql_versionados_no_indice": 117,
+ "linhas_na_familia": 29,
+ "por_classe": {
+  "SEM_GATILHO": 0,
+  "SO_NEGACAO_NO_GATILHO": 4,
+  "GATILHO_AFFIRMADO_NO_TEXTO": 25
+ },
+ "padroes_de_negacao": [
+  "nao precisa de DDL",
+  "nem precisa de DDL",
+  "nao escreve no banco",
+  "0 DDL",
+  "nada nesta linha e DDL"
+ ],
+ "padroes_sem_positivo_no_corpus": [],
+ "padroes_que_nunca_sao_a_negacao_mais_proxima": [
+  "nao escreve no banco"
+ ],
+ "linhas": [
+  {
+   "id": "PEN-02",
+   "linha_no_ledger": 559,
+   "spans_neutralizadas": 11,
+   "ocorrencias": 1,
+   "negadas": 1,
+   "afirmadas": 0,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "SO_NEGACAO_NO_GATILHO",
+   "padroes_na_celula": [
+    "nao precisa de DDL",
+    "nao escreve no banco"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-05",
+   "linha_no_ledger": 562,
+   "spans_neutralizadas": 10,
+   "ocorrencias": 1,
+   "negadas": 1,
+   "afirmadas": 0,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "SO_NEGACAO_NO_GATILHO",
+   "padroes_na_celula": [
+    "nem precisa de DDL",
+    "nao escreve no banco"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-08",
+   "linha_no_ledger": 565,
+   "spans_neutralizadas": 76,
+   "ocorrencias": 3,
+   "negadas": 0,
+   "afirmadas": 3,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+    "scripts/p258-pen08-correccao-de-portaria-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-13",
+   "linha_no_ledger": 570,
+   "spans_neutralizadas": 46,
+   "ocorrencias": 2,
+   "negadas": 0,
+   "afirmadas": 2,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-17",
+   "linha_no_ledger": 574,
+   "spans_neutralizadas": 43,
+   "ocorrencias": 3,
+   "negadas": 0,
+   "afirmadas": 3,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p260-pen17-aviso-ao-responsavel-ddl-candidata.sql",
+    "scripts/p260-pen17-aviso-ao-responsavel-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-22",
+   "linha_no_ledger": 579,
+   "spans_neutralizadas": 91,
+   "ocorrencias": 8,
+   "negadas": 0,
+   "afirmadas": 8,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p338-pen22-oraculo-da-portaria-fechar-anon-ddl-candidata.sql",
+    "scripts/p338-pen22-oraculo-da-portaria-fechar-anon-ddl-restauracao.sql"
+   ]
+  },
+  {
+   "id": "PEN-23",
+   "linha_no_ledger": 580,
+   "spans_neutralizadas": 68,
+   "ocorrencias": 2,
+   "negadas": 0,
+   "afirmadas": 2,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-29",
+   "linha_no_ledger": 587,
+   "spans_neutralizadas": 18,
+   "ocorrencias": 4,
+   "negadas": 1,
+   "afirmadas": 3,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [
+    "nada nesta linha e DDL"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-33",
+   "linha_no_ledger": 592,
+   "spans_neutralizadas": 32,
+   "ocorrencias": 1,
+   "negadas": 1,
+   "afirmadas": 0,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "SO_NEGACAO_NO_GATILHO",
+   "padroes_na_celula": [
+    "0 DDL"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-36",
+   "linha_no_ledger": 597,
+   "spans_neutralizadas": 129,
+   "ocorrencias": 2,
+   "negadas": 1,
+   "afirmadas": 1,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [
+    "0 DDL"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-37",
+   "linha_no_ledger": 598,
+   "spans_neutralizadas": 26,
+   "ocorrencias": 5,
+   "negadas": 0,
+   "afirmadas": 5,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-38",
+   "linha_no_ledger": 599,
+   "spans_neutralizadas": 82,
+   "ocorrencias": 8,
+   "negadas": 0,
+   "afirmadas": 8,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p73-pen38-ddl-candidata.sql",
+    "scripts/p73-pen38-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-39",
+   "linha_no_ledger": 600,
+   "spans_neutralizadas": 99,
+   "ocorrencias": 7,
+   "negadas": 0,
+   "afirmadas": 7,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p73-pen39-ddl-candidata.sql",
+    "scripts/p73-pen39-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-41",
+   "linha_no_ledger": 603,
+   "spans_neutralizadas": 46,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p73-pen41-ddl-candidata.sql",
+    "scripts/p73-pen41-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-42",
+   "linha_no_ledger": 604,
+   "spans_neutralizadas": 119,
+   "ocorrencias": 1,
+   "negadas": 0,
+   "afirmadas": 1,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p73-pen42-ddl-candidata.sql",
+    "scripts/p73-pen42-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-43",
+   "linha_no_ledger": 605,
+   "spans_neutralizadas": 85,
+   "ocorrencias": 1,
+   "negadas": 0,
+   "afirmadas": 1,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/ANTERIOR-p73-pen43-ddl-candidata-sem-transaccoes-20-11.sql",
+    "scripts/ANTERIOR-p73-pen43-ddl-reversao-sem-transaccoes-20-11.sql",
+    "scripts/p73-pen43-ddl-candidata.sql",
+    "scripts/p73-pen43-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-44",
+   "linha_no_ledger": 606,
+   "spans_neutralizadas": 176,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/ANTERIOR-p74-pen44-ddl-candidata-so-sete-papeis-preservados-21-11.sql",
+    "scripts/ANTERIOR-p74-pen44-ddl-reversao-so-sete-papeis-preservados-21-11.sql",
+    "scripts/p74-pen44-ddl-candidata.sql",
+    "scripts/p74-pen44-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-46",
+   "linha_no_ledger": 608,
+   "spans_neutralizadas": 30,
+   "ocorrencias": 1,
+   "negadas": 1,
+   "afirmadas": 0,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "SO_NEGACAO_NO_GATILHO",
+   "padroes_na_celula": [
+    "0 DDL"
+   ],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-48",
+   "linha_no_ledger": 610,
+   "spans_neutralizadas": 126,
+   "ocorrencias": 5,
+   "negadas": 0,
+   "afirmadas": 5,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p73-pen48-ddl-candidata.sql",
+    "scripts/p73-pen48-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-51",
+   "linha_no_ledger": 614,
+   "spans_neutralizadas": 123,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p266-pen51-fim-do-bypass-de-papel-ddl-candidata.sql",
+    "scripts/p266-pen51-fim-do-bypass-de-papel-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-52",
+   "linha_no_ledger": 615,
+   "spans_neutralizadas": 116,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p267-pen52-estado-da-concessao-ddl-candidata.sql",
+    "scripts/p267-pen52-estado-da-concessao-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-53",
+   "linha_no_ledger": 616,
+   "spans_neutralizadas": 90,
+   "ocorrencias": 6,
+   "negadas": 0,
+   "afirmadas": 6,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-54",
+   "linha_no_ledger": 617,
+   "spans_neutralizadas": 86,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p274-pen54-graus-de-anon-ddl-candidata.sql",
+    "scripts/p274-pen54-graus-de-anon-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-55",
+   "linha_no_ledger": 618,
+   "spans_neutralizadas": 143,
+   "ocorrencias": 5,
+   "negadas": 0,
+   "afirmadas": 5,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p271-pen55-graus-de-escrita-de-papel-ddl-candidata.sql",
+    "scripts/p271-pen55-graus-de-escrita-de-papel-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-56",
+   "linha_no_ledger": 619,
+   "spans_neutralizadas": 105,
+   "ocorrencias": 1,
+   "negadas": 0,
+   "afirmadas": 1,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql",
+    "scripts/p278-pen56-historico-de-concessoes-ddl-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-59",
+   "linha_no_ledger": 622,
+   "spans_neutralizadas": 270,
+   "ocorrencias": 4,
+   "negadas": 0,
+   "afirmadas": 4,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-candidata.sql",
+    "scripts/p289-pen59-revogacao-da-concessao-do-fixture-dml-reversao.sql",
+    "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-candidata.sql",
+    "scripts/p290-pen59-apagar-do-municipio-do-fixture-dml-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-62",
+   "linha_no_ledger": 625,
+   "spans_neutralizadas": 334,
+   "ocorrencias": 9,
+   "negadas": 0,
+   "afirmadas": 9,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "sql/pen-62-monitor-registro-qr-ddl.sql",
+    "sql/pen-62-monitor-registro-qr-reversao.sql"
+   ]
+  },
+  {
+   "id": "PEN-63",
+   "linha_no_ledger": 626,
+   "spans_neutralizadas": 236,
+   "ocorrencias": 6,
+   "negadas": 0,
+   "afirmadas": 6,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": []
+  },
+  {
+   "id": "PEN-64",
+   "linha_no_ledger": 627,
+   "spans_neutralizadas": 62,
+   "ocorrencias": 2,
+   "negadas": 0,
+   "afirmadas": 2,
+   "negacoes_fora_da_janela": 0,
+   "distancia_maxima_de_negacao": 0,
+   "classe": "GATILHO_AFFIRMADO_NO_TEXTO",
+   "padroes_na_celula": [],
+   "caminhos_sql_que_carregam_o_numero": [
+    "scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-candidata.sql",
+    "scripts/p325-pen64-porteiro-leitura-do-proprio-registro-ddl-reversao.sql",
+    "scripts/p332-pen64-fechar-execute-anon-public-ddl.sql",
+    "scripts/p332-pen64-fechar-execute-anon-public-restauracao.sql"
+   ]
+  }
+ ],
+ "janelas_por_linha": {
+  "PEN-02": [
+   {
+    "pos": 951,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "nao precisa de DDL"
+   }
+  ],
+  "PEN-05": [
+   {
+    "pos": 1061,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "nem precisa de DDL"
+   }
+  ],
+  "PEN-08": [
+   {
+    "pos": 1079,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6122,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6798,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-13": [
+   {
+    "pos": 4505,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5103,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-17": [
+   {
+    "pos": 1583,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1590,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1647,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-22": [
+   {
+    "pos": 794,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 836,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1584,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2401,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2745,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3532,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3542,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3630,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-23": [
+   {
+    "pos": 934,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4415,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-29": [
+   {
+    "pos": 619,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 754,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1296,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2651,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "nada nesta linha e DDL"
+   }
+  ],
+  "PEN-33": [
+   {
+    "pos": 782,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "0 DDL"
+   }
+  ],
+  "PEN-36": [
+   {
+    "pos": 901,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8104,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "0 DDL"
+   }
+  ],
+  "PEN-37": [
+   {
+    "pos": 252,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 303,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 369,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 608,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 872,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-38": [
+   {
+    "pos": 2084,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2146,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3134,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4430,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4440,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4783,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6020,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6125,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-39": [
+   {
+    "pos": 2503,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2663,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4176,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4233,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4243,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4370,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5921,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-41": [
+   {
+    "pos": 1415,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1997,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3381,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3770,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-42": [
+   {
+    "pos": 5659,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-43": [
+   {
+    "pos": 1782,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-44": [
+   {
+    "pos": 6193,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6701,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8849,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9448,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-46": [
+   {
+    "pos": 3034,
+    "negada": true,
+    "distancia": 0,
+    "padrao": "0 DDL"
+   }
+  ],
+  "PEN-48": [
+   {
+    "pos": 4479,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9039,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9328,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9551,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9561,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-51": [
+   {
+    "pos": 677,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2206,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2669,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4279,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-52": [
+   {
+    "pos": 998,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2114,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2713,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4226,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-53": [
+   {
+    "pos": 862,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 894,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1203,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3206,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4388,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4648,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-54": [
+   {
+    "pos": 689,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1487,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 1981,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2998,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-55": [
+   {
+    "pos": 354,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 2689,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3239,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4064,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4776,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-56": [
+   {
+    "pos": 2692,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-59": [
+   {
+    "pos": 5026,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5089,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5144,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5306,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-62": [
+   {
+    "pos": 4204,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4799,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8383,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8393,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8884,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8892,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 8955,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 10443,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 11690,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-63": [
+   {
+    "pos": 4761,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 4801,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 5096,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 6781,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 7480,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 9018,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ],
+  "PEN-64": [
+   {
+    "pos": 3010,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   },
+   {
+    "pos": 3043,
+    "negada": false,
+    "distancia": null,
+    "padrao": null
+   }
+  ]
+ },
+ "selftestes": {
+  "pecas": 25,
+  "falhas": []
+ },
+ "portoes": [
+  {
+   "nome": "selftestes_verdes",
+   "ok": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "cada_padrao_de_negacao_tem_positivo_no_corpus",
+   "ok": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "nenhuma_negacao_ficou_fora_da_janela_sem_ser_contada",
+   "ok": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "toda_linha_com_so_negacao_tem_a_sua_unica_ocorrencia_negada",
+   "ok": true,
+   "obtido": [],
+   "esperado": []
+  },
+  {
+   "nome": "nenhuma_linha_fica_com_classe_fora_do_conjunto_declarado",
+   "ok": true,
+   "obtido": [],
+   "esperado": []
+  }
+ ],
+ "o_que_prova": "para cada linha aberta que o p133 agrupa em \"OK de aplicacao de DDL\", quantas ocorrencias do gatilho do produtor existem na celula do ledger, quantas tem uma negacao medida a ate 80 caracteres antes, e quantas ficam sem nenhuma afirmacao; a regex do gatilho e a mesma do produtor porque se le do fonte dele; e o numero de caminhos .sql versionados cujo nome carrega o token inteiro da linha",
+ "o_que_NAO_prova": "que um gatilho affirmado no texto signifique DDL pendente: PEN-29 e PEN-37 tem o gatilho affirmado e a DDL ja aplicada, com o catalogo vivo a prova-lo no registo do p344. Tambem nao prova que a familia do p133 esteja errada: o produtor declara que a coluna e a assinatura lexical do texto, e esta peca so mede a polaridade dessa assinatura",
+ "veredito": "P349_OK 5/0"
+}

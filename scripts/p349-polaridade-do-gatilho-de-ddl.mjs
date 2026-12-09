@@ -47,8 +47,10 @@ if (!m) throw new Error('ABORTA: nao consegui ler a regex do gatilho da linha: '
 const GATILHO = new RegExp(m[2], m[3] + 'g');
 const GATILHO_LIDO = { linha_na_fonte: fonteTxt.split('\n').indexOf(linhaDoGatilho) + 1, regex: m[2], flags: m[3] };
 
-// Janela medida: as negacoes achadas no corpus das seis linhas estavam a <= 22 caracteres do gatilho.
-// A janela declarada e 80; a peca procura negacoes ate 400 e dá VERMELHO se alguma cair entre as duas.
+// Janela: no corpus da familia do alvo toda negacao contada COBRE o token (as frases de negacao dizem a
+// palavra que negam), por isso a sua distancia medida e zero e a janela abaixo nao e o que as decide. Ela
+// governa a outra forma, a negacao que acaba antes do gatilho. A peca procura ate JANELA_LONGA e da
+// VERMELHO se alguma cair entre as duas; o fixture negacao_longe e o que da positivo a essa classe.
 const JANELA = 80;
 const JANELA_LONGA = 400;
 const NEGACOES = [
@@ -58,6 +60,10 @@ const NEGACOES = [
   { padrao: '0 DDL', re: /0 DDL/, fixture: 'nada mudou: 0 DDL, 0 deploy' },
   { padrao: 'nada nesta linha e DDL', re: /Nada nesta linha [ée] DDL/i, fixture: 'Nada nesta linha é DDL pendente' },
 ];
+
+// Presenca de vocabulario e outra prédica de «esta negacao foi a mais proxima duma ocorrencia»: um padrao
+// pode viver na celula sem nunca ser a mais proxima. O portao so julga a primeira; a segunda e um campo.
+const padroesNaCelula = (texto) => NEGACOES.filter((n) => new RegExp(n.re.source, n.re.flags).test(deplica(texto))).map((n) => n.padrao);
 
 const linhas = (p133.abertas || []).filter((a) => (a.ok || []).some((o) => o.exigido === ALVO)).map((a) => a.id);
 const ledgerLinhas = readFileSync(LEDGER, 'utf8').split('\n');
@@ -88,23 +94,40 @@ const celulaDe = (id) => {
   const hits = ledgerLinhas.map((t, i) => ({ t, i }))
     .filter((x) => ROWS.test(x.t) && celulas(x.t).length === COLUNAS && celulas(x.t)[1].trim() === id);
   if (hits.length !== 1) throw new Error('ABORTA: ' + id + ' tem ' + hits.length + ' linhas na tabela do produtor, esperava exatamente 1');
-  return { texto: hits[0].t, linha: hits[0].i + 1 };
+  // O produtor julga a celula do Estado (c[5]) e nao a linha toda: julgar a linha contava o titulo e os
+  // caminhos citados, que e o dobro do que a familia do p133 ve. Medido: PEN-37 dava 22 ocorrencias na linha
+  // e da 5 na celula.
+  return { texto: celulas(hits[0].t)[5].trim().replace(/\s+/g, ' '), linha: hits[0].i + 1 };
 };
+GATILHO_LIDO.celula_julgada = 'a quinta celula (c[5]), igual ao produtor';
 
 // --- regra pura, com fixture nos dois sentidos -------------------------------------------------------------
-const polaridade = (celula) => {
+// O produtor conta o gatilho na celula com as plicas neutras: um caminho citado entre backticks nao e um
+// pedido de DDL. A neutralizacao preserva o comprimento, por isso as distancias continuam as do texto.
+const deplica = (t) => t.replace(/`[^`]*`/g, (s) => ' '.repeat(s.length));
+const polaridade = (celulaBruta) => {
+  const celula = deplica(celulaBruta);
+  const spans = ((celulaBruta.match(/`[^`]*`/g) || []).length);
   const g = new RegExp(GATILHO.source, GATILHO.flags);
   let mm;
   const ocorrencias = [];
   while ((mm = g.exec(celula)) !== null) {
-    const antes = celula.slice(Math.max(0, mm.index - JANELA_LONGA), mm.index);
+    const fim = mm.index + mm[0].length;
+    const inicioJanela = Math.max(0, mm.index - JANELA_LONGA);
+    const janela = celula.slice(inicioJanela, Math.min(celula.length, mm.index + JANELA_LONGA));
     let maisProxima = null;
     for (const n of NEGACOES) {
       const r2 = new RegExp(n.re.source, n.re.flags.includes('g') ? n.re.flags : n.re.flags + 'g');
       let k;
-      while ((k = r2.exec(antes)) !== null) {
-        const dist = antes.length - k.index;
-        if (!maisProxima || dist < maisProxima.distancia) maisProxima = { padrao: n.padrao, distancia: dist };
+      while ((k = r2.exec(janela)) !== null) {
+        const ini = k.index + inicioJanela;
+        const acaba = ini + k[0].length;
+        // Duas formas legitimas de negar: a frase da negacao COBRE o token (nao precisa de DDL contem o DDL)
+        // ou acaba antes dele, dentro da janela. Uma negacao so depois do gatilho nao nega nada.
+        const cobre = ini < fim && acaba > mm.index;
+        if (!cobre && acaba > mm.index) continue;
+        const distancia = cobre ? 0 : mm.index - ini;
+        if (!maisProxima || distancia < maisProxima.distancia) maisProxima = { padrao: n.padrao, distancia, cobre_o_token: cobre };
       }
     }
     ocorrencias.push({
@@ -116,6 +139,7 @@ const polaridade = (celula) => {
     });
   }
   return {
+    spans_neutralizadas: spans,
     ocorrencias: ocorrencias.length,
     negadas: ocorrencias.filter((o) => o.negada).length,
     afirmadas: ocorrencias.filter((o) => !o.negada).length,
@@ -131,7 +155,8 @@ const T = (nome, obtido, esperado) => TESTES.push({ nome, ok: JSON.stringify(obt
 const FIXTURES = [
   { id: 'so_negacao', texto: '| PEN-99 | x | y | z | w | v | e escrita no produto, logo nao precisa de DDL nenhuma. |', classe: 'SO_NEGACAO_NO_GATILHO', negadas: 1, afirmadas: 0 },
   { id: 'gatilho_affirmado', texto: '| PEN-98 | x | y | z | w | v | o fecho e DDL (`scripts/x-ddl-candidata.sql`) e pede OK. |', classe: 'GATILHO_AFFIRMADO_NO_TEXTO', negadas: 0, afirmadas: 1 },
-  { id: 'negacao_longe', texto: '| PEN-97 | x | y | z | w | v | nao precisa de DDL ' + 'z'.repeat(300) + ' e o fecho e DDL. |', classe: 'GATILHO_AFFIRMADO_NO_TEXTO', negadas: 0, afirmadas: 1, fora: 1 },
+  { id: 'negacao_longe', texto: '| PEN-97 | x | y | z | w | v | nao precisa de DDL ' + 'z'.repeat(300) + ' e o fecho e DDL. |', classe: 'GATILHO_AFFIRMADO_NO_TEXTO', negadas: 1, afirmadas: 1, fora: 1 },
+  { id: 'so_em_plica', texto: '| PEN-95 | x | y | z | w | v | o remendo esta em `scripts/ah2-ddl-candidata.sql` e pede publica. |', classe: 'SEM_GATILHO', negadas: 0, afirmadas: 0, spans: 1 },
   { id: 'sem_gatilho', texto: '| PEN-96 | x | y | z | w | v | so publicacao aqui. |', classe: 'SEM_GATILHO', negadas: 0, afirmadas: 0 },
 ];
 for (const f of FIXTURES) {
@@ -140,7 +165,13 @@ for (const f of FIXTURES) {
   T('fixture_' + f.id + '_negadas', r.negadas, f.negadas);
   T('fixture_' + f.id + '_afirmadas', r.afirmadas, f.afirmadas);
   if (f.fora !== undefined) T('fixture_' + f.id + '_fora_da_janela', r.negacoes_fora_da_janela, f.fora);
+  if (f.spans !== undefined) T('fixture_' + f.id + '_spans_neutralizadas', r.spans_neutralizadas, f.spans);
 }
+// Os dois sentidos da prédica de presenca: a vara tem de ver a negacao na celula e ter de a ignorar quando
+// ela vive dentro duma plica, senao o portao de vocabulario nao tem negativo possivel.
+T('positivo_presenca_na_celula', padroesNaCelula('escreve no produto, logo nao precisa de DDL nenhuma').includes('nao precisa de DDL'), true);
+T('negativo_presenca_dentro_da_plica', padroesNaCelula('o caminho esta em `scripts/nao precisa de DDL.sql`').includes('nao precisa de DDL'), false);
+T('positivo_presenca_do_zero_ddl', padroesNaCelula('nada mudou: 0 DDL, 0 deploy').includes('0 DDL'), true);
 for (const n of NEGACOES) T('fixture_negacao_' + n.padrao.replace(/ /g, '_'), n.re.test(n.fixture), true);
 
 // --- corrida no corpus ------------------------------------------------------------------------------------
@@ -151,14 +182,17 @@ for (const id of linhas) {
   const p = polaridade(c.texto);
   const tokenRe = new RegExp('(?:^|[^a-z0-9])pen-?0*' + String(Number(id.split('-')[1])) + '(?![0-9])', 'i');
   const caminhos = sqlVersionados.filter((s) => tokenRe.test(s));
-  resultados.push({ id, linha_no_ledger: c.linha, ...p, caminhos_sql_que_carregam_o_numero: caminhos });
+  resultados.push({ id, linha_no_ledger: c.linha, ...p, padroes_na_celula: padroesNaCelula(c.texto), caminhos_sql_que_carregam_o_numero: caminhos });
 }
 // As tres classes imprimem-se mesmo quando vazias: uma classe vazia e um resultado, nao um ramo morto.
 const porClasse = { SEM_GATILHO: 0, SO_NEGACAO_NO_GATILHO: 0, GATILHO_AFFIRMADO_NO_TEXTO: 0 };
 for (const r of resultados) porClasse[r.classe]++;
 
 // Cada padrao de negacao tem de ter positivo no corpus: sem ele, e vocabulario meu a contar como classe.
-const padroesSemPositivo = NEGACOES.filter((n) => !resultados.some((r) => r.detalhe.some((o) => o.negacao_mais_proxima && o.negacao_mais_proxima.padrao === n.padrao))).map((n) => n.padrao);
+// Medido na celula desplicada (presenca), nao entre as negacoes mais proximas: a vara antiga julgava a
+// segunda e dava quatro padroes «sem positivo» em corpus onde as frases se leem.
+const padroesSemPositivo = NEGACOES.filter((n) => !resultados.some((r) => r.padroes_na_celula.includes(n.padrao))).map((n) => n.padrao);
+const padroesNuncaMaisProxima = NEGACOES.filter((n) => !resultados.some((r) => r.detalhe.some((o) => o.negacao_mais_proxima && o.negacao_mais_proxima.padrao === n.padrao))).map((n) => n.padrao);
 
 const GATES = [];
 const gate = (nome, obtido, esperado) => GATES.push({ nome, ok: JSON.stringify(obtido) === JSON.stringify(esperado), obtido, esperado });
@@ -186,6 +220,7 @@ const reg = {
   por_classe: porClasse,
   padroes_de_negacao: NEGACOES.map((n) => n.padrao),
   padroes_sem_positivo_no_corpus: padroesSemPositivo,
+  padroes_que_nunca_sao_a_negacao_mais_proxima: padroesNuncaMaisProxima,
   linhas: resultados.map(({ detalhe, ...r }) => r),
   janelas_por_linha: Object.fromEntries(resultados.map((r) => [r.id, r.detalhe.map((d) => ({ pos: d.pos, negada: d.negada, distancia: d.negacao_mais_proxima ? d.negacao_mais_proxima.distancia : null, padrao: d.negacao_mais_proxima ? d.negacao_mais_proxima.padrao : null }))])),
   selftestes: { pecas: TESTES.length, falhas: falhasDeTeste },
