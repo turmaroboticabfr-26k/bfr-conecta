@@ -1,0 +1,40 @@
+{
+  "tipo": "p351-paridade-de-delimitador-por-linha",
+  "em": "2026-12-09T20:04:34.388Z",
+  "sufixo": "sm167e",
+  "peca": "scripts/p351-paridade-de-delimitador-por-linha.mjs",
+  "emissor_bytes": 7445,
+  "emissor_md5": "772314df151e23e78ce11bd351bb8faf",
+  "origem_da_regua": "scripts/p169-varredura-letra-digito-do-bloco.mjs",
+  "linha_da_regua_no_produtor": 23,
+  "regua_lida": "const limpa = (t) => t.replace(/`[^`]*`/g, ' ');",
+  "selfteste": {
+    "passa": true,
+    "positivo_desalinhamento": {
+      "esperado": 1,
+      "medido": 1
+    },
+    "negativo_prosa_em_par": {
+      "esperado": 0,
+      "medido": 0
+    },
+    "cerca_par_fora_das_cercas": {
+      "esperado": 0,
+      "medido": 0
+    },
+    "cerca_impar_guarda": {
+      "esperado": 1,
+      "medido": 1
+    }
+  },
+  "alvo": "C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/docs/roadmap-master.md",
+  "alvo_bytes": 475011,
+  "alvo_md5": "5ffcc9816312841dac5fd859f07d651a",
+  "linhas_no_bruto": 872,
+  "delimitadores_no_bruto": 12536,
+  "paridade_global": "PAR",
+  "cercas": 4,
+  "cercas_em_par": true,
+  "linhas_impares_fora_das_cercas": 0,
+  "lista_das_linhas_impares": []
+}

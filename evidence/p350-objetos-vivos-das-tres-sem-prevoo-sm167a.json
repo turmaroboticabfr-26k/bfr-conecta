@@ -1,0 +1,249 @@
+{
+  "tipo": "objetos_vivos_das_linhas_sem_prevoo",
+  "em": "2026-12-09T19:51:48.335Z",
+  "sufixo": "sm167a",
+  "peca": "scripts/p350-objetos-vivos-das-tres-sem-prevoo.mjs",
+  "emissor_bytes": 10182,
+  "emissor_md5": "58917908a71a1c8e1e21f94dd2e5abd6",
+  "registo_lido": "evidence/p342-pecas-por-linha-sm166b.json",
+  "origem_em": "2026-12-09T18:22:02.870Z",
+  "classe_julgada": "COM_PECA_SEM_PREVOO",
+  "agregado_do_origem": 3,
+  "metodo": "nomes lidos dos CREATE da propria pagina; existencia perguntada a pg_class/pg_proc/pg_policies/pg_trigger/pg_index por nome exato no esquema public; zero escrita; zero DDL",
+  "selfteste": {
+    "fixture_completo": {
+      "nomes": [
+        "faro_fixture",
+        "faro_func_fixture",
+        "faro_pol_fixture",
+        "faro_tri_fixture",
+        "faro_idx_fixture"
+      ],
+      "verbos_contados": 5,
+      "extraccoes": 5,
+      "classes": [
+        "function",
+        "index",
+        "policy",
+        "table",
+        "trigger"
+      ]
+    },
+    "fixture_que_de_abortar": {
+      "verbos_contados": 2,
+      "extraccoes": 1,
+      "divergem": true
+    },
+    "passa": true
+  },
+  "linhas": [
+    {
+      "id": "PEN-29",
+      "rota_da_peca": "celula",
+      "linhas_do_ledger_que_casam": [
+        587,
+        655
+      ],
+      "mtime_da_candidata": "2026-11-17T07:11:02.475Z",
+      "veredicto": "OBJETO_JA_EXISTE_NO_AR",
+      "objetos_no_total": 10,
+      "objetos_vivos": 10,
+      "paginas": [
+        {
+          "pagina": "scripts/ah2-ddl-calendario-candidata.sql",
+          "bytes": 8706,
+          "md5": "d021235736a06caaa6bff16310a89686",
+          "instrucoes_create": 10,
+          "reversao_pelo_nome_da_pagina": {
+            "caminho": "scripts/ah2-ddl-calendario-reversao.sql",
+            "existe": true
+          },
+          "objetos": [
+            {
+              "classe": "table",
+              "nome": "bfr_school_shift_settings",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "table",
+              "nome": "bfr_school_calendar_days",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "table",
+              "nome": "bfr_school_calendar_month_targets",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_shift_settings_staff_read",
+              "alvo": "bfr_school_shift_settings",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_shift_settings_managers_write",
+              "alvo": "bfr_school_shift_settings",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_calendar_days_staff_read",
+              "alvo": "bfr_school_calendar_days",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_calendar_days_managers_write",
+              "alvo": "bfr_school_calendar_days",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_calendar_month_targets_staff_read",
+              "alvo": "bfr_school_calendar_month_targets",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_school_calendar_month_targets_managers_write",
+              "alvo": "bfr_school_calendar_month_targets",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "index",
+              "nome": "bfr_school_calendar_days_year_status_idx",
+              "alvo": "bfr_school_calendar_days",
+              "no_catalogo": 1
+            }
+          ],
+          "existentes": 10,
+          "em_falta": 0
+        }
+      ]
+    },
+    {
+      "id": "PEN-53",
+      "rota_da_peca": "celula",
+      "linhas_do_ledger_que_casam": [
+        616
+      ],
+      "mtime_da_candidata": "2026-12-02T14:48:59.535Z",
+      "veredicto": "OBJETO_JA_EXISTE_NO_AR",
+      "objetos_no_total": 8,
+      "objetos_vivos": 8,
+      "paginas": [
+        {
+          "pagina": "scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql",
+          "bytes": 8476,
+          "md5": "68c8689c908fe2cb7a5f82d5bcf00751",
+          "instrucoes_create": 8,
+          "reversao_pelo_nome_da_pagina": {
+            "caminho": "scripts/p278-pen56-historico-de-concessoes-ddl-reversao.sql",
+            "existe": true
+          },
+          "objetos": [
+            {
+              "classe": "table",
+              "nome": "bfr_municipal_grant_history",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "function",
+              "nome": "bfr_grant_history_integrity",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "function",
+              "nome": "bfr_log_municipal_grant_change",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_grant_history_append",
+              "alvo": "bfr_municipal_grant_history",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "policy",
+              "nome": "bfr_grant_history_read",
+              "alvo": "bfr_municipal_grant_history",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "trigger",
+              "nome": "bfr_trg_municipal_grant_history",
+              "alvo": "INSERT OR UPDATE OR DELETE",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "index",
+              "nome": "bfr_grant_history_grant_idx",
+              "alvo": "bfr_municipal_grant_history",
+              "no_catalogo": 1
+            },
+            {
+              "classe": "index",
+              "nome": "bfr_grant_history_municipio_idx",
+              "alvo": "bfr_municipal_grant_history",
+              "no_catalogo": 1
+            }
+          ],
+          "existentes": 8,
+          "em_falta": 0
+        }
+      ]
+    },
+    {
+      "id": "PEN-63",
+      "rota_da_peca": "celula",
+      "linhas_do_ledger_que_casam": [
+        626
+      ],
+      "mtime_da_candidata": "2026-12-01T08:04:23.321Z",
+      "veredicto": "OBJETO_JA_EXISTE_NO_AR",
+      "objetos_no_total": 3,
+      "objetos_vivos": 3,
+      "paginas": [
+        {
+          "pagina": "scripts/p258-pen08-correccao-de-portaria-ddl-candidata.sql",
+          "bytes": 8947,
+          "md5": "b340a20224803656db889c1b431ec8e7",
+          "instrucoes_create": 3,
+          "reversao_pelo_nome_da_pagina": {
+            "caminho": "scripts/p258-pen08-correccao-de-portaria-ddl-reversao.sql",
+            "existe": true
+          },
+          "objetos": [
+            {
+              "classe": "table",
+              "nome": "uniesco_gate_attendance_corrections",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "function",
+              "nome": "correct_gate_attendance",
+              "alvo": null,
+              "no_catalogo": 1
+            },
+            {
+              "classe": "index",
+              "nome": "uniesco_gate_corr_aluno_dia_idx",
+              "alvo": "uniesco_gate_attendance_corrections",
+              "no_catalogo": 1
+            }
+          ],
+          "existentes": 3,
+          "em_falta": 0
+        }
+      ]
+    }
+  ]
+}
