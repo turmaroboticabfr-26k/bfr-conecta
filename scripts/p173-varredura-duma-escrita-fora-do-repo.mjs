@@ -128,9 +128,11 @@ for (const o of fora) {
   const lc = linhaEColuna(bruto, o.i);
   say('OFENSOR codepoint=' + o.cp + ' linha=' + lc.linha + ' coluna=' + lc.coluna + ' contexto=' + JSON.stringify(nomeiaGlifos(bruto.slice(Math.max(0, o.i - 40), o.i + 40))));
 }
-if (destino) writeFileSync(destino, capt.join('\n') + '\n');
 if (achados.length !== 0 || fora.length !== 0) {
   say('P173_CANDIDATOS_A_LISTAR adjacencia=' + achados.length + ' naoLatino=' + fora.length + ' · a régua e lista de candidatos, nao veredicto');
 } else {
   say('P173_ESCRITA_SEM_CANDIDATOS adjacencia=0 naoLatino=0');
 }
+// A escrita do destino fecha a captura: com o write antes das linhas do veredicto, essa linha so vivia no
+// stdout e um artefacto lido do disco ficava sem o veredicto da propria corrida.
+if (destino) writeFileSync(destino, capt.join('\n') + '\n');
