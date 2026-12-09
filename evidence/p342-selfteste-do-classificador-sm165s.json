@@ -1,0 +1,69 @@
+{
+ "tipo": "selfteste",
+ "veredito": "P342_SELFTESTE 23/0",
+ "falhas": [],
+ "classes": [
+  "CEGA_SEM_NUMERO",
+  "COM_PECA_E_PREVOO_FRESCO",
+  "COM_PECA_E_PREVOO_VELHO",
+  "COM_PECA_SEM_PREVOO",
+  "SEM_PECA_COM_SINAL_DE_APLICACAO",
+  "SEM_PECA_SEM_SINAL"
+ ],
+ "fixtures": {
+  "id_sem_numero": "CEGA_SEM_NUMERO",
+  "fresco": "COM_PECA_E_PREVOO_FRESCO",
+  "velho": "COM_PECA_E_PREVOO_VELHO",
+  "sem_prevoo": "COM_PECA_SEM_PREVOO",
+  "sem_peca_com_sinal": "SEM_PECA_COM_SINAL_DE_APLICACAO",
+  "sem_peca_sem_sinal": "SEM_PECA_SEM_SINAL"
+ },
+ "rotas": [
+  "nome",
+  "celula",
+  "nome_e_celula",
+  "nenhuma"
+ ],
+ "fixtures_celula": {
+  "extrai_os_sql_da_celula": 3,
+  "caminho_fora_do_indice_nao_vira_peca": [
+   "scripts/ah2-ddl-calendario-candidata.sql"
+  ],
+  "caminho_fora_do_indice_fica_publicado": [
+   "scripts/nao-versionada-candidata.sql"
+  ],
+  "reversao_da_celula_nao_e_candidata": [],
+  "celula_sem_caminho_nao_inventa_peca": 0,
+  "linha_reconhece_se_pela_primeira_celula": false,
+  "linha_reconhece_se_por_id_proprio": true,
+  "linha_fora_de_tabela_nao_casa": false,
+  "rota_so_nome": "nome",
+  "rota_so_celula": "celula",
+  "rota_ambas": "nome_e_celula",
+  "rota_nenhuma": "nenhuma"
+ },
+ "grafia_lida_do_p226": "pen[-_]?0*<NUM>(?:$|[^0-9])",
+ "tokens": {
+  "candidata": [
+   "-ddl-candidata.sql",
+   "-candidata.sql"
+  ],
+  "candidata_alternativa": [
+   "-ddl.sql"
+  ],
+  "reversao": [
+   "-ddl-reversao.sql",
+   "-reversao.sql",
+   "-restauracao.sql"
+  ],
+  "prevoo": [
+   "preflight",
+   "pre-voo",
+   "prevoo"
+  ]
+ },
+ "o_que_NAO_prova": "que o corpus case as seis classes; os seis valores saem de datas em memoria. O portao r4/r5 do corpus e que mede o disco.",
+ "emissor_bytes": 32588,
+ "emissor_md5": "f9412c9c4a85dfe55ea2331cd46f196b",
+ "em": "2026-12-09T16:46:07.244Z"
+}

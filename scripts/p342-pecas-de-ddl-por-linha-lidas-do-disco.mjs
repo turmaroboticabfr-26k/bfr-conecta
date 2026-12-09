@@ -105,6 +105,44 @@ function ehReversao(p) {
   return TOKENS_REVERSAO.some((t) => l.includes(t));
 }
 
+// Terceira rota, medida neste folego: a celula do ledger nomeia o caminho do .sql dentro da propria linha.
+// O leitor antigo era-lhe cego porque so julgava o nome de ficheiro contra o numero da linha, pelo que uma
+// peca com nome de programa e nao de linha (ah2-ddl-calendario-candidata.sql) nunca aparecia.
+const RX_CAMINHO_SQL = /[A-Za-z0-9_.\/-]+\.sql/g;
+const ROTA_DA_PECA = ['nome', 'celula', 'nome_e_celula', 'nenhuma'];
+
+// Separa por forma, nao por lista lembrada: as tres familias de token ja declaram-se acima e sao as mesmas
+// que o corpus julga, pelo que o fixture prova a positiva e a negativa no caminho que a corrida percorre.
+function pecasCitadasNaCelula(texto) {
+  const vistos = new Set(String(texto).matchAll(RX_CAMINHO_SQL).map((m) => m[0]));
+  const todas = [...vistos];
+  return {
+    candidatas: todas.filter((p) => ehCandidata(p) || ehCandidataAlt(p)).sort(),
+    reversoes: todas.filter((p) => ehReversao(p)).sort(),
+    outras: todas.filter((p) => !ehCandidata(p) && !ehCandidataAlt(p) && !ehReversao(p)).sort(),
+  };
+}
+
+// A linha do ledger julga-se pela primeira celula: uma celula de corpo que cite o id de outra linha nao e
+// essa linha. E a mesma raiz do juiz de gatilho do ciclo anterior, apanhada antes de chegar ao portao.
+function casaLinhaDoLedger(linha, re) {
+  if (!linha.startsWith('|')) return false;
+  return re.test((linha.split('|')[1] || '').trim());
+}
+
+function rotaDaPeca(porNome, porCelula) {
+  if (porNome && porCelula) return 'nome_e_celula';
+  if (porNome) return 'nome';
+  if (porCelula) return 'celula';
+  return 'nenhuma';
+}
+
+// O que o ledger nomeia so conta como peca se o indice o versiona: a separacao e funcao propria para o
+// fixture poder provar os dois sentidos, e nao um if solto dentro do corpo do ciclo.
+function soNoIndice(caminhos, indice) {
+  return { no_indice: caminhos.filter((p) => indice.has(p)), fora: caminhos.filter((p) => !indice.has(p)) };
+}
+
 if (pos.includes('--selfteste')) {
   const T0 = Date.parse('2026-12-01T00:00:00Z');
   const casos = [
@@ -122,24 +160,55 @@ if (pos.includes('--selfteste')) {
     { nome: 'reversao_nao_e_candidata', deve: false, obtido: ehCandidata('sql/pen-62-monitor-registro-qr-reversao.sql') },
     { nome: 'reversao_e_reversao', deve: true, obtido: ehReversao('sql/pen-62-monitor-registro-qr-reversao.sql') },
   ];
+  // A rota da celula julga-se nos dois sentidos e pela mesma porta que o corpus percorre. A grafia le-se do
+  // produtor tambem aqui: um fixture que a re-dactilografasse provaria uma janela inventada por mim.
+  GRAFIA_DO_ID_LIDA = lerPredicadoDoProdutor().grafia;
+  const INDICE_SELF = new Set(['scripts/ah2-ddl-calendario-candidata.sql', 'scripts/p338-pen22-oraculo-ddl-reversao.sql']);
+  const celulaCheia = pecasCitadasNaCelula('| PEN-29 | ver `scripts/ah2-ddl-calendario-candidata.sql` e `scripts/nao-versionada-candidata.sql` e `scripts/p338-pen22-oraculo-ddl-reversao.sql` e docs/nota.md |');
+  const celulaSoReversao = pecasCitadasNaCelula('| PEN-23 | a reversao e `scripts/p227-pen23-reversao.sql` |');
+  const celulaVazia = pecasCitadasNaCelula('| PEN-02 | nada nomeado aqui |');
+  const resol = soNoIndice(celulaCheia.candidatas, INDICE_SELF);
+  const celulas = [
+    { nome: 'extrai_os_sql_da_celula', deve: 3, obtido: celulaCheia.candidatas.length + celulaCheia.reversoes.length },
+    { nome: 'caminho_fora_do_indice_nao_vira_peca', deve: ['scripts/ah2-ddl-calendario-candidata.sql'], obtido: resol.no_indice },
+    { nome: 'caminho_fora_do_indice_fica_publicado', deve: ['scripts/nao-versionada-candidata.sql'], obtido: resol.fora },
+    { nome: 'reversao_da_celula_nao_e_candidata', deve: [], obtido: celulaSoReversao.candidatas },
+    { nome: 'celula_sem_caminho_nao_inventa_peca', deve: 0, obtido: celulaVazia.candidatas.length + celulaVazia.reversoes.length + celulaVazia.outras.length },
+    { nome: 'linha_reconhece_se_pela_primeira_celula', deve: false, obtido: casaLinhaDoLedger('| PEN-29 | o corpo cita PEN-8 de passagem |', regexDaLinha(8)) },
+    { nome: 'linha_reconhece_se_por_id_proprio', deve: true, obtido: casaLinhaDoLedger('| PEN-8 | corpo |', regexDaLinha(8)) },
+    { nome: 'linha_fora_de_tabela_nao_casa', deve: false, obtido: casaLinhaDoLedger('PEN-8 solto sem tracos de tabela', regexDaLinha(8)) },
+    { nome: 'rota_so_nome', deve: 'nome', obtido: rotaDaPeca(true, false) },
+    { nome: 'rota_so_celula', deve: 'celula', obtido: rotaDaPeca(false, true) },
+    { nome: 'rota_ambas', deve: 'nome_e_celula', obtido: rotaDaPeca(true, true) },
+    { nome: 'rota_nenhuma', deve: 'nenhuma', obtido: rotaDaPeca(false, false) },
+  ];
   const falhas = [];
   const obtidos = {};
   for (const c of casos) {
     obtidos[c.nome] = c.dado;
     if (c.dado !== c.esperado) falhas.push('fixture ' + c.nome + ' deu ' + c.dado + ', esperado ' + c.esperado);
   }
+  if (new Set(Object.values(obtidos)).size !== casos.length) falhas.push('as classes nao tiveram todas um positivo distincto: ' + JSON.stringify([...new Set(Object.values(obtidos))]));
   const obtidosG = {};
   for (const g of grafias) {
     obtidosG[g.nome] = g.obtido;
     if (g.obtido !== g.deve) falhas.push('fixture de grafia ' + g.nome + ' deu ' + String(g.obtido) + ', esperado ' + String(g.deve));
   }
-  if (new Set(Object.values(obtidos)).size !== casos.length) falhas.push('as classes nao tiveram todas um positivo distincto: ' + JSON.stringify([...new Set(Object.values(obtidos))]));
-  const total = casos.length + grafias.length;
+  const iguais = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const obtidosC = {};
+  for (const c of celulas) {
+    obtidosC[c.nome] = c.obtido;
+    if (!iguais(c.obtido, c.deve)) falhas.push('fixture de celula ' + c.nome + ' deu ' + JSON.stringify(c.obtido) + ', esperado ' + JSON.stringify(c.deve));
+  }
+  if (new Set(Object.values(obtidosC).filter((v) => typeof v === 'string')).size !== 4) {
+    falhas.push('as quatro rotas nao tiveram todas um positivo distincto: ' + JSON.stringify(Object.values(obtidosC).filter((v) => typeof v === 'string')));
+  }
+  const total = casos.length + grafias.length + celulas.length;
   const veredito = falhas.length ? 'P342_SELFTESTE_VERMELHO' : 'P342_SELFTESTE ' + total + '/' + falhas.length;
-  console.log(veredito + ' fixtures=' + JSON.stringify(obtidos) + ' grafias=' + JSON.stringify(obtidosG));
+  console.log(veredito + ' fixtures=' + JSON.stringify(obtidos) + ' grafias=' + JSON.stringify(obtidosG) + ' celulas=' + JSON.stringify(obtidosC));
   console.log('falhas=' + JSON.stringify(falhas));
-  console.log('fixtures_contados_das_listas casos=' + casos.length + ' grafias=' + grafias.length);
-  console.log('o_que_NAO_prova=os valores das duas listas vivem em memoria; o portao r4/r5/r9 do corpus e que mede o disco.');
+  console.log('fixtures_contados_das_listas casos=' + casos.length + ' grafias=' + grafias.length + ' celulas=' + celulas.length);
+  console.log('o_que_NAO_prova=os valores das tres listas vivem em memoria; os portoes r4/r5/r9/r10/r11 do corpus e que medem o disco.');
   if (SAIDA) {
     const self = fs.readFileSync(EU);
     fs.writeFileSync(SAIDA, JSON.stringify({
@@ -148,6 +217,9 @@ if (pos.includes('--selfteste')) {
       falhas,
       classes: CLASSES,
       fixtures: obtidos,
+      rotas: ROTA_DA_PECA,
+      fixtures_celula: obtidosC,
+      grafia_lida_do_p226: GRAFIA_DO_ID_LIDA,
       tokens: { candidata: TOKENS_CANDIDATA, candidata_alternativa: TOKENS_CANDIDATA_ALT, reversao: TOKENS_REVERSAO, prevoo: TOKENS_PREVOO },
       o_que_NAO_prova: 'que o corpus case as seis classes; os seis valores saem de datas em memoria. O portao r4/r5 do corpus e que mede o disco.',
       emissor_bytes: self.length,
@@ -203,6 +275,16 @@ function instanteDe(caminho) {
 const instP133 = instanteDe(REGISTO);
 const instP226 = instanteDe(P226);
 
+// O caminho do ledger le-se do registo do p133, nunca duma string lembrada: se o p133 mudar de fonte, esta
+// rota passa a abortar em vez de julgar um ficheiro velho.
+const LEDGER = (r.fontes && r.fontes.ledger) || null;
+if (!LEDGER) throw new Error('ABORTA: o registo do p133 nao declara fontes.ledger - a rota da celula nao pode ser lida');
+const caminhoDoLedger = path.join(REPO, LEDGER);
+if (!fs.existsSync(caminhoDoLedger)) throw new Error('ABORTA: o ledger declarado no registo nao existe em disco: ' + LEDGER);
+const linhasDoLedger = fs.readFileSync(caminhoDoLedger, 'utf8').split(/\r?\n/);
+const conjuntoDoIndice = new Set(tudo);
+const instLedger = instanteDe(caminhoDoLedger);
+
 const linhas = [];
 for (const id of ids) {
   const num = numeroDoId(id);
@@ -210,10 +292,27 @@ for (const id of ids) {
   const re = num === null ? /(?!)/ : regexDaLinha(num);
   const candidatasRel = sqlVersionados.filter((p) => re.test(path.basename(p)) && ehCandidata(p));
   const candidatasAltRel = sqlVersionados.filter((p) => re.test(path.basename(p)) && ehCandidataAlt(p));
-  const todasRel = [...candidatasRel, ...candidatasAltRel];
+  const linhasDaCelula = num === null ? [] : linhasDoLedger
+    .map((L, i) => ({ L, i }))
+    .filter(({ L }) => casaLinhaDoLedger(L, re));
+  // Rota da celula: so contam caminhos que o indice versiona de facto, e por isso a resolucao e contra o
+  // conjunto lido do git - o que o ledger nomeia mas nao esta no indice sai publicado noutra lista.
+  const citacoes = { cand: new Set(), rev: new Set(), candFora: new Set() };
+  for (const { L } of linhasDaCelula) {
+    const c = pecasCitadasNaCelula(L);
+    const porIndice = soNoIndice(c.candidatas, conjuntoDoIndice);
+    for (const p of porIndice.no_indice) citacoes.cand.add(p);
+    for (const p of porIndice.fora) citacoes.candFora.add(p);
+    for (const p of soNoIndice(c.reversoes, conjuntoDoIndice).no_indice) citacoes.rev.add(p);
+  }
+  const caminhosDaCelula = [...citacoes.cand].sort();
+  const caminhosDaCelulaFora = [...citacoes.candFora].sort();
+  const reversoesDaCelula = [...citacoes.rev].sort();
+  const rota = rotaDaPeca(candidatasRel.length + candidatasAltRel.length > 0, caminhosDaCelula.length > 0);
+  const todasRel = [...new Set([...candidatasRel, ...candidatasAltRel, ...caminhosDaCelula])];
   const candidatas = todasRel.map((p) => path.basename(p));
-  const reversoes = sqlVersionados
-    .filter((p) => re.test(path.basename(p)) && ehReversao(p))
+  const reversoes = [...new Set([...sqlVersionados
+    .filter((p) => re.test(path.basename(p)) && ehReversao(p)), ...reversoesDaCelula])]
     .map((p) => path.basename(p));
   const aplicadores = [];
   for (const [p, txt] of conteudos) {
@@ -232,6 +331,11 @@ for (const id of ids) {
     candidatas,
     caminhos_das_candidatas: candidatasRel,
     caminhos_das_candidatas_alt: candidatasAltRel,
+    rota_da_peca: rota,
+    caminhos_das_candidatas_da_celula: caminhosDaCelula,
+    caminhos_da_celula_fora_do_indice: caminhosDaCelulaFora,
+    caminhos_das_reversoes_da_celula: reversoesDaCelula,
+    linhas_do_ledger_que_casam: linhasDaCelula.map(({ i }) => i + 1),
     reversoes,
     sem_reversao: candidatas.length > 0 && reversoes.length === 0,
     aplicadores_que_nomeiam_a_peca: aplicadores,
@@ -262,6 +366,17 @@ const sqlForaDeScripts = sqlVersionados.filter((p) => !p.startsWith('scripts/'))
 const pecasSoDaFamiliaAlt = linhas
   .filter((l) => l.caminhos_das_candidatas.length === 0 && l.caminhos_das_candidatas_alt.length > 0)
   .map((l) => l.id);
+// Terceira rota, lida das linhas: o resgate e a cifra que responde a pergunta do dono (quantas linhas dadas
+// por sem peca tem-na nomeada na propria celula do ledger), e o fora-do-indice e a face que so pode dar
+// vermelho pelo ledger, nunca pelo indice.
+const resgatadasPelaCelula = linhas.filter((l) => l.rota_da_peca === 'celula').map((l) => l.id);
+const celulasQueNomeiam = linhas.filter((l) => l.caminhos_das_candidatas_da_celula.length > 0).map((l) => l.id);
+const pecasDaCelulaFora = linhas.flatMap((l) => l.caminhos_da_celula_fora_do_indice.map((p) => ({ id: l.id, caminho: p })));
+const semLinhaNoLedger = linhas.filter((l) => l.numero !== null && l.linhas_do_ledger_que_casam.length === 0).map((l) => l.id);
+const rotasDaPeca = {};
+for (const k of ROTA_DA_PECA) rotasDaPeca[k] = 0;
+for (const l of linhas) rotasDaPeca[l.rota_da_peca] = (rotasDaPeca[l.rota_da_peca] || 0) + 1;
+const somaRotas = ROTA_DA_PECA.reduce((a, k) => a + (rotasDaPeca[k] || 0), 0);
 // A contencao le-se dos dois registos, nunca dum digito meu: o p226 so conhece a tabela do aplicador
 // que abriu, eu varro a arvore. O delta e a resposta da porta B; o vermelho e o meu leitor cego.
 const pecas226DoGrupo = pecas226.filter((n) => ids.includes(n));
@@ -287,6 +402,13 @@ gate('r5_tokens_de_reversao_tem_positivo_no_corpus', sqlVersionados.filter((p) =
 gate('r9_tokens_de_candidata_alternativa_tem_positivo_no_corpus', sqlVersionados.filter((p) => ehCandidataAlt(p)).length > 0 ? 1 : 0, 1);
 gate('r6_a_contencao_contra_o_registo_do_p226_nao_e_vazia', pecas226DoGrupo.length > 0 ? 1 : 0, 1);
 gate('r7_o_meu_leitor_perde_alguma_peca_que_o_p226_ve', pecasQueOFuturoLeitorPerde.length, 0);
+// Os tres portoes da rota nova, cada um com positivo possivel noutra corrida: r10 mede a fonte (um ledger que
+// deixe de nomear caminhos torna a rota cega, e e isso que se quer ouvir), r11 mede o ledger (caminho citado
+// e nao versionado), r12/r13 medem a construcao minha (rota fora da lista ou contada duas vezes).
+gate('r10_a_celula_do_ledger_nomeia_ao_menos_uma_candidata', celulasQueNomeiam.length > 0 ? 1 : 0, 1);
+gate('r11_toda_peca_contada_pela_celula_esta_no_indice', pecasDaCelulaFora.length, 0);
+gate('r12_toda_linha_tem_rota_declarada', Object.keys(rotasDaPeca).filter((k) => !ROTA_DA_PECA.includes(k)).length, 0);
+gate('r13_a_soma_das_rotas_bate_com_o_grupo', somaRotas, ids.length);
 const falhas = portoes.filter((p) => !p.ok).map((p) => p.nome);
 
 const eu = fs.readFileSync(EU);
@@ -294,7 +416,8 @@ const out = {
   tipo: 'censo_de_pecas_por_linha',
   em: new Date().toISOString(),
   registo_lido: path.basename(REGISTO),
-  entradas_no_disco: { censo_p133: instP133, diferenca_p226: instP226 },
+  entradas_no_disco: { censo_p133: instP133, diferenca_p226: instP226, ledger: instLedger },
+  ledger_lido_do_registo: LEDGER,
   os_dois_instantes_diferem: instP133.mtime_ms !== instP226.mtime_ms,
   alvo_lido_do_p226: alvo,
   grafia_lida_do_p226: grafia,
@@ -311,6 +434,12 @@ const out = {
   sem_sinal_de_aplicacao: semSinal,
   peca_sem_sinal_de_aplicacao: pecaSemSinal,
   pecas_so_da_familia_alternativa: pecasSoDaFamiliaAlt,
+  rota_da_peca: rotasDaPeca,
+  resgatadas_pela_celula: resgatadasPelaCelula,
+  celulas_que_nomeiam_candidata: celulasQueNomeiam,
+  pecas_da_celula_fora_do_indice: pecasDaCelulaFora,
+  linhas_do_grupo_sem_linha_no_ledger: semLinhaNoLedger,
+  rotas_declaradas: ROTA_DA_PECA,
   sql_fora_de_scripts_no_indice: sqlForaDeScripts,
   confronto_com_o_p226: {
     registo_lido: path.basename(P226),
@@ -328,8 +457,8 @@ const out = {
   portoes,
   portoes_falhos: falhas,
   veredito: falhas.length ? 'P342_CENSO_VERMELHO' : 'P342_CENSO_OK',
-  o_que_prova: 'que existe no indice um caminho versionado com o numero da linha e um token de candidata de qualquer das duas familias declaradas em tokens; a idade relativa do registo de pre-voo mais recente contra o mtime mais recente desses caminhos; e que um aplicador versionado nomeia esse caminho',
-  o_que_NAO_prova: 'que a candidata casa o estado actual do banco. O sinal de aplicacao e um nome de ficheiro com marcador e mtime, nao uma leitura do catalogo. Uma linha pode ter candidata sem que a DDL esteja aplicada. A familia alternativa admite qualquer caminho versionado terminado no token, inclusive fragmentos guardados fora de scripts/: por isso o registo publica os caminhos por linha em caminhos_das_candidatas_alt e a cifra so_da_familia_alternativa, para que a atribuicao se leia e nao se presuma.',
+  o_que_prova: 'que existe no indice um caminho versionado com o numero da linha e um token de candidata de qualquer das duas familias declaradas em tokens, OU um caminho de candidata nomeado na primeira celula da propria linha do ledger e versionado no indice; a idade relativa do registo de pre-voo mais recente contra o mtime mais recente desses caminhos; e que um aplicador versionado nomeia esse caminho',
+  o_que_NAO_prova: 'que a candidata casa o estado actual do banco. O sinal de aplicacao e um nome de ficheiro com marcador e mtime, nao uma leitura do catalogo. Uma linha pode ter candidata sem que a DDL esteja aplicada. A familia alternativa admite qualquer caminho versionado terminado no token, inclusive fragmentos guardados fora de scripts/: por isso o registo publica os caminhos por linha em caminhos_das_candidatas_alt e a cifra so_da_familia_alternativa, para que a atribuicao se leia e nao se presuma. A rota da celula prova que o ledger nomeia aquele caminho naquela linha, nao que o conteudo do .sql trate do objeto da linha: a atribuicao e por celula e por forma de nome, e o leitor que precisar de conteudo tem de abrir o ficheiro. Uma linha cujo objeto seja o feixe, o catalogo vivo ou uma medida nao tem peca nomeavel por nenhuma das tres rotas, e isso nao e cegueira do instrumento.',
   emissor_bytes: eu.length,
   emissor_md5: createHash('md5').update(eu).digest('hex'),
 };
@@ -347,6 +476,8 @@ console.log('EIXO_APLICACAO com_sinal=' + comSinal.length + ' sem_sinal=' + semS
 console.log('ARVORE_VARRIDA sql_no_indice=' + sqlVersionados.length + ' sql_fora_de_scripts=' + sqlForaDeScripts + ' mjs_no_indice=' + mjsVersionados.length);
 console.log('CONFRONTO_P226 tabela=' + pecas226.length + ' no_grupo=' + pecas226DoGrupo.length + ' so_do_p342=' + pecasSoDoP342.length + ' perdidas=' + pecasQueOFuturoLeitorPerde.length + ' ' + JSON.stringify({ so_do_p342: pecasSoDoP342, perdidas: pecasQueOFuturoLeitorPerde }));
 console.log('FAMILIA_ALTERNATIVA so_alt=' + pecasSoDaFamiliaAlt.length + ' ' + JSON.stringify(pecasSoDaFamiliaAlt));
+console.log('ROTA_DA_CELULA ledger=' + LEDGER + ' celulas_que_nomeiam=' + celulasQueNomeiam.length + ' resgate=' + resgatadasPelaCelula.length + ' ' + JSON.stringify(resgatadasPelaCelula) + ' fora_do_indice=' + pecasDaCelulaFora.length + ' ' + JSON.stringify(pecasDaCelulaFora) + ' sem_linha_no_ledger=' + semLinhaNoLedger.length + ' ' + JSON.stringify(semLinhaNoLedger));
+console.log('ROTAS ' + JSON.stringify(rotasDaPeca) + ' soma=' + somaRotas + ' grupo=' + ids.length);
 console.log('GRAFIA_P226 lida=' + out.grafia_lida_do_p226 + ' sinais_fora=' + sinaisForaDaGrafiaDoId.length + ' ' + JSON.stringify(sinaisForaDaGrafiaDoId));
 console.log('emissor_bytes=' + out.emissor_bytes + ' emissor_md5=' + out.emissor_md5);
 if (SAIDA) {
