@@ -739,13 +739,17 @@ const built = monta(registro, grupo, CEL, TAB, DECISOES, caminhos);
 const vermelhos = built.portoes.filter((x) => !x.passa);
 const emissor = fs.readFileSync(AQUI);
 const emissorMd5 = createHash('md5').update(emissor).digest('hex');
-const em = new Date().toISOString();
 const contagemPorClasse = {};
 for (const k of Object.keys(VOCAB_ESCRITA)) contagemPorClasse[k] = built.derivadas.filter((x) => x.dv.classe === k).length;
 const contagemPorSuperficie = {};
 for (const k of Object.keys(VOCAB_ESCRITA)) contagemPorSuperficie[k] = built.derivadas.filter((x) => x.dv.superficies.indexOf(k) >= 0).length;
 const arte = {
-  peca: 'p175', rotulo: 'FOLHA DAS DECISOES HUMANAS', em, sufixo: SUF.replace('-', '') || null,
+  // `peca` e a chave de identidade que o p170 resolve em disco (CHAVES_DE_IDENTIDADE = programa/peca), por isso
+  // leva caminho e nao id; o id fica rotulado ao lado, porque os nomes de registo e as citacoes do diario usam-no.
+  // O selo declara-se com `:` dentro do literal, e nao por shorthand dum const: o leitor do p170 procura a marca
+  // `new Date().toISOString()` precedida de um operador `:` (carimbosDoFonte/chaveAntesDoSelo), e com shorthand a
+  // pieza nao tinha carimbo nenhum — o comparador abortava antes de comparar as duas corridas.
+  peca: 'scripts/' + path.basename(AQUI), id_peca: 'p175', rotulo: 'FOLHA DAS DECISOES HUMANAS', em: new Date().toISOString(), sufixo: SUF.replace('-', '') || null,
   emissor_bytes: emissor.length, emissor_md5: emissorMd5,
   fontes: { p133_para_as_predicas: P133, predica_de_fatiamento_lida: PREDS.predicado, ledger: PREDS.caminhoLedger,
     registro_p133: args[0], captura_p171: args[1], tabela_de_insumos: 'seccao 12.1 do ledger',

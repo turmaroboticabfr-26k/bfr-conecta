@@ -179,8 +179,11 @@ function classifica(folha, va, vb, carimbos, selosDasRondas, sufixoA, sufixoB, d
   // A pegada do emissor e metadata da regua, nao medida do mundo varrido: pedir-lhe declaracao (portao 5) ou causa
   // (portao 7) seria obrigar a prosa a justificar uma edicao de fuente, que e exactamente o que o portao 9 atribui.
   if (folhasDePegada && folhasDePegada.has(folha)) return 'pegada_do_emissor';
+  // Medido no par do p175: as folhas `sufixo` e `portoes[12].obtido.sufixo_da_peca` davam `grandeza_medida` porque o
+  // produtor grava a etiqueta SEM o hifen (SUF.replace('-','')), e a regia antiga so via a etiqueta dentro dum nome de
+  // ficheiro. Uma string igual ao sufixo da propria ronda nao e medida do mundo varrido -- e o nome da corrida.
   const espelho = (s) => typeof s === 'string' && (
-    s.indexOf('-' + sufixoA) >= 0 || s.indexOf('-' + sufixoB) >= 0 || selosDasRondas.has(s));
+    s.indexOf('-' + sufixoA) >= 0 || s.indexOf('-' + sufixoB) >= 0 || s === sufixoA || s === sufixoB || selosDasRondas.has(s));
   if (espelho(va) && espelho(vb)) return 'espelho_da_ronda';
   return 'grandeza_medida';
 }
@@ -603,6 +606,23 @@ function fixtures() {
   ok('positivo_o_selo_alheio_e_espelho', 'espelho_da_ronda', classe('fontes.em'));
   ok('positivo_a_prosa_que_nomeia_a_ronda_e_espelho', 'espelho_da_ronda', classe('o_que_prova[1]'));
   ok('positivo_zero_grandezas_no_espelho', 0, p2.por_classe.grandeza_medida);
+  // As duas faces da etiqueta nua, classe que o par do p175 mostrou em falta: `sufixo` e `portoes[].obtido.sufixo_da_peca`
+  // guardam o sufixo SEM hyfen, e a regia do hyfen dentro do nome de ficheiro nao os via -- o portao 5 chumbava duas
+  // folhas que sao, por construcao, o nome da propria ronda. O negativo e o dente: um lado com a etiqueta da ronda e o
+  // outro com texto do mundo varrido tem de continuar a contar como grandeza medida e a meter vermelho no cinco.
+  const EA = { em: '2026-01-01T00:00:00.000Z', sufixo: 'xa', portoes: [{ obtido: { sufixo_da_peca: 'xa' } }] };
+  const EB = { em: '2026-01-02T00:00:00.000Z', sufixo: 'xb', portoes: [{ obtido: { sufixo_da_peca: 'xb' } }] };
+  const p20 = compararPar(20, 'evidence/p20-r-xa.json', EA, 'evidence/p20-r-xb.json', EB, opts, carimbos, selos);
+  const classe20 = (f) => (p20.lista.find((d) => d.folha === f) || {}).classe;
+  ok('positivo_sufixo_nuo_na_raiz_e_espelho', 'espelho_da_ronda', classe20('sufixo'));
+  ok('positivo_sufixo_nuo_em_folha_aninhada_e_espelho', 'espelho_da_ronda', classe20('portoes[0].obtido.sufixo_da_peca'));
+  ok('positivo_zero_grandezas_no_sufixo_nuo', 0, p20.por_classe.grandeza_medida);
+  const FA = { em: '2026-01-01T00:00:00.000Z', sufixo: 'xa' };
+  const FB = { em: '2026-01-02T00:00:00.000Z', sufixo: 'yb' };
+  const p21 = compararPar(21, 'evidence/p21-r-xa.json', FA, 'evidence/p21-r-xb.json', FB, opts, carimbos, selos);
+  const v21 = portoes({ pares: [p21], causa: null }, opts);
+  ok('negativo_um_lado_fora_da_ronda_continua_grandeza', 'grandeza_medida', (p21.lista.find((d) => d.folha === 'sufixo') || {}).classe);
+  ok('negativo_o_par_fora_da_ronda_chumba_o_cinco', false, (v21.find((p) => p.portao === 'portao_5_nenhuma_grandeza_diverge_sem_declaracao') || {}).verde);
   const CB = { em: '2026-01-02T00:00:00.000Z', metodo: 'm', contagens: { no_indice: 15, lidos: 10 }, emissor_bytes: 100, emissor_md5: 'aaaa' };
   const p3 = compararPar(3, 'evidence/p3-r-xa.json', A, 'evidence/p3-r-xb.json', CB, { sufixoA: 'xa', sufixoB: 'xb', toleradas: ['p3/contagens.no_indice'] }, carimbos, selos);
   ok('positivo_grandeza_declarada_diverge_uma', 1, p3.por_classe.grandeza_medida);
@@ -944,6 +964,16 @@ function portoesDeFixtures(casos) {
   const semNove = NOMESDONOVE.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
   chk('fixture_a_atribuicao_por_emissor_tem_as_faces_e_o_leitor_las', semNove.length === 0,
     { casos: NOMESDONOVE.length, faltam: semNove });
+  // Familia do espelho da ronda, com as quatro faces antigas e as tres novas da etiqueta nua: sem lista nomeada, o
+  // vermelho de um caso caido so se via no agregado de todos os casos, e o digito do chk diria «quantos», nao «qual».
+  const NOMESDOESPELHO = ['positivo_o_caminho_do_par_e_espelho', 'positivo_o_selo_alheio_e_espelho',
+    'positivo_a_prosa_que_nomeia_a_ronda_e_espelho', 'positivo_zero_grandezas_no_espelho',
+    'positivo_sufixo_nuo_na_raiz_e_espelho', 'positivo_sufixo_nuo_em_folha_aninhada_e_espelho',
+    'positivo_zero_grandezas_no_sufixo_nuo', 'negativo_um_lado_fora_da_ronda_continua_grandeza',
+    'negativo_o_par_fora_da_ronda_chumba_o_cinco'];
+  const semEspelho = NOMESDOESPELHO.filter((n) => { const c = casos.find((x) => x.nome === n); return !c || !c.bate; });
+  chk('fixture_o_espelho_da_ronda_tem_as_faces_do_caminho_e_da_etiqueta_nua', semEspelho.length === 0,
+    { casos: NOMESDOESPELHO.length, faltam: semEspelho });
   return saida;
 }
 

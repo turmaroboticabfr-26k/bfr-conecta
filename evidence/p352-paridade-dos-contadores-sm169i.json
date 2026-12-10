@@ -1,0 +1,100 @@
+{
+  "tipo": "p352-paridade-dos-contadores-de-delimitador",
+  "veredito": "P352_PECA_MORREU",
+  "em": "2026-12-10T00:00:40.173Z",
+  "sufixo": "sm169i",
+  "peca": "scripts/p352-paridade-dos-contadores-de-delimitador.mjs",
+  "emissor_bytes": 12377,
+  "emissor_md5": "20bb11a952691efc3381246953d43fc2",
+  "pecas_pareadas": [
+    "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\scripts\\p173-varredura-duma-escrita-fora-do-repo.mjs",
+    "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\scripts\\p351-paridade-de-delimitador-por-linha.mjs"
+  ],
+  "md5_das_pecas": {
+    "p173": "e8139cff477e2d560c849a60dcb06eab",
+    "p351": "772314df151e23e78ce11bd351bb8faf"
+  },
+  "alvo": "docs/auditoria-bfr-conecta.md",
+  "alvo_md5": "9e50625473eaf611c788d1831cee1f06",
+  "alvo_bytes": 2916014,
+  "medicao": {
+    "digestos": [
+      "9e50625473eaf611c788d1831cee1f06",
+      "9e50625473eaf611c788d1831cee1f06",
+      "9e50625473eaf611c788d1831cee1f06"
+    ],
+    "codigos": [
+      0,
+      1
+    ],
+    "numeros": [
+      87106,
+      null
+    ],
+    "regras_iguais": true
+  },
+  "linhas_de_regra_lidas": {
+    "p173": "say('chars_cru=' + bruto.length + ' chars_varridos=' + varrido.length + ' chars_a_menos_pela_limpa=' + (bruto.length - varrido.length) + ' backticks_no_bruto=' + (bruto.split(CRASE).length - 1));",
+    "p351_conta": "const n = l.split(CRASE).length - 1;",
+    "p351_campo": "delimitadores_no_bruto: med.total,"
+  },
+  "nomes_lidos": {
+    "rotulo_p173": "backticks_no_bruto",
+    "campo_p351": "delimitadores_no_bruto"
+  },
+  "contadores": {
+    "p173": 87106,
+    "p351": null
+  },
+  "saidas": {
+    "p173": {
+      "codigo": 0,
+      "stdout_bytes": 2731235,
+      "stdout_md5": "f86fa070353bbbb74a21ec6e09da84e4",
+      "stderr_1a_linha": ""
+    },
+    "p351": {
+      "codigo": 1,
+      "registro": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\evidence\\p351-paridade-de-delimitador-por-linha-mau.json",
+      "stderr_1a_linha": "file:///C:/Users/pcmac/Documents/Qoder/2026-10-13/28077d9a/bfr-conecta/scripts/p351-paridade-de-delimitador-por-linha.mjs:24\r"
+    }
+  },
+  "portoes": [
+    {
+      "nome": "g1_os_tres_digestos_do_alvo_batem",
+      "medido": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "nome": "g2_ambas_as_pecas_sairam_com_zero",
+      "medido": 1,
+      "esperado": 0,
+      "ok": false
+    },
+    {
+      "nome": "g3_os_dois_contadores_foram_lidos",
+      "medido": 1,
+      "esperado": 2,
+      "ok": false
+    },
+    {
+      "nome": "g4_os_dois_contadores_batem",
+      "medido": -1,
+      "esperado": 0,
+      "ok": false
+    },
+    {
+      "nome": "g5_a_expressao_contada_e_a_mesma_dos_fontes",
+      "medido": 1,
+      "esperado": 1,
+      "ok": true
+    }
+  ],
+  "vermelhos": [
+    "g2_ambas_as_pecas_sairam_com_zero",
+    "g3_os_dois_contadores_foram_lidos",
+    "g4_os_dois_contadores_batem"
+  ],
+  "o_que_NAO_prova": "que a contagem esteja certa; que os dois contadores concordem noutro instante ou noutro ficheiro; que a limpeza do p169 nao mude — o que muda e que a divergencia passa a ter nome, registo e codigo de saida."
+}

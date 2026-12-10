@@ -110,6 +110,11 @@ function ehReversao(p) {
 // peca com nome de programa e nao de linha (ah2-ddl-calendario-candidata.sql) nunca aparecia.
 const RX_CAMINHO_SQL = /[A-Za-z0-9_.\/-]+\.sql/g;
 const ROTA_DA_PECA = ['nome', 'celula', 'nome_e_celula', 'nenhuma'];
+// De onde o pre-voo mais recente foi lido: `numero` e a rota antiga (o nome do registo traz o numero da
+// linha), `pagina` e a rota nova (o nome traz a frente da peca, que e a grafia com que os registos desta
+// familia foram baptizados) e `nenhuma` e o vermelho honesto. A lista declara-se aqui para o portao r14
+// poder julgar uma rota fora dela, o que e o unico modo de a construicao se partir em silencio.
+const ROTA_DO_PREVOO = ['numero', 'pagina', 'nenhuma'];
 
 // Separa por forma, nao por lista lembrada: as tres familias de token ja declaram-se acima e sao as mesmas
 // que o corpus julga, pelo que o fixture prova a positiva e a negativa no caminho que a corrida percorre.
@@ -141,6 +146,37 @@ function rotaDaPeca(porNome, porCelula) {
 // fixture poder provar os dois sentidos, e nao um if solto dentro do corpo do ciclo.
 function soNoIndice(caminhos, indice) {
   return { no_indice: caminhos.filter((p) => indice.has(p)), fora: caminhos.filter((p) => !indice.has(p)) };
+}
+
+// A chave de pagina e a frente do nome da candidata: `p278-pen56-...` da pagina p278, linha PEN-56. Le-se
+// sempre do nome de uma peca ja medida, nunca do id da linha - e por isso uma linha sem candidata fica sem
+// chave e sem rota de pagina, o que o fixture negativo canta. A frente sem numero de programa (o nome de
+// balde `ah2-...`) nao inventa chave nenhuma.
+const RX_CHAVE_DA_PAGINA = /^(p\d+(?:-pen\d+)?)-/i;
+
+function chavesDaPagina(caminhos) {
+  const chaves = new Set();
+  for (const p of caminhos) {
+    const m = RX_CHAVE_DA_PAGINA.exec(path.basename(p));
+    if (m) chaves.add(m[1].toLowerCase());
+  }
+  return [...chaves].sort();
+}
+
+// Casa por prefixo seguido de traco, nao por includes: `p27` tem de ser falso contra `p278-...`, senao a
+// rota nova passava a emprestar o pre-voo de outra pagina. O token continua obrigatorio - a chave diz de que
+// pagina o registo e, o que o torna pre-voo e a palavra do proprio nome.
+function casaChaveDaPagina(nome, chaves, tokens) {
+  const n = String(nome).toLowerCase();
+  if (!chaves.some((c) => n.startsWith(c + '-'))) return false;
+  return tokens.some((t) => n.includes(t));
+}
+
+// Um histograma de rotas so pode conter uma chave fora da lista declarada se uma edicao minha escrever essa
+// chave, e por isso o portao de forma nao tem vermelho vinda do disco. Vive como funcao para que o ramo
+// vermelho tenha positivo demonstravel em fixture: aplicada a um mapa com uma chave inventada, devolve-a.
+function chavesForaDaDeclaracao(contagem, declaradas) {
+  return Object.keys(contagem).filter((k) => !declaradas.includes(k));
 }
 
 if (pos.includes('--selfteste')) {
@@ -182,6 +218,36 @@ if (pos.includes('--selfteste')) {
     { nome: 'rota_ambas', deve: 'nome_e_celula', obtido: rotaDaPeca(true, true) },
     { nome: 'rota_nenhuma', deve: 'nenhuma', obtido: rotaDaPeca(false, false) },
   ];
+  // A rota do pre-voo pela pagina da peca julga-se nos dois sentidos: a positiva e o resgate do nome de
+  // registo que a grafia do numero nao ve (medido no corpus: os tres COM_PECA_SEM_PREVOO tem a frente da
+  // peca no nome), e as negativas sao o que impede a rota de virar emprestimo - prefixo parcial, chave
+  // alheia, nome sem token, e a linha sem peca que nao tem pagina de onde tirar chave.
+  const CHAVAS_SELF = chavesDaPagina(['scripts/p278-pen56-historico-de-concessoes-ddl-candidata.sql']);
+  const paginas = [
+    { nome: 'positivo_chave_de_peca_com_linha', sentido: 'positivo', deve: ['p278-pen56'], obtido: CHAVAS_SELF },
+    { nome: 'positivo_chave_de_programa_sem_linha', sentido: 'positivo', deve: ['p145'], obtido: chavesDaPagina(['scripts/p145-a1-confirma-calendario-ddl-candidata.sql']) },
+    { nome: 'positivo_duas_pecas_dao_duas_chaves', sentido: 'positivo', deve: ['p145', 'p338-pen22'], obtido: chavesDaPagina(['scripts/p338-pen22-oraculo-ddl-candidata.sql', 'scripts/p145-a1-confirma-calendario-ddl-candidata.sql']) },
+    { nome: 'negativo_nome_de_balde_nao_inventa_chave', sentido: 'negativo', deve: [], obtido: chavesDaPagina(['scripts/ah2-ddl-calendario-candidata.sql']) },
+    { nome: 'negativo_sem_candidata_nao_ha_pagina', sentido: 'negativo', deve: [], obtido: chavesDaPagina([]) },
+    { nome: 'positivo_o_registro_da_pagina_casa', sentido: 'positivo', deve: true, obtido: casaChaveDaPagina('p278-pen56-preflight-candidata-sm167a.json', CHAVAS_SELF, TOKENS_PREVOO) },
+    { nome: 'negativo_prefixo_parcial_nao_casa', sentido: 'negativo', deve: false, obtido: casaChaveDaPagina('p27-pen56-preflight-candidata.json', CHAVAS_SELF, TOKENS_PREVOO) },
+    // A outra face do mesmo risco, com a chave curta: p145 nao pode reclamar o registo do programa p1450.
+    { nome: 'negativo_chave_curta_nao_casa_programa_maior', sentido: 'negativo', deve: false, obtido: casaChaveDaPagina('p1450-preflight-candidata.json', ['p145'], TOKENS_PREVOO) },
+    { nome: 'negativo_chave_alheia_nao_casa', sentido: 'negativo', deve: false, obtido: casaChaveDaPagina('p258-pen08-preflight-candidata.json', CHAVAS_SELF, TOKENS_PREVOO) },
+    { nome: 'negativo_nome_sem_token_de_prevoo_nao_casa', sentido: 'negativo', deve: false, obtido: casaChaveDaPagina('p278-pen56-registro-do-censo.json', CHAVAS_SELF, TOKENS_PREVOO) },
+    { nome: 'negativo_a_chave_nua_nao_casa_o_proprio_nome', sentido: 'negativo', deve: false, obtido: casaChaveDaPagina('p278-pen56', CHAVAS_SELF, TOKENS_PREVOO) },
+    // O resgate muda a existencia do pre-voo, nunca a idade: um registo mais velho que a candidata continua
+    // VELHO pela mesma porta classePorId que o corpus usa, pelo que a rota nova nao pode fingir frescura.
+    { nome: 'negativo_prevoo_da_pagina_velho_nao_vira_fresco', sentido: 'negativo', deve: 'COM_PECA_E_PREVOO_VELHO', obtido: classePorId('PEN-53', true, true, false, T0 + 1000, T0 + 2000) },
+    { nome: 'positivo_prevoo_da_pagina_fresco_bate', sentido: 'positivo', deve: 'COM_PECA_E_PREVOO_FRESCO', obtido: classePorId('PEN-53', true, true, false, T0 + 2000, T0 + 1000) },
+  ];
+  // O sentido tem outra face nesta lista: positivo = a guarda aponta a chave inventada (o ramo vermelho dos
+  // portoes r12/r14 existe), negativo = o mapa honesto a tres rotas cala. Sem o positivo, r12 e r14 seriam
+  // verdadeiros por construcao e nenhuma corrida os podia desmentir.
+  const guardas = [
+    { nome: 'positivo_rota_inventada_e_apontada', sentido: 'positivo', deve: ['conteudo'], obtido: chavesForaDaDeclaracao({ numero: 1, conteudo: 1 }, ROTA_DO_PREVOO) },
+    { nome: 'negativo_mapa_declarado_nao_aponta', sentido: 'negativo', deve: [], obtido: chavesForaDaDeclaracao({ numero: 18, pagina: 2, nenhuma: 9 }, ROTA_DO_PREVOO) },
+  ];
   const falhas = [];
   const obtidos = {};
   for (const c of casos) {
@@ -203,12 +269,37 @@ if (pos.includes('--selfteste')) {
   if (new Set(Object.values(obtidosC).filter((v) => typeof v === 'string')).size !== 4) {
     falhas.push('as quatro rotas nao tiveram todas um positivo distincto: ' + JSON.stringify(Object.values(obtidosC).filter((v) => typeof v === 'string')));
   }
-  const total = casos.length + grafias.length + celulas.length;
+  // Os dois sentidos sao contados da lista, nunca dum digito meu: uma familia so de positivos passa a ser
+  // vermelha aqui, que e justamente o modo como a rota de pagina se pode partir em silencio.
+  const obtidosP = {};
+  for (const c of paginas) {
+    obtidosP[c.nome] = c.obtido;
+    if (!iguais(c.obtido, c.deve)) falhas.push('fixture de pagina ' + c.nome + ' deu ' + JSON.stringify(c.obtido) + ', esperado ' + JSON.stringify(c.deve));
+  }
+  const semSentido = paginas.filter((c) => !['positivo', 'negativo'].includes(c.sentido)).map((c) => c.nome);
+  if (semSentido.length) falhas.push('fixtures de pagina sem sentido declarado: ' + JSON.stringify(semSentido));
+  const sentidos = { positivo: paginas.filter((c) => c.sentido === 'positivo').length, negativo: paginas.filter((c) => c.sentido === 'negativo').length };
+  if (!sentidos.positivo || !sentidos.negativo) falhas.push('a familia da pagina precisa das duas caras: ' + JSON.stringify(sentidos));
+  const obtidosR = {};
+  for (const g of guardas) {
+    obtidosR[g.nome] = g.obtido;
+    if (!iguais(g.obtido, g.deve)) falhas.push('fixture de guarda ' + g.nome + ' deu ' + JSON.stringify(g.obtido) + ', esperado ' + JSON.stringify(g.deve));
+  }
+  if (new Set(guardas.map((g) => g.nome)).size !== guardas.length) falhas.push('nomes de guarda repetidos: ' + JSON.stringify(guardas.map((g) => g.nome)));
+  const sentidosR = { aponta: guardas.filter((g) => g.sentido === 'positivo').length, cala: guardas.filter((g) => g.sentido === 'negativo').length };
+  if (!sentidosR.aponta || !sentidosR.cala) falhas.push('a guarda precisa das duas caras: ' + JSON.stringify(sentidosR));
+  // As listas vivem num objeto para que a conta de fixtures e o seu total saiam do codigo, nunca dum digito
+  // meu: acrescentar uma lista nao exige re-dactilografar nenhuma cifra, e e isso que impede a prosa de
+  // prometer quatro listas quando ha cinco.
+  const listas = { casos, grafias, celulas, paginas, guardas };
+  const total = Object.values(listas).reduce((s, l) => s + l.length, 0);
   const veredito = falhas.length ? 'P342_SELFTESTE_VERMELHO' : 'P342_SELFTESTE ' + total + '/' + falhas.length;
-  console.log(veredito + ' fixtures=' + JSON.stringify(obtidos) + ' grafias=' + JSON.stringify(obtidosG) + ' celulas=' + JSON.stringify(obtidosC));
+  console.log(veredito + ' fixtures=' + JSON.stringify(obtidos) + ' grafias=' + JSON.stringify(obtidosG) + ' celulas=' + JSON.stringify(obtidosC) + ' paginas=' + JSON.stringify(obtidosP) + ' guardas=' + JSON.stringify(obtidosR));
   console.log('falhas=' + JSON.stringify(falhas));
-  console.log('fixtures_contados_das_listas casos=' + casos.length + ' grafias=' + grafias.length + ' celulas=' + celulas.length);
-  console.log('o_que_NAO_prova=os valores das tres listas vivem em memoria; os portoes r4/r5/r9/r10/r11 do corpus e que medem o disco.');
+  console.log('fixtures_contados_das_listas ' + Object.entries(listas).map(([k, l]) => k + '=' + l.length).join(' ') + ' listas=' + Object.keys(listas).length + ' total=' + total);
+  console.log('ROTA_DA_PAGINA ' + JSON.stringify(sentidos) + ' chaves_lidas=' + JSON.stringify(CHAVAS_SELF) + ' tokens=' + JSON.stringify(TOKENS_PREVOO) + ' rotas=' + JSON.stringify(ROTA_DO_PREVOO));
+  console.log('GUARDA_DA_ROTA ' + JSON.stringify(sentidosR) + ' declaracoes_julgadas=' + JSON.stringify(['ROTA_DA_PECA', 'ROTA_DO_PREVOO']));
+  console.log('o_que_NAO_prova=os valores das listas de fixture vivem em memoria; os portoes r4/r5/r9/r10/r11/r16 do corpus e que medem o disco.');
   if (SAIDA) {
     const self = fs.readFileSync(EU);
     fs.writeFileSync(SAIDA, JSON.stringify({
@@ -219,6 +310,11 @@ if (pos.includes('--selfteste')) {
       fixtures: obtidos,
       rotas: ROTA_DA_PECA,
       fixtures_celula: obtidosC,
+      fixtures_pagina: obtidosP,
+      sentidos_da_rota_da_pagina: sentidos,
+      fixtures_guarda: obtidosR,
+      sentidos_da_guarda_da_rota: sentidosR,
+      rotas_de_prevoo: ROTA_DO_PREVOO,
       grafia_lida_do_p226: GRAFIA_DO_ID_LIDA,
       tokens: { candidata: TOKENS_CANDIDATA, candidata_alternativa: TOKENS_CANDIDATA_ALT, reversao: TOKENS_REVERSAO, prevoo: TOKENS_PREVOO },
       o_que_NAO_prova: 'que o corpus case as seis classes; os seis valores saem de datas em memoria. O portao r4/r5 do corpus e que mede o disco.',
@@ -262,6 +358,19 @@ const arquivosEvidence = fs.readdirSync(dirEvidence);
 function maisRecenteEm(re, tokens) {
   const cand = arquivosEvidence
     .filter((f) => re.test(f) && tokens.some((t) => f.toLowerCase().includes(t)))
+    .map((f) => ({ f, t: fs.statSync(path.join(dirEvidence, f)).mtimeMs }))
+    .sort((a, b) => b.t - a.t);
+  if (!cand.length) return null;
+  return { ficheiro: cand[0].f, mtime: new Date(cand[0].t).toISOString(), hora: cand[0].t, candidatos: cand.length };
+}
+
+// Mesma porta de idade, outra porta de nomeacao: o pre-voo pode ser baptizado pela peca (p278-pen56-
+// preflight-candidata) e nao pela linha, e a regex do numero e-lhe estruturalmente cega. So se chama quando
+// a rota do numero nao devolveu nada, pelo que nenhuma linha perde o pre-voo que ja tinha.
+function maisRecentePorChaves(chaves, tokens) {
+  if (!chaves.length) return null;
+  const cand = arquivosEvidence
+    .filter((f) => casaChaveDaPagina(f, chaves, tokens))
     .map((f) => ({ f, t: fs.statSync(path.join(dirEvidence, f)).mtimeMs }))
     .sort((a, b) => b.t - a.t);
   if (!cand.length) return null;
@@ -318,7 +427,13 @@ for (const id of ids) {
   for (const [p, txt] of conteudos) {
     if (re.test(path.basename(p)) && candidatas.some((c) => txt.includes(c))) aplicadores.push(path.basename(p));
   }
-  const prevoo = maisRecenteEm(re, TOKENS_PREVOO);
+  const chaves = chavesDaPagina(todasRel);
+  let prevoo = maisRecenteEm(re, TOKENS_PREVOO);
+  let rotaDoPrevoo = 'numero';
+  if (!prevoo) {
+    const porPagina = maisRecentePorChaves(chaves, TOKENS_PREVOO);
+    if (porPagina) { prevoo = porPagina; rotaDoPrevoo = 'pagina'; } else { rotaDoPrevoo = 'nenhuma'; }
+  }
   const sinal = maisRecenteEm(re, marcadores);
   const horaCandidata = todasRel.length
     ? Math.max(...todasRel.map((p) => fs.statSync(path.join(REPO, p)).mtimeMs))
@@ -339,6 +454,8 @@ for (const id of ids) {
     reversoes,
     sem_reversao: candidatas.length > 0 && reversoes.length === 0,
     aplicadores_que_nomeiam_a_peca: aplicadores,
+    chaves_da_pagina: chaves,
+    rota_do_prevoo: rotaDoPrevoo,
     prevoo_mais_recente: prevoo ? { ficheiro: prevoo.ficheiro, mtime: prevoo.mtime, candidatos: prevoo.candidatos } : null,
     sinal_mais_recente: sinal ? { ficheiro: sinal.ficheiro, mtime: sinal.mtime, candidatos: sinal.candidatos } : null,
     mtime_da_candidata: horaCandidata ? new Date(horaCandidata).toISOString() : null,
@@ -377,6 +494,20 @@ const rotasDaPeca = {};
 for (const k of ROTA_DA_PECA) rotasDaPeca[k] = 0;
 for (const l of linhas) rotasDaPeca[l.rota_da_peca] = (rotasDaPeca[l.rota_da_peca] || 0) + 1;
 const somaRotas = ROTA_DA_PECA.reduce((a, k) => a + (rotasDaPeca[k] || 0), 0);
+// Idem para a rota do pre-voo: o histograma declara as tres rotas antes de contar, para que uma rota sem
+// linhas se leia zero e nao falta. A lista do resgate nomeia a linha, a chave que a abriu e o registo
+// encontrado, porque a cifra so e util a quem tem de dizer qual das linhas passou a ter pre-voo.
+const rotasDoPrevoo = {};
+for (const k of ROTA_DO_PREVOO) rotasDoPrevoo[k] = 0;
+for (const l of linhas) rotasDoPrevoo[l.rota_do_prevoo] = (rotasDoPrevoo[l.rota_do_prevoo] || 0) + 1;
+const somaRotasPrevoo = ROTA_DO_PREVOO.reduce((a, k) => a + (rotasDoPrevoo[k] || 0), 0);
+const resgatadasPelaPagina = linhas.filter((l) => l.rota_do_prevoo === 'pagina')
+  .map((l) => ({ id: l.id, chaves: l.chaves_da_pagina, prevoo: l.prevoo_mais_recente.ficheiro, classe: l.classe }));
+// O resto do vermelho tem de dizer por que resto fica: com chave e sem registo e a pagina nao ter pre-voo;
+// sem chave e o nome da candidata nao ter numero de programa, que e o caso da PEN-29 medido nesta corrida.
+const semPrevooComChave = linhas.filter((l) => !l.prevoo_mais_recente && l.chaves_da_pagina.length).map((l) => l.id);
+const semPrevooSemChave = linhas.filter((l) => !l.prevoo_mais_recente && !l.chaves_da_pagina.length)
+  .map((l) => ({ id: l.id, candidatas: l.candidatas }));
 // A contencao le-se dos dois registos, nunca dum digito meu: o p226 so conhece a tabela do aplicador
 // que abriu, eu varro a arvore. O delta e a resposta da porta B; o vermelho e o meu leitor cego.
 const pecas226DoGrupo = pecas226.filter((n) => ids.includes(n));
@@ -407,8 +538,17 @@ gate('r7_o_meu_leitor_perde_alguma_peca_que_o_p226_ve', pecasQueOFuturoLeitorPer
 // e nao versionado), r12/r13 medem a construcao minha (rota fora da lista ou contada duas vezes).
 gate('r10_a_celula_do_ledger_nomeia_ao_menos_uma_candidata', celulasQueNomeiam.length > 0 ? 1 : 0, 1);
 gate('r11_toda_peca_contada_pela_celula_esta_no_indice', pecasDaCelulaFora.length, 0);
-gate('r12_toda_linha_tem_rota_declarada', Object.keys(rotasDaPeca).filter((k) => !ROTA_DA_PECA.includes(k)).length, 0);
+gate('r12_toda_linha_tem_rota_declarada', chavesForaDaDeclaracao(rotasDaPeca, ROTA_DA_PECA).length, 0);
 gate('r13_a_soma_das_rotas_bate_com_o_grupo', somaRotas, ids.length);
+// r14/r15 medem a construicao minha (rota fora da lista ou contada duas vezes), r16 mede o disco: a rota de
+// pagina so tem positivo enquanto existir um registo baptizado pela peca, e perde-lo e o vermelho que se quer
+// ouvir - nao e a rota que se cala, e a fonte que mudou sem ninguem dar por isso.
+// O vermelho de r12/r14 so pode nascer dum codigo meu, pelo que os dois passam pela mesma funcao da lista de
+// fixtures `guardas`, que lhes da positivo provado em memoria; r3 mantem a forma inline e fica como guarda sem
+// fixture, registada em vez de escondida.
+gate('r14_toda_linha_tem_rota_de_prevoo_declarada', chavesForaDaDeclaracao(rotasDoPrevoo, ROTA_DO_PREVOO).length, 0);
+gate('r15_a_soma_das_rotas_de_prevoo_bate_com_o_grupo', somaRotasPrevoo, ids.length);
+gate('r16_a_rota_da_pagina_tem_positivo_no_corpus', resgatadasPelaPagina.length > 0 ? 1 : 0, 1);
 const falhas = portoes.filter((p) => !p.ok).map((p) => p.nome);
 
 const eu = fs.readFileSync(EU);
@@ -435,7 +575,11 @@ const out = {
   peca_sem_sinal_de_aplicacao: pecaSemSinal,
   pecas_so_da_familia_alternativa: pecasSoDaFamiliaAlt,
   rota_da_peca: rotasDaPeca,
+  rota_do_prevoo: rotasDoPrevoo,
   resgatadas_pela_celula: resgatadasPelaCelula,
+  resgatadas_pela_pagina: resgatadasPelaPagina,
+  sem_prevoo_com_chave_de_pagina: semPrevooComChave,
+  sem_prevoo_sem_chave_de_pagina: semPrevooSemChave,
   celulas_que_nomeiam_candidata: celulasQueNomeiam,
   pecas_da_celula_fora_do_indice: pecasDaCelulaFora,
   linhas_do_grupo_sem_linha_no_ledger: semLinhaNoLedger,
@@ -457,8 +601,8 @@ const out = {
   portoes,
   portoes_falhos: falhas,
   veredito: falhas.length ? 'P342_CENSO_VERMELHO' : 'P342_CENSO_OK',
-  o_que_prova: 'que existe no indice um caminho versionado com o numero da linha e um token de candidata de qualquer das duas familias declaradas em tokens, OU um caminho de candidata nomeado na primeira celula da propria linha do ledger e versionado no indice; a idade relativa do registo de pre-voo mais recente contra o mtime mais recente desses caminhos; e que um aplicador versionado nomeia esse caminho',
-  o_que_NAO_prova: 'que a candidata casa o estado actual do banco. O sinal de aplicacao e um nome de ficheiro com marcador e mtime, nao uma leitura do catalogo. Uma linha pode ter candidata sem que a DDL esteja aplicada. A familia alternativa admite qualquer caminho versionado terminado no token, inclusive fragmentos guardados fora de scripts/: por isso o registo publica os caminhos por linha em caminhos_das_candidatas_alt e a cifra so_da_familia_alternativa, para que a atribuicao se leia e nao se presuma. A rota da celula prova que o ledger nomeia aquele caminho naquela linha, nao que o conteudo do .sql trate do objeto da linha: a atribuicao e por celula e por forma de nome, e o leitor que precisar de conteudo tem de abrir o ficheiro. Uma linha cujo objeto seja o feixe, o catalogo vivo ou uma medida nao tem peca nomeavel por nenhuma das tres rotas, e isso nao e cegueira do instrumento.',
+  o_que_prova: 'que existe no indice um caminho versionado com o numero da linha e um token de candidata de qualquer das duas familias declaradas em tokens, OU um caminho de candidata nomeado na primeira celula da propria linha do ledger e versionado no indice; a idade relativa do registo de pre-voo mais recente contra o mtime mais recente desses caminhos, sendo o pre-voo lido por duas rotas declaradas por linha em rota_do_prevoo - o nome com o numero da linha (numero), ou a frente do nome da propria candidata (pagina, com as chaves em chaves_da_pagina); e que um aplicador versionado nomeia esse caminho',
+  o_que_NAO_prova: 'que a candidata casa o estado actual do banco. O sinal de aplicacao e um nome de ficheiro com marcador e mtime, nao uma leitura do catalogo. Uma linha pode ter candidata sem que a DDL esteja aplicada. A familia alternativa admite qualquer caminho versionado terminado no token, inclusive fragmentos guardados fora de scripts/: por isso o registo publica os caminhos por linha em caminhos_das_candidatas_alt e a cifra so_da_familia_alternativa, para que a atribuicao se leia e nao se presuma. A rota da celula prova que o ledger nomeia aquele caminho naquela linha, nao que o conteudo do .sql trate do objeto da linha: a atribuicao e por celula e por forma de nome, e o leitor que precisar de conteudo tem de abrir o ficheiro. Uma linha cujo objeto seja o feixe, o catalogo vivo ou uma medida nao tem peca nomeavel por nenhuma das tres rotas, e isso nao e cegueira do instrumento. A rota de pagina atribui por prefixo do nome ate ao traco, nao por conteudo nem por objeto: um registo de pre-voo da mesma pagina que trate de outra coisa conta como pre-voo desta linha, e o que permite a um leitor discordar e o nome publicado em prevoo_mais_recente. A rota so se chama quando a do numero nao devolveu nada, pelo que nenhuma linha perde o pre-voo que ja tinha.',
   emissor_bytes: eu.length,
   emissor_md5: createHash('md5').update(eu).digest('hex'),
 };
@@ -478,6 +622,7 @@ console.log('CONFRONTO_P226 tabela=' + pecas226.length + ' no_grupo=' + pecas226
 console.log('FAMILIA_ALTERNATIVA so_alt=' + pecasSoDaFamiliaAlt.length + ' ' + JSON.stringify(pecasSoDaFamiliaAlt));
 console.log('ROTA_DA_CELULA ledger=' + LEDGER + ' celulas_que_nomeiam=' + celulasQueNomeiam.length + ' resgate=' + resgatadasPelaCelula.length + ' ' + JSON.stringify(resgatadasPelaCelula) + ' fora_do_indice=' + pecasDaCelulaFora.length + ' ' + JSON.stringify(pecasDaCelulaFora) + ' sem_linha_no_ledger=' + semLinhaNoLedger.length + ' ' + JSON.stringify(semLinhaNoLedger));
 console.log('ROTAS ' + JSON.stringify(rotasDaPeca) + ' soma=' + somaRotas + ' grupo=' + ids.length);
+console.log('ROTA_DO_PREVOO ' + JSON.stringify(rotasDoPrevoo) + ' soma=' + somaRotasPrevoo + ' grupo=' + ids.length + ' resgate=' + resgatadasPelaPagina.length + ' ' + JSON.stringify(resgatadasPelaPagina) + ' sem_prevoo_com_chave=' + JSON.stringify(semPrevooComChave) + ' sem_prevoo_sem_chave=' + JSON.stringify(semPrevooSemChave));
 console.log('GRAFIA_P226 lida=' + out.grafia_lida_do_p226 + ' sinais_fora=' + sinaisForaDaGrafiaDoId.length + ' ' + JSON.stringify(sinaisForaDaGrafiaDoId));
 console.log('emissor_bytes=' + out.emissor_bytes + ' emissor_md5=' + out.emissor_md5);
 if (SAIDA) {
