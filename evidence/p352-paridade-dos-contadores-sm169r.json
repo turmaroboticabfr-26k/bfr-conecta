@@ -1,0 +1,98 @@
+{
+  "tipo": "p352-paridade-dos-contadores-de-delimitador",
+  "veredito": "P352_PARIDADE_OK",
+  "em": "2026-12-10T02:23:18.973Z",
+  "sufixo": "sm169r",
+  "peca": "scripts/p352-paridade-dos-contadores-de-delimitador.mjs",
+  "emissor_bytes": 14002,
+  "emissor_md5": "420b80cd94727e48a96b5600a6d4cad8",
+  "pecas_pareadas": [
+    "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\scripts\\p173-varredura-duma-escrita-fora-do-repo.mjs",
+    "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\scripts\\p351-paridade-de-delimitador-por-linha.mjs"
+  ],
+  "md5_das_pecas": {
+    "p173": "e8139cff477e2d560c849a60dcb06eab",
+    "p351": "772314df151e23e78ce11bd351bb8faf"
+  },
+  "alvo": "docs/auditoria-bfr-conecta.md",
+  "alvo_md5": "ba85b210c40a5397338046c445e5ec5c",
+  "alvo_bytes": 2934502,
+  "medicao": {
+    "digestos": [
+      "ba85b210c40a5397338046c445e5ec5c",
+      "ba85b210c40a5397338046c445e5ec5c",
+      "ba85b210c40a5397338046c445e5ec5c"
+    ],
+    "codigos": [
+      0,
+      0
+    ],
+    "numeros": [
+      87912,
+      87912
+    ],
+    "regras_iguais": true
+  },
+  "linhas_de_regra_lidas": {
+    "p173": "say('chars_cru=' + bruto.length + ' chars_varridos=' + varrido.length + ' chars_a_menos_pela_limpa=' + (bruto.length - varrido.length) + ' backticks_no_bruto=' + (bruto.split(CRASE).length - 1));",
+    "p351_conta": "const n = l.split(CRASE).length - 1;",
+    "p351_campo": "delimitadores_no_bruto: med.total,"
+  },
+  "nomes_lidos": {
+    "rotulo_p173": "backticks_no_bruto",
+    "campo_p351": "delimitadores_no_bruto"
+  },
+  "contadores": {
+    "p173": 87912,
+    "p351": 87912
+  },
+  "saidas": {
+    "p173": {
+      "codigo": 0,
+      "stdout_bytes": 2732247,
+      "stdout_md5": "c993350672f9db78a45d6fa8919e856c",
+      "razao_da_saida": ""
+    },
+    "p351": {
+      "codigo": 0,
+      "registro": "C:\\Users\\pcmac\\Documents\\Qoder\\2026-10-13\\28077d9a\\bfr-conecta\\evidence\\p351-paridade-de-delimitador-por-linha-sm169b.json",
+      "stdout_bytes": 3466,
+      "stdout_md5": "867909015859eec5d8800bd12d65b6b1",
+      "razao_da_saida": ""
+    }
+  },
+  "portoes": [
+    {
+      "nome": "g1_os_tres_digestos_do_alvo_batem",
+      "medido": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "nome": "g2_ambas_as_pecas_sairam_com_zero",
+      "medido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "nome": "g3_os_dois_contadores_foram_lidos",
+      "medido": 2,
+      "esperado": 2,
+      "ok": true
+    },
+    {
+      "nome": "g4_os_dois_contadores_batem",
+      "medido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "nome": "g5_a_expressao_contada_e_a_mesma_dos_fontes",
+      "medido": 1,
+      "esperado": 1,
+      "ok": true
+    }
+  ],
+  "vermelhos": [],
+  "o_que_NAO_prova": "que a contagem esteja certa; que os dois contadores concordem noutro instante ou noutro ficheiro; que a limpeza do p169 nao mude — o que muda e que a divergencia passa a ter nome, registo e codigo de saida."
+}
